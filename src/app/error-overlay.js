@@ -4,12 +4,12 @@
 (() => {
   const counts = new Map();
   let box = null;
-  let hiddenKey = null;
+  const hidden = new Set(); // every key the player clicked away, so two errors per frame can't alternate
 
   function show(key) {
     const count = (counts.get(key) || 0) + 1;
     counts.set(key, count);
-    if (key === hiddenKey) return;
+    if (hidden.has(key)) return;
     if (!box) {
       box = document.createElement('div');
       box.id = 'genesis-error-overlay';
@@ -20,7 +20,7 @@
         'white-space:pre-wrap;cursor:pointer;';
       box.title = 'Click to hide';
       box.addEventListener('click', () => {
-        hiddenKey = box.dataset.key;
+        hidden.add(box.dataset.key);
         box.style.display = 'none';
       });
       (document.body || document.documentElement).appendChild(box);
