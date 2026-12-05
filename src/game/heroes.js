@@ -683,6 +683,8 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
   let campfireHealTimer = 0.25;
   let lastInput = null;
   let hurtElapsed = 0;
+  let calmHp = null;
+  let calmTimer = 0;
 
   const player = {
     id,
@@ -1265,6 +1267,14 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       } else {
         campfireHealTimer = Math.min(campfireHealTimer, 0.25);
       }
+
+      // Out-of-combat regen: 1.5% max HP/s after 5 s without taking damage or attacking (campfires stay faster)
+      if (calmHp !== null && player.hp < calmHp) calmTimer = 0;
+      else calmTimer += dt;
+      if (player.hp > 0 && player.hp < player.maxHp && calmTimer >= 5 && (player.lastAttackAge ?? 99) >= 5) {
+        player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.015 * dt);
+      }
+      calmHp = player.hp;
 
       // Update 360-degree cursor/keyboard aim vector
       const move = input?.getMoveVector?.() || { moveX: 0, moveZ: 0 };
