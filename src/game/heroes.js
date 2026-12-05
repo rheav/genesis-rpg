@@ -57,14 +57,8 @@ import {
 } from './inventory.js';
 import { loadHeroVisualStyles, saveHeroVisualStyle } from './storage.js';
 import { Z_SCALE } from '../engine/camera.js';
-
-export const HERO_VISUAL_MODELS = Object.freeze([
-  { id: 'hd_tactics', label: 'Modelo 1 · Orgânico HD' },
-  { id: 'snes_compact', label: 'Modelo 2 · 16-bit Compacto' },
-  { id: 'tiny_sturdy', label: 'Modelo 3 · Robusto Tiny Swords' },
-]);
-
-const VALID_VISUAL_MODEL_IDS = new Set(HERO_VISUAL_MODELS.map((m) => m.id));
+import { HERO_VISUAL_MODELS, VALID_VISUAL_MODEL_IDS } from '../data/visualModels.js';
+export { HERO_VISUAL_MODELS };
 
 export function getHeroVisualStyle(heroId = 'knight') {
   const id = HEROES[heroId] ? heroId : 'knight';
