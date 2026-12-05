@@ -1999,8 +1999,11 @@ export function startPlayerAction(player, key, input, ctx) {
     }
     player.action = null;
     player.defending = true;
+    // Parry/reflect re-arms at most every 0.6 s: guard spam must not give a permanent parry
+    const canArm = (player.guardRearmCd || 0) <= 0;
+    if (canArm) player.guardRearmCd = 0.6;
     if (player.id === 'knight' || player.id === 'paladin') {
-      player.parryWindow = player.id === 'paladin' ? 0.3 : 0.28;
+      if (canArm) player.parryWindow = player.id === 'paladin' ? 0.3 : 0.28;
       if (!player.fxList.some((e) => e.tag === 'guard-aura')) {
         const fx = createFx(divineShieldMod, {
           x: 0,
@@ -2011,9 +2014,9 @@ export function startPlayerAction(player, key, input, ctx) {
         });
         player.fxList.push({ fx, tag: 'guard-aura' });
       }
-      tryParryProjectiles(player, ctx, player.id === 'paladin' ? 74 : 68);
+      if (canArm) tryParryProjectiles(player, ctx, player.id === 'paladin' ? 74 : 68);
     } else if (player.id === 'cleric') {
-      player.parryWindow = 0.28;
+      if (canArm) player.parryWindow = 0.28;
       if (!player.fxList.some((e) => e.tag === 'ward-aura')) {
         const fx = createFx(divineShieldMod, {
           x: 0,
@@ -2024,7 +2027,7 @@ export function startPlayerAction(player, key, input, ctx) {
         });
         player.fxList.push({ fx, tag: 'ward-aura' });
       }
-      tryParryProjectiles(player, ctx, 72);
+      if (canArm) tryParryProjectiles(player, ctx, 72);
     } else if (player.id === 'ranger') {
       if (!player.fxList.some((e) => e.tag === 'evade-aura')) {
         const smoke = createFx(poofMod, { x: 0, y: 0, size: 0.58, light: 0.35, seed: seed() });
@@ -2046,7 +2049,7 @@ export function startPlayerAction(player, key, input, ctx) {
         });
         player.fxList.push({ fx, tag: 'ward-aura' });
       }
-      if ((player.mods?.mirrorAegis || 0) > 0) {
+      if (canArm && (player.mods?.mirrorAegis || 0) > 0) {
         tryParryProjectiles(player, ctx, 62);
       }
     }

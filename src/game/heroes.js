@@ -772,6 +772,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
     alpha: 1,
     defending: false,
     parryWindow: 0,
+    guardRearmCd: 0,
     blinkCooldown: 0,
     blinkHideTimer: 0,
     invulnTimer: 0,
@@ -1205,6 +1206,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
         if (s.cooldown > 0) s.cooldown = Math.max(0, s.cooldown - dt);
       }
       if (player.parryWindow > 0) player.parryWindow = Math.max(0, player.parryWindow - dt);
+      if (player.guardRearmCd > 0) player.guardRearmCd = Math.max(0, player.guardRearmCd - dt);
       if (player.blinkCooldown > 0) player.blinkCooldown = Math.max(0, player.blinkCooldown - dt);
       if (player.blinkHideTimer > 0) player.blinkHideTimer = Math.max(0, player.blinkHideTimer - dt);
       if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
