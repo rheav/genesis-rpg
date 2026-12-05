@@ -862,8 +862,9 @@ export function createSceneManager() {
           !activeEvent.spawned &&
           dist2D(player.wx, player.wz, activeEvent.wx, activeEvent.wz) <= (activeEvent.triggerRadius || 195)
         ) {
-          activeEvent.spawned = true;
+          // the spawner skips events already marked spawned, so it must run first
           ctx?.monsterManager?.spawnDynamicEventEncounters?.(activeEvent, ctx, player);
+          activeEvent.spawned = true;
           ctx?.playSfx?.('bossIntro', { wx: activeEvent.wx });
           ctx?.showBanner?.(`${activeEvent.title.toUpperCase()} ENGAGED!`, 1800);
         }
