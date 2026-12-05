@@ -13,6 +13,7 @@ const steps = [
   node('scripts/dev/check/cycles.mjs'),
   node('scripts/dev/check/verbatim.mjs'),
   node('scripts/dev/check/facade-keys.mjs'),
+  node('scripts/dev/check/appKeys.mjs'),
   ...(existsSync(join(ROOT, 'scripts/dev/golden/run.mjs')) ? [node('scripts/dev/golden/run.mjs')] : []),
   ['npm run build', 'npm', ['run', 'build', '--silent']],
 ];

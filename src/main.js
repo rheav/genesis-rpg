@@ -54,6 +54,7 @@ import {
 import { resolveHeroStance } from './app/heroSession.js';
 import { buildDraftHeaderOpts as buildDraftHeaderOptsOf } from './app/drafts.js';
 import { resolveBootTorment } from './app/persistence.js';
+import { createPlatform } from './app/platform.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
 import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
@@ -144,28 +145,14 @@ async function boot() {
     menuFrameNo: 0,
   };
 
-  function syncViewportSize() {
-    const rect = stageEl.getBoundingClientRect();
-    const vw = Math.max(1, Math.round(rect.width || window.innerWidth || 1280));
-    const vh = Math.max(1, Math.round(rect.height || window.innerHeight || 720));
-    const { frameW, frameH } = renderer.resize(vw, vh);
-    camera.setFrameSize(frameW, frameH);
-    camera.snap(S.player.wx, S.player.wz);
-  }
-
-  function toggleFullscreen() {
-    audio.unlock();
-    try {
-      if (!document.fullscreenElement) {
-        const target = stageEl.requestFullscreen ? stageEl : document.documentElement;
-        target.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    } catch {
-      // Ignore fullscreen rejection in headless/unsupported contexts
-    }
-  }
+  // Shared by the src/app factories; hud and combatCtx are filled in where boot() creates them
+  const app = {
+    S, stageEl, sceneManager, camera, renderer, audio, gamepad, input, monsterManager, hud: null, combatCtx: null,
+  };
+  Object.assign(app, createPlatform(app));
+  const {
+    syncViewportSize, toggleFullscreen, observeStage, onResize, onFullscreenChange, onGamepadChange, unlockOnce, dispose,
+  } = app;
 
   function buildCampaignSnapshot() {
     if (!S.hasEnteredArena || !S.player) return null;
@@ -480,6 +467,7 @@ async function boot() {
       openStashDialog();
     },
   };
+  app.combatCtx = combatCtx;
 
   // Menu > Reiniciar Acampamentos: puts the living overworld camps back home. Never in a dungeon or in combat
   // (it would heal a boss or a half-dead elite), and killed camps keep their respawn timers (no instant refill).
@@ -1273,6 +1261,7 @@ async function boot() {
       }
     },
   });
+  app.hud = hud;
 
   const onEscapeCapture = (e) => {
     if (e.key !== 'Escape' || e.repeat || S.transitionState) return;
@@ -1312,26 +1301,13 @@ async function boot() {
   document.addEventListener('visibilitychange', onVisibilityChange);
 
   // Responsive viewport resize & fullscreen listeners
-  let resizeObserver = null;
-  if (typeof ResizeObserver !== 'undefined') {
-    resizeObserver = new ResizeObserver(() => syncViewportSize());
-    resizeObserver.observe(stageEl);
-  }
-  const onResize = () => syncViewportSize();
-  const onFullscreenChange = () => {
-    syncViewportSize();
-    hud.setFullscreenState(Boolean(document.fullscreenElement));
-  };
-  const onGamepadChange = () => {
-    hud.setGamepadStatus(gamepad.getStatus());
-  };
+  observeStage();
   window.addEventListener('resize', onResize);
   document.addEventListener('fullscreenchange', onFullscreenChange);
   window.addEventListener('gamepadconnected', onGamepadChange);
   window.addEventListener('gamepaddisconnected', onGamepadChange);
 
   // Unlock WebAudio on the first user gesture anywhere in the viewport
-  const unlockOnce = () => audio.unlock();
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
   window.addEventListener('keydown', unlockOnce, { passive: true });
 
@@ -1782,13 +1758,7 @@ async function boot() {
     () => {
       persistRunStats({ force: true });
       cancelAnimationFrame(S.rafId);
-      resizeObserver?.disconnect();
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('fullscreenchange', onFullscreenChange);
-      window.removeEventListener('gamepadconnected', onGamepadChange);
-      window.removeEventListener('gamepaddisconnected', onGamepadChange);
-      window.removeEventListener('pointerdown', unlockOnce);
-      window.removeEventListener('keydown', unlockOnce);
+      dispose();
       window.removeEventListener('keydown', onEscapeCapture, { capture: true });
       window.removeEventListener('blur', onFocusLost);
       window.removeEventListener('focus', onFocusGained);
