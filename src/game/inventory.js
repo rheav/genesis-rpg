@@ -688,9 +688,6 @@ export function createItemFromTemplate(templateId) {
 function pickWeightedRarity(rarityHint, tormentLevel = 0) {
   const t = Math.max(0, Math.min(3, Math.floor(tormentLevel || 0)));
   if (rarityHint && RARITY_META[rarityHint]) return rarityHint;
-  if (t > 0 && Math.random() < 0.12 * t) {
-    return 'legendary';
-  }
   if (rarityHint === 'rare+') {
     const legWeight = 5 + t * 8;
     const epicWeight = 16 + t * 6;
@@ -703,7 +700,8 @@ function pickWeightedRarity(rarityHint, tormentLevel = 0) {
     return Math.random() < Math.max(0.42, 0.78 - t * 0.1) ? 'epic' : 'legendary';
   }
   const weights = RARITY_ORDER.map((key) =>
-    key === 'legendary' ? RARITY_META[key].weight + t * 12 : key === 'epic' ? RARITY_META[key].weight + t * 6 : RARITY_META[key].weight
+    // Torment adds weight only (legendary about 4% / 9% / 13% / 16% of plain drops at T0-T3)
+    key === 'legendary' ? RARITY_META[key].weight + t * 6 : key === 'epic' ? RARITY_META[key].weight + t * 6 : RARITY_META[key].weight
   );
   const total = weights.reduce((a, b) => a + b, 0);
   let r = Math.random() * total;
