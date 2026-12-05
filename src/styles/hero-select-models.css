@@ -1,0 +1,197 @@
+/* Character select overlay, step 2: visual model cards */
+.select-model-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 0.6vw, 8px);
+}
+
+.model-card {
+  position: relative;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: clamp(5px, 0.55vh, 7px) clamp(7px, 0.75vw, 10px);
+  background: linear-gradient(180deg, #15192a 0%, #0d101b 100%);
+  border: 2px solid #353d59;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.75);
+  transition: border-color 110ms ease, transform 80ms ease, box-shadow 110ms ease;
+}
+
+.model-card:hover {
+  border-color: #7c87ae;
+  transform: translateY(-1px);
+}
+
+.model-card.is-selected {
+  border-color: var(--select-accent);
+  background: linear-gradient(180deg, #1d2236 0%, #101321 100%);
+  box-shadow:
+    inset 0 0 0 1px var(--select-accent-soft),
+    0 0 16px var(--select-accent-soft);
+}
+
+.model-card.is-selected::after {
+  content: "ATIVO";
+  position: absolute;
+  top: -1px;
+  right: 7px;
+  padding: 1px 5px;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: var(--select-accent);
+  color: #0e0c09;
+}
+
+.model-card-stage {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #475072;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(92, 122, 178, 0.24) 0%, rgba(10, 13, 22, 0.96) 76%),
+    linear-gradient(180deg, #0d111d 0%, #141a2b 76%, #242d3e 77%, #141926 100%);
+  overflow: hidden;
+}
+
+.model-card.is-selected .model-card-stage {
+  border-color: var(--select-accent);
+}
+
+.model-card-fallback {
+  width: 38px;
+  height: 38px;
+  opacity: 0.9;
+}
+
+.model-preview-canvas {
+  width: 64px;
+  height: 64px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.model-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.model-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.model-card-title {
+  font-size: clamp(9.8px, 0.85vw, 11.2px);
+  font-weight: 900;
+  color: #f8eed8;
+  line-height: 1.15;
+}
+
+.model-card-badge {
+  padding: 1px 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid #525d82;
+  background: rgba(28, 35, 56, 0.72);
+  color: #cfe0ff;
+}
+
+.model-card-badge.is-default {
+  border-color: #c89d45;
+  background: rgba(200, 157, 69, 0.22);
+  color: #ffe399;
+}
+
+.model-card-desc {
+  margin: 0;
+  font-size: clamp(10px, 0.78vw, 11px);
+  line-height: 1.18;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.model-card-meta {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.select-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.select-summary-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.select-choice-pill {
+  padding: 2px 7px;
+  font-size: clamp(8.5px, 0.75vw, 9.8px);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--select-accent);
+  background: var(--select-accent-soft);
+  color: #fff3d1;
+  white-space: nowrap;
+}
+
+.select-hint {
+  font-size: clamp(8.5px, 0.74vw, 9.8px);
+  color: var(--text-muted);
+}
+
+.enter-arena-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  color: #161108;
+  background: linear-gradient(180deg, #f3d27a 0%, #c8922f 100%);
+  border: 2px solid #fff0b8;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 -2px 0 #7e5413,
+    0 4px 16px rgba(226, 190, 110, 0.35);
+  transition: filter 90ms ease, transform 70ms ease;
+}
+
+.enter-arena-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.enter-arena-btn:active {
+  transform: translateY(1px);
+}

@@ -1,0 +1,63 @@
+/* HUD overlay, per-hero accent themes (--hero-accent) and beveled .hud-panel */
+/* ===========================
+   HUD Overlay & Beveled Panels
+   =========================== */
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(8px, 1vw, 14px);
+  z-index: 10;
+}
+
+.hud-overlay.hero-knight {
+  --hero-accent: #e2be6e;
+  --hero-accent-soft: rgba(226, 190, 110, 0.2);
+}
+
+.hud-overlay.hero-mage {
+  --hero-accent: #63d8ff;
+  --hero-accent-soft: rgba(99, 216, 255, 0.2);
+}
+
+.hud-overlay.hero-ranger {
+  --hero-accent: #4be08a;
+  --hero-accent-soft: rgba(75, 224, 138, 0.2);
+}
+
+.hud-overlay.hero-paladin {
+  --hero-accent: #ffe07d;
+  --hero-accent-soft: rgba(110, 232, 255, 0.22);
+}
+
+.hud-overlay.hero-necromancer {
+  --hero-accent: #7ae89b;
+  --hero-accent-soft: rgba(182, 120, 255, 0.22);
+}
+
+.hud-overlay.hero-cleric {
+  --hero-accent: #ffe07d;
+  --hero-accent-soft: rgba(99, 226, 255, 0.22);
+}
+
+.hud-panel {
+  pointer-events: auto;
+  background: var(--panel-bg);
+  border: 2px solid var(--border-slate);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+    0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.hud-top-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto minmax(240px, 1fr);
+  align-items: start;
+  gap: clamp(8px, 1vw, 14px);
+}
