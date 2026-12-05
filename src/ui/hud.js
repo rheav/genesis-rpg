@@ -3238,7 +3238,8 @@ export function createHUD(callbacks = {}) {
       }
     }
 
-    const campfires = data.campfires || [];
+    // Campfires and dungeon entrances are overworld positions: inside a dungeon they would be ghosts
+    const campfires = data.inDungeon ? [] : data.campfires || [];
     for (const cf of campfires) {
       const p = toPx(cf.wx, cf.wz);
       const r = isWorldMap ? 5 : 3;
@@ -3248,7 +3249,7 @@ export function createHUD(callbacks = {}) {
       ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
     }
 
-    const dungeons = data.dungeons || data.dungeonEntrances || [];
+    const dungeons = data.inDungeon ? [] : data.dungeons || data.dungeonEntrances || [];
     for (const dg of dungeons) {
       const p = toPx(dg.wx, dg.wz);
       const r = isWorldMap ? 6 : 4;
@@ -4288,15 +4289,19 @@ export function createHUD(callbacks = {}) {
       snapshot.playerWz ??
       snapshot.minimapData?.player?.wz
     );
-    const guideWx = Number(rawQuest?.guideWx ?? qGuide?.wx ?? qGuide?.guideWx);
-    const guideWz = Number(rawQuest?.guideWz ?? qGuide?.wz ?? qGuide?.guideWz);
+    // In a dungeon the quest's coordinates and directions are overworld ones: main's scene-aware
+    // minimapGuide (the exit portal, or nothing) drives the marker and the compass there
+    const inDungeon = Boolean(snapshot.minimapData?.inDungeon);
+    const sceneGuide = inDungeon ? snapshot.minimapGuide ?? null : null;
+    const guideWx = Number(inDungeon ? sceneGuide?.wx : rawQuest?.guideWx ?? qGuide?.wx ?? qGuide?.guideWx);
+    const guideWz = Number(inDungeon ? sceneGuide?.wz : rawQuest?.guideWz ?? qGuide?.wz ?? qGuide?.guideWz);
     if (Number.isFinite(guideWx) && Number.isFinite(guideWz)) {
       latestMinimapGuide = {
         wx: guideWx,
         wz: guideWz,
-        label: String(qGuide?.label || rawQuest?.zoneHint || rawQuest?.title || 'Objetivo'),
+        label: String(sceneGuide?.label || qGuide?.label || rawQuest?.zoneHint || rawQuest?.title || 'Objetivo'),
       };
-    } else if (qGuide === null && !rawQuest) {
+    } else if (inDungeon || (qGuide === null && !rawQuest)) {
       latestMinimapGuide = null;
     }
 
@@ -4321,7 +4326,7 @@ export function createHUD(callbacks = {}) {
           const qTitle = String(q.title || q.name || q.desc || 'Active Quest');
           if (dom.questTitle.textContent !== qTitle) dom.questTitle.textContent = qTitle;
         }
-        const hintText = String(
+        const hintText = inDungeon ? '' : String(
           q.actionHint ||
             qGuide?.actionHint ||
             q.zoneHint ||

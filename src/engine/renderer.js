@@ -4207,7 +4207,7 @@ export function drawMinimap(targetCanvas, minimapData = {}, opts = {}) {
   });
 
   // 1. Dungeon Portals (overworld entrances + active dungeon return portal)
-  const dungeons = data.dungeons || data.dungeonEntrances || [];
+  const dungeons = data.inDungeon ? [] : data.dungeons || data.dungeonEntrances || []; // overworld positions
   for (let i = 0; i < dungeons.length; i++) {
     const dg = dungeons[i];
     if (!dg) continue;

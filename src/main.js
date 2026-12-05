@@ -609,6 +609,8 @@ async function boot() {
       return;
     }
     const shouldOpen = typeof forceState === 'boolean' ? forceState : mode !== 'map';
+    // Fallen: the map (and its fast travel, which refills HP) waits for the revive at the hearth
+    if (shouldOpen && hasEnteredArena && (player.hp <= 0 || reviveTimer > 0)) return;
     if (shouldOpen) {
       if (mode !== 'map') modeBeforeMap = mode;
       mode = 'map';
