@@ -360,7 +360,7 @@ export function createSceneManager() {
         st.wx,
         st.wz,
         (st.radius || 15) + 38,
-        2,
+        3, // below NPCs: the stash sits next to the blacksmith and must not steal his prompt
         st,
         { stashId: st.id }
       );
@@ -374,7 +374,7 @@ export function createSceneManager() {
           `Talk to ${npc.name}`,
           npc.wx,
           npc.wz,
-          (npc.radius || 32) + 22,
+          npc.interactRadius ?? (npc.radius || 32) + 22,
           2,
           npc,
           { npcId: npc.id, role: npc.role }
