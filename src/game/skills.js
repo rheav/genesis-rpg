@@ -1457,15 +1457,20 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
         ...(fxPal ? { palette: fxPal } : {}),
       });
     } else {
-      spawnWorldFx(ctx, hitSparkMod, m.wx, m.wz + 1, 0, {
-        height: 22,
-        aim: side < 0 ? 0.1 : Math.PI - 0.1,
-        ...(fxPal ? { palette: fxPal } : {}),
-      });
+      // multi-hit skills: one spark per monster every 0.1 s (fx time), and one hit-flash per monster
+      if (!(m.lastSparkFx && m.lastSparkFx.t < 0.1)) {
+        m.lastSparkFx = spawnWorldFx(ctx, hitSparkMod, m.wx, m.wz + 1, 0, {
+          height: 22,
+          aim: side < 0 ? 0.1 : Math.PI - 0.1,
+          ...(fxPal ? { palette: fxPal } : {}),
+        });
+      }
       if (m.kind !== 'dummy' && m.kind !== 'skull') {
         const actorDesc = getActorDescForMonster(m);
         const hf = createFx(hitFlashMod, { x: 0, y: 0, side, actor: actorDesc, light: 0.36, seed: seed() });
-        m.fxList.push({ fx: hf });
+        const at = m.fxList.findIndex((e) => e.tag === 'hit-flash');
+        if (at >= 0) m.fxList[at] = { fx: hf, tag: 'hit-flash' };
+        else m.fxList.push({ fx: hf, tag: 'hit-flash' });
       }
     }
   }
