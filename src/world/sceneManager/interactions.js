@@ -1,4 +1,7 @@
-import { dist2D } from './sceneShared.js';
+import * as healAoeMod from '../../../vendor/pixelfx/src/fx/holy/heal-aoe.js';
+import { pushWorldFx, dist2D } from './sceneShared.js';
+import { enterBossRush, enterDungeon, exitDungeon } from './travel.js';
+import { openTreasureChest } from './chestActions.js';
 
 export function findNearbyInteractable(scene, wx, wz) {
   if (!scene) return null;
@@ -131,4 +134,126 @@ export function findNearbyInteractable(scene, wx, wz) {
   }
 
   return best;
+}
+
+export function unlockCampfire(W, campfireId) {
+  const cf = W.overworld.campfires.find((c) => c.id === campfireId);
+  if (!cf) return null;
+  const wasNew = !W.unlockedCampfires.has(cf.id);
+  W.unlockedCampfires.add(cf.id);
+  cf.unlocked = true;
+  return { campfire: cf, wasNew };
+}
+
+export function getActiveCampfireAt(W, wx, wz) {
+  if (W.activeId !== 'overworld') return null;
+  for (let i = 0; i < W.overworld.campfires.length; i++) {
+    const cf = W.overworld.campfires[i];
+    if (dist2D(wx, wz, cf.wx, cf.wz) <= (cf.healRadius || 80)) {
+      return cf;
+    }
+  }
+  return null;
+}
+
+export function interact(W, player, ctx) {
+  if (!player) return { handled: false };
+  const hit = findNearbyInteractable(W.activeScene, player.wx, player.wz);
+  if (!hit) return { handled: false };
+
+  if (hit.kind === 'dungeon') {
+    if (typeof ctx?.requestEnterDungeon === 'function') {
+      ctx.requestEnterDungeon(hit.ref.dungeonId, hit.ref);
+      return { handled: true, kind: 'dungeon', deferred: true, dungeonId: hit.ref.dungeonId };
+    }
+    const res = enterDungeon(W, hit.ref.dungeonId, player, ctx);
+    ctx?.onEnterDungeon?.(hit.ref.dungeonId, res.scene);
+    return { handled: true, kind: 'dungeon', ...res };
+  }
+
+  if (hit.kind === 'exit') {
+    if (typeof ctx?.requestExitDungeon === 'function') {
+      ctx.requestExitDungeon(W.activeId, hit.ref);
+      return { handled: true, kind: 'exit', deferred: true, dungeonId: W.activeId };
+    }
+    const res = exitDungeon(W, player, ctx);
+    ctx?.onExitDungeon?.(res.exitedDungeonId, res.scene);
+    return { handled: true, kind: 'exit', ...res };
+  }
+
+  if (hit.kind === 'boss_shrine') {
+    if (typeof ctx?.requestEnterBossRush === 'function') {
+      ctx.requestEnterBossRush(hit.ref);
+      return { handled: true, kind: 'boss_shrine', deferred: true, shrine: hit.ref };
+    }
+    const res = enterBossRush(W, player, ctx);
+    ctx?.onEnterBossRush?.(res.scene);
+    return { handled: true, kind: 'boss_shrine', ...res };
+  }
+
+  if (hit.kind === 'stash') {
+    const stash = hit.ref;
+    if (typeof ctx?.openStashModal === 'function') {
+      ctx.openStashModal(stash, player);
+    } else {
+      ctx?.onOpenStash?.(stash, player);
+    }
+    ctx?.playSfx?.('chestOpen', { wx: stash.wx });
+    return { handled: true, kind: 'stash', stashId: stash.id, stash };
+  }
+
+  if (hit.kind === 'npc') {
+    const npc = hit.ref;
+    if (typeof ctx?.onTalkNpc === 'function') {
+      ctx.onTalkNpc(npc, player);
+    } else {
+      ctx?.openNpcModal?.(npc);
+    }
+    ctx?.playSfx?.('event', { wx: npc.wx });
+    return { handled: true, kind: 'npc', npcId: npc.id, role: npc.role, npc };
+  }
+
+  if (hit.kind === 'lever') {
+    const opened = Boolean(W.activeScene.openGate?.(ctx));
+    return { handled: opened, kind: 'lever', lever: hit.ref };
+  }
+
+  if (hit.kind === 'chest') {
+    const isMimic = hit.ref.kind === 'mimic';
+    const ok = openTreasureChest(W, hit.ref, player, ctx);
+    return { handled: ok, kind: 'chest', chest: hit.ref, isMimic };
+  }
+
+  if (hit.kind === 'campfire') {
+    const cf = hit.ref;
+    unlockCampfire(W, cf.id);
+    const safe = W.overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
+    W.lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
+    player.hp = player.maxHp;
+    player.resource = player.maxResource;
+    pushWorldFx(ctx, healAoeMod, cf.wx, cf.wz, 0, { reach: 64 });
+    ctx?.playSfx?.('campfire', { wx: cf.wx });
+    ctx?.playSfx?.('heal', { wx: cf.wx });
+    ctx?.showBanner?.(`RESTED AT ${cf.name.toUpperCase()}`, 1500);
+    return { handled: true, kind: 'campfire', campfire: cf };
+  }
+
+  return { handled: false };
+}
+
+export function updateCampfireProximity(W, player, ctx) {
+  if (player && player.hp > 0) {
+    for (let i = 0; i < W.overworld.campfires.length; i++) {
+      const cf = W.overworld.campfires[i];
+      if (dist2D(player.wx, player.wz, cf.wx, cf.wz) <= 98) {
+        const res = unlockCampfire(W, cf.id);
+        const safe = W.overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
+        W.lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
+        if (res?.wasNew) {
+          ctx?.playSfx?.('powerup', { wx: cf.wx });
+          ctx?.showBanner?.(`CHECKPOINT UNLOCKED: ${cf.name.toUpperCase()}`, 1700);
+        }
+      }
+    }
+  }
 }

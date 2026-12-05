@@ -1,7 +1,11 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 71 (sceneManager worldState.js + chestActions.js):
-createSceneManager  # the W initializers moved to createWorldState() (worldState.js) and 7 inner functions moved out; the facade binds them with (...a) => fn(W, ...a)
-createSceneManager.markDungeonCleared  # moved to worldState.js with W as 1st param; its call updateTormentUnlock(ctx) became updateTormentUnlock(W, ctx)
-createSceneManager.openTreasureChest  # moved to chestActions.js with W as 1st param; its call triggerMimicChest(chest, player, ctx) became triggerMimicChest(W, chest, player, ctx)
+# Step 72 (sceneManager travel.js + interactions.js):
+createSceneManager  # 10 inner functions moved to travel.js/interactions.js; the facade binds them with (...a) => fn(W, ...a)
+createSceneManager.update  # its campfire-proximity block moved to updateCampfireProximity(W, player, ctx) in interactions.js; update calls it in the same place
+createSceneManager.applyPendingDungeonState  # moved to travel.js with W as 1st param; syncSceneChests(scene) became syncSceneChests(W, scene)
+createSceneManager.getOrCreateDungeon  # moved to travel.js with W as 1st param; applyPendingDungeonState(dungeonId, scene) became applyPendingDungeonState(W, dungeonId, scene)
+createSceneManager.enterDungeon  # moved to travel.js with W as 1st param; its calls to enterBossRush and getOrCreateDungeon now pass W
+createSceneManager.exitDungeon  # moved to travel.js with W as 1st param; findEntranceForDungeon(prevDungeonId) became findEntranceForDungeon(W, prevDungeonId)
+createSceneManager.interact  # moved to interactions.js with W as 1st param; getNearbyInteractable(x, z) became findNearbyInteractable(W.activeScene, x, z) (what the facade wrapper did) and its calls to enterDungeon, exitDungeon, enterBossRush, openTreasureChest and unlockCampfire now pass W
