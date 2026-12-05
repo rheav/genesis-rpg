@@ -1,7 +1,15 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 77 (main.js persistence and presentation): code moved from boot() to src/app/persistence.js and presenter.js.
-boot  # the 7 moved functions replaced by Object.assign(app, { isBossRushUnlocked, buildStashModalState }), createPersistence(app), createPresenter(app) and a destructure of the 4 functions boot still calls
-boot.saveCurrentCampaign  # moved to persistence.js; hud is read as app.hud when it runs (hud is created after the factory)
-boot.updateHud  # moved to presenter.js; hud is read as app.hud when it runs (hud is created after the factory)
+# Step 78 (main.js mode machine): code moved from boot() to src/app/modes.js.
+boot  # the 12 moved declarations replaced by Object.assign(app, { buildInventoryModalState, buildNpcModalState }), createModes(app) and a destructure
+boot.hud  # the createHUD callback onOpenMouseConfig(isOpen) now calls setMouseConfigOpen(isOpen), its old body moved to modes.js (hud -> app.hud)
+boot.toggleMenu  # moved to modes.js; hud is read as app.hud when it runs (hud is created after the factory)
+boot.openHeroSelect  # moved to modes.js; hud -> app.hud, as above
+boot.closeHeroSelect  # moved to modes.js; hud -> app.hud, as above
+boot.toggleWorldMap  # moved to modes.js; hud -> app.hud, as above
+boot.toggleInventory  # moved to modes.js; hud -> app.hud, as above
+boot.openNpcDialog  # moved to modes.js; hud -> app.hud, as above
+boot.closeNpcDialog  # moved to modes.js; hud -> app.hud, as above
+boot.openStashDialog  # moved to modes.js; hud -> app.hud, as above
+boot.closeStashDialog  # moved to modes.js; hud -> app.hud, as above

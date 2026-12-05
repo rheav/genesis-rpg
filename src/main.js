@@ -1,5 +1,4 @@
 import { createHUD } from './ui/hud.js';
-import { isConfirmDialogOpen } from './ui/confirm-dialog.js';
 import { padNavigate } from './ui/pad-nav.js';
 import { loadAllAssets } from './engine/assets.js';
 import { createCamera } from './engine/camera.js';
@@ -50,6 +49,7 @@ import { resolveHeroStance } from './app/heroSession.js';
 import { buildDraftHeaderOpts as buildDraftHeaderOptsOf } from './app/drafts.js';
 import { resolveBootTorment, createPersistence } from './app/persistence.js';
 import { createPlatform } from './app/platform.js';
+import { createModes } from './app/modes.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
 import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
@@ -153,6 +153,12 @@ async function boot() {
   Object.assign(app, createPersistence(app));
   Object.assign(app, createPresenter(app));
   const { saveCurrentCampaign, persistRunStats, updateHud, renderCurrentFrame } = app;
+  Object.assign(app, { buildInventoryModalState, buildNpcModalState }); // boot() functions the mode machine calls
+  Object.assign(app, createModes(app));
+  const {
+    resolveDesiredMusicTheme, syncAudioState, toggleMenu, openHeroSelect, closeHeroSelect, toggleWorldMap, toggleInventory,
+    openNpcDialog, closeNpcDialog, openStashDialog, closeStashDialog, setMouseConfigOpen, onEscapeCapture,
+  } = app;
 
   // Re-opens saved card picks, plus a mastery pick for each tier (5, 10) the hero reached without owning one
   // of its own class: the level-up offer fires only once, when the level is crossed.
@@ -164,22 +170,6 @@ async function boot() {
       }
     }
     for (const d of drafts) openUpgradeDraft(d);
-  }
-
-  function resolveDesiredMusicTheme() {
-    if (!sceneManager.isOverworld) {
-      const boss = monsterManager.getBossSnapshot?.();
-      if (boss && boss.hp > 0) return 'boss';
-      return 'dungeon';
-    }
-    return 'overworld';
-  }
-
-  function syncAudioState() {
-    const isGameplay = S.hasEnteredArena && S.mode === 'playing' && !S.transitionState;
-    audio.setAmbienceActive(isGameplay);
-    audio.setMusicTheme(resolveDesiredMusicTheme());
-    audio.setMusicActive(isGameplay);
   }
 
   function startSceneTransition({ kind, targetId = null, campfire = null, useBurn = false, palette = PAL.arcane }) {
@@ -416,126 +406,6 @@ async function boot() {
     hud.showBanner('LIVING CAMPS RESET', 1500);
   }
 
-  function toggleMenu(forceState) {
-    if (
-      !S.hasEnteredArena ||
-      S.mode === 'mouse' ||
-      S.mode === 'map' ||
-      S.mode === 'inventory' ||
-      S.mode === 'npc' ||
-      S.mode === 'stash' ||
-      S.mode === 'title' ||
-      S.mode === 'select' ||
-      S.transitionState
-    ) {
-      return;
-    }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'menu';
-    if (shouldOpen) {
-      if (S.mode !== 'menu') S.modeBeforeMenu = S.mode;
-      S.mode = 'menu';
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      audio.unlock();
-      audio.play('select', { volume: 0.72 });
-      hud.openMenu?.(false);
-      syncAudioState();
-    } else {
-      hud.closeMenu?.(false);
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      S.mode =
-        S.hasEnteredArena && S.modeBeforeMenu === 'playing'
-          ? 'playing'
-          : S.hasEnteredArena
-            ? S.modeBeforeMenu
-            : 'title';
-      syncAudioState();
-    }
-  }
-
-  function openHeroSelect() {
-    // Switching rebuilds the hero, so it must not work as a free revive or a mid-fight escape
-    if (S.hasEnteredArena && (S.player.hp <= 0 || S.reviveTimer > 0 || isPlayerInCombat(S.player, monsterManager.monsters))) {
-      hud.showBanner(S.player.hp <= 0 || S.reviveTimer > 0 ? "CAN'T SWITCH HERO WHILE FALLEN" : "CAN'T SWITCH HERO IN COMBAT", 1300);
-      return;
-    }
-    // The swap rebuilds the hero, and an open card pick (level-up, L5/L10 mastery) would be thrown away
-    if (S.hasEnteredArena && (S.activeDraft || S.pendingDrafts.length > 0)) {
-      hud.showBanner('PICK YOUR BLESSING BEFORE SWITCHING HERO', 1500);
-      return;
-    }
-    S.mode = 'select';
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    syncAudioState();
-    S.heroVisualStyles = loadHeroVisualStyles();
-    hud.showSelect(HEROES, {
-      ...(S.hasEnteredArena
-        ? { heroId: S.player.id, visualStyle: S.player.visualStyle }
-        : {}),
-      visualStyles: S.heroVisualStyles,
-    });
-  }
-
-  function closeHeroSelect() {
-    if (!S.hasEnteredArena) {
-      S.mode = 'title';
-      hud.hideSelect();
-      hud.showTitle(loadRecords(), HEROES, loadCampaignRun());
-      syncAudioState();
-      return;
-    }
-    S.mode = 'playing';
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    hud.hideSelect();
-    hud.setHeroMeta({ ...HEROES[S.player.id], visualStyle: S.player.visualStyle });
-    hud.setSelectedVisualStyle?.(S.player.visualStyle, S.player.id);
-    syncAudioState();
-    updateHud();
-  }
-
-  function toggleWorldMap(forceState) {
-    if (
-      S.mode === 'menu' ||
-      S.mode === 'mouse' ||
-      S.mode === 'inventory' ||
-      S.mode === 'npc' ||
-      S.mode === 'stash' ||
-      S.mode === 'title' ||
-      (S.mode === 'select' && !S.hasEnteredArena) ||
-      S.transitionState
-    ) {
-      return;
-    }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'map';
-    // Fallen: the map (and its fast travel, which refills HP) waits for the revive at the hearth
-    if (shouldOpen && S.hasEnteredArena && (S.player.hp <= 0 || S.reviveTimer > 0)) return;
-    if (shouldOpen) {
-      if (S.mode !== 'map') S.modeBeforeMap = S.mode;
-      S.mode = 'map';
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      audio.unlock();
-      audio.play('mapOpen');
-      syncAudioState();
-      const mapState = sceneManager.getMinimapData(S.player, monsterManager.monsters);
-      hud.openWorldMap(mapState);
-    } else {
-      hud.closeWorldMap(false);
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      S.mode =
-        S.hasEnteredArena && S.modeBeforeMap === 'playing'
-          ? 'playing'
-          : S.hasEnteredArena
-            ? S.modeBeforeMap
-            : 'title';
-      syncAudioState();
-    }
-  }
-
   function buildInventoryModalState() {
     return buildInventoryModalStateOf(S.player);
   }
@@ -544,100 +414,8 @@ async function boot() {
     return buildNpcModalStateOf(S.player, npc, S.activeNpc, sceneManager);
   }
 
-  function toggleInventory(forceState) {
-    if (
-      !S.hasEnteredArena ||
-      S.mode === 'menu' ||
-      S.mode === 'mouse' ||
-      S.mode === 'map' ||
-      S.mode === 'npc' ||
-      S.mode === 'stash' ||
-      S.mode === 'title' ||
-      S.mode === 'select' ||
-      S.transitionState
-    ) {
-      return;
-    }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'inventory';
-    if (shouldOpen) {
-      if (S.mode !== 'inventory') S.modeBeforeInventory = S.mode;
-      S.mode = 'inventory';
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      audio.unlock();
-      audio.play('mapOpen');
-      syncAudioState();
-      hud.openInventory(buildInventoryModalState());
-    } else {
-      hud.closeInventory(false);
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      S.mode =
-        S.hasEnteredArena && S.modeBeforeInventory === 'playing'
-          ? 'playing'
-          : S.hasEnteredArena
-            ? S.modeBeforeInventory
-            : 'title';
-      syncAudioState();
-    }
-  }
-
-  function openNpcDialog(npc) {
-    if (!npc || !S.hasEnteredArena || S.transitionState || S.player.hp <= 0) return;
-    persistRunStats(); // bank gold picked up since the last 3 s save before any of it is spent
-    S.activeNpc = npc;
-    if (S.mode !== 'npc') S.modeBeforeNpc = S.mode;
-    S.mode = 'npc';
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    audio.unlock();
-    audio.play('select');
-    syncAudioState();
-    hud.openNpcModal(buildNpcModalState(npc));
-  }
-
-  function closeNpcDialog() {
-    S.activeNpc = null;
-    hud.closeNpcModal(false);
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    S.mode =
-      S.hasEnteredArena && S.modeBeforeNpc === 'playing'
-        ? 'playing'
-        : S.hasEnteredArena
-          ? S.modeBeforeNpc
-          : 'title';
-    syncAudioState();
-  }
-
   function buildStashModalState() {
     return buildStashModalStateOf(S.player, S.accountStash);
-  }
-
-  function openStashDialog() {
-    if (!S.hasEnteredArena || S.transitionState || S.player.hp <= 0) return;
-    persistRunStats(); // same as openNpcDialog: count fresh gold before it can be spent
-    if (S.mode !== 'stash') S.modeBeforeStash = S.mode;
-    S.mode = 'stash';
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    audio.unlock();
-    audio.play('chestOpen', { wx: S.player.wx });
-    syncAudioState();
-    hud.openStashModal(buildStashModalState());
-  }
-
-  function closeStashDialog() {
-    hud.closeStashModal(false);
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-    S.mode =
-      S.hasEnteredArena && S.modeBeforeStash === 'playing'
-        ? 'playing'
-        : S.hasEnteredArena
-          ? S.modeBeforeStash
-          : 'title';
-    syncAudioState();
   }
 
   function toggleSprint() {
@@ -1155,47 +933,11 @@ async function boot() {
       toggleMenu(Boolean(isOpen));
     },
     onOpenMouseConfig(isOpen) {
-      audio.unlock();
-      audio.play('select');
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      if (isOpen) {
-        if (S.mode !== 'mouse') S.modeBeforeMouse = S.mode;
-        S.mode = 'mouse';
-        hud.setGamepadBinds(gamepad.getBinds());
-        hud.setGamepadStatus(gamepad.getStatus());
-        syncAudioState();
-      } else {
-        hud.closeMenu?.(false);
-        S.mode =
-          S.hasEnteredArena && (S.modeBeforeMouse === 'playing' || S.modeBeforeMouse === 'menu')
-            ? 'playing'
-            : S.hasEnteredArena
-              ? S.modeBeforeMouse
-              : 'title';
-        syncAudioState();
-      }
+      setMouseConfigOpen(isOpen);
     },
   });
   app.hud = hud;
 
-  const onEscapeCapture = (e) => {
-    if (e.key !== 'Escape' || e.repeat || S.transitionState) return;
-    if (S.mode === 'select') {
-      e.preventDefault();
-      e.stopImmediatePropagation?.();
-      audio.unlock();
-      audio.play('select');
-      closeHeroSelect();
-    } else if (S.mode === 'playing') {
-      e.preventDefault();
-      e.stopImmediatePropagation?.();
-      toggleMenu(true);
-    } else if (S.mode === 'title' && !isConfirmDialogOpen()) {
-      e.preventDefault();
-      e.stopImmediatePropagation?.();
-    }
-  };
   window.addEventListener('keydown', onEscapeCapture, { capture: true });
 
   // Alt+Tab or a hidden tab pauses into the menu (toggleMenu also turns music and ambience off)
