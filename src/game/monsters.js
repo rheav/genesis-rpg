@@ -2183,7 +2183,7 @@ export function createMonsterManager() {
         }
 
         // Update statuses
-        updateMonsterStatuses(m, dt, player ? { ...ctx, player } : ctx);
+        updateMonsterStatuses(m, dt, player && ctx?.player !== player ? { ...ctx, player } : ctx);
 
         // Update attached FX
         for (let k = m.fxList.length - 1; k >= 0; k--) {
