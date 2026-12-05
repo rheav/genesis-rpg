@@ -1866,11 +1866,7 @@ async function boot() {
       // Combat paused during Inventory, NPC Shop/Quest, Stash, World Map, Mouse Config, or mid-run Hero Select
       sceneManager.update(dt, null, combatCtx);
       monsterManager.portal?.fx?.update?.(dt);
-      for (let i = monsterManager.worldFx.length - 1; i >= 0; i--) {
-        const wf = monsterManager.worldFx[i];
-        wf.fx?.update?.(dt);
-        if (wf.fx?.done?.()) monsterManager.worldFx.splice(i, 1);
-      }
+      // worldFx stay frozen: skill zones deal damage and heal inside their fx.update
       for (let i = monsterManager.floatingTexts.length - 1; i >= 0; i--) {
         const ft = monsterManager.floatingTexts[i];
         if (typeof ft.fx?.update === 'function') {
