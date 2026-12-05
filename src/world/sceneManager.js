@@ -20,54 +20,55 @@ import { findNearbyInteractable } from './sceneManager/interactions.js';
  * Create the Open World + 3 Instanced Dungeons scene manager.
  */
 export function createSceneManager() {
-  let overworld = createOverworld();
-  const dungeons = new Map();
-  let activeScene = overworld;
-  let activeId = 'overworld';
+  const W = {};
+  W.overworld = createOverworld();
+  W.dungeons = new Map();
+  W.activeScene = W.overworld;
+  W.activeId = 'overworld';
 
-  const clearedDungeons = new Set();
-  const unlockedCampfires = new Set(['cf_bastion']);
-  const openedChests = new Set();
-  const pendingDungeonStates = new Map();
-  const firstCf = overworld.campfires[0] || { id: 'cf_bastion', name: 'Bastion Haven Hearth', wx: 470, wz: 1530 };
-  let lastCampfire = {
+  W.clearedDungeons = new Set();
+  W.unlockedCampfires = new Set(['cf_bastion']);
+  W.openedChests = new Set();
+  W.pendingDungeonStates = new Map();
+  const firstCf = W.overworld.campfires[0] || { id: 'cf_bastion', name: 'Bastion Haven Hearth', wx: 470, wz: 1530 };
+  W.lastCampfire = {
     id: firstCf.id,
     name: firstCf.name,
     wx: firstCf.wx,
     wz: firstCf.wz + 42,
   };
 
-  let activeEvent = null;
-  let eventCooldown = DYNAMIC_EVENT_INTERVAL;
-  let eventSeq = 0;
-  let eventSpotIdx = 0;
-  let tormentLevel = 0;
-  let unlockedTorment = 0;
-  let bossRushCleared = false;
+  W.activeEvent = null;
+  W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
+  W.eventSeq = 0;
+  W.eventSpotIdx = 0;
+  W.tormentLevel = 0;
+  W.unlockedTorment = 0;
+  W.bossRushCleared = false;
 
   function setUnlockedTorment(lvl) {
     const clamped = Math.max(0, Math.min(3, Math.floor(lvl || 0)));
-    unlockedTorment = Math.max(unlockedTorment, clamped);
-    if (tormentLevel > unlockedTorment) tormentLevel = unlockedTorment;
-    return unlockedTorment;
+    W.unlockedTorment = Math.max(W.unlockedTorment, clamped);
+    if (W.tormentLevel > W.unlockedTorment) W.tormentLevel = W.unlockedTorment;
+    return W.unlockedTorment;
   }
 
   function updateTormentUnlock(ctx = null) {
-    if (clearedDungeons.size >= TOTAL_DUNGEONS && unlockedTorment < 3) {
-      unlockedTorment = 3;
-      ctx?.onTormentUnlocked?.(unlockedTorment);
+    if (W.clearedDungeons.size >= TOTAL_DUNGEONS && W.unlockedTorment < 3) {
+      W.unlockedTorment = 3;
+      ctx?.onTormentUnlocked?.(W.unlockedTorment);
       ctx?.showBanner?.('TORMENT TIERS I-III & BOSS RUSH UNLOCKED!', 2400);
     }
-    return unlockedTorment;
+    return W.unlockedTorment;
   }
 
   function setTormentLevel(lvl, ctx = null, force = false) {
     const raw = Math.floor(Number(lvl) || 0);
-    const maxTier = force ? 3 : unlockedTorment;
+    const maxTier = force ? 3 : W.unlockedTorment;
     const next = Math.max(0, Math.min(maxTier, raw));
-    tormentLevel = next;
-    ctx?.onTormentChanged?.(tormentLevel, unlockedTorment);
-    return tormentLevel;
+    W.tormentLevel = next;
+    ctx?.onTormentChanged?.(W.tormentLevel, W.unlockedTorment);
+    return W.tormentLevel;
   }
 
   function syncSceneChests(scene) {
@@ -75,8 +76,8 @@ export function createSceneManager() {
     for (const ch of scene.chests) {
       if (!ch) continue;
       if (ch.opened) {
-        openedChests.add(ch.id);
-      } else if (openedChests.has(ch.id)) {
+        W.openedChests.add(ch.id);
+      } else if (W.openedChests.has(ch.id)) {
         ch.opened = true;
         ch.frameIdx = 2;
         if (ch.kind === 'mimic') {
@@ -90,7 +91,7 @@ export function createSceneManager() {
   function applyPendingDungeonState(dungeonId, scene) {
     if (!scene) return;
     syncSceneChests(scene);
-    const saved = pendingDungeonStates.get(dungeonId);
+    const saved = W.pendingDungeonStates.get(dungeonId);
     if (saved) {
       if (saved.gateUnlocked && !scene.gateUnlocked) {
         scene.openGate?.(null);
@@ -106,9 +107,9 @@ export function createSceneManager() {
       if (saved.exitActive && !scene.exitPortal?.active) {
         scene.activateExitPortal?.(null);
       }
-      pendingDungeonStates.delete(dungeonId);
+      W.pendingDungeonStates.delete(dungeonId);
     }
-    if (clearedDungeons.has(dungeonId) && !scene.exitPortal?.active) {
+    if (W.clearedDungeons.has(dungeonId) && !scene.exitPortal?.active) {
       scene.activateExitPortal?.(null);
     }
   }
@@ -117,38 +118,38 @@ export function createSceneManager() {
     if (!DUNGEON_DEFS[dungeonId]) {
       throw new Error(`Unknown dungeonId: "${dungeonId}"`);
     }
-    let scene = dungeons.get(dungeonId);
+    let scene = W.dungeons.get(dungeonId);
     if (!scene) {
       scene = createDungeonScene(dungeonId);
-      dungeons.set(dungeonId, scene);
+      W.dungeons.set(dungeonId, scene);
       applyPendingDungeonState(dungeonId, scene);
     }
     return scene;
   }
 
   function findEntranceForDungeon(dungeonId) {
-    if (dungeonId === 'boss_rush' && overworld.bossShrine) {
-      return overworld.bossShrine;
+    if (dungeonId === 'boss_rush' && W.overworld.bossShrine) {
+      return W.overworld.bossShrine;
     }
     return (
-      overworld.dungeonEntrances.find((e) => e.dungeonId === dungeonId) ||
-      overworld.dungeonEntrances[0] || { wx: overworld.spawnPoint.wx, wz: overworld.spawnPoint.wz }
+      W.overworld.dungeonEntrances.find((e) => e.dungeonId === dungeonId) ||
+      W.overworld.dungeonEntrances[0] || { wx: W.overworld.spawnPoint.wx, wz: W.overworld.spawnPoint.wz }
     );
   }
 
   function unlockCampfire(campfireId) {
-    const cf = overworld.campfires.find((c) => c.id === campfireId);
+    const cf = W.overworld.campfires.find((c) => c.id === campfireId);
     if (!cf) return null;
-    const wasNew = !unlockedCampfires.has(cf.id);
-    unlockedCampfires.add(cf.id);
+    const wasNew = !W.unlockedCampfires.has(cf.id);
+    W.unlockedCampfires.add(cf.id);
     cf.unlocked = true;
     return { campfire: cf, wasNew };
   }
 
   function getActiveCampfireAt(wx, wz) {
-    if (activeId !== 'overworld') return null;
-    for (let i = 0; i < overworld.campfires.length; i++) {
-      const cf = overworld.campfires[i];
+    if (W.activeId !== 'overworld') return null;
+    for (let i = 0; i < W.overworld.campfires.length; i++) {
+      const cf = W.overworld.campfires[i];
       if (dist2D(wx, wz, cf.wx, cf.wz) <= (cf.healRadius || 80)) {
         return cf;
       }
@@ -157,32 +158,32 @@ export function createSceneManager() {
   }
 
   function getRegionAt(wx, wz) {
-    if (activeId !== 'overworld') {
+    if (W.activeId !== 'overworld') {
       return {
-        id: activeScene.id,
-        name: activeScene.name,
-        subtitle: activeScene.subtitle,
+        id: W.activeScene.id,
+        name: W.activeScene.name,
+        subtitle: W.activeScene.subtitle,
         x0: 0,
         z0: 0,
-        x1: activeScene.worldWidth,
-        z1: activeScene.worldHeight,
-        color: activeScene.isBossRush ? '#ff9f40' : '#b57aff',
+        x1: W.activeScene.worldWidth,
+        z1: W.activeScene.worldHeight,
+        color: W.activeScene.isBossRush ? '#ff9f40' : '#b57aff',
         isDungeon: true,
-        isBossRush: Boolean(activeScene.isBossRush),
-        weather: activeScene.weather || 'clear',
-        materialId: activeScene.materialId || null,
+        isBossRush: Boolean(W.activeScene.isBossRush),
+        weather: W.activeScene.weather || 'clear',
+        materialId: W.activeScene.materialId || null,
         poisonPools: [],
       };
     }
-    const reg = overworld.getRegionAt(wx, wz);
+    const reg = W.overworld.getRegionAt(wx, wz);
     return {
       ...reg,
-      poisonPools: reg?.id === 'toxic_mire' ? overworld.poisonPools : [],
+      poisonPools: reg?.id === 'toxic_mire' ? W.overworld.poisonPools : [],
     };
   }
 
   function getNearbyInteractable(wx, wz) {
-    return findNearbyInteractable(activeScene, wx, wz);
+    return findNearbyInteractable(W.activeScene, wx, wz);
   }
 
   function triggerMimicChest(chest, player, ctx) {
@@ -190,7 +191,7 @@ export function createSceneManager() {
     chest.opened = true;
     chest.triggered = true;
     chest.frameIdx = 2;
-    openedChests.add(chest.id);
+    W.openedChests.add(chest.id);
 
     pushWorldFx(ctx, darkExplosionMod, chest.wx, chest.wz, 0, {});
     ctx?.playSfx?.('bossIntro', { wx: chest.wx });
@@ -215,7 +216,7 @@ export function createSceneManager() {
 
     chest.opened = true;
     chest.frameIdx = 2;
-    openedChests.add(chest.id);
+    W.openedChests.add(chest.id);
     const loot = chest.loot || { coins: 50, xp: 60, heart: true, mana: false };
 
     pushWorldFx(ctx, chestOpenMod, chest.wx, chest.wz, 0, { palette: PAL.gold });
@@ -256,17 +257,17 @@ export function createSceneManager() {
 
   function enterBossRush(player, ctx = null) {
     const scene = createDungeonScene('boss_rush');
-    dungeons.set('boss_rush', scene);
+    W.dungeons.set('boss_rush', scene);
     scene.ensureBgBuffer();
 
-    activeId = 'boss_rush';
-    activeScene = scene;
+    W.activeId = 'boss_rush';
+    W.activeScene = scene;
 
     ctx?.camera?.setWorldSize?.(scene.worldWidth, scene.worldHeight, scene.zScale ?? 1.0, 0);
 
     if (player) {
       const safe = scene.clampPos(scene.spawnPoint.wx, scene.spawnPoint.wz, player.radius || 10);
-      lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
+      W.lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
       player.wx = safe.wx;
       player.wz = safe.wz;
       player.vx = 0;
@@ -274,7 +275,7 @@ export function createSceneManager() {
       player.wy = 0;
       player.action = null;
     } else {
-      lastKnownPlayerPos = { wx: scene.spawnPoint.wx, wz: scene.spawnPoint.wz };
+      W.lastKnownPlayerPos = { wx: scene.spawnPoint.wx, wz: scene.spawnPoint.wz };
     }
 
     ctx?.monsterManager?.syncWithScene?.(scene, ctx, player);
@@ -291,14 +292,14 @@ export function createSceneManager() {
     const scene = getOrCreateDungeon(dungeonId);
     scene.ensureBgBuffer();
 
-    activeId = scene.id;
-    activeScene = scene;
+    W.activeId = scene.id;
+    W.activeScene = scene;
 
     ctx?.camera?.setWorldSize?.(scene.worldWidth, scene.worldHeight, scene.zScale ?? 1.0, 0);
 
     if (player) {
       const safe = scene.clampPos(scene.spawnPoint.wx, scene.spawnPoint.wz, player.radius || 10);
-      lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
+      W.lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
       player.wx = safe.wx;
       player.wz = safe.wz;
       player.vx = 0;
@@ -306,7 +307,7 @@ export function createSceneManager() {
       player.wy = 0;
       player.action = null;
     } else {
-      lastKnownPlayerPos = { wx: scene.spawnPoint.wx, wz: scene.spawnPoint.wz };
+      W.lastKnownPlayerPos = { wx: scene.spawnPoint.wx, wz: scene.spawnPoint.wz };
     }
 
     ctx?.monsterManager?.syncWithScene?.(scene, ctx, player);
@@ -317,17 +318,17 @@ export function createSceneManager() {
   }
 
   function exitDungeon(player, ctx) {
-    const prevDungeonId = activeId;
-    overworld.ensureBgBuffer();
+    const prevDungeonId = W.activeId;
+    W.overworld.ensureBgBuffer();
 
-    activeId = 'overworld';
-    activeScene = overworld;
+    W.activeId = 'overworld';
+    W.activeScene = W.overworld;
 
-    ctx?.camera?.setWorldSize?.(overworld.worldWidth, overworld.worldHeight, overworld.zScale ?? 1.0, 0);
+    ctx?.camera?.setWorldSize?.(W.overworld.worldWidth, W.overworld.worldHeight, W.overworld.zScale ?? 1.0, 0);
 
     const ent = findEntranceForDungeon(prevDungeonId);
-    const safeOut = overworld.clampPos(ent.wx, ent.wz + 48, player?.radius || 10);
-    lastKnownPlayerPos = { wx: safeOut.wx, wz: safeOut.wz };
+    const safeOut = W.overworld.clampPos(ent.wx, ent.wz + 48, player?.radius || 10);
+    W.lastKnownPlayerPos = { wx: safeOut.wx, wz: safeOut.wz };
 
     if (player) {
       player.wx = safeOut.wx;
@@ -338,32 +339,32 @@ export function createSceneManager() {
       player.action = null;
     }
 
-    ctx?.monsterManager?.syncWithScene?.(overworld, ctx, player);
-    ctx?.camera?.follow?.(player?.wx ?? overworld.spawnPoint.wx, player?.wz ?? overworld.spawnPoint.wz);
+    ctx?.monsterManager?.syncWithScene?.(W.overworld, ctx, player);
+    ctx?.camera?.follow?.(player?.wx ?? W.overworld.spawnPoint.wx, player?.wz ?? W.overworld.spawnPoint.wz);
 
-    const region = player ? overworld.getRegionAt(player.wx, player.wz) : overworld.regions[0];
+    const region = player ? W.overworld.getRegionAt(player.wx, player.wz) : W.overworld.regions[0];
     ctx?.showBanner?.((region?.name || 'OVERWORLD').toUpperCase(), 1500);
 
-    return { scene: overworld, exitedDungeonId: prevDungeonId };
+    return { scene: W.overworld, exitedDungeonId: prevDungeonId };
   }
 
   function fastTravel(campfireOrId, player, ctx) {
     const campfireId = typeof campfireOrId === 'string' ? campfireOrId : campfireOrId?.id;
-    if (!campfireId || !unlockedCampfires.has(campfireId)) return false;
-    const cf = overworld.campfires.find((c) => c.id === campfireId);
+    if (!campfireId || !W.unlockedCampfires.has(campfireId)) return false;
+    const cf = W.overworld.campfires.find((c) => c.id === campfireId);
     if (!cf) return false;
 
-    const switchedScene = activeId !== 'overworld';
+    const switchedScene = W.activeId !== 'overworld';
     if (switchedScene) {
-      overworld.ensureBgBuffer();
-      activeId = 'overworld';
-      activeScene = overworld;
-      ctx?.camera?.setWorldSize?.(overworld.worldWidth, overworld.worldHeight, overworld.zScale ?? 1.0, 0);
+      W.overworld.ensureBgBuffer();
+      W.activeId = 'overworld';
+      W.activeScene = W.overworld;
+      ctx?.camera?.setWorldSize?.(W.overworld.worldWidth, W.overworld.worldHeight, W.overworld.zScale ?? 1.0, 0);
     }
 
-    const safe = overworld.clampPos(cf.wx, cf.wz + 42, player?.radius || 10);
-    lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
-    lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
+    const safe = W.overworld.clampPos(cf.wx, cf.wz + 42, player?.radius || 10);
+    W.lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
+    W.lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
 
     if (player) {
       player.wx = safe.wx;
@@ -377,7 +378,7 @@ export function createSceneManager() {
     }
 
     if (switchedScene) {
-      ctx?.monsterManager?.syncWithScene?.(overworld, ctx, player);
+      ctx?.monsterManager?.syncWithScene?.(W.overworld, ctx, player);
     }
 
     ctx?.camera?.follow?.(safe.wx, safe.wz);
@@ -403,8 +404,8 @@ export function createSceneManager() {
 
     if (hit.kind === 'exit') {
       if (typeof ctx?.requestExitDungeon === 'function') {
-        ctx.requestExitDungeon(activeId, hit.ref);
-        return { handled: true, kind: 'exit', deferred: true, dungeonId: activeId };
+        ctx.requestExitDungeon(W.activeId, hit.ref);
+        return { handled: true, kind: 'exit', deferred: true, dungeonId: W.activeId };
       }
       const res = exitDungeon(player, ctx);
       ctx?.onExitDungeon?.(res.exitedDungeonId, res.scene);
@@ -444,7 +445,7 @@ export function createSceneManager() {
     }
 
     if (hit.kind === 'lever') {
-      const opened = Boolean(activeScene.openGate?.(ctx));
+      const opened = Boolean(W.activeScene.openGate?.(ctx));
       return { handled: opened, kind: 'lever', lever: hit.ref };
     }
 
@@ -457,8 +458,8 @@ export function createSceneManager() {
     if (hit.kind === 'campfire') {
       const cf = hit.ref;
       unlockCampfire(cf.id);
-      const safe = overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
-      lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
+      const safe = W.overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
+      W.lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
       player.hp = player.maxHp;
       player.resource = player.maxResource;
       pushWorldFx(ctx, healAoeMod, cf.wx, cf.wz, 0, { reach: 64 });
@@ -472,18 +473,18 @@ export function createSceneManager() {
   }
 
   function markDungeonCleared(dungeonId, ctx) {
-    const id = dungeonId || activeId;
+    const id = dungeonId || W.activeId;
     const def = DUNGEON_DEFS[id];
     if (!def) return false;
-    const scene = dungeons.get(id);
+    const scene = W.dungeons.get(id);
     if (def.isBossRush) {
-      bossRushCleared = true;
+      W.bossRushCleared = true;
       if (scene) {
         scene.activateExitPortal(ctx);
       }
       return true;
     }
-    clearedDungeons.add(id);
+    W.clearedDungeons.add(id);
     if (scene) {
       scene.activateExitPortal(ctx);
     }
@@ -491,15 +492,15 @@ export function createSceneManager() {
     return true;
   }
 
-  let lastKnownPlayerPos = {
-    wx: overworld.spawnPoint.wx,
-    wz: overworld.spawnPoint.wz,
+  W.lastKnownPlayerPos = {
+    wx: W.overworld.spawnPoint.wx,
+    wz: W.overworld.spawnPoint.wz,
   };
 
   function spawnDynamicEvent(ctx = null, forcedSpot = null) {
     const force = Boolean(forcedSpot?.force);
-    if (activeEvent && !activeEvent.completed && !force) {
-      return activeEvent;
+    if (W.activeEvent && !W.activeEvent.completed && !force) {
+      return W.activeEvent;
     }
 
     let spot = null;
@@ -508,20 +509,20 @@ export function createSceneManager() {
     } else if (forcedSpot && Number.isFinite(forcedSpot.wx) && Number.isFinite(forcedSpot.wz)) {
       spot = forcedSpot;
     } else {
-      spot = DYNAMIC_EVENT_SPOTS[eventSpotIdx % DYNAMIC_EVENT_SPOTS.length];
-      eventSpotIdx = (eventSpotIdx + 1) % DYNAMIC_EVENT_SPOTS.length;
+      spot = DYNAMIC_EVENT_SPOTS[W.eventSpotIdx % DYNAMIC_EVENT_SPOTS.length];
+      W.eventSpotIdx = (W.eventSpotIdx + 1) % DYNAMIC_EVENT_SPOTS.length;
     }
 
-    const safe = overworld.clampPos(spot.wx, spot.wz, 18);
-    eventSeq += 1;
+    const safe = W.overworld.clampPos(spot.wx, spot.wz, 18);
+    W.eventSeq += 1;
     const title = spot.title || 'World Anomaly';
-    activeEvent = {
-      id: `${spot.id || 'evt'}_${eventSeq}`,
+    W.activeEvent = {
+      id: `${spot.id || 'evt'}_${W.eventSeq}`,
       spotId: spot.id || 'evt_custom',
       kind: spot.kind || 'unstable_rift',
       title,
       desc: spot.desc || 'Investigate the sudden disturbance!',
-      regionId: spot.regionId || overworld.getRegionAt(safe.wx, safe.wz)?.id || 'emerald_crossing',
+      regionId: spot.regionId || W.overworld.getRegionAt(safe.wx, safe.wz)?.id || 'emerald_crossing',
       wx: safe.wx,
       wz: safe.wz,
       radius: 44,
@@ -533,27 +534,27 @@ export function createSceneManager() {
       chestId: spot.chestId || null,
       _sawMonsters: false,
     };
-    overworld.activeEvent = activeEvent;
-    eventCooldown = DYNAMIC_EVENT_INTERVAL;
+    W.overworld.activeEvent = W.activeEvent;
+    W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
 
-    if (activeId === 'overworld') {
+    if (W.activeId === 'overworld') {
       pushWorldFx(ctx, portalMod, safe.wx, safe.wz, 0, {}, 2.2);
       ctx?.playSfx?.('event', { wx: safe.wx });
-      ctx?.showBanner?.(`WORLD EVENT: ${activeEvent.title.toUpperCase()}`, 2200);
+      ctx?.showBanner?.(`WORLD EVENT: ${W.activeEvent.title.toUpperCase()}`, 2200);
     }
-    ctx?.onDynamicEventSpawned?.(activeEvent);
-    return activeEvent;
+    ctx?.onDynamicEventSpawned?.(W.activeEvent);
+    return W.activeEvent;
   }
 
   function completeDynamicEvent(ctx = null, player = null) {
-    if (!activeEvent || activeEvent.completed) return false;
-    activeEvent.completed = true;
-    const finished = { ...activeEvent };
-    overworld.activeEvent = null;
-    activeEvent = null;
-    eventCooldown = DYNAMIC_EVENT_INTERVAL;
+    if (!W.activeEvent || W.activeEvent.completed) return false;
+    W.activeEvent.completed = true;
+    const finished = { ...W.activeEvent };
+    W.overworld.activeEvent = null;
+    W.activeEvent = null;
+    W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
 
-    if (activeId === 'overworld') {
+    if (W.activeId === 'overworld') {
       pushWorldFx(ctx, healAoeMod, finished.wx, finished.wz, 0, { reach: 64 });
       ctx?.playSfx?.('quest', { wx: finished.wx });
       ctx?.showBanner?.(`${finished.title.toUpperCase()} CLEARED!`, 2000);
@@ -563,27 +564,27 @@ export function createSceneManager() {
   }
 
   function update(dt, player, ctx) {
-    activeScene.ensureBgBuffer?.();
-    activeScene.update?.(dt);
+    W.activeScene.ensureBgBuffer?.();
+    W.activeScene.update?.(dt);
 
-    updateNpcFacing(activeScene, player, dt);
+    updateNpcFacing(W.activeScene, player, dt);
 
     if (player && Number.isFinite(player.wx) && Number.isFinite(player.wz)) {
-      lastKnownPlayerPos = { wx: player.wx, wz: player.wz };
+      W.lastKnownPlayerPos = { wx: player.wx, wz: player.wz };
     }
 
-    if (activeId !== 'overworld' && player && player.hp > 0) {
-      activeScene.checkPuzzleButtons?.(player, ctx);
+    if (W.activeId !== 'overworld' && player && player.hp > 0) {
+      W.activeScene.checkPuzzleButtons?.(player, ctx);
     }
 
-    if (activeId === 'overworld') {
+    if (W.activeId === 'overworld') {
       if (player && player.hp > 0) {
-        for (let i = 0; i < overworld.campfires.length; i++) {
-          const cf = overworld.campfires[i];
+        for (let i = 0; i < W.overworld.campfires.length; i++) {
+          const cf = W.overworld.campfires[i];
           if (dist2D(player.wx, player.wz, cf.wx, cf.wz) <= 98) {
             const res = unlockCampfire(cf.id);
-            const safe = overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
-            lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
+            const safe = W.overworld.clampPos(cf.wx, cf.wz + 42, player.radius || 10);
+            W.lastCampfire = { id: cf.id, name: cf.name, wx: safe.wx, wz: safe.wz };
             if (res?.wasNew) {
               ctx?.playSfx?.('powerup', { wx: cf.wx });
               ctx?.showBanner?.(`CHECKPOINT UNLOCKED: ${cf.name.toUpperCase()}`, 1700);
@@ -593,56 +594,56 @@ export function createSceneManager() {
       }
 
       // No player means a paused frame (menu, map, transition, title): event timers wait
-      if (player && !activeEvent) {
-        eventCooldown -= dt;
-        if (eventCooldown <= 0) {
+      if (player && !W.activeEvent) {
+        W.eventCooldown -= dt;
+        if (W.eventCooldown <= 0) {
           spawnDynamicEvent(ctx);
         }
-      } else if (player && !activeEvent.completed) {
-        activeEvent.timeLeft = Math.max(0, activeEvent.timeLeft - dt);
+      } else if (player && !W.activeEvent.completed) {
+        W.activeEvent.timeLeft = Math.max(0, W.activeEvent.timeLeft - dt);
 
         if (
           player &&
           player.hp > 0 &&
-          !activeEvent.spawned &&
-          dist2D(player.wx, player.wz, activeEvent.wx, activeEvent.wz) <= (activeEvent.triggerRadius || 195)
+          !W.activeEvent.spawned &&
+          dist2D(player.wx, player.wz, W.activeEvent.wx, W.activeEvent.wz) <= (W.activeEvent.triggerRadius || 195)
         ) {
           // the spawner skips events already marked spawned, so it must run first
-          ctx?.monsterManager?.spawnDynamicEventEncounters?.(activeEvent, ctx, player);
-          activeEvent.spawned = true;
-          ctx?.playSfx?.('bossIntro', { wx: activeEvent.wx });
-          ctx?.showBanner?.(`${activeEvent.title.toUpperCase()} ENGAGED!`, 1800);
+          ctx?.monsterManager?.spawnDynamicEventEncounters?.(W.activeEvent, ctx, player);
+          W.activeEvent.spawned = true;
+          ctx?.playSfx?.('bossIntro', { wx: W.activeEvent.wx });
+          ctx?.showBanner?.(`${W.activeEvent.title.toUpperCase()} ENGAGED!`, 1800);
         }
 
-        if (activeEvent.spawned && Array.isArray(ctx?.monsterManager?.monsters)) {
+        if (W.activeEvent.spawned && Array.isArray(ctx?.monsterManager?.monsters)) {
           let saw = false;
           let alive = 0;
           for (let i = 0; i < ctx.monsterManager.monsters.length; i++) {
             const m = ctx.monsterManager.monsters[i];
             if (!m) continue;
-            if (m.eventId === activeEvent.id || m.dynamicEventId === activeEvent.id) {
+            if (m.eventId === W.activeEvent.id || m.dynamicEventId === W.activeEvent.id) {
               saw = true;
               if (m.hp > 0) alive += 1;
             }
           }
-          if (saw) activeEvent._sawMonsters = true;
-          if (activeEvent._sawMonsters && alive === 0) {
+          if (saw) W.activeEvent._sawMonsters = true;
+          if (W.activeEvent._sawMonsters && alive === 0) {
             completeDynamicEvent(ctx, player);
           }
         }
 
-        if (activeEvent && !activeEvent.completed && activeEvent.timeLeft <= 0) {
-          activeEvent.completed = true;
-          overworld.activeEvent = null;
-          activeEvent = null;
-          eventCooldown = DYNAMIC_EVENT_INTERVAL;
+        if (W.activeEvent && !W.activeEvent.completed && W.activeEvent.timeLeft <= 0) {
+          W.activeEvent.completed = true;
+          W.overworld.activeEvent = null;
+          W.activeEvent = null;
+          W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
         }
       }
     }
   }
 
   function getMinimapData(player, monsters = []) {
-    const region = player ? getRegionAt(player.wx, player.wz) : getRegionAt(activeScene.spawnPoint.wx, activeScene.spawnPoint.wz);
+    const region = player ? getRegionAt(player.wx, player.wz) : getRegionAt(W.activeScene.spawnPoint.wx, W.activeScene.spawnPoint.wz);
     const liveMonsters = [];
     for (let i = 0; i < monsters.length; i++) {
       const m = monsters[i];
@@ -655,7 +656,7 @@ export function createSceneManager() {
       });
     }
 
-    const dungeonList = overworld.dungeonEntrances.map((ent) => ({
+    const dungeonList = W.overworld.dungeonEntrances.map((ent) => ({
       id: ent.dungeonId,
       dungeonId: ent.dungeonId,
       name: ent.name,
@@ -663,21 +664,21 @@ export function createSceneManager() {
       bossName: ent.bossName,
       wx: ent.wx,
       wz: ent.wz,
-      cleared: clearedDungeons.has(ent.dungeonId),
+      cleared: W.clearedDungeons.has(ent.dungeonId),
     }));
 
     return {
-      sceneId: activeId,
-      isOverworld: activeId === 'overworld',
-      inDungeon: activeId !== 'overworld',
-      zoneName: activeId === 'overworld' ? (region?.name || 'Bastion Haven') : activeScene.name,
-      regionId: region?.id || activeId,
-      worldWidth: activeScene.worldWidth,
-      worldHeight: activeScene.worldHeight,
-      cols: activeScene.cols,
-      rows: activeScene.rows,
-      colors: activeScene.minimapColors,
-      minimapColors: activeScene.minimapColors,
+      sceneId: W.activeId,
+      isOverworld: W.activeId === 'overworld',
+      inDungeon: W.activeId !== 'overworld',
+      zoneName: W.activeId === 'overworld' ? (region?.name || 'Bastion Haven') : W.activeScene.name,
+      regionId: region?.id || W.activeId,
+      worldWidth: W.activeScene.worldWidth,
+      worldHeight: W.activeScene.worldHeight,
+      cols: W.activeScene.cols,
+      rows: W.activeScene.rows,
+      colors: W.activeScene.minimapColors,
+      minimapColors: W.activeScene.minimapColors,
       player: player
         ? {
             wx: player.wx,
@@ -687,17 +688,17 @@ export function createSceneManager() {
           }
         : null,
       monsters: liveMonsters,
-      campfires: overworld.campfires.map((cf) => ({
+      campfires: W.overworld.campfires.map((cf) => ({
         id: cf.id,
         name: cf.name,
         regionId: cf.regionId,
         wx: cf.wx,
         wz: cf.wz,
-        unlocked: unlockedCampfires.has(cf.id),
+        unlocked: W.unlockedCampfires.has(cf.id),
       })),
       dungeons: dungeonList,
       dungeonEntrances: dungeonList,
-      npcs: (activeScene.npcs || []).map((n) => ({
+      npcs: (W.activeScene.npcs || []).map((n) => ({
         id: n.id,
         role: n.role,
         name: n.name,
@@ -709,83 +710,83 @@ export function createSceneManager() {
         questIcon: n.questIcon,
       })),
       events:
-        activeId === 'overworld' && activeEvent && !activeEvent.completed
+        W.activeId === 'overworld' && W.activeEvent && !W.activeEvent.completed
           ? [
               {
-                id: activeEvent.id,
-                kind: activeEvent.kind,
-                title: activeEvent.title,
-                desc: activeEvent.desc,
-                regionId: activeEvent.regionId,
-                wx: activeEvent.wx,
-                wz: activeEvent.wz,
-                radius: activeEvent.radius,
-                timeLeft: activeEvent.timeLeft,
-                maxTime: activeEvent.maxTime,
-                spawned: activeEvent.spawned,
+                id: W.activeEvent.id,
+                kind: W.activeEvent.kind,
+                title: W.activeEvent.title,
+                desc: W.activeEvent.desc,
+                regionId: W.activeEvent.regionId,
+                wx: W.activeEvent.wx,
+                wz: W.activeEvent.wz,
+                radius: W.activeEvent.radius,
+                timeLeft: W.activeEvent.timeLeft,
+                maxTime: W.activeEvent.maxTime,
+                spawned: W.activeEvent.spawned,
                 completed: false,
               },
             ]
           : [],
       activeEvent:
-        activeId === 'overworld' && activeEvent && !activeEvent.completed ? { ...activeEvent } : null,
-      buttons: (activeScene.buttons || []).map((b) => ({
+        W.activeId === 'overworld' && W.activeEvent && !W.activeEvent.completed ? { ...W.activeEvent } : null,
+      buttons: (W.activeScene.buttons || []).map((b) => ({
         id: b.id,
         color: b.color,
         wx: b.wx,
         wz: b.wz,
         pressed: Boolean(b.pressed),
       })),
-      secretUnlocked: Boolean(activeScene.puzzleSolved),
-      spikesDisabled: Boolean(activeScene.spikesDisabled),
-      chests: (activeScene.chests || [])
+      secretUnlocked: Boolean(W.activeScene.puzzleSolved),
+      spikesDisabled: Boolean(W.activeScene.spikesDisabled),
+      chests: (W.activeScene.chests || [])
         .filter((c) => !c.opened)
         .map((c) => ({ id: c.id, kind: c.kind, secret: Boolean(c.secret), wx: c.wx, wz: c.wz })),
-      levers: (activeScene.levers || []).map((l) => ({
+      levers: (W.activeScene.levers || []).map((l) => ({
         id: l.id,
         wx: l.wx,
         wz: l.wz,
         pulled: Boolean(l.pulled),
       })),
-      portal: activeScene.exitPortal?.active
-        ? { wx: activeScene.exitPortal.wx, wz: activeScene.exitPortal.wz, active: true }
+      portal: W.activeScene.exitPortal?.active
+        ? { wx: W.activeScene.exitPortal.wx, wz: W.activeScene.exitPortal.wz, active: true }
         : null,
-      exitPortal: activeScene.exitPortal?.active
-        ? { wx: activeScene.exitPortal.wx, wz: activeScene.exitPortal.wz }
+      exitPortal: W.activeScene.exitPortal?.active
+        ? { wx: W.activeScene.exitPortal.wx, wz: W.activeScene.exitPortal.wz }
         : null,
-      regions: overworld.regions,
-      weather: region?.weather || (activeId === 'overworld' ? 'clear' : activeScene.weather || 'clear'),
+      regions: W.overworld.regions,
+      weather: region?.weather || (W.activeId === 'overworld' ? 'clear' : W.activeScene.weather || 'clear'),
       poisonPools:
-        activeId === 'overworld' && region?.id === 'toxic_mire'
-          ? overworld.poisonPools.map((p) => ({ id: p.id, wx: p.wx, wz: p.wz, radius: p.radius, damage: p.damage }))
+        W.activeId === 'overworld' && region?.id === 'toxic_mire'
+          ? W.overworld.poisonPools.map((p) => ({ id: p.id, wx: p.wx, wz: p.wz, radius: p.radius, damage: p.damage }))
           : [],
       stash:
-        activeId === 'overworld' && overworld.stashChest
-          ? { id: overworld.stashChest.id, wx: overworld.stashChest.wx, wz: overworld.stashChest.wz }
+        W.activeId === 'overworld' && W.overworld.stashChest
+          ? { id: W.overworld.stashChest.id, wx: W.overworld.stashChest.wx, wz: W.overworld.stashChest.wz }
           : null,
       bossShrine:
-        activeId === 'overworld' && overworld.bossShrine
-          ? { id: overworld.bossShrine.id, wx: overworld.bossShrine.wx, wz: overworld.bossShrine.wz }
+        W.activeId === 'overworld' && W.overworld.bossShrine
+          ? { id: W.overworld.bossShrine.id, wx: W.overworld.bossShrine.wx, wz: W.overworld.bossShrine.wz }
           : null,
-      stashes: (activeScene.stashes || (activeScene.stashChest ? [activeScene.stashChest] : [])).map((s) => ({
+      stashes: (W.activeScene.stashes || (W.activeScene.stashChest ? [W.activeScene.stashChest] : [])).map((s) => ({
         id: s.id,
         wx: s.wx,
         wz: s.wz,
       })),
-      bossShrines: (activeScene.bossShrines || (activeScene.bossShrine ? [activeScene.bossShrine] : [])).map((s) => ({
+      bossShrines: (W.activeScene.bossShrines || (W.activeScene.bossShrine ? [W.activeScene.bossShrine] : [])).map((s) => ({
         id: s.id,
         wx: s.wx,
         wz: s.wz,
       })),
-      tormentLevel,
-      unlockedTorment,
-      isBossRush: Boolean(activeScene.isBossRush),
-      bossRushCleared,
-      dungeonsCleared: Array.from(clearedDungeons),
-      clearedDungeons: Array.from(clearedDungeons),
-      clearedCount: clearedDungeons.size,
+      tormentLevel: W.tormentLevel,
+      unlockedTorment: W.unlockedTorment,
+      isBossRush: Boolean(W.activeScene.isBossRush),
+      bossRushCleared: W.bossRushCleared,
+      dungeonsCleared: Array.from(W.clearedDungeons),
+      clearedDungeons: Array.from(W.clearedDungeons),
+      clearedCount: W.clearedDungeons.size,
       totalDungeons: TOTAL_DUNGEONS,
-      lastCampfire: { ...lastCampfire },
+      lastCampfire: { ...W.lastCampfire },
     };
   }
 
@@ -793,7 +794,7 @@ export function createSceneManager() {
     const data = getMinimapData(player, monsters);
     return {
       ...data,
-      overworldNpcs: overworld.npcs.map((n) => ({
+      overworldNpcs: W.overworld.npcs.map((n) => ({
         id: n.id,
         role: n.role,
         name: n.name,
@@ -804,16 +805,16 @@ export function createSceneManager() {
         questIcon: n.questIcon,
       })),
       overworldEvents:
-        activeEvent && !activeEvent.completed
-          ? [{ id: activeEvent.id, kind: activeEvent.kind, title: activeEvent.title, wx: activeEvent.wx, wz: activeEvent.wz, timeLeft: activeEvent.timeLeft }]
+        W.activeEvent && !W.activeEvent.completed
+          ? [{ id: W.activeEvent.id, kind: W.activeEvent.kind, title: W.activeEvent.title, wx: W.activeEvent.wx, wz: W.activeEvent.wz, timeLeft: W.activeEvent.timeLeft }]
           : [],
     };
   }
 
   function exportWorldState(player = null) {
-    syncSceneChests(overworld);
+    syncSceneChests(W.overworld);
     const dungeonStates = {};
-    for (const [dId, dScene] of dungeons.entries()) {
+    for (const [dId, dScene] of W.dungeons.entries()) {
       if (DUNGEON_DEFS[dId]?.isBossRush) continue;
       syncSceneChests(dScene);
       dungeonStates[dId] = {
@@ -824,25 +825,25 @@ export function createSceneManager() {
         exitActive: Boolean(dScene.exitPortal?.active),
       };
     }
-    for (const [dId, saved] of pendingDungeonStates.entries()) {
+    for (const [dId, saved] of W.pendingDungeonStates.entries()) {
       if (!dungeonStates[dId]) {
         dungeonStates[dId] = { ...saved };
       }
     }
 
-    const px = player && Number.isFinite(player.wx) ? player.wx : lastKnownPlayerPos.wx;
-    const pz = player && Number.isFinite(player.wz) ? player.wz : lastKnownPlayerPos.wz;
+    const px = player && Number.isFinite(player.wx) ? player.wx : W.lastKnownPlayerPos.wx;
+    const pz = player && Number.isFinite(player.wz) ? player.wz : W.lastKnownPlayerPos.wz;
 
     return {
-      activeId,
-      clearedDungeons: Array.from(clearedDungeons),
-      unlockedCampfires: Array.from(unlockedCampfires),
-      openedChests: Array.from(openedChests),
+      activeId: W.activeId,
+      clearedDungeons: Array.from(W.clearedDungeons),
+      unlockedCampfires: Array.from(W.unlockedCampfires),
+      openedChests: Array.from(W.openedChests),
       dungeonStates,
-      tormentLevel,
-      unlockedTorment,
-      bossRushCleared,
-      lastCampfire: { ...lastCampfire },
+      tormentLevel: W.tormentLevel,
+      unlockedTorment: W.unlockedTorment,
+      bossRushCleared: W.bossRushCleared,
+      lastCampfire: { ...W.lastCampfire },
       playerPos: { wx: px, wz: pz },
     };
   }
@@ -850,34 +851,34 @@ export function createSceneManager() {
   function restoreWorldState(saved, ctx = null, player = null) {
     if (!saved || typeof saved !== 'object') return false;
 
-    overworld = createOverworld();
-    dungeons.clear();
-    clearedDungeons.clear();
-    unlockedCampfires.clear();
-    unlockedCampfires.add('cf_bastion');
-    openedChests.clear();
-    pendingDungeonStates.clear();
-    activeEvent = null;
-    overworld.activeEvent = null;
-    eventCooldown = DYNAMIC_EVENT_INTERVAL;
-    tormentLevel = 0;
-    unlockedTorment = 0;
-    bossRushCleared = Boolean(saved.bossRushCleared);
+    W.overworld = createOverworld();
+    W.dungeons.clear();
+    W.clearedDungeons.clear();
+    W.unlockedCampfires.clear();
+    W.unlockedCampfires.add('cf_bastion');
+    W.openedChests.clear();
+    W.pendingDungeonStates.clear();
+    W.activeEvent = null;
+    W.overworld.activeEvent = null;
+    W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
+    W.tormentLevel = 0;
+    W.unlockedTorment = 0;
+    W.bossRushCleared = Boolean(saved.bossRushCleared);
 
     if (Array.isArray(saved.clearedDungeons)) {
       for (const dId of saved.clearedDungeons) {
-        if (DUNGEON_DEFS[dId] && !DUNGEON_DEFS[dId].isBossRush) clearedDungeons.add(dId);
+        if (DUNGEON_DEFS[dId] && !DUNGEON_DEFS[dId].isBossRush) W.clearedDungeons.add(dId);
       }
     }
 
     if (Number.isFinite(saved.unlockedTorment)) {
       setUnlockedTorment(saved.unlockedTorment);
     }
-    if (clearedDungeons.size >= TOTAL_DUNGEONS) {
-      unlockedTorment = 3;
+    if (W.clearedDungeons.size >= TOTAL_DUNGEONS) {
+      W.unlockedTorment = 3;
     }
     if (Number.isFinite(saved.tormentLevel)) {
-      tormentLevel = Math.max(0, Math.min(unlockedTorment, Math.floor(saved.tormentLevel)));
+      W.tormentLevel = Math.max(0, Math.min(W.unlockedTorment, Math.floor(saved.tormentLevel)));
     }
 
     if (Array.isArray(saved.unlockedCampfires)) {
@@ -886,17 +887,17 @@ export function createSceneManager() {
       }
     }
 
-    const cfFallback = overworld.campfires[0];
+    const cfFallback = W.overworld.campfires[0];
     if (saved.lastCampfire && Number.isFinite(saved.lastCampfire.wx) && Number.isFinite(saved.lastCampfire.wz)) {
-      const safeCf = overworld.clampPos(saved.lastCampfire.wx, saved.lastCampfire.wz, 10);
-      lastCampfire = {
+      const safeCf = W.overworld.clampPos(saved.lastCampfire.wx, saved.lastCampfire.wz, 10);
+      W.lastCampfire = {
         id: saved.lastCampfire.id || cfFallback.id,
         name: saved.lastCampfire.name || cfFallback.name,
         wx: safeCf.wx,
         wz: safeCf.wz,
       };
     } else {
-      lastCampfire = {
+      W.lastCampfire = {
         id: cfFallback.id,
         name: cfFallback.name,
         wx: cfFallback.wx,
@@ -906,15 +907,15 @@ export function createSceneManager() {
 
     if (Array.isArray(saved.openedChests)) {
       for (const cId of saved.openedChests) {
-        if (typeof cId === 'string' && cId) openedChests.add(cId);
+        if (typeof cId === 'string' && cId) W.openedChests.add(cId);
       }
     }
-    syncSceneChests(overworld);
+    syncSceneChests(W.overworld);
 
     if (saved.dungeonStates && typeof saved.dungeonStates === 'object') {
       for (const [dId, st] of Object.entries(saved.dungeonStates)) {
         if (DUNGEON_DEFS[dId] && !DUNGEON_DEFS[dId].isBossRush && st && typeof st === 'object') {
-          pendingDungeonStates.set(dId, { ...st });
+          W.pendingDungeonStates.set(dId, { ...st });
         }
       }
     }
@@ -925,28 +926,28 @@ export function createSceneManager() {
         : 'overworld';
 
     if (targetId === 'overworld') {
-      activeScene = overworld;
-      activeId = 'overworld';
+      W.activeScene = W.overworld;
+      W.activeId = 'overworld';
     } else {
-      activeScene = getOrCreateDungeon(targetId);
-      activeId = targetId;
+      W.activeScene = getOrCreateDungeon(targetId);
+      W.activeId = targetId;
     }
-    activeScene.ensureBgBuffer?.();
+    W.activeScene.ensureBgBuffer?.();
 
-    ctx?.camera?.setWorldSize?.(activeScene.worldWidth, activeScene.worldHeight, activeScene.zScale ?? 1.0, 0);
+    ctx?.camera?.setWorldSize?.(W.activeScene.worldWidth, W.activeScene.worldHeight, W.activeScene.zScale ?? 1.0, 0);
 
     const fallbackPos =
-      saved.activeId === 'boss_rush' && overworld.bossShrine
-        ? { wx: overworld.bossShrine.wx, wz: overworld.bossShrine.wz + 48 }
-        : activeId === 'overworld'
-          ? lastCampfire
-          : activeScene.spawnPoint;
+      saved.activeId === 'boss_rush' && W.overworld.bossShrine
+        ? { wx: W.overworld.bossShrine.wx, wz: W.overworld.bossShrine.wz + 48 }
+        : W.activeId === 'overworld'
+          ? W.lastCampfire
+          : W.activeScene.spawnPoint;
     const targetPos =
       saved.activeId !== 'boss_rush' && saved.playerPos && Number.isFinite(saved.playerPos.wx) && Number.isFinite(saved.playerPos.wz)
         ? saved.playerPos
         : fallbackPos;
-    const safePos = activeScene.clampPos(targetPos.wx, targetPos.wz, player?.radius || 10);
-    lastKnownPlayerPos = { wx: safePos.wx, wz: safePos.wz };
+    const safePos = W.activeScene.clampPos(targetPos.wx, targetPos.wz, player?.radius || 10);
+    W.lastKnownPlayerPos = { wx: safePos.wx, wz: safePos.wz };
 
     if (player) {
       player.wx = safePos.wx;
@@ -957,45 +958,45 @@ export function createSceneManager() {
       player.action = null;
     }
 
-    ctx?.monsterManager?.syncWithScene?.(activeScene, ctx, player);
+    ctx?.monsterManager?.syncWithScene?.(W.activeScene, ctx, player);
     ctx?.camera?.snap?.(safePos.wx, safePos.wz);
     return true;
   }
 
   function reset(ctx, player, opts = {}) {
-    overworld = createOverworld();
-    dungeons.clear();
-    clearedDungeons.clear();
-    unlockedCampfires.clear();
-    unlockedCampfires.add('cf_bastion');
-    openedChests.clear();
-    pendingDungeonStates.clear();
-    activeEvent = null;
-    overworld.activeEvent = null;
-    eventCooldown = DYNAMIC_EVENT_INTERVAL;
+    W.overworld = createOverworld();
+    W.dungeons.clear();
+    W.clearedDungeons.clear();
+    W.unlockedCampfires.clear();
+    W.unlockedCampfires.add('cf_bastion');
+    W.openedChests.clear();
+    W.pendingDungeonStates.clear();
+    W.activeEvent = null;
+    W.overworld.activeEvent = null;
+    W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
     if (Number.isFinite(opts?.unlockedTorment)) {
-      unlockedTorment = Math.max(0, Math.min(3, Math.floor(opts.unlockedTorment)));
+      W.unlockedTorment = Math.max(0, Math.min(3, Math.floor(opts.unlockedTorment)));
     }
     if (Number.isFinite(opts?.tormentLevel)) {
-      tormentLevel = Math.max(0, Math.min(unlockedTorment, Math.floor(opts.tormentLevel)));
+      W.tormentLevel = Math.max(0, Math.min(W.unlockedTorment, Math.floor(opts.tormentLevel)));
     } else {
-      tormentLevel = Math.min(tormentLevel, unlockedTorment);
+      W.tormentLevel = Math.min(W.tormentLevel, W.unlockedTorment);
     }
-    bossRushCleared = false;
-    const cf0 = overworld.campfires[0];
-    lastCampfire = {
+    W.bossRushCleared = false;
+    const cf0 = W.overworld.campfires[0];
+    W.lastCampfire = {
       id: cf0.id,
       name: cf0.name,
       wx: cf0.wx,
       wz: cf0.wz + 42,
     };
-    activeScene = overworld;
-    activeId = 'overworld';
+    W.activeScene = W.overworld;
+    W.activeId = 'overworld';
 
-    ctx?.camera?.setWorldSize?.(overworld.worldWidth, overworld.worldHeight, overworld.zScale ?? 1.0, 0);
+    ctx?.camera?.setWorldSize?.(W.overworld.worldWidth, W.overworld.worldHeight, W.overworld.zScale ?? 1.0, 0);
     if (player) {
-      const safe = overworld.clampPos(overworld.spawnPoint.wx, overworld.spawnPoint.wz, player.radius || 10);
-      lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
+      const safe = W.overworld.clampPos(W.overworld.spawnPoint.wx, W.overworld.spawnPoint.wz, player.radius || 10);
+      W.lastKnownPlayerPos = { wx: safe.wx, wz: safe.wz };
       player.wx = safe.wx;
       player.wz = safe.wz;
       player.vx = 0;
@@ -1003,73 +1004,73 @@ export function createSceneManager() {
       player.wy = 0;
       player.action = null;
     } else {
-      lastKnownPlayerPos = { wx: overworld.spawnPoint.wx, wz: overworld.spawnPoint.wz };
+      W.lastKnownPlayerPos = { wx: W.overworld.spawnPoint.wx, wz: W.overworld.spawnPoint.wz };
     }
-    ctx?.monsterManager?.syncWithScene?.(overworld, ctx, player);
-    return overworld;
+    ctx?.monsterManager?.syncWithScene?.(W.overworld, ctx, player);
+    return W.overworld;
   }
 
   return {
     get overworld() {
-      return overworld;
+      return W.overworld;
     },
     get activeScene() {
-      return activeScene;
+      return W.activeScene;
     },
     get activeId() {
-      return activeId;
+      return W.activeId;
     },
     get isOverworld() {
-      return activeId === 'overworld';
+      return W.activeId === 'overworld';
     },
     get isBossRush() {
-      return activeId === 'boss_rush' || Boolean(activeScene?.isBossRush);
+      return W.activeId === 'boss_rush' || Boolean(W.activeScene?.isBossRush);
     },
     get clearedDungeons() {
-      return clearedDungeons;
+      return W.clearedDungeons;
     },
     get unlockedCampfires() {
-      return unlockedCampfires;
+      return W.unlockedCampfires;
     },
     get lastCampfire() {
-      return lastCampfire;
+      return W.lastCampfire;
     },
     get activeEvent() {
-      return activeEvent;
+      return W.activeEvent;
     },
     get tormentLevel() {
-      return tormentLevel;
+      return W.tormentLevel;
     },
     set tormentLevel(v) {
       setTormentLevel(v);
     },
     get unlockedTorment() {
-      return unlockedTorment;
+      return W.unlockedTorment;
     },
     get bossRushCleared() {
-      return bossRushCleared;
+      return W.bossRushCleared;
     },
     setTormentLevel,
     setUnlockedTorment,
     getActiveScene() {
-      activeScene.ensureBgBuffer?.();
-      return activeScene;
+      W.activeScene.ensureBgBuffer?.();
+      return W.activeScene;
     },
     renderTerrainToSlice(bgSlice, camX, camY, frameW, frameH) {
-      activeScene.fillBackground(bgSlice, camX, camY, frameW, frameH);
+      W.activeScene.fillBackground(bgSlice, camX, camY, frameW, frameH);
     },
     clampPos(wx, wz, radius = 10) {
-      return activeScene.clampPos(wx, wz, radius);
+      return W.activeScene.clampPos(wx, wz, radius);
     },
     isWallBlocked(wx, wz, radius = 4) {
-      return activeScene.isWallBlocked(wx, wz, radius);
+      return W.activeScene.isWallBlocked(wx, wz, radius);
     },
     isWalkBlocked(wx, wz, radius = 4) {
-      return activeScene.isWalkBlocked(wx, wz, radius);
+      return W.activeScene.isWalkBlocked(wx, wz, radius);
     },
     getRegionAt,
     getZoneName(wx, wz) {
-      return activeId === 'overworld' ? getRegionAt(wx, wz).name : activeScene.name;
+      return W.activeId === 'overworld' ? getRegionAt(wx, wz).name : W.activeScene.name;
     },
     getActiveCampfireAt,
     getNearbyInteractable,
