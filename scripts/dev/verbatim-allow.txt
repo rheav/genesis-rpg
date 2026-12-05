@@ -1,6 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 39 (dealMonsterDamage/monsterHasAffix/execute* to monsters/ai/attacks.js, spawnBossProjectile/executeBossPattern
-# to monsters/ai/bossPatterns.js, updateMonsterAI to monsters/ai/monsterAI.js, BIOME_CYCLE/getBiomeForWave/
-# chooseClearSpawn to monsters/manager/waveDirector.js): move-only, no exceptions.
+# Step 40 (buildTerrainLayout to overworld/terrain.js, buildWaterAndBridgeOverlays to overworld/waterOverlays.js,
+# pickAutoTileName/buildTileGridAndMinimap to overworld/tileGrid.js): move-only, no exceptions.
