@@ -979,7 +979,7 @@ export function createPlayerCompanion(heroId = 'knight', wx = 580, wz = 220) {
     face: 1,
     cooldown: 4.0,
     assistInterval:
-      kind === 'squire' ? 15.0 : kind === 'seraph' || kind === 'raven' || kind === 'dove' ? 14.5 : 14.0,
+      kind === 'squire' ? 8.5 : kind === 'seraph' || kind === 'raven' || kind === 'dove' ? 8.0 : 7.5,
     fx,
     fxList: [{ fx, ox: 0, oz: 0, oy: 0 }],
   };
@@ -1030,13 +1030,13 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
 
   comp.cooldown =
     comp.assistInterval ||
-    (comp.kind === 'squire' ? 15.0 : comp.kind === 'seraph' || comp.kind === 'raven' || comp.kind === 'dove' ? 14.5 : 14.0);
+    (comp.kind === 'squire' ? 8.5 : comp.kind === 'seraph' || comp.kind === 'raven' || comp.kind === 'dove' ? 8.0 : 7.5);
   comp.face = target.wx >= comp.wx ? 1 : -1;
 
   if (comp.kind === 'raven') {
     applyDamageToMonster(
       target,
-      2,
+      10,
       {
         player,
         fromWx: comp.wx,
@@ -1046,7 +1046,6 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
         skipUpgradeScale: true,
         noProc: true,
         isSpell: true,
-        silent: true,
         palette: VOID_PAL,
       },
       ctx
@@ -1061,22 +1060,22 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
     emitSfx(ctx, 'darkCast', comp.wx, 0);
   } else if (comp.kind === 'dove') {
     if (player.hp < player.maxHp) {
-      player.hp = Math.min(player.maxHp, player.hp + 4);
+      player.hp = Math.min(player.maxHp, player.hp + 8);
       emitSfx(ctx, 'holyChime', comp.wx, 0);
     }
   } else if (comp.kind === 'seraph') {
-    player.resource = Math.min(player.maxResource, player.resource + 4);
+    player.resource = Math.min(player.maxResource, player.resource + 6);
     emitSfx(ctx, 'hit', target.wx, 0);
   } else if (comp.kind === 'squire') {
     if (player.hp < player.maxHp) {
-      player.hp = Math.min(player.maxHp, player.hp + 4);
+      player.hp = Math.min(player.maxHp, player.hp + 8);
       emitSfx(ctx, 'hit', comp.wx, 0);
     }
   } else if (comp.kind === 'wisp') {
     player.resource = Math.min(player.maxResource, player.resource + 4);
     applyDamageToMonster(
       target,
-      2,
+      8,
       {
         player,
         fromWx: comp.wx,
@@ -1086,7 +1085,6 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
         skipUpgradeScale: true,
         noProc: true,
         isSpell: true,
-        silent: true,
         palette: PAL.ice,
       },
       ctx
@@ -1096,7 +1094,7 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
     player.resource = Math.min(player.maxResource, player.resource + 3);
     applyDamageToMonster(
       target,
-      2,
+      10,
       {
         player,
         fromWx: comp.wx,
@@ -1106,7 +1104,6 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
         element: 'physical',
         skipUpgradeScale: true,
         noProc: true,
-        silent: true,
         palette: PAL.blood,
       },
       ctx
