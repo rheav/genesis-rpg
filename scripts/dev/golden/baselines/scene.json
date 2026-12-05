@@ -3077,21 +3077,21 @@
     "coin",
     134,
     122,
-    68
+    88
    ],
    [
     "pickup",
     "coin",
     154,
     122,
-    68
+    88
    ],
    [
     "pickup",
     "xp",
     144,
     126,
-    150
+    195
    ],
    [
     "pickup",
@@ -3119,7 +3119,7 @@
    ],
    [
     "banner",
-    "SECRET VAULT TREASURE FOUND (+135G)!"
+    "SECRET VAULT TREASURE FOUND (+176G)!"
    ],
    [
     "sfx",
@@ -3134,21 +3134,21 @@
     "coin",
     454,
     186,
-    33
+    43
    ],
    [
     "pickup",
     "coin",
     474,
     186,
-    33
+    43
    ],
    [
     "pickup",
     "xp",
     464,
     190,
-    75
+    98
    ],
    [
     "pickup",
@@ -3170,7 +3170,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+65G)!"
+    "TREASURE FOUND (+85G)!"
    ],
    [
     "sfx",
@@ -3185,21 +3185,21 @@
     "coin",
     166,
     506,
-    33
+    43
    ],
    [
     "pickup",
     "coin",
     186,
     506,
-    33
+    43
    ],
    [
     "pickup",
     "xp",
     176,
     510,
-    75
+    98
    ],
    [
     "pickup",
@@ -3221,7 +3221,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+65G)!"
+    "TREASURE FOUND (+85G)!"
    ],
    [
     "sfx",
@@ -4455,21 +4455,21 @@
     "coin",
     1254,
     122,
-    91
+    105
    ],
    [
     "pickup",
     "coin",
     1274,
     122,
-    91
+    105
    ],
    [
     "pickup",
     "xp",
     1264,
     126,
-    203
+    233
    ],
    [
     "pickup",
@@ -4497,7 +4497,7 @@
    ],
    [
     "banner",
-    "SECRET VAULT TREASURE FOUND (+182G)!"
+    "SECRET VAULT TREASURE FOUND (+209G)!"
    ],
    [
     "sfx",
@@ -4512,21 +4512,21 @@
     "coin",
     1030,
     186,
-    44
+    51
    ],
    [
     "pickup",
     "coin",
     1050,
     186,
-    44
+    51
    ],
    [
     "pickup",
     "xp",
     1040,
     190,
-    101
+    116
    ],
    [
     "pickup",
@@ -4548,7 +4548,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+88G)!"
+    "TREASURE FOUND (+101G)!"
    ],
    [
     "sfx",
@@ -4575,21 +4575,21 @@
     "coin",
     1254,
     730,
-    44
+    51
    ],
    [
     "pickup",
     "coin",
     1274,
     730,
-    44
+    51
    ],
    [
     "pickup",
     "xp",
     1264,
     734,
-    101
+    116
    ],
    [
     "pickup",
@@ -4611,7 +4611,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+88G)!"
+    "TREASURE FOUND (+101G)!"
    ],
    [
     "sfx",
@@ -5935,21 +5935,21 @@
     "coin",
     134,
     122,
-    118
+    125
    ],
    [
     "pickup",
     "coin",
     154,
     122,
-    118
+    125
    ],
    [
     "pickup",
     "xp",
     144,
     126,
-    263
+    278
    ],
    [
     "pickup",
@@ -5977,7 +5977,7 @@
    ],
    [
     "banner",
-    "SECRET VAULT TREASURE FOUND (+236G)!"
+    "SECRET VAULT TREASURE FOUND (+250G)!"
    ],
    [
     "sfx",
@@ -5992,21 +5992,21 @@
     "coin",
     422,
     186,
-    57
+    60
    ],
    [
     "pickup",
     "coin",
     442,
     186,
-    57
+    60
    ],
    [
     "pickup",
     "xp",
     432,
     190,
-    131
+    139
    ],
    [
     "pickup",
@@ -6028,7 +6028,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+114G)!"
+    "TREASURE FOUND (+120G)!"
    ],
    [
     "sfx",
@@ -6055,21 +6055,21 @@
     "coin",
     1254,
     730,
-    57
+    60
    ],
    [
     "pickup",
     "coin",
     1274,
     730,
-    57
+    60
    ],
    [
     "pickup",
     "xp",
     1264,
     734,
-    131
+    139
    ],
    [
     "pickup",
@@ -6091,7 +6091,7 @@
    ],
    [
     "banner",
-    "TREASURE FOUND (+114G)!"
+    "TREASURE FOUND (+120G)!"
    ],
    [
     "sfx",

@@ -10,10 +10,10 @@
  },
  "dg": {
   "crypt_courtyard": {
-   "alias": "c07b2b6b248b",
+   "alias": "4476bafa4fc2",
    "sharedBetweenCalls": [],
    "pressFirstButton": false,
-   "afterPuzzleAlias": "0657861eb9c2",
+   "afterPuzzleAlias": "d3d6f8bd3bfe",
    "afterPuzzleCollision": "6a7ef80a18bb",
    "flags": {
     "gate": true,
@@ -24,10 +24,10 @@
    }
   },
   "frozen_catacombs": {
-   "alias": "64b85019cfd8",
+   "alias": "35b1716823a9",
    "sharedBetweenCalls": [],
    "pressFirstButton": false,
-   "afterPuzzleAlias": "d7fc3fc97bd3",
+   "afterPuzzleAlias": "23c58ba6edb1",
    "afterPuzzleCollision": "9806e7aa27a9",
    "flags": {
     "gate": true,
@@ -38,10 +38,10 @@
    }
   },
   "storm_sanctum": {
-   "alias": "974f203c66c9",
+   "alias": "f8631d7d50b9",
    "sharedBetweenCalls": [],
    "pressFirstButton": false,
-   "afterPuzzleAlias": "82d54e731095",
+   "afterPuzzleAlias": "6b6090db9e20",
    "afterPuzzleCollision": "a6cd7aa5ad22",
    "flags": {
     "gate": true,

@@ -1280,7 +1280,7 @@ function resolveQuestGuideFields(def, status, clearedDungeons = null) {
       return {
         guideWx: 1536,
         guideWz: 385,
-        zoneHint: 'Storm Citadel · Nv. 12–15',
+        zoneHint: 'Storm Citadel · Nv. 13–16',
         actionHint: 'Entre no Santuário da Tempestade (Norte-Centro)',
       };
     }
