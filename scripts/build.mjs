@@ -1,6 +1,8 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { availableParallelism } from 'node:os';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -267,7 +269,7 @@ function collectModuleSpecifiers(code) {
   return specs;
 }
 
-function build() {
+async function build() {
   const startMs = Date.now();
 
   rmSync(DIST, { recursive: true, force: true });
@@ -376,14 +378,43 @@ function build() {
     totalBytes += statSync(f).size;
   }
 
-  // Syntax check all src/*.js and vendor/plinkfx/*.js (plus sample/all vendor js)
-  const checkBatchSize = 64;
-  for (let i = 0; i < jsFiles.length; i += checkBatchSize) {
-    const batch = jsFiles.slice(i, i + checkBatchSize);
-    const res = spawnSync(process.execPath, ['--check', ...batch], { encoding: 'utf8' });
-    if (res.status !== 0) {
-      throw new Error(`Syntax check failed in dist/: ${res.stderr || res.stdout}`);
+  // Syntax check every JS/MJS file in dist/, one per call (`node --check a.js b.js` only checks a.js),
+  // a few calls at a time.
+  const run = promisify(execFile);
+  const queue = [...jsFiles];
+  const syntaxErrors = [];
+  const worker = async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      await run(process.execPath, ['--check', file]).catch((err) => syntaxErrors.push(err.stderr || err.message));
     }
+  };
+  await Promise.all(Array.from({ length: availableParallelism() }, worker));
+  if (syntaxErrors.length > 0) {
+    throw new Error(`Syntax check failed in dist/:\n${syntaxErrors.join('\n')}`);
+  }
+
+  // Every CSS @import must resolve, in the project and in dist/: a wrong name only shows up as a 404 and a
+  // screen without its styles. Follows nested @imports.
+  const missingCss = [];
+  const cssQueue = ['styles.css'];
+  const cssSeen = new Set();
+  while (cssQueue.length) {
+    const cssRel = cssQueue.shift();
+    if (cssSeen.has(cssRel)) continue;
+    cssSeen.add(cssRel);
+    const css = readFileSync(join(ROOT, cssRel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/g)) {
+      const spec = m[1];
+      if (/^[a-z]+:|^\/\//i.test(spec)) continue; // remote URL (fonts): not a project file
+      const target = join(dirname(cssRel), spec.split(/[?#]/)[0]);
+      for (const base of [ROOT, DIST]) {
+        if (!existsSync(join(base, target))) missingCss.push(`${base === ROOT ? '' : 'dist/'}${target} (@import in ${cssRel})`);
+      }
+      if (existsSync(join(ROOT, target))) cssQueue.push(target);
+    }
+  }
+  if (missingCss.length > 0) {
+    throw new Error(`Broken CSS @import:\n${missingCss.join('\n')}`);
   }
 
   const brokenImports = [];
@@ -413,4 +444,4 @@ function build() {
   );
 }
 
-build();
+await build();

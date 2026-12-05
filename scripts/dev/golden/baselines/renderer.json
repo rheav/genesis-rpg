@@ -1,0 +1,8 @@
+{
+ "exports": "blitPosed,createRenderer,drawMinimap",
+ "throws": [],
+ "frame": "800x450",
+ "calls": 8,
+ "mmcalls": 69,
+ "golden": "836397fc33d473a115a9d139a1271ce37a7979cb2c1337e2a39f29037bcc0a3b"
+}
