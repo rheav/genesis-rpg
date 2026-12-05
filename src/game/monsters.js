@@ -1543,11 +1543,13 @@ export function createMonsterManager() {
       }
       const boss = manager.getBossEnemy();
       if (boss) return boss;
+      // overworld: idle full-HP monsters are scenery, not targets (keeps the target frame off while exploring)
+      const engaged = (m) => manager.mode !== 'overworld' || m.aggroed || m.hp < m.maxHp;
       if (player) {
         let nearest = null;
         let bestD = 360;
         for (const m of manager.monsters) {
-          if (!m || m.hp <= 0 || m.kind === 'dummy') continue;
+          if (!m || m.hp <= 0 || m.kind === 'dummy' || !engaged(m)) continue;
           const d = Math.hypot(m.wx - player.wx, m.wz - player.wz);
           if (d < bestD) {
             bestD = d;
@@ -1556,7 +1558,7 @@ export function createMonsterManager() {
         }
         if (nearest) return nearest;
       }
-      const hostile = manager.monsters.find((m) => m.kind !== 'dummy' && m.hp > 0);
+      const hostile = manager.monsters.find((m) => m.kind !== 'dummy' && m.hp > 0 && engaged(m));
       if (manager.mode === 'overworld') {
         const dummy = manager.monsters.find((m) => m.kind === 'dummy');
         if (dummy && player && Math.hypot(dummy.wx - player.wx, dummy.wz - player.wz) <= 240) {
