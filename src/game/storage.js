@@ -147,6 +147,14 @@ export function sanitizeGamepadBinds(binds = {}) {
   for (const [key, defBtn] of Object.entries(DEFAULT_GAMEPAD_BINDS)) {
     out[key] = sanitizeGamepadBtn(src[key], defBtn);
   }
+  // A bind an older save lacks (e.g. 'back') takes its default, unless the player already put another action
+  // on that button: then it takes the lowest free button, so one press never fires two actions
+  const saved = (key) => sanitizeGamepadBtn(src[key], null) !== null;
+  for (const key of Object.keys(out)) {
+    if (saved(key) || !Object.keys(out).some((k) => k !== key && saved(k) && out[k] === out[key])) continue;
+    const taken = new Set(Object.keys(out).filter((k) => k !== key).map((k) => out[k]));
+    out[key] = [...Array(16).keys()].find((b) => !taken.has(b)) ?? out[key];
+  }
   return out;
 }
 

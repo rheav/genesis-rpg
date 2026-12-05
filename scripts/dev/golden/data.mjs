@@ -113,4 +113,6 @@ for (const heroId of Object.keys(heroes.HEROES)) {
   out["branches:" + heroId] = h(ser(log));
   out["branches-errs:" + heroId] = log.filter(([, v]) => typeof v === "string" && v.startsWith("ERR")).map(([l, v]) => l + ":" + v).slice(0, 3).join(" | ");
 }
+// 7. An older save with B already on skill5 and no 'back' bind: back must move to a free button (X = 2)
+out['gamepadBinds:oldSave'] = JSON.stringify((await imp('src/game/storage.js')).sanitizeGamepadBinds({ skill5: 1 }));
 console.log(JSON.stringify(out, null, 1));

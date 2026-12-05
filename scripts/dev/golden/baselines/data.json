@@ -56,5 +56,6 @@
  "branches:necromancer": "815e171863230a91",
  "branches-errs:necromancer": "",
  "branches:cleric": "7bfd70fae4a9a2a2",
- "branches-errs:cleric": ""
+ "branches-errs:cleric": "",
+ "gamepadBinds:oldSave": "{\"attack\":7,\"defend\":6,\"skill3\":5,\"skill4\":4,\"skill5\":1,\"interact\":0,\"toggleStance\":12,\"potionHp\":14,\"potionMp\":15,\"toggleSprint\":13,\"toggleInventory\":8,\"toggleMap\":9,\"back\":2}"
 }
