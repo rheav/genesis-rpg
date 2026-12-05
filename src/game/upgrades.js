@@ -723,6 +723,7 @@ export function createDefaultMods() {
     postureMult: 1,
     critChanceBonus: 0,
     speedMult: 1,
+    cooldownMult: 1,
   };
 }
 
@@ -770,9 +771,8 @@ export function recomputePlayerMods(player) {
     player.gearStats = gear;
   }
 
-  player.dmgMult = Number(((mods.dmgMult || 1) * (gear?.dmgMult ?? 1)).toFixed(3));
   player.critBonus = Number(((mods.critChanceBonus || 0) + (gear?.critBonus ?? 0)).toFixed(3));
-  player.cooldownMult = Number((gear?.cooldownMult ?? 1).toFixed(3));
+  player.cooldownMult = Number(Math.max(0.45, (gear?.cooldownMult ?? 1) * (mods.cooldownMult ?? 1)).toFixed(3));
   let armorMit = gear?.armorMitigation ?? 0;
   player.lifesteal = Number((gear?.lifesteal ?? 0).toFixed(3));
   player.gearVisuals = gear?.gearVisuals
@@ -790,7 +790,7 @@ export function recomputePlayerMods(player) {
   player.hp = Math.min(player.maxHp, player.hp ?? player.maxHp);
 
   const baseRes = player.baseMaxResource ?? player.maxResource ?? 100;
-  player.maxResource = Math.round(baseRes + mods.bonusMaxResource);
+  player.maxResource = Math.round(baseRes + mods.bonusMaxResource + (gear?.maxResource ?? 0));
   player.resource = Math.min(
     player.maxResource,
     player.resource ?? player.maxResource
@@ -825,6 +825,8 @@ export function recomputePlayerMods(player) {
     }
   }
 
+  // After the stance block: holy_bow's +8% lives in mods.dmgMult
+  player.dmgMult = Number(((mods.dmgMult || 1) * (gear?.dmgMult ?? 1)).toFixed(3));
   player.armorMitigation = Number(Math.min(0.72, Math.max(0, armorMit)).toFixed(3));
   player.speed = Math.round(speedVal);
 

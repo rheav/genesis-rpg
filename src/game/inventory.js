@@ -102,6 +102,7 @@ function normalizeBonuses(raw = {}) {
     cooldownMult: Number((raw.cooldownMult ?? 1).toFixed(3)),
     armorMitigation: Number((raw.armorMitigation ?? 0).toFixed(3)),
     lifesteal: Number((raw.lifesteal ?? 0).toFixed(3)),
+    maxResource: Math.round(raw.maxResource ?? 0),
   };
 }
 
@@ -672,7 +673,8 @@ export function cloneGearItem(item) {
     desc: item.desc || '',
     sellGold: Number.isFinite(item.sellGold) ? item.sellGold : RARITY_META[rarity].sellGold,
     enchanted: item.enchanted || null,
-    bonuses: normalizeBonuses(item.bonuses),
+    // Items saved before maxResource was kept get it back from their template
+    bonuses: normalizeBonuses({ maxResource: TEMPLATE_BY_ID[item.templateId]?.bonuses?.maxResource, ...item.bonuses }),
     gearVisuals: normalizeVisuals(item.gearVisuals),
   };
 }
@@ -735,6 +737,7 @@ export function computeGearStats(equipment = {}, blacksmithRanks = {}) {
     cooldownMult: 1,
     armorMitigation: 0,
     lifesteal: 0,
+    maxResource: 0,
     gearVisuals: {
       weaponTint: null,
       helmTint: null,
@@ -764,6 +767,7 @@ export function computeGearStats(equipment = {}, blacksmithRanks = {}) {
 
     stats.armorMitigation += Number(b.armorMitigation || 0);
     stats.lifesteal += Number(b.lifesteal || 0);
+    stats.maxResource += Math.round(Number(b.maxResource || 0));
   }
 
   // Visuals priority across slots
