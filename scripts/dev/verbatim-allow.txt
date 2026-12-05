@@ -1,4 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 45 (world: shared resolveCirclePush/resolveRectPush): none.
+# Step 46 (dungeons: parse and tile loop, doors, ambient FX).
+createDungeonScene  # the grid parse loop, the tile loop (with isWallAt, bossSpawn, spawnPoint and the 5 counters), the two door blocks and the boss-room FX block are replaced by parseDungeonGrid/populateDungeonTiles/buildDungeonDoors/addBossRoomFx calls on an explicit st object, in the same order; the moved statements are token-identical in layout.js, doors.js and ambientFx.js
