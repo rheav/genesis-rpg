@@ -671,6 +671,13 @@ export function getActiveMasteryForSkill(player, skillKey) {
   return null;
 }
 
+export function ownsMasteryTier(player, tier) {
+  return Object.values(player?.masteries || {}).some((id) => {
+    const def = MASTERY_BY_ID[typeof id === 'string' ? id : id?.id];
+    return def?.hero === player.id && def.tier === tier;
+  });
+}
+
 export function applyMasteryChoice(player, masteryOrId, ctx = {}) {
   if (!player) return null;
   const id = typeof masteryOrId === 'string' ? masteryOrId : masteryOrId?.id;
@@ -680,7 +687,8 @@ export function applyMasteryChoice(player, masteryOrId, ctx = {}) {
   if (!player.masteries || typeof player.masteries !== 'object') {
     player.masteries = {};
   }
-  player.masteries[def.tier] = def.id;
+  // Keyed per class and tier so switching class never overwrites another class's pick (old saves use bare tiers).
+  player.masteries[`${def.hero}:${def.tier}`] = def.id;
 
   player.syncSkillStats?.();
 
@@ -1050,7 +1058,7 @@ export function grantPlayerXp(player, amount, ctx = {}) {
     ctx?.playSfx?.('levelUp', { wx: player.wx });
     ctx?.addShake?.(1.3, 0.14);
     for (let lvl = prevLevel + 1; lvl <= player.level; lvl++) {
-      if ((lvl === 5 || lvl === 10) && !player.masteries?.[lvl]) {
+      if ((lvl === 5 || lvl === 10) && !ownsMasteryTier(player, lvl)) {
         const choices = rollMasteryChoices(player.id, lvl);
         if (typeof ctx?.onMasteryDraft === 'function') {
           ctx.onMasteryDraft(lvl, choices);

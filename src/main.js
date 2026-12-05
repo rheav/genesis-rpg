@@ -9,7 +9,7 @@ import { createMonsterManager } from './game/monsters.js';
 import { createInput } from './game/input.js';
 import { createGamepadController } from './game/gamepad.js';
 import { createAudio } from './game/audio.js';
-import { recomputePlayerMods, MASTERY_BY_ID } from './game/upgrades.js';
+import { recomputePlayerMods, ownsMasteryTier } from './game/upgrades.js';
 import {
   loadRecords,
   saveRunProgress,
@@ -191,8 +191,7 @@ async function boot() {
   function reopenDrafts(saved = []) {
     const drafts = Array.isArray(saved) ? [...saved] : [];
     for (const tier of [5, 10]) {
-      const owned = MASTERY_BY_ID[player.masteries?.[tier]]?.hero === player.id;
-      if (player.level >= tier && !owned && !drafts.some((d) => d.isMastery && d.level === tier)) {
+      if (player.level >= tier && !ownsMasteryTier(player, tier) && !drafts.some((d) => d.isMastery && d.level === tier)) {
         drafts.push({ reason: 'mastery', isMastery: true, level: tier });
       }
     }
