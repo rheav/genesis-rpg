@@ -1,9 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 82 (main.js hero session): enterWithHero, continueSavedRun and the bodies of the onSelectVisualStyle and
-# onStartBossRush HUD callbacks moved to src/app/heroSession.js createHeroSession(app).
-boot  # the two functions left; the two callback bodies became one-line calls; `Object.assign(app, createHeroSession(app))` and its destructure added after createInputActions
-boot.enterWithHero  # moved; `combatCtx` became `app.combatCtx` and `hud.` became `app.hud.` (both are created after the factory), the rest token-identical
-boot.continueSavedRun  # moved; `combatCtx` became `app.combatCtx` and `hud.` became `app.hud.`, the rest token-identical
-boot.hud  # the createHUD call: onSelectVisualStyle and onStartBossRush bodies moved (as selectVisualStyle and startBossRushFromMenu, dedented, `hud.`/`combatCtx` -> `app.hud.`/`app.combatCtx`); the methods now call them
+# Step 83 (main.js shop actions and HUD callbacks): the createHUD callbacks object moved to src/app/hudCallbacks.js
+# createHudCallbacks(app), its equip/salvage/blacksmith/stash/alchemist/quest callbacks to src/app/shopActions.js.
+boot  # the inventory.js import and four storage.js save* imports left with the callbacks; the createHudCallbacks import added
+boot.hud  # the createHUD call: the callbacks literal became createHudCallbacks(app) (same keys, same order; `hud.`/`combatCtx` -> `app.hud.`/`app.combatCtx`, the rest token-identical)

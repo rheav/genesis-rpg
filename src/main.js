@@ -10,26 +10,12 @@ import { createAudio } from './game/audio.js';
 import { recomputePlayerMods } from './game/upgrades.js';
 import {
   loadRecords,
-  saveRunProgress,
   loadMouseBinds,
-  saveMouseBinds,
   loadGamepadBinds,
-  saveGamepadBinds,
   loadCampaignRun,
   loadAccountStash,
-  saveAccountStash,
   loadHeroVisualStyles,
 } from './game/storage.js';
-import {
-  applyBlacksmithUpgrade,
-  buyAlchemistOffer,
-  acceptQuest,
-  claimQuest,
-  enchantItem,
-  fuseBackpackItems,
-  stashStoreItem,
-  stashTakeItem,
-} from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
 import { reportError, runPhase } from './app/frame-guard.js';
 import {
@@ -47,6 +33,7 @@ import { createModes } from './app/modes.js';
 import { createSceneTransitions } from './app/sceneTransitions.js';
 import { createCombatCtx } from './app/combatCtx.js';
 import { createInputActions } from './app/inputActions.js';
+import { createHudCallbacks } from './app/hudCallbacks.js';
 
 const IDLE_INPUT = {
   getMoveVector: () => ({ moveX: 0, moveZ: 0 }),
@@ -186,235 +173,7 @@ async function boot() {
     return buildStashModalStateOf(S.player, S.accountStash);
   }
 
-  const hud = createHUD({
-    onStartGame() {
-      audio.unlock();
-      audio.play('select');
-      openHeroSelect();
-    },
-    onContinueRun(savedRun) {
-      continueSavedRun(savedRun);
-    },
-    onSelectVisualStyle(styleId, heroId) {
-      selectVisualStyle(styleId, heroId);
-    },
-    onSelectHero(heroId, visualStyle) {
-      enterWithHero(heroId, visualStyle ?? hud.getSelectedVisualStyle?.());
-    },
-    onPickUpgrade(card) {
-      pickUpgrade(card);
-    },
-    onInteract() {
-      audio.unlock();
-      if (S.mode !== 'playing' || S.transitionState || S.activeDraft || S.player.hp <= 0) return;
-      sceneManager.interact(S.player, combatCtx);
-    },
-    onToggleMap(forceState) {
-      toggleWorldMap(forceState);
-    },
-    onFastTravel(campfire) {
-      beginFastTravel(campfire);
-    },
-    onUsePotion(kind) {
-      triggerQuickPotion(kind);
-    },
-    onToggleInventory(forceState) {
-      toggleInventory(forceState);
-    },
-    onEquipItem(item, bagIndex) {
-      audio.unlock();
-      const res = S.player.equipItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
-      if (!res?.ok && res?.reason === 'wrong_hero') {
-        audio.play('error');
-      } else if (res?.ok) {
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildInventoryModalState();
-    },
-    onSalvageItem(item, bagIndex) {
-      audio.unlock();
-      const res = S.player.salvageItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
-      if (res?.ok) {
-        hud.showBanner(`SALVAGED +${res.gold}G`, 1100);
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildInventoryModalState();
-    },
-    onCloseNpc() {
-      closeNpcDialog();
-    },
-    onBlacksmithUpgrade(offerId) {
-      audio.unlock();
-      const res = applyBlacksmithUpgrade(S.player, offerId, combatCtx);
-      if (!res?.ok && res?.reason === 'insufficient_gold') {
-        audio.play('error');
-        hud.showBanner('NOT ENOUGH GOLD', 1100);
-      } else if (!res?.ok && res?.reason === 'insufficient_materials') {
-        audio.play('error');
-      } else if (res?.ok) {
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildNpcModalState(S.activeNpc);
-    },
-    onBlacksmithEnchant(targetRef, element) {
-      audio.unlock();
-      const res = enchantItem(S.player, targetRef, element, combatCtx);
-      if (!res?.ok) {
-        audio.play('error');
-        if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 80 GOLD TO ENCHANT', 1200);
-        else if (res?.reason === 'insufficient_cores') hud.showBanner('NEED 1 CRYSTAL CORE TO ENCHANT', 1400);
-      } else {
-        input.rumble(0.45, 0.35, 110);
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildNpcModalState(S.activeNpc);
-    },
-    onBlacksmithFuse(indices) {
-      audio.unlock();
-      const res = fuseBackpackItems(S.player, indices, combatCtx);
-      if (!res?.ok) {
-        audio.play('error');
-        if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 60 GOLD TO FUSE', 1200);
-        else if (res?.reason === 'rarity_mismatch') hud.showBanner('SELECT 3 ITEMS OF SAME RARITY', 1300);
-        else if (res?.reason === 'max_rarity') hud.showBanner('CANNOT FUSE LEGENDARY ITEMS', 1300);
-      } else {
-        input.rumble(0.6, 0.45, 150);
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildNpcModalState(S.activeNpc);
-    },
-    onStashStore(bagIdx, item) {
-      audio.unlock();
-      const res = stashStoreItem(S.player, Number.isInteger(bagIdx) ? bagIdx : item, S.accountStash, combatCtx);
-      if (res?.ok) {
-        S.accountStash = saveAccountStash(S.accountStash);
-        persistRunStats({ force: true });
-        updateHud();
-      } else if (res?.reason === 'stash_full') {
-        audio.play('error');
-      }
-      return buildStashModalState();
-    },
-    onStashTake(stashIdx, item) {
-      audio.unlock();
-      const res = stashTakeItem(S.player, Number.isInteger(stashIdx) ? stashIdx : item, S.accountStash, combatCtx);
-      if (res?.ok) {
-        S.accountStash = saveAccountStash(S.accountStash);
-        persistRunStats({ force: true });
-        updateHud();
-      } else if (res?.reason === 'backpack_full') {
-        audio.play('error');
-      }
-      return buildStashModalState();
-    },
-    onCloseStash() {
-      closeStashDialog();
-    },
-    onSetTorment(tier) {
-      audio.unlock();
-      audio.play('select');
-      const next = sceneManager.setTormentLevel(tier, combatCtx);
-      S.records = saveRunProgress({
-        unlockedTorment: Math.max(S.records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
-        tormentLevel: next,
-      });
-      if (S.hasEnteredArena) {
-        saveCurrentCampaign();
-      }
-      const tierNames = ['NORMAL', 'TORMENT I', 'TORMENT II', 'TORMENT III'];
-      hud.showBanner(`DIFFICULTY: ${tierNames[next] || 'NORMAL'}`, 1400);
-      updateHud();
-    },
-    onStartBossRush() {
-      startBossRushFromMenu();
-    },
-    onToggleSprint() {
-      toggleSprint();
-    },
-    onToggleStance() {
-      toggleWeaponStance();
-    },
-    onAlchemistBuy(offerId) {
-      audio.unlock();
-      const res = buyAlchemistOffer(S.player, offerId, combatCtx);
-      if (!res?.ok && res?.reason === 'insufficient_gold') {
-        audio.play('error');
-        hud.showBanner('NOT ENOUGH GOLD', 1100);
-      } else if (!res?.ok && res?.reason === 'insufficient_materials') {
-        audio.play('error');
-      } else if (res?.ok) {
-        persistRunStats({ force: true });
-        updateHud();
-      }
-      return buildNpcModalState(S.activeNpc);
-    },
-    onQuestAction(action) {
-      audio.unlock();
-      if (action === 'claim') {
-        const res = claimQuest(S.player, combatCtx);
-        if (res?.ok) {
-          persistRunStats({ force: true });
-          updateHud();
-        }
-      } else if (action === 'accept') {
-        const res = acceptQuest(S.player, combatCtx);
-        if (res?.ok) {
-          audio.play('select');
-          persistRunStats({ force: true });
-          updateHud();
-        }
-      }
-      return buildNpcModalState(S.activeNpc);
-    },
-    onTriggerAction(actionKey) {
-      audio.unlock();
-      if (S.mode !== 'playing' || S.transitionState) return;
-      input.pushUiAction(actionKey);
-    },
-    onRespawnWave() {
-      respawnCurrentZone();
-    },
-    onToggleMute() {
-      audio.unlock();
-      audio.setMuted(!audio.isMuted());
-      if (!audio.isMuted()) {
-        audio.play('select');
-      }
-    },
-    onToggleFullscreen() {
-      toggleFullscreen();
-    },
-    onOpenSelect() {
-      audio.unlock();
-      audio.play('select');
-      openHeroSelect();
-    },
-    onUpdateMouseBinds(nextBinds) {
-      audio.unlock();
-      audio.play('select');
-      S.mouseBinds = saveMouseBinds(nextBinds);
-      input.setMouseBinds(S.mouseBinds);
-      hud.setMouseBinds(S.mouseBinds);
-    },
-    onChangeGamepadBinds(nextBinds) {
-      audio.unlock();
-      audio.play('select');
-      S.gamepadBinds = saveGamepadBinds(nextBinds);
-      gamepad.setBinds(S.gamepadBinds);
-      hud.setGamepadBinds(S.gamepadBinds);
-    },
-    onOpenMenu(isOpen) {
-      toggleMenu(Boolean(isOpen));
-    },
-    onOpenMouseConfig(isOpen) {
-      setMouseConfigOpen(isOpen);
-    },
-  });
+  const hud = createHUD(createHudCallbacks(app));
   app.hud = hud;
 
   window.addEventListener('keydown', onEscapeCapture, { capture: true });
