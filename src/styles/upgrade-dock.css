@@ -186,3 +186,42 @@
   line-height: 1.25;
   color: var(--text-muted);
 }
+
+/* --- Mastery variant (.is-mastery) --- */
+.upgrade-dock.is-mastery {
+  border-color: #ffd66b;
+  background: linear-gradient(180deg, rgba(40, 28, 16, 0.96) 0%, rgba(20, 13, 30, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 180, 0.35),
+    0 0 18px rgba(255, 208, 92, 0.34),
+    0 8px 22px rgba(0, 0, 0, 0.8);
+}
+
+.upgrade-dock.is-mastery .upgrade-dock-header {
+  border-bottom-color: rgba(255, 214, 107, 0.55);
+}
+
+.upgrade-dock.is-mastery .upgrade-dock-eyebrow {
+  color: #ffe99e;
+  text-shadow: 0 0 8px rgba(255, 214, 107, 0.55);
+}
+
+.upgrade-card.is-mastery {
+  border-color: #e6b84c;
+  background: linear-gradient(180deg, #272038 0%, #141122 100%);
+}
+
+.upgrade-card.is-mastery:hover {
+  border-color: #fff0a8;
+  background: linear-gradient(180deg, #352a4c 0%, #1d1732 100%);
+}
+
+.upgrade-card.is-mastery .upgrade-rarity-dot {
+  background: #ffd96b;
+}
+
+.upgrade-tag.tag-mastery {
+  border-color: #ffd66b;
+  background: rgba(168, 108, 18, 0.55);
+  color: #fff3bd;
+}

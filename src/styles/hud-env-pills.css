@@ -1,0 +1,60 @@
+/* HUD top center: environment pills (day phase, Torment tier, Boss Rush) */
+.hud-env-pills {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.env-pill {
+  padding: 2px 7px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #3c4664;
+  background: rgba(11, 14, 24, 0.88);
+  color: #cfe0ff;
+  text-shadow: 1px 1px 0 #05060a;
+  white-space: nowrap;
+}
+
+.env-pill.phase-dawn {
+  border-color: #d98e4c;
+  background: rgba(74, 42, 20, 0.72);
+  color: #ffd7a6;
+}
+
+.env-pill.phase-day {
+  border-color: #c89f3c;
+  background: rgba(64, 52, 18, 0.7);
+  color: #fff0b8;
+}
+
+.env-pill.phase-dusk {
+  border-color: #b56be8;
+  background: rgba(60, 26, 86, 0.74);
+  color: #ebd1ff;
+}
+
+.env-pill.phase-night {
+  border-color: #4f7de0;
+  background: rgba(18, 28, 66, 0.8);
+  color: #b7d3ff;
+}
+
+.env-pill.env-torment {
+  border-color: #eb4d65;
+  background: rgba(102, 18, 34, 0.82);
+  color: #ffd0d9;
+  box-shadow: 0 0 8px rgba(235, 77, 101, 0.28);
+}
+
+.env-pill.env-boss-rush {
+  border-color: #f5b342;
+  background: rgba(96, 54, 14, 0.86);
+  color: #ffe8a3;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 10px rgba(245, 179, 66, 0.35);
+}
