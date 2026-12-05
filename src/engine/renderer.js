@@ -2714,9 +2714,14 @@ function drawTelegraph(frame, tel, monster, camera, shakeX, shakeY) {
 
     for (let py = y0; py <= y1; py++) {
       const dz = (py - sy) / zScale;
-      for (let px = x0; px <= x1; px++) {
+      if (Math.abs(dz) > radius) continue;
+      // only the x span inside the circle on this row (+1 px slack; the d test below stays authoritative)
+      const half = Math.sqrt(radius * radius - dz * dz) + 1;
+      const xa = Math.max(x0, Math.floor(sx - half));
+      const xb = Math.min(x1, Math.ceil(sx + half));
+      for (let px = xa; px <= xb; px++) {
         const dx = px - sx;
-        const d = Math.hypot(dx, dz) / radius;
+        const d = Math.sqrt(dx * dx + dz * dz) / radius;
         if (d > 1) continue;
         paintTelegraphCell(
           frame,
@@ -2740,6 +2745,7 @@ function drawTelegraph(frame, tel, monster, camera, shakeX, shakeY) {
     const ang = resolveTelegraphAngle(tel, monster);
     const cosA = Math.cos(ang);
     const sinA = Math.sin(ang);
+    const cosHalf = Math.cos(halfAngle);
     const rx = radius + 2;
     const ry = radius * zScale + 2;
     if (sx + rx < 0 || sx - rx >= frame.w || sy + ry < 0 || sy - ry >= frame.h) return;
@@ -2750,16 +2756,20 @@ function drawTelegraph(frame, tel, monster, camera, shakeX, shakeY) {
 
     for (let py = y0; py <= y1; py++) {
       const dz = (py - sy) / zScale;
-      for (let px = x0; px <= x1; px++) {
+      if (Math.abs(dz) > radius) continue;
+      const half = Math.sqrt(radius * radius - dz * dz) + 1;
+      const xa = Math.max(x0, Math.floor(sx - half));
+      const xb = Math.min(x1, Math.ceil(sx + half));
+      for (let px = xa; px <= xb; px++) {
         const dx = px - sx;
-        const dist = Math.hypot(dx, dz);
+        const dist = Math.sqrt(dx * dx + dz * dz);
         if (dist < 2 || dist > radius) continue;
         const u = dist / radius;
         const dot = (dx * cosA + dz * sinA) / dist;
-        const theta = Math.acos(clamp(dot, -1, 1));
-        if (theta > halfAngle) continue;
+        if (dot < cosHalf) continue;
 
-        const onBorder = dist >= radius - 1.4 || Math.abs(theta - halfAngle) * dist < 1.3;
+        const onBorder =
+          dist >= radius - 1.4 || Math.abs(Math.acos(clamp(dot, -1, 1)) - halfAngle) * dist < 1.3;
         paintTelegraphCell(frame, px, py, onBorder, u, progress - 2 / radius, progress, borderCol, fillRgb);
       }
     }
@@ -3100,9 +3110,12 @@ function drawGroundRing(frame, target, camera, shakeX, shakeY, clock) {
     const ny = (py - sy) / ry;
     const ny2 = ny * ny;
     if (ny2 > 1) continue;
-    for (let px = x0; px <= x1; px++) {
+    const half = rx * Math.sqrt(1 - ny2) + 1;
+    const xa = Math.max(x0, Math.floor(sx - half));
+    const xb = Math.min(x1, Math.ceil(sx + half));
+    for (let px = xa; px <= xb; px++) {
       const nx = (px - sx) / rx;
-      const d = Math.hypot(nx, ny);
+      const d = Math.sqrt(nx * nx + ny2);
       if (d > 1) continue;
       if (d >= 1 - 2.1 / rx) {
         const hi = pulse > 0 && d >= 1 - 1.1 / rx;
@@ -3277,9 +3290,12 @@ function drawEventBeaconGround(frame, ev, camera, shakeX, shakeY, clock) {
     const ny = (py - sy) / ry;
     const ny2 = ny * ny;
     if (ny2 > 1) continue;
-    for (let px = x0; px <= x1; px++) {
+    const half = rx * Math.sqrt(1 - ny2) + 1;
+    const xa = Math.max(x0, Math.floor(sx - half));
+    const xb = Math.min(x1, Math.ceil(sx + half));
+    for (let px = xa; px <= xb; px++) {
       const nx = (px - sx) / rx;
-      const d = Math.hypot(nx, ny);
+      const d = Math.sqrt(nx * nx + ny2);
       if (d > 1) continue;
       if (d >= 1 - 2.4 / rx) {
         const hi = d >= 1 - 1.2 / rx && pulse > -0.2;
@@ -3561,9 +3577,12 @@ function drawPoisonPoolGround(frame, pool, camera, shakeX, shakeY, clock) {
     const ny = (py - sy) / ry;
     const ny2 = ny * ny;
     if (ny2 > 1) continue;
-    for (let px = x0; px <= x1; px++) {
+    const half = rx * Math.sqrt(1 - ny2) + 1;
+    const xa = Math.max(x0, Math.floor(sx - half));
+    const xb = Math.min(x1, Math.ceil(sx + half));
+    for (let px = xa; px <= xb; px++) {
       const nx = (px - sx) / rx;
-      const d = Math.hypot(nx, ny);
+      const d = Math.sqrt(nx * nx + ny2);
       if (d > 1) continue;
       if (d >= 1 - 1.9 / rx) {
         blendTelegraphPixel(frame, px, py, WEATHER_COL.poisonRim, 0.55, 0.05);
