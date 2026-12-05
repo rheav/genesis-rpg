@@ -1,7 +1,8 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 83 (main.js shop actions and HUD callbacks): the createHUD callbacks object moved to src/app/hudCallbacks.js
-# createHudCallbacks(app), its equip/salvage/blacksmith/stash/alchemist/quest callbacks to src/app/shopActions.js.
-boot  # the inventory.js import and four storage.js save* imports left with the callbacks; the createHudCallbacks import added
-boot.hud  # the createHUD call: the callbacks literal became createHudCallbacks(app) (same keys, same order; `hud.`/`combatCtx` -> `app.hud.`/`app.combatCtx`, the rest token-identical)
+# Step 84 (main.js gameLoop.js and short boot): IDLE_INPUT, MENU_MODES, tick and updateFrame moved to src/app/gameLoop.js
+# createGameLoop(app); the old "Initial sync" block became its start().
+boot  # the loop code left (now `createGameLoop(app).start()`); runPhase and separatePlayerFromWorldOf imports replaced by createGameLoop
+boot.updateFrame  # `hud.`/`combatCtx` -> `app.hud.`/`app.combatCtx`; the paused branch body became updatePausedWorld(dt) and the reviveTimer if/else became stepDeathAndRevive(dt) (bodies token-identical apart from those two substitutions); the wrapper call inlined
+boot.separatePlayerFromWorld  # one-line wrapper inlined into updateFrame as separatePlayerFromWorld(S.player, camera, monsterManager, sceneManager): inside gameLoop.js the wrapper name would shadow the exported function it calls
