@@ -2633,8 +2633,8 @@ function blendTelegraphPixel(frame, px, py, rgb, alpha, lightAdd = 0) {
   const idx = py * frame.w + px;
   const d = frame.color[idx];
   const da = (d >>> 24) / 255;
-  if (da >= 0.99) return;
-  const oa = alpha + da * (1 - alpha);
+  // over an opaque ground overlay (bridge, spikes, stairs) tint it and stay opaque, so the warning still shows
+  const oa = da >= 0.99 ? 1 : alpha + da * (1 - alpha);
   if (oa <= 0.005) return;
   const k = alpha / oa;
   const r = (((rgb & 255) * k + (d & 255) * (1 - k)) & 255);
