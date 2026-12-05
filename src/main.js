@@ -198,10 +198,16 @@ async function boot() {
     for (const d of drafts) openUpgradeDraft(d);
   }
 
+  let saveFailureShown = false;
   function saveCurrentCampaign() {
     const snap = buildCampaignSnapshot();
     if (!snap) return null;
-    return saveCampaignRun(snap);
+    const saved = saveCampaignRun(snap);
+    if (!saved && !saveFailureShown) {
+      saveFailureShown = true; // once per session: the autosave retries every 3 s
+      hud.showBanner('SAVE FAILED — BROWSER STORAGE IS FULL OR BLOCKED', 3200);
+    }
+    return saved;
   }
 
   function resolveDesiredMusicTheme() {

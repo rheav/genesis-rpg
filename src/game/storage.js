@@ -564,6 +564,7 @@ export function saveAccountStash(items = []) {
   return sanitized;
 }
 
+// Returns null when the save could not be written (quota / security error), so the game can say so
 export function saveCampaignRun(snapshot) {
   const sanitized = sanitizeCampaignRun({ ...snapshot, savedAt: Date.now() });
   if (!sanitized) return null;
@@ -572,7 +573,7 @@ export function saveCampaignRun(snapshot) {
     try {
       storage.setItem(RUN_SAVE_KEY, JSON.stringify(sanitized));
     } catch {
-      // Ignore quota / security errors
+      return null;
     }
   }
   return sanitized;
