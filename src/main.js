@@ -17,7 +17,6 @@ import {
   saveMouseBinds,
   loadGamepadBinds,
   saveGamepadBinds,
-  saveCampaignRun,
   loadCampaignRun,
   clearCampaignRun,
   loadAccountStash,
@@ -46,14 +45,10 @@ import {
   buildStashModalState as buildStashModalStateOf,
 } from './app/modalState.js';
 import { separatePlayerFromWorld as separatePlayerFromWorldOf } from './app/gameLoop.js';
-import {
-  resolveDayPhase,
-  buildQuestGuideState as buildQuestGuideStateOf,
-  buildZoneInfo as buildZoneInfoOf,
-} from './app/presenter.js';
+import { createPresenter } from './app/presenter.js';
 import { resolveHeroStance } from './app/heroSession.js';
 import { buildDraftHeaderOpts as buildDraftHeaderOptsOf } from './app/drafts.js';
-import { resolveBootTorment } from './app/persistence.js';
+import { resolveBootTorment, createPersistence } from './app/persistence.js';
 import { createPlatform } from './app/platform.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
@@ -154,34 +149,10 @@ async function boot() {
     syncViewportSize, toggleFullscreen, observeStage, onResize, onFullscreenChange, onGamepadChange, unlockOnce, dispose,
   } = app;
 
-  function buildCampaignSnapshot() {
-    if (!S.hasEnteredArena || !S.player) return null;
-    const runData = S.player.exportRunData();
-    const worldState = sceneManager.exportWorldState(S.player);
-    const zoneName = sceneManager.getZoneName(S.player.wx, S.player.wz);
-    return {
-      ...runData,
-      zoneName,
-      regionName: zoneName,
-      activeScene: worldState.activeId,
-      playerPos: worldState.playerPos,
-      clearedDungeons: worldState.clearedDungeons,
-      unlockedCampfires: worldState.unlockedCampfires,
-      openedChests: worldState.openedChests,
-      lastCampfire: worldState.lastCampfire,
-      unlockedTorment: worldState.unlockedTorment ?? sceneManager.unlockedTorment,
-      tormentLevel: worldState.tormentLevel ?? sceneManager.tormentLevel,
-      worldState,
-      runTimeSec: Math.floor(S.runTimeSec),
-      pendingDrafts: [S.activeDraft, ...S.pendingDrafts].filter(Boolean).map((d) => ({
-        reason: d.reason,
-        level: d.level,
-        isMastery: Boolean(d.isMastery || d.reason === 'mastery'),
-        dungeonId: d.dungeonId || null,
-        cards: Array.isArray(d.cards) ? d.cards : null,
-      })),
-    };
-  }
+  Object.assign(app, { isBossRushUnlocked, buildStashModalState }); // boot() functions the presenter calls
+  Object.assign(app, createPersistence(app));
+  Object.assign(app, createPresenter(app));
+  const { saveCurrentCampaign, persistRunStats, updateHud, renderCurrentFrame } = app;
 
   // Re-opens saved card picks, plus a mastery pick for each tier (5, 10) the hero reached without owning one
   // of its own class: the level-up offer fires only once, when the level is crossed.
@@ -193,17 +164,6 @@ async function boot() {
       }
     }
     for (const d of drafts) openUpgradeDraft(d);
-  }
-
-  function saveCurrentCampaign() {
-    const snap = buildCampaignSnapshot();
-    if (!snap) return null;
-    const saved = saveCampaignRun(snap);
-    if (!saved && !S.saveFailureShown) {
-      S.saveFailureShown = true; // once per session: the autosave retries every 3 s
-      hud.showBanner('SAVE FAILED — BROWSER STORAGE IS FULL OR BLOCKED', 3200);
-    }
-    return saved;
   }
 
   function resolveDesiredMusicTheme() {
@@ -220,50 +180,6 @@ async function boot() {
     audio.setAmbienceActive(isGameplay);
     audio.setMusicTheme(resolveDesiredMusicTheme());
     audio.setMusicActive(isGameplay);
-  }
-
-  function persistRunStats({ force = false, runIncrement = 0 } = {}) {
-    const kills = monsterManager.kills || 0;
-    const gold = S.player?.gold || 0;
-    const level = S.player?.level || 1;
-    const clearedList = Array.from(sceneManager.clearedDungeons);
-    S.maxRunCombo = Math.max(S.maxRunCombo, S.player?.combo || 0);
-
-    const killsDelta = Math.max(0, kills - S.persistedRunKills);
-    const goldDelta = Math.max(0, gold - S.persistedRunGold);
-    const changed =
-      force ||
-      runIncrement > 0 ||
-      killsDelta > 0 ||
-      goldDelta > 0 ||
-      level > S.lastPersistedLevel ||
-      S.maxRunCombo > S.records.maxCombo ||
-      clearedList.length > (S.records.dungeonsCleared || 0);
-
-    if (!changed) return false;
-
-    S.persistedRunKills += killsDelta;
-    S.persistedRunGold += goldDelta;
-    S.lastPersistedLevel = Math.max(S.lastPersistedLevel, level);
-
-    S.records = saveRunProgress({
-      bestWave: Math.max(S.records.bestWave || 0, clearedList.length + 1),
-      bestLevel: level,
-      maxCombo: S.maxRunCombo,
-      killsDelta,
-      goldDelta,
-      bestTimeSec: Math.floor(S.runTimeSec),
-      dungeonsCleared: clearedList,
-      clearedDungeons: clearedList,
-      unlockedTorment: Math.max(S.records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
-      tormentLevel: sceneManager.tormentLevel || 0,
-      runIncrement,
-    });
-
-    if (S.hasEnteredArena) {
-      saveCurrentCampaign();
-    }
-    return true;
   }
 
   function startSceneTransition({ kind, targetId = null, campfire = null, useBurn = false, palette = PAL.arcane }) {
@@ -1432,147 +1348,6 @@ async function boot() {
         S.player.triggerAction(act, combatCtx, input);
       }
     }
-  }
-
-  function buildQuestGuideState() {
-    return buildQuestGuideStateOf(S.player, sceneManager);
-  }
-
-  function buildZoneInfo(aliveEnemies = 0) {
-    return buildZoneInfoOf(aliveEnemies, S.player, sceneManager, monsterManager);
-  }
-
-  function updateHud() {
-    const minimapData = sceneManager.getMinimapData(S.player, monsterManager.monsters);
-    const nearby =
-      S.mode === 'playing' && !S.transitionState
-        ? sceneManager.getNearbyInteractable(S.player.wx, S.player.wz)
-        : null;
-    const rawTarget = monsterManager.getTargetEnemy(S.player);
-    const target =
-      rawTarget &&
-      rawTarget.kind === 'dummy' &&
-      !(monsterManager.lastTargetId === rawTarget.id && monsterManager.lastTargetTimer > 0)
-        ? null
-        : rawTarget;
-    const boss = monsterManager.getBossSnapshot?.() || null;
-
-    let aliveEnemies = 0;
-    const monsters = monsterManager.monsters;
-    for (let i = 0; i < monsters.length; i++) {
-      if (monsters[i].kind !== 'dummy' && monsters[i].hp > 0) {
-        aliveEnemies++;
-      }
-    }
-
-    const activeScene = sceneManager.activeScene;
-    const isBossRush = Boolean(activeScene?.isBossRush);
-    const zoneInfo = buildZoneInfo(aliveEnemies);
-    const { questSnap, activeQuest, questGuide, minimapGuide } = buildQuestGuideState();
-    const hudBiomeId = sceneManager.isOverworld
-      ? 'courtyard'
-      : activeScene?.id === 'frozen_catacombs'
-        ? 'crypt'
-        : activeScene?.id === 'storm_sanctum' || isBossRush
-          ? 'sanctum'
-          : 'courtyard';
-
-    hud.updateState({
-      ...S.player.getHudSnapshot(),
-      quests: questSnap,
-      quest: activeQuest,
-      questGuide,
-      minimapGuide,
-      playerPos: { wx: S.player.wx, wz: S.player.wz },
-      materials: { ...(S.player.materials || {}) },
-      zoneInfo,
-      wave: isBossRush ? monsterManager.bossRushWave || 1 : monsterManager.wave,
-      kills: monsterManager.kills,
-      aliveEnemies,
-      biomeId: hudBiomeId,
-      biomeName: zoneInfo.zoneName || minimapData.zoneName,
-      zoneName: zoneInfo.zoneName || minimapData.zoneName,
-      dungeonsCleared: minimapData.dungeonsCleared,
-      totalDungeons: minimapData.totalDungeons,
-      minimapData,
-      interactPrompt: nearby ? nearby.label : null,
-      runTimeSec: S.runTimeSec,
-      dayTime: S.dayTime,
-      dayPhase: resolveDayPhase(S.dayTime),
-      tormentLevel: sceneManager.tormentLevel,
-      unlockedTorment: sceneManager.unlockedTorment,
-      bossRushUnlocked: isBossRushUnlocked(),
-      bossRushActive: isBossRush,
-      bossRushTimeSec: isBossRush ? Math.max(0, monsterManager.bossRushElapsed || 0) : null,
-      bossRushWave: isBossRush ? monsterManager.bossRushWave || 1 : null,
-      gamepadConnected: input.isGamepadConnected(),
-      stashModal: S.mode === 'stash' ? buildStashModalState() : null,
-      boss,
-      targetEnemy: target
-        ? {
-            id: target.id,
-            name: target.name,
-            kind: target.kind,
-            isBoss: Boolean(target.isBoss),
-            hp: target.hp,
-            maxHp: target.maxHp,
-            posture: target.posture || 0,
-            maxPosture: target.maxPosture || 0,
-            statuses: target.statuses || [],
-          }
-        : null,
-      muted: audio.isMuted(),
-      fullscreen: Boolean(document.fullscreenElement),
-    });
-  }
-
-  function renderCurrentFrame() {
-    const activeScene = sceneManager.activeScene;
-    const region = sceneManager.isOverworld
-      ? sceneManager.getRegionAt?.(S.player.wx, S.player.wz)
-      : null;
-    const weather = sceneManager.isOverworld
-      ? region?.weather ?? activeScene?.weather ?? 'clear'
-      : activeScene?.weather ?? 'clear';
-    const nearby =
-      S.mode === 'playing' && !S.transitionState && S.player.hp > 0
-        ? sceneManager.getNearbyInteractable(S.player.wx, S.player.wz)
-        : null;
-    const { minimapGuide } = buildQuestGuideState();
-
-    renderer.render(
-      {
-        scene: activeScene,
-        player: S.player,
-        companion: S.player?.companion || null,
-        monsters: monsterManager.monsters,
-        destructibles: monsterManager.destructibles,
-        pickups: monsterManager.pickups,
-        npcs: activeScene?.npcs || [],
-        buttons: activeScene?.buttons || [],
-        activeEvent: sceneManager.activeEvent || activeScene?.activeEvent || null,
-        stash: activeScene?.stash || activeScene?.stashChest || null,
-        bossShrine: activeScene?.bossShrine || null,
-        poisonPools: sceneManager.isOverworld ? activeScene?.poisonPools || [] : [],
-        dayTime: S.dayTime,
-        weather,
-        chests: activeScene?.chests || [],
-        levers: activeScene?.levers || [],
-        doors: activeScene?.doors || [],
-        traps: activeScene?.traps || activeScene?.spikes || [],
-        portal: monsterManager.portal || activeScene?.portal || null,
-        nearbyInteractable: nearby,
-        minimapGuide,
-        projectiles: monsterManager.projectiles,
-        worldFx: monsterManager.worldFx,
-        floatingTexts: monsterManager.floatingTexts,
-        aimCursor: S.mode === 'playing' && !S.transitionState ? S.player.aimCursor : null,
-        overlayFx: S.overlayFx,
-        transitionFx: S.transitionState ? S.transitionState.fx : null,
-      },
-      camera,
-      activeScene
-    );
   }
 
   const MENU_MODES = new Set(['menu', 'inventory', 'map', 'npc', 'stash', 'mouse']);

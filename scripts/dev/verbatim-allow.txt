@@ -1,7 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 76 (main.js app object and platform.js): platform code moved from boot() to src/app/platform.js.
-boot  # app literal + Object.assign(app, createPlatform(app)) replace syncViewportSize/toggleFullscreen; app.combatCtx/app.hud set after creation; observeStage() replaces the ResizeObserver block; the platform handlers' consts moved out; beforeunload calls dispose() for the 7 platform removals
-boot.onFullscreenChange  # moved to platform.js; hud is read as app.hud when the event fires (hud is created after the factory)
-boot.onGamepadChange  # moved to platform.js; hud is read as app.hud when the event fires (hud is created after the factory)
+# Step 77 (main.js persistence and presentation): code moved from boot() to src/app/persistence.js and presenter.js.
+boot  # the 7 moved functions replaced by Object.assign(app, { isBossRushUnlocked, buildStashModalState }), createPersistence(app), createPresenter(app) and a destructure of the 4 functions boot still calls
+boot.saveCurrentCampaign  # moved to persistence.js; hud is read as app.hud when it runs (hud is created after the factory)
+boot.updateHud  # moved to presenter.js; hud is read as app.hud when it runs (hud is created after the factory)
