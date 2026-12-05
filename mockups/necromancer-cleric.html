@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genesis Arena — Fase 11: Necromante &amp; Clérigo (Protótipo &amp; Pesquisa)</title>
+    <link rel="stylesheet" href="./necromancer-cleric.css" />
+  </head>
+  <body data-theme="necromancer">
+    <div class="wb-page">
+      <div id="file-warning-banner" class="file-warning is-hidden" role="alert">
+        <strong>Modo file:// detectado:</strong> módulos ES e o sandbox PixelFX requerem servidor HTTP local. Rode
+        <code>npm start</code> na raiz do projeto e acesse <code>http://localhost:4173/mockups/necromancer-cleric.html</code>.
+      </div>
+
+      <header class="wb-header">
+        <div class="wb-title-block">
+          <p class="wb-eyebrow">GENESIS ARENA // FASE 11 — ARQUETIPOS &amp; SANDBOX INTERATIVO</p>
+          <h1 class="wb-title">Necromante &amp; Clérigo <span class="wb-title-sub">Pesquisa ARPG · 360° · Magias PixelFX</span></h1>
+        </div>
+
+        <div class="wb-header-actions">
+          <div id="class-switcher" class="wb-switcher" role="tablist" aria-label="Selecionar classe conceito">
+            <button type="button" class="wb-switch-btn is-active" data-class-mode="necromancer" role="tab" aria-selected="true">
+              <span class="dot dot-necro" aria-hidden="true"></span>
+              Necromante
+            </button>
+            <button type="button" class="wb-switch-btn" data-class-mode="cleric" role="tab" aria-selected="false">
+              <span class="dot dot-cleric" aria-hidden="true"></span>
+              Clérigo
+            </button>
+            <button type="button" class="wb-switch-btn" data-class-mode="compare" role="tab" aria-selected="false">
+              <span class="dot dot-compare" aria-hidden="true"></span>
+              Comparativo
+            </button>
+          </div>
+          <a href="../index.html" class="wb-btn wb-btn-link">← Voltar ao Jogo Live</a>
+        </div>
+      </header>
+
+      <main class="wb-main">
+        <section class="workbench-grid" aria-label="Bancada visual 360 e sandbox de combate">
+          <!-- Turntable 3D 360 -->
+          <article id="turntable-card" class="wb-panel turntable-card">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">PROJEÇÃO 3D · 24 ÂNGULOS (PASSOS DE 15°)</p>
+                <h2 class="panel-title">Turntable 360° Interativo</h2>
+              </div>
+              <div class="panel-badges">
+                <span id="tt-dir-badge" class="wb-pill">0° · LESTE</span>
+              </div>
+            </div>
+
+            <div id="tt-canvases-wrap" class="tt-canvases-wrap">
+              <div class="canvas-stage tt-stage" id="tt-stage-a">
+                <span class="stage-label" id="tt-label-a">NECROMANTE</span>
+                <canvas id="turntable-canvas" width="160" height="120" aria-label="Turntable 360 graus da classe"></canvas>
+                <span class="stage-hint">Arraste o mouse para girar 360°</span>
+              </div>
+              <div class="canvas-stage tt-stage is-hidden" id="tt-stage-b">
+                <span class="stage-label" id="tt-label-b">CLÉRIGO</span>
+                <canvas id="turntable-canvas-b" width="160" height="120" aria-label="Turntable 360 graus do Clérigo"></canvas>
+                <span class="stage-hint">Arraste para comparar ângulos</span>
+              </div>
+            </div>
+
+            <div class="tt-controls">
+              <div class="control-row">
+                <div class="slider-group">
+                  <label for="tt-yaw-slider" class="control-label">Ângulo <strong id="tt-deg-readout">0°</strong></label>
+                  <input id="tt-yaw-slider" type="range" min="0" max="345" step="15" value="0" />
+                </div>
+                <div class="btn-strip" role="group" aria-label="Atalhos cardeais">
+                  <button type="button" class="wb-btn wb-btn-sm" data-tt-dir="-90">N</button>
+                  <button type="button" class="wb-btn wb-btn-sm is-active" data-tt-dir="0">L</button>
+                  <button type="button" class="wb-btn wb-btn-sm" data-tt-dir="90">S</button>
+                  <button type="button" class="wb-btn wb-btn-sm" data-tt-dir="180">O</button>
+                  <button type="button" id="btn-tt-spin" class="wb-btn wb-btn-sm wb-btn-accent" aria-pressed="false">Auto-Girar</button>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-group">
+                  <span class="control-label">Postura / Arma</span>
+                  <div id="tt-stance-buttons" class="btn-strip" role="group" aria-label="Postura da classe"></div>
+                </div>
+                <div class="control-group">
+                  <span class="control-label">Raridade</span>
+                  <div id="tt-rarity-buttons" class="btn-strip" role="group" aria-label="Raridade do equipamento">
+                    <button type="button" class="wb-btn wb-btn-sm is-active" data-tt-rarity="common">Comum</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-rarity="rare">Raro</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-rarity="epic">Épico</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-rarity="legendary">Lendário</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-group control-group-wide">
+                  <span class="control-label">Animação</span>
+                  <div id="tt-anim-buttons" class="btn-strip" role="group" aria-label="Estado de animação">
+                    <button type="button" class="wb-btn wb-btn-sm is-active" data-tt-anim="idle">Idle</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-anim="walk">Andar</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-anim="attack">Atacar</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-anim="cast">Conjurar</button>
+                    <button type="button" class="wb-btn wb-btn-sm" data-tt-anim="guard">Defender</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sandbox de Combate PixelFX -->
+          <article id="sandbox-card" class="wb-panel sandbox-card">
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow">ARENA AO VIVO · MIRAR EM 360° &amp; MAGIAS REAIS PIXELFX</p>
+                <h2 class="panel-title">Sandbox de Combate &amp; VFX</h2>
+              </div>
+              <div class="panel-badges">
+                <div id="sb-compare-hero-toggle" class="btn-strip is-hidden" role="group" aria-label="Heroi ativo no sandbox">
+                  <button type="button" class="wb-btn wb-btn-sm is-active" data-sb-hero="necromancer">Testar Necromante</button>
+                  <button type="button" class="wb-btn wb-btn-sm" data-sb-hero="cleric">Testar Clérigo</button>
+                </div>
+                <span id="sb-aim-hint" class="wb-pill">Mouse: Mirar 360° · Clique/1–5: Disparar</span>
+              </div>
+            </div>
+
+            <div class="canvas-stage sandbox-stage">
+              <canvas id="sandbox-canvas" width="480" height="240" aria-label="Arena interativa de magias PixelFX"></canvas>
+            </div>
+
+            <div class="sb-controls">
+              <div id="sb-skill-buttons" class="sb-skills-grid" role="group" aria-label="Habilidades 1 a 5"></div>
+
+              <div class="sb-tactical-row">
+                <div class="btn-strip">
+                  <button type="button" id="btn-sb-stance" class="wb-btn wb-btn-sm">[X] Trocar Postura</button>
+                  <button type="button" id="btn-sb-m5" class="wb-btn wb-btn-sm" aria-pressed="false">★ Maestria Nv.5</button>
+                  <button type="button" id="btn-sb-m10" class="wb-btn wb-btn-sm" aria-pressed="false">★ Maestria Nv.10</button>
+                  <button type="button" id="btn-sb-companion" class="wb-btn wb-btn-sm is-active" aria-pressed="true">Companheiro</button>
+                </div>
+                <div class="btn-strip">
+                  <button type="button" id="btn-sb-line" class="wb-btn wb-btn-sm wb-btn-accent">Spawnar Fileira Undead</button>
+                  <button type="button" id="btn-sb-autodemo" class="wb-btn wb-btn-sm" aria-pressed="false">Auto-Demo</button>
+                  <button type="button" id="btn-sb-reset" class="wb-btn wb-btn-sm">Resetar Arena</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sandbox-telemetry" class="sb-telemetry" aria-label="Telemetria em tempo real">
+              <div class="telem-hero" id="telem-hero"></div>
+              <div class="telem-enemies" id="telem-enemies"></div>
+              <div class="telem-log" id="telem-log"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Dossiê de Pesquisa & Blueprint de Código -->
+        <section class="wb-panel dossier-panel" aria-label="Pesquisa de Design e Blueprint Técnico">
+          <div class="dossier-head">
+            <nav id="dossier-tabs" class="dossier-tabs" role="tablist" aria-label="Abas do dossiê">
+              <button type="button" class="dossier-tab is-active" data-dossier-tab="research" role="tab" aria-selected="true">
+                1 · Pesquisa ARPG &amp; Identidade
+              </button>
+              <button type="button" class="dossier-tab" data-dossier-tab="grimoire" role="tab" aria-selected="false">
+                2 · Grimório, Skills 1–5 &amp; Maestrias
+              </button>
+              <button type="button" class="dossier-tab" data-dossier-tab="visuals" role="tab" aria-selected="false">
+                3 · Visual 3D, Paletas &amp; Equipamentos
+              </button>
+              <button type="button" class="dossier-tab" data-dossier-tab="blueprint" role="tab" aria-selected="false">
+                4 · Progressão Nv. 1–10+ &amp; Blueprint de Código
+              </button>
+            </nav>
+            <button type="button" id="btn-copy-full-blueprint" class="wb-btn wb-btn-sm wb-btn-accent">Copiar Blueprint Completo</button>
+          </div>
+
+          <div id="dossier-content" class="dossier-content">
+            <p class="loading-note">Carregando dados de pesquisa e protótipo...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      if (window.location.protocol === 'file:') {
+        var warnEl = document.getElementById('file-warning-banner');
+        if (warnEl) warnEl.classList.remove('is-hidden');
+      }
+    </script>
+    <script type="module" src="./necromancer-cleric-ui.js"></script>
+  </body>
+</html>

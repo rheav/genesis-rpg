@@ -1,0 +1,6 @@
+knight base done
+mage base done
+ranger base done
+paladin base done
+necromancer base done
+cleric base done

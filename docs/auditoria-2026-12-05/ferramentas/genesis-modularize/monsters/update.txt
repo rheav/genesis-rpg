@@ -1,0 +1,70 @@
+params: dt, player, ctx
+1736-1736	1	if (!dt || dt <= 0) return;
+	locals R: p:dt  W: 
+	manager.:   mW: 
+1738-1738	1	const zScale = getZScale(ctx);
+	locals R: zScale p:ctx  W: 
+	manager.:   mW: 
+1739-1739	1	const scene = ctx?.sceneManager?.activeScene || manager.activeScene;
+	locals R: scene p:ctx  W: 
+	manager.: activeScene  mW: 
+1740-1742	3	if (scene && manager.mode !== 'arena') {
+	locals R: scene  W: 
+	manager.: mode activeScene  mW: activeScene
+1744-1746	3	if (manager.lastTargetTimer > 0) {
+	locals R: p:dt  W: 
+	manager.: lastTargetTimer  mW: lastTargetTimer
+1749-1770	22	if (manager.mode === 'overworld' && scene?._campCooldowns instanceof Map) {
+	locals R: scene p:dt p:player p:ctx  W: 
+	manager.: mode spawnFromCampSpec  mW: 
+1773-1788	16	if (
+	locals R: scene p:player p:ctx  W: 
+	manager.: mode  mW: 
+1791-1823	33	if (
+	locals R: scene p:player zScale p:dt p:ctx  W: 
+	manager.: mode poisonPoolTimer getTorment  mW: poisonPoolTimer
+1826-1833	8	for (let i = manager.timedEvents.length - 1; i >= 0; i--) {
+	locals R: p:dt p:ctx  W: 
+	manager.: timedEvents  mW: 
+1836-1839	4	for (let i = manager.destructibles.length - 1; i >= 0; i--) {
+	locals R: p:dt  W: 
+	manager.: destructibles  mW: 
+1842-1941	100	for (let i = manager.pickups.length - 1; i >= 0; i--) {
+	locals R: p:dt p:ctx p:player zScale  W: 
+	manager.: pickups  mW: 
+1944-1948	5	for (let i = manager.worldFx.length - 1; i >= 0; i--) {
+	locals R: p:dt  W: 
+	manager.: worldFx  mW: 
+1949-1953	5	for (let i = manager.floatingTexts.length - 1; i >= 0; i--) {
+	locals R: p:dt  W: 
+	manager.: floatingTexts  mW: 
+1956-1956	1	const bounds = getWorldBounds(ctx);
+	locals R: bounds p:ctx  W: 
+	manager.:   mW: 
+1957-1957	1	const isWallBlocked = ctx?.sceneManager?.isWallBlocked || scene?.isWallBlocked;
+	locals R: isWallBlocked p:ctx scene  W: 
+	manager.:   mW: 
+1958-1958	1	const pillars = scene?.pillarColliders || ctx?.arena?.pillars || [];
+	locals R: pillars scene p:ctx  W: 
+	manager.:   mW: 
+1960-2117	158	for (let i = manager.projectiles.length - 1; i >= 0; i--) {
+	locals R: p:dt p:ctx bounds isWallBlocked pillars scene p:player  W: 
+	manager.: projectiles monsters destructibles  mW: 
+2120-2516	397	for (let i = manager.monsters.length - 1; i >= 0; i--) {
+	locals R: p:dt p:ctx p:player zScale scene  W: 
+	manager.: monsters kills spawnPickup spawnGearDrop spawnCoreDrop spawnMaterialDrop mode portal getTorment  mW: kills portal
+2519-2540	22	for (let i = 0; i < manager.monsters.length; i++) {
+	locals R: zScale  W: 
+	manager.: monsters  mW: 
+2543-2552	10	if (manager.mode === 'dungeon' && scene && !scene.vanguardCleared) {
+	locals R: scene p:ctx  W: 
+	manager.: mode monsters timedEvents  mW: 
+2555-2573	19	if (manager.mode === 'arena' && manager.portal && manager.portal.active) {
+	locals R: p:dt p:player zScale p:ctx  W: 
+	manager.: mode portal spawnWave  mW: portal
+2576-2622	47	if (manager.mode === 'boss_rush') {
+	locals R: p:dt p:ctx scene p:player  W: 
+	manager.: mode bossRushDone bossRushElapsed monsters waveClearTimer waveClearedNotified bossRushWave portal spawnGearDrop spawnCoreDrop startBossRushWave  mW: bossRushElapsed waveClearTimer waveClearedNotified bossRushDone portal
+2625-2669	45	if (manager.mode === 'arena') {
+	locals R: p:ctx p:dt p:player  W: 
+	manager.: mode monsters wave waveClearTimer waveClearedNotified portal spawnWave  mW: waveClearTimer waveClearedNotified portal

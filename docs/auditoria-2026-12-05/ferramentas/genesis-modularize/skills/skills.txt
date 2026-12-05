@@ -1,0 +1,404 @@
+   83-99      17   const               STEEL_HEX
+      deps: 
+      imports: 
+      usedBy: createPaletteMap
+  101-101      1   let                 nextSeed
+      deps: nextSeed(W1)
+      imports: 
+      usedBy: seed
+  102-102      1   const               seed
+      deps: nextSeed(W1)
+      imports: 
+      usedBy: spawnWorldFx addTimedPlayerFx applyStatusToMonster setPlayerSprint createPlayerCompanion applyDamageToMonster reflectProjectile tryParryProjectiles startPlayerAction startMageFireball spawnConsecrationZone spawnBlessedHammers updatePlayerAction spawnMageProjectile resolvePlayerDefense
+  107-107      1 E const               VOID_PAL
+      deps: 
+      imports: 
+      usedBy: resolveFloatingTextColor updatePlayerCompanion updatePlayerAction resolvePlayerDefense
+  108-108      1 E const               PLAGUE_PAL
+      deps: 
+      imports: 
+      usedBy: resolveFloatingTextColor updatePlayerAction spawnMageProjectile
+  110-121     12 E FunctionDeclaration createPaletteMap
+      deps: STEEL_HEX
+      imports: DUMMY_PAL hex
+      usedBy: PALETTE_MAPS
+  123-359    237 E const               PALETTE_MAPS
+      deps: createPaletteMap
+      imports: 
+      usedBy: 
+  365-396     32 E FunctionDeclaration buildActorFromPose
+      deps: buildBoxActor
+      imports: posed
+      usedBy: getActorDescForMonster spawnParryRadiantBurst setPlayerSprint triggerPaladinParryBonus startPlayerAction updatePlayerAction
+  401-429     29 E FunctionDeclaration buildBoxActor
+      deps: 
+      imports: hex
+      usedBy: buildActorFromPose getActorDescForMonster updatePlayerAction
+  431-443     13 E FunctionDeclaration getCombatWorld
+      deps: 
+      imports: 
+      usedBy: spawnWorldFx spawnFloatingText findBestAimPoint updatePlayerCompanion triggerChainArc spawnScorchedPool hitDestructiblesInBox applyDamageToMonster hitMonstersInBox reflectProjectile tryParryProjectiles startPlayerAction spawnConsecrationZone spawnBlessedHammers updatePlayerAction spawnMageProjectile
+  445-447      3 E FunctionDeclaration emitSfx
+      deps: 
+      imports: 
+      usedBy: updatePlayerCompanion triggerChainArc applyDamageToMonster reflectProjectile tryParryProjectiles startPlayerAction startRangerDaggerFlurry startRangerArrowVolley startRangerStarfall startMageFireTornado startMageMeteorCall startMageBlizzardVortex startMageShatterLance startKnightHolySmite startKnightSeismicTremor startKnightStormDash startKnightBloodCleave startRangerVenomRain startRangerPiercingNova startRangerShadowReap startRangerFrostFangs startKnightSlash startKnightBladeCombo startKnightDashStrike startKnightGroundPound startMageBolt startMageFireball startMageFrostNova startMageLightningCall spawnConsecrationZone spawnBlessedHammers startPaladinStrike startPaladinBlessedHammers startPaladinConsecration startPaladinHeavensWrath startPaladinCathedralJudgment startPaladinArchangelDescent startNecroSkullBolt startNecroHexSigil startNecroOrbitSkulls startNecroPlagueMiasma startNecroSoulHarvest startNecroVoidBlackHole startClericRadiantBolt startClericSolarPiercer startClericSanctuaryWell startClericJudgementOfDawn startClericChoirResurrection startClericHaloStorm updatePlayerAction spawnMageProjectile resolvePlayerDefense
+  449-451      3 E FunctionDeclaration getZScale
+      deps: 
+      imports: Z_SCALE
+      usedBy: getPlayerAimVector findBestAimPoint updatePlayerCompanion triggerChainArc spawnScorchedPool reflectProjectile tryParryProjectiles startPlayerAction startRangerStarfall startMageMeteorCall startMageBlizzardVortex startRangerVenomRain startMageLightningCall spawnConsecrationZone spawnBlessedHammers startPaladinHeavensWrath startPaladinCathedralJudgment startPaladinArchangelDescent resolveTargetedPoint resolveActionAngle updatePlayerAction spawnMageProjectile
+  453-453      1 E const               YAW_STEPS
+      deps: 
+      imports: 
+      usedBy: YAW_STEP
+  454-454      1 E const               YAW_STEP
+      deps: YAW_STEPS
+      imports: 
+      usedBy: snapYaw
+  456-462      7 E FunctionDeclaration normalizeYaw
+      deps: 
+      imports: 
+      usedBy: snapYaw turnTowardYaw
+  464-468      5 E FunctionDeclaration snapYaw
+      deps: normalizeYaw YAW_STEP
+      imports: 
+      usedBy: syncPlayerYawFromAim cleanPose resolveActionAngle updatePlayerAction
+  470-476      7 E FunctionDeclaration turnTowardYaw
+      deps: normalizeYaw
+      imports: 
+      usedBy: 
+  478-484      7   FunctionDeclaration syncPlayerYawFromAim
+      deps: snapYaw
+      imports: 
+      usedBy: startPlayerAction startRangerQuickShot startRangerDaggerFlurry startRangerArrowVolley startRangerStarfall startMageFireTornado startMageMeteorCall startMageBlizzardVortex startMageShatterLance startKnightHolySmite startKnightSeismicTremor startKnightStormDash startKnightBloodCleave startRangerVenomRain startRangerPiercingNova startRangerShadowReap startRangerFrostFangs startKnightSlash startKnightBladeCombo startKnightDashStrike startKnightGroundPound startMageBolt startMageFireball startMageFrostNova startMageLightningCall startPaladinStrike startPaladinBlessedHammers startPaladinConsecration startPaladinHeavensWrath startPaladinCathedralJudgment startPaladinArchangelDescent resolveTargetedPoint startNecroSkullBolt startNecroOrbitSkulls startNecroSoulHarvest startClericRadiantBolt startClericSolarPiercer
+  486-497     12 E FunctionDeclaration getWorldBounds
+      deps: 
+      imports: WORLD_BOUNDS
+      usedBy: clampPosSafe startMageLightningCall
+  499-509     11 E FunctionDeclaration clampPosSafe
+      deps: getWorldBounds
+      imports: clamp
+      usedBy: advanceAlongWorld startPlayerAction startRangerStarfall startMageMeteorCall startMageBlizzardVortex startKnightHolySmite startRangerVenomRain spawnConsecrationZone startPaladinHeavensWrath startPaladinCathedralJudgment startPaladinArchangelDescent resolveTargetedPoint updatePlayerAction
+  511-522     12 E FunctionDeclaration spawnWorldFx
+      deps: getCombatWorld seed
+      imports: createFx
+      usedBy: triggerChainArc spawnScorchedPool applyDamageToMonster reflectProjectile triggerPaladinParryBonus startPlayerAction startRangerStarfall startMageMeteorCall startMageLightningCall updatePlayerAction spawnMageProjectile resolvePlayerDefense
+  524-549     26   FunctionDeclaration resolveFloatingTextColor
+      deps: VOID_PAL PLAGUE_PAL
+      imports: PAL
+      usedBy: spawnFloatingText
+  551-599     49 E FunctionDeclaration spawnFloatingText
+      deps: getCombatWorld resolveFloatingTextColor
+      imports: 
+      usedBy: applyDamageToMonster reflectProjectile triggerPaladinParryBonus startPlayerAction spawnConsecrationZone spawnBlessedHammers updatePlayerAction spawnMageProjectile resolvePlayerDefense
+  601-606      6   FunctionDeclaration makeProjectileAngle
+      deps: 
+      imports: Z_SCALE
+      usedBy: triggerChainArc reflectProjectile spawnMageProjectile
+  608-675     68 E FunctionDeclaration getPlayerAimVector
+      deps: getZScale
+      imports: 
+      usedBy: findBestAimPoint startRangerDaggerFlurry startMageShatterLance startKnightHolySmite startKnightSeismicTremor startKnightStormDash startKnightBloodCleave startRangerShadowReap startRangerFrostFangs startKnightSlash startKnightBladeCombo startKnightDashStrike startKnightGroundPound startMageFrostNova startNecroOrbitSkulls startNecroSoulHarvest startClericSolarPiercer
+  677-716     40   FunctionDeclaration findBestAimPoint
+      deps: getPlayerAimVector getZScale getCombatWorld
+      imports: 
+      usedBy: startRangerQuickShot startRangerArrowVolley startRangerStarfall startMageFireTornado startMageMeteorCall startMageBlizzardVortex startRangerVenomRain startRangerPiercingNova startMageBolt startMageFireball startMageLightningCall startPaladinStrike startPaladinBlessedHammers startPaladinConsecration startPaladinHeavensWrath startPaladinCathedralJudgment startPaladinArchangelDescent resolveTargetedPoint startNecroSkullBolt startClericRadiantBolt
+  718-732     15   FunctionDeclaration getActorDescForMonster
+      deps: buildActorFromPose STAND buildBoxActor
+      imports: 
+      usedBy: applyStatusToMonster applyDamageToMonster
+  734-746     13   FunctionDeclaration addTimedPlayerFx
+      deps: seed
+      imports: createFx
+      usedBy: spawnParryRadiantBurst
+  748-751      4   FunctionDeclaration spawnParryRadiantBurst
+      deps: buildActorFromPose addTimedPlayerFx
+      imports: blessingMod
+      usedBy: tryParryProjectiles resolvePlayerDefense
+  753-760      8   const               SILENT_STATUS_FX
+      deps: 
+      imports: 
+      usedBy: applyStatusToMonster
+  762-767      6   FunctionDeclaration setMonsterStatusSkin
+      deps: 
+      imports: 
+      usedBy: applyStatusToMonster
+  772-863     92 E FunctionDeclaration applyStatusToMonster
+      deps: setMonsterStatusSkin SILENT_STATUS_FX getActorDescForMonster seed
+      imports: createFx freezeMod
+      usedBy: applyDamageToMonster startPlayerAction updatePlayerAction spawnMageProjectile resolvePlayerDefense
+  865-882     18 E FunctionDeclaration setPlayerSprint
+      deps: buildActorFromPose STAND seed
+      imports: createFx hasteMod
+      usedBy: startPlayerAction
+  884-974     91 E FunctionDeclaration createPlayerCompanion
+      deps: seed
+      imports: createFx wispMod birdMod batMod
+      usedBy: 
+  976-1104   129 E FunctionDeclaration updatePlayerCompanion
+      deps: getCombatWorld getZScale applyDamageToMonster VOID_PAL emitSfx
+      imports: PAL
+      usedBy: 
+ 1106-1123    18 E FunctionDeclaration clearMonsterStatus
+      deps: 
+      imports: 
+      usedBy: applyDamageToMonster updatePlayerAction
+ 1125-1174    50 E FunctionDeclaration triggerChainArc
+      deps: getCombatWorld getZScale makeProjectileAngle spawnWorldFx applyDamageToMonster emitSfx
+      imports: chainLightningMod PAL
+      usedBy: applyDamageToMonster updatePlayerAction
+ 1176-1227    52 E FunctionDeclaration spawnScorchedPool
+      deps: spawnWorldFx getCombatWorld getZScale hitDestructiblesInBox applyDamageToMonster
+      imports: fireRingMod PAL
+      usedBy: updatePlayerAction spawnMageProjectile
+ 1229-1271    43 E FunctionDeclaration hitDestructiblesInBox
+      deps: getCombatWorld
+      imports: 
+      usedBy: spawnScorchedPool hitMonstersInBox reflectProjectile spawnBlessedHammers updatePlayerAction spawnMageProjectile
+ 1276-1577   302 E FunctionDeclaration applyDamageToMonster
+      deps: spawnFloatingText emitSfx getCombatWorld spawnWorldFx getActorDescForMonster seed clearMonsterStatus triggerChainArc applyStatusToMonster
+      imports: PAL critHitMod hitSparkMod createFx hitFlashMod smallExplosionMod iceShatterMod
+      usedBy: updatePlayerCompanion triggerChainArc spawnScorchedPool hitMonstersInBox reflectProjectile spawnBlessedHammers updatePlayerAction spawnMageProjectile resolvePlayerDefense
+ 1582-1625    44   FunctionDeclaration hitMonstersInBox
+      deps: getCombatWorld hitDestructiblesInBox applyDamageToMonster
+      imports: 
+      usedBy: reflectProjectile triggerPaladinParryBonus tryParryProjectiles startMageLightningCall spawnConsecrationZone spawnBlessedHammers updatePlayerAction spawnMageProjectile resolvePlayerDefense
+ 1627-1631     5   FunctionDeclaration advanceAlongWorld
+      deps: clampPosSafe
+      imports: 
+      usedBy: updatePlayerAction
+ 1636-1742   107 E FunctionDeclaration reflectProjectile
+      deps: getCombatWorld makeProjectileAngle getZScale seed spawnWorldFx hitDestructiblesInBox hitMonstersInBox emitSfx applyDamageToMonster spawnFloatingText
+      imports: createFx plasmaShotMod PAL ricochetMod smallExplosionMod
+      usedBy: tryParryProjectiles resolvePlayerDefense
+ 1744-1775    32   FunctionDeclaration triggerPaladinParryBonus
+      deps: spawnWorldFx buildActorFromPose spawnFloatingText hitMonstersInBox
+      imports: hitSparkMod PAL createFx healMod
+      usedBy: tryParryProjectiles resolvePlayerDefense
+ 1777-1824    48 E FunctionDeclaration tryParryProjectiles
+      deps: getCombatWorld getZScale reflectProjectile seed spawnParryRadiantBurst emitSfx triggerPaladinParryBonus hitMonstersInBox
+      imports: createFx parryMod PAL
+      usedBy: startPlayerAction
+ 1828-2121   294 E FunctionDeclaration startPlayerAction
+      deps: getZScale syncPlayerYawFromAim cleanPose DEFENSE_POSES buildActorFromPose spawnWorldFx clampPosSafe getCombatWorld applyStatusToMonster emitSfx spawnFloatingText tryParryProjectiles seed stopPlayerDefense setPlayerSprint startKnightSlash startPaladinStrike startRangerQuickShot startNecroSkullBolt startClericRadiantBolt startMageBolt startKnightStormDash startKnightBloodCleave startKnightHolySmite startKnightSeismicTremor startKnightBladeCombo startKnightDashStrike startKnightGroundPound startPaladinBlessedHammers startPaladinCathedralJudgment startPaladinArchangelDescent startPaladinConsecration startPaladinHeavensWrath startNecroHexSigil startNecroOrbitSkulls startNecroVoidBlackHole startNecroSoulHarvest startNecroPlagueMiasma startClericSolarPiercer startClericChoirResurrection startClericHaloStorm startClericSanctuaryWell startClericJudgementOfDawn startRangerShadowReap startRangerFrostFangs startRangerVenomRain startRangerPiercingNova startRangerDaggerFlurry startRangerArrowVolley startRangerStarfall startMageFireTornado startMageMeteorCall startMageBlizzardVortex startMageShatterLance startMageFireball startMageFrostNova startMageLightningCall
+      imports: blinkOutMod poofMod hitSparkMod PAL poseAt blinkInMod createFx divineShieldMod forceFieldMod getActiveMasteryForSkill
+      usedBy: 
+ 2123-2134    12 E FunctionDeclaration stopPlayerDefense
+      deps: 
+      imports: 
+      usedBy: startPlayerAction
+ 2138-2152    15   FunctionDeclaration startRangerQuickShot
+      deps: findBestAimPoint syncPlayerYawFromAim
+      imports: 
+      usedBy: startPlayerAction
+ 2154-2173    20   FunctionDeclaration startRangerDaggerFlurry
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2175-2192    18   FunctionDeclaration startRangerArrowVolley
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2194-2237    44   FunctionDeclaration startRangerStarfall
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim spawnWorldFx emitSfx
+      imports: starFallMod PAL
+      usedBy: startPlayerAction
+ 2241-2255    15   FunctionDeclaration startMageFireTornado
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2257-2286    30   FunctionDeclaration startMageMeteorCall
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim spawnWorldFx emitSfx
+      imports: meteorMod PAL
+      usedBy: startPlayerAction
+ 2288-2315    28   FunctionDeclaration startMageBlizzardVortex
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2317-2331    15   FunctionDeclaration startMageShatterLance
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2333-2351    19   FunctionDeclaration startKnightHolySmite
+      deps: getPlayerAimVector syncPlayerYawFromAim clampPosSafe emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2353-2371    19   FunctionDeclaration startKnightSeismicTremor
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2373-2396    24   FunctionDeclaration startKnightStormDash
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2398-2420    23   FunctionDeclaration startKnightBloodCleave
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2422-2448    27   FunctionDeclaration startRangerVenomRain
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2450-2464    15   FunctionDeclaration startRangerPiercingNova
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2466-2484    19   FunctionDeclaration startRangerShadowReap
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2486-2504    19   FunctionDeclaration startRangerFrostFangs
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2508-2527    20   FunctionDeclaration startKnightSlash
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2529-2548    20   FunctionDeclaration startKnightBladeCombo
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2550-2572    23   FunctionDeclaration startKnightDashStrike
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2574-2589    16   FunctionDeclaration startKnightGroundPound
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2593-2607    15   FunctionDeclaration startMageBolt
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2609-2633    25   FunctionDeclaration startMageFireball
+      deps: findBestAimPoint syncPlayerYawFromAim seed emitSfx
+      imports: createFx spellChargeMod PAL
+      usedBy: startPlayerAction
+ 2635-2650    16   FunctionDeclaration startMageFrostNova
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2652-2726    75   FunctionDeclaration startMageLightningCall
+      deps: findBestAimPoint getWorldBounds getZScale syncPlayerYawFromAim spawnWorldFx emitSfx hitMonstersInBox
+      imports: clamp lightningStrikeMod PAL
+      usedBy: startPlayerAction
+ 2730-2794    65   FunctionDeclaration spawnConsecrationZone
+      deps: getCombatWorld clampPosSafe seed emitSfx hitMonstersInBox getZScale spawnFloatingText
+      imports: createFx consecrationMod PAL
+      usedBy: updatePlayerAction
+ 2796-2927   132   FunctionDeclaration spawnBlessedHammers
+      deps: getCombatWorld getZScale emitSfx seed applyDamageToMonster hitDestructiblesInBox hitMonstersInBox spawnFloatingText
+      imports: createFx blessedHammerMod clamp PAL
+      usedBy: updatePlayerAction
+ 2929-2967    39   FunctionDeclaration startPaladinStrike
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2969-2985    17   FunctionDeclaration startPaladinBlessedHammers
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 2987-3001    15   FunctionDeclaration startPaladinConsecration
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3003-3030    28   FunctionDeclaration startPaladinHeavensWrath
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3032-3061    30   FunctionDeclaration startPaladinCathedralJudgment
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3063-3093    31   FunctionDeclaration startPaladinArchangelDescent
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3097-3112    16   FunctionDeclaration resolveTargetedPoint
+      deps: findBestAimPoint clampPosSafe getZScale syncPlayerYawFromAim
+      imports: 
+      usedBy: startNecroHexSigil startNecroPlagueMiasma startNecroVoidBlackHole startClericSanctuaryWell startClericJudgementOfDawn startClericChoirResurrection startClericHaloStorm
+ 3114-3129    16   FunctionDeclaration startNecroSkullBolt
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3131-3147    17   FunctionDeclaration startNecroHexSigil
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3149-3163    15   FunctionDeclaration startNecroOrbitSkulls
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3165-3180    16   FunctionDeclaration startNecroPlagueMiasma
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3182-3201    20   FunctionDeclaration startNecroSoulHarvest
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3203-3218    16   FunctionDeclaration startNecroVoidBlackHole
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3222-3237    16   FunctionDeclaration startClericRadiantBolt
+      deps: findBestAimPoint syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3239-3260    22   FunctionDeclaration startClericSolarPiercer
+      deps: getPlayerAimVector syncPlayerYawFromAim emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3262-3277    16   FunctionDeclaration startClericSanctuaryWell
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3279-3294    16   FunctionDeclaration startClericJudgementOfDawn
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3296-3311    16   FunctionDeclaration startClericChoirResurrection
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3313-3330    18   FunctionDeclaration startClericHaloStorm
+      deps: resolveTargetedPoint emitSfx
+      imports: 
+      usedBy: startPlayerAction
+ 3332-3346    15   FunctionDeclaration cleanPose
+      deps: snapYaw
+      imports: 
+      usedBy: startPlayerAction updatePlayerAction
+ 3348-3355     8   FunctionDeclaration resolveActionAngle
+      deps: snapYaw getZScale
+      imports: 
+      usedBy: updatePlayerAction
+ 3360-5845  2486 E FunctionDeclaration updatePlayerAction
+      deps: cleanPose resolveActionAngle seed advanceAlongWorld hitMonstersInBox emitSfx spawnWorldFx spawnScorchedPool snapYaw spawnMageProjectile hitDestructiblesInBox getCombatWorld clampPosSafe spawnFloatingText buildBoxActor triggerChainArc applyDamageToMonster buildActorFromPose spawnBlessedHammers spawnConsecrationZone VOID_PAL PLAGUE_PAL getZScale applyStatusToMonster clearMonsterStatus
+      imports: poseAt swordSlashMod createFx swordComboMod doubleSlashMod heavyCleaveMod PAL dashStrikeMod clamp groundPoundMod groundSlamMod fireballThrowMod plasmaShotMod fireballMod frostNovaMod lightningCallMod arrowShotMod arrowMod daggerFlurryMod clawSwipeMod fireTornadoMod meteorCallMod blizzardVortexMod iceLanceMod holySmiteMod smiteMod earthSpikeMod thunderclapMod poisonCloudMod scytheReapMod celestialCleaveMod holyPillarMod skullBoltMod hexSigilMod darkExplosionMod plagueMiasmaMod blackHoleMod holyArrowMod consecrationMod resurrectionMod
+      usedBy: 
+ 5847-6024   178   FunctionDeclaration spawnMageProjectile
+      deps: getCombatWorld makeProjectileAngle getZScale seed spawnWorldFx hitMonstersInBox emitSfx spawnScorchedPool hitDestructiblesInBox applyDamageToMonster applyStatusToMonster PLAGUE_PAL spawnFloatingText
+      imports: createFx smallExplosionMod PAL hitSparkMod
+      usedBy: updatePlayerAction
+ 6030-6254   225 E FunctionDeclaration resolvePlayerDefense
+      deps: spawnWorldFx emitSfx spawnFloatingText seed spawnParryRadiantBurst reflectProjectile applyDamageToMonster triggerPaladinParryBonus hitMonstersInBox VOID_PAL applyStatusToMonster
+      imports: hitSparkMod PAL createFx parryMod shieldBlockMod
+      usedBy: resolveIncomingProjectileOnPlayer
+ 6259-6278    20 E FunctionDeclaration resolveIncomingProjectileOnPlayer
+      deps: resolvePlayerDefense
+      imports: 
+      usedBy: 
+ 6280-6354    75 E const               DEFENSE_POSES
+      deps: READY
+      imports: 
+      usedBy: startPlayerAction
+ 6356-6356     1 E const               HURT_POSE_TRACK
+      deps: 
+      imports: hitFlashMod
+      usedBy: 
+ 6357-6357     1   export-list         STAND,READY
+      deps: 
+      imports: 
+      usedBy: DEFENSE_POSES getActorDescForMonster setPlayerSprint

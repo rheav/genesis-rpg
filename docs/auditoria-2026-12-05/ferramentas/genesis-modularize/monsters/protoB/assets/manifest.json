@@ -1,0 +1,3394 @@
+{
+  "version": 1,
+  "referenceHero": {
+    "name": "HERO2",
+    "width": 24,
+    "height": 38,
+    "notes": "tiny-swords uses 64x64 world tiles (0.5x -> 32x32 tiles, 0.5x sheep -> 22x19px, 0.75x buildings/trees match 38px HERO2); dungeon uses 16x16 tiles (2.0x -> 32x32 tiles/chests/doors, 1.5x -> 24px pickups)."
+  },
+  "pixelFormat": "rgba-u32-le ((a<<24)|(b<<16)|(g<<8)|r)",
+  "files": {
+    "assets/dungeon/dungeon-01.png": {
+      "width": 64,
+      "height": 128,
+      "category": "dungeon",
+      "description": "Dungeon props & pickups: bombs, potions, vials, hearts, coins, crate, mini skull, empty/treasure/mimic chests"
+    },
+    "assets/dungeon/dungeon-02.png": {
+      "width": 128,
+      "height": 272,
+      "category": "dungeon",
+      "description": "Dungeon architecture & traps: stone brick walls, banners, lava/water/slime wall spouts, pillars, arches, floors, traps, buttons, levers, arched doors"
+    },
+    "assets/dungeon/dungeon-03.png": {
+      "width": 112,
+      "height": 112,
+      "category": "dungeon",
+      "description": "Dungeon floor tileset, overhang shadow edges, tall corridor gate, spike traps, red/blue buttons, stairs, mini skull, levers"
+    },
+    "assets/tiny-swords/tiny-swords-01.png": {
+      "width": 192,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Wooden bridges (horizontal, vertical, broken planks/posts, shadow tile)"
+    },
+    "assets/tiny-swords/tiny-swords-02.png": {
+      "width": 192,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Semi-transparent rounded tile drop-shadow mask (alpha 80)"
+    },
+    "assets/tiny-swords/tiny-swords-03.png": {
+      "width": 256,
+      "height": 512,
+      "category": "tiny-swords",
+      "description": "Stone elevation & cliff walls tileset (high plateau 4x4, low cliff 4x2, horizontal wall strip 4x1)"
+    },
+    "assets/tiny-swords/tiny-swords-04.png": {
+      "width": 640,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Flat terrain tileset: green grass (4x4 + tufts) and yellow sand (4x4 + tufts)"
+    },
+    "assets/tiny-swords/tiny-swords-05.png": {
+      "width": 1536,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Animated water shoreline foam ring (8 frames, 192x192 each)"
+    },
+    "assets/tiny-swords/tiny-swords-06.png": {
+      "width": 1024,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Animated water rock variant 1 - tiny pebble ripple (8 frames, 128x128 each)"
+    },
+    "assets/tiny-swords/tiny-swords-07.png": {
+      "width": 1024,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Animated water rock variant 2 - small rock with foam (8 frames, 128x128 each)"
+    },
+    "assets/tiny-swords/tiny-swords-08.png": {
+      "width": 1024,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Animated water rock variant 3 - medium twin rock with foam (8 frames, 128x128 each)"
+    },
+    "assets/tiny-swords/tiny-swords-09.png": {
+      "width": 1024,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Animated water rock variant 4 - large mossy rock with foam (8 frames, 128x128 each)"
+    },
+    "assets/tiny-swords/tiny-swords-10.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Seamless flat teal water tile (64x64)"
+    },
+    "assets/tiny-swords/tiny-swords-11.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Red mushroom prop (small)"
+    },
+    "assets/tiny-swords/tiny-swords-12.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Red mushroom prop (medium)"
+    },
+    "assets/tiny-swords/tiny-swords-13.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Red mushroom prop (large)"
+    },
+    "assets/tiny-swords/tiny-swords-14.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Teal-slate rock prop (small)"
+    },
+    "assets/tiny-swords/tiny-swords-15.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Teal-slate rock prop (medium)"
+    },
+    "assets/tiny-swords/tiny-swords-16.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Teal-slate rock prop (large)"
+    },
+    "assets/tiny-swords/tiny-swords-17.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Rounded green bush prop (small)"
+    },
+    "assets/tiny-swords/tiny-swords-18.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Rounded green bush prop (medium)"
+    },
+    "assets/tiny-swords/tiny-swords-19.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Rounded green bush prop (large)"
+    },
+    "assets/tiny-swords/tiny-swords-20.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Leafy green fern prop (small)"
+    },
+    "assets/tiny-swords/tiny-swords-21.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Leafy green fern prop (medium)"
+    },
+    "assets/tiny-swords/tiny-swords-22.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Pumpkin with vines prop (tall)"
+    },
+    "assets/tiny-swords/tiny-swords-23.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Pumpkin with vines prop (wide)"
+    },
+    "assets/tiny-swords/tiny-swords-24.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Bone prop (diagonal)"
+    },
+    "assets/tiny-swords/tiny-swords-25.png": {
+      "width": 64,
+      "height": 64,
+      "category": "tiny-swords",
+      "description": "Bone prop (upright)"
+    },
+    "assets/tiny-swords/tiny-swords-26.png": {
+      "width": 64,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Skull signpost / tribal totem with crossed red boards"
+    },
+    "assets/tiny-swords/tiny-swords-27.png": {
+      "width": 64,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Wooden directional arrow sign with leaves"
+    },
+    "assets/tiny-swords/tiny-swords-28.png": {
+      "width": 192,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Scarecrow prop (teal hat, yellow tunic)"
+    },
+    "assets/tiny-swords/tiny-swords-29.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Burnt / ruined timber pile"
+    },
+    "assets/tiny-swords/tiny-swords-30.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Red goblin tent / tribal hut"
+    },
+    "assets/tiny-swords/tiny-swords-31.png": {
+      "width": 1024,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Blue wooden watchtower / archery tower (4 animated flag frames, 256x192 each)"
+    },
+    "assets/tiny-swords/tiny-swords-32.png": {
+      "width": 256,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Destroyed watchtower ruins"
+    },
+    "assets/tiny-swords/tiny-swords-33.png": {
+      "width": 256,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Watchtower under construction (timber scaffold)"
+    },
+    "assets/tiny-swords/tiny-swords-34.png": {
+      "width": 1024,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Red wooden watchtower / archery tower (4 animated flag frames, 256x192 each)"
+    },
+    "assets/tiny-swords/tiny-swords-35.png": {
+      "width": 320,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Blue castle / keep"
+    },
+    "assets/tiny-swords/tiny-swords-36.png": {
+      "width": 320,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Castle under construction"
+    },
+    "assets/tiny-swords/tiny-swords-37.png": {
+      "width": 320,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Destroyed castle ruins"
+    },
+    "assets/tiny-swords/tiny-swords-38.png": {
+      "width": 320,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Red castle / keep"
+    },
+    "assets/tiny-swords/tiny-swords-39.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Blue cottage / house"
+    },
+    "assets/tiny-swords/tiny-swords-40.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "House under construction"
+    },
+    "assets/tiny-swords/tiny-swords-41.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Destroyed house ruins"
+    },
+    "assets/tiny-swords/tiny-swords-42.png": {
+      "width": 128,
+      "height": 192,
+      "category": "tiny-swords",
+      "description": "Red cottage / house"
+    },
+    "assets/tiny-swords/tiny-swords-43.png": {
+      "width": 128,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Blue stone guard tower / barracks"
+    },
+    "assets/tiny-swords/tiny-swords-44.png": {
+      "width": 128,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Guard tower under construction"
+    },
+    "assets/tiny-swords/tiny-swords-45.png": {
+      "width": 128,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Destroyed guard tower ruins"
+    },
+    "assets/tiny-swords/tiny-swords-46.png": {
+      "width": 128,
+      "height": 256,
+      "category": "tiny-swords",
+      "description": "Red stone guard tower / barracks"
+    },
+    "assets/tiny-swords/tiny-swords-47.png": {
+      "width": 128,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Gold coin sack / bag pickup"
+    },
+    "assets/tiny-swords/tiny-swords-48.png": {
+      "width": 1024,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Grazing sheep animation strip (8 frames, 128x128 each)"
+    },
+    "assets/tiny-swords/tiny-swords-49.png": {
+      "width": 192,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Active gold mine (lit entrance + gold nuggets)"
+    },
+    "assets/tiny-swords/tiny-swords-50.png": {
+      "width": 192,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Destroyed / collapsed gold mine"
+    },
+    "assets/tiny-swords/tiny-swords-51.png": {
+      "width": 192,
+      "height": 128,
+      "category": "tiny-swords",
+      "description": "Inactive / dark gold mine"
+    },
+    "assets/tiny-swords/tiny-swords-52.png": {
+      "width": 768,
+      "height": 576,
+      "category": "tiny-swords",
+      "description": "Pine tree sheet: 4 sway frames, 2 hit-shake frames, 1 tree stump (192x192 grid)"
+    }
+  },
+  "tilesets": {
+    "dungeon_walls": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "offsetX": 16,
+      "offsetY": 16,
+      "cols": 3,
+      "rows": 3,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "description": "Stone brick dungeon wall tiles + banners (16x16 native -> 32x32 at 2x)",
+      "tiles": {
+        "brick_1": [
+          0,
+          0
+        ],
+        "brick_2": [
+          1,
+          0
+        ],
+        "brick_3": [
+          2,
+          0
+        ],
+        "banner_red": [
+          0,
+          1
+        ],
+        "banner_blue": [
+          1,
+          1
+        ],
+        "brick_damaged": [
+          2,
+          1
+        ],
+        "banner_green": [
+          0,
+          2
+        ],
+        "banner_gold": [
+          1,
+          2
+        ],
+        "brick_cracked": [
+          2,
+          2
+        ]
+      }
+    },
+    "dungeon_floors": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "offsetX": 0,
+      "offsetY": 0,
+      "cols": 7,
+      "rows": 3,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "description": "Dungeon stone floor tiles, cracks, rubble, pits, and overhang shadow tiles (16x16 native -> 32x32 at 2x)",
+      "tiles": {
+        "plain": [
+          0,
+          0
+        ],
+        "cracked_1": [
+          1,
+          0
+        ],
+        "cracked_2": [
+          2,
+          0
+        ],
+        "rubble_1": [
+          0,
+          1
+        ],
+        "cracked_3": [
+          1,
+          1
+        ],
+        "rubble_2": [
+          2,
+          1
+        ],
+        "shadow_top_1": [
+          3,
+          1
+        ],
+        "shadow_top_2": [
+          4,
+          1
+        ],
+        "shadow_top_3": [
+          5,
+          1
+        ],
+        "shadow_top_4": [
+          6,
+          1
+        ],
+        "crack_hole_1": [
+          0,
+          2
+        ],
+        "crack_hole_2": [
+          1,
+          2
+        ],
+        "ladder_pit": [
+          2,
+          2
+        ],
+        "dark_pit": [
+          3,
+          2
+        ],
+        "shadow_bottom": [
+          6,
+          2
+        ]
+      }
+    },
+    "dungeon_traps": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "offsetX": 0,
+      "offsetY": 48,
+      "cols": 4,
+      "rows": 1,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "description": "Floor spike trap states (holes, tips, mid, extended)",
+      "tiles": {
+        "holes": [
+          0,
+          0
+        ],
+        "tips": [
+          1,
+          0
+        ],
+        "mid": [
+          2,
+          0
+        ],
+        "full": [
+          3,
+          0
+        ]
+      }
+    },
+    "ts_grass": {
+      "file": "assets/tiny-swords/tiny-swords-04.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 0,
+      "offsetY": 0,
+      "cols": 4,
+      "rows": 4,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "Green grass 4x4 autotile sheet (3x3 island + vertical/horizontal strips + 1x1)",
+      "tiles": {
+        "top_left": [
+          0,
+          0
+        ],
+        "top": [
+          1,
+          0
+        ],
+        "top_right": [
+          2,
+          0
+        ],
+        "v_top": [
+          3,
+          0
+        ],
+        "left": [
+          0,
+          1
+        ],
+        "center": [
+          1,
+          1
+        ],
+        "right": [
+          2,
+          1
+        ],
+        "v_mid": [
+          3,
+          1
+        ],
+        "bottom_left": [
+          0,
+          2
+        ],
+        "bottom": [
+          1,
+          2
+        ],
+        "bottom_right": [
+          2,
+          2
+        ],
+        "v_bottom": [
+          3,
+          2
+        ],
+        "h_left": [
+          0,
+          3
+        ],
+        "h_mid": [
+          1,
+          3
+        ],
+        "h_right": [
+          2,
+          3
+        ],
+        "single": [
+          3,
+          3
+        ]
+      }
+    },
+    "ts_sand": {
+      "file": "assets/tiny-swords/tiny-swords-04.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 320,
+      "offsetY": 0,
+      "cols": 4,
+      "rows": 4,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "Yellow sand / dry grass 4x4 autotile sheet",
+      "tiles": {
+        "top_left": [
+          0,
+          0
+        ],
+        "top": [
+          1,
+          0
+        ],
+        "top_right": [
+          2,
+          0
+        ],
+        "v_top": [
+          3,
+          0
+        ],
+        "left": [
+          0,
+          1
+        ],
+        "center": [
+          1,
+          1
+        ],
+        "right": [
+          2,
+          1
+        ],
+        "v_mid": [
+          3,
+          1
+        ],
+        "bottom_left": [
+          0,
+          2
+        ],
+        "bottom": [
+          1,
+          2
+        ],
+        "bottom_right": [
+          2,
+          2
+        ],
+        "v_bottom": [
+          3,
+          2
+        ],
+        "h_left": [
+          0,
+          3
+        ],
+        "h_mid": [
+          1,
+          3
+        ],
+        "h_right": [
+          2,
+          3
+        ],
+        "single": [
+          3,
+          3
+        ]
+      }
+    },
+    "ts_cliffs_high": {
+      "file": "assets/tiny-swords/tiny-swords-03.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 0,
+      "offsetY": 0,
+      "cols": 4,
+      "rows": 4,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "High stone elevation plateau (rows 0..2) + cliff front face (row 3)",
+      "tiles": {
+        "top_left": [
+          0,
+          0
+        ],
+        "top": [
+          1,
+          0
+        ],
+        "top_right": [
+          2,
+          0
+        ],
+        "v_top": [
+          3,
+          0
+        ],
+        "left": [
+          0,
+          1
+        ],
+        "center": [
+          1,
+          1
+        ],
+        "right": [
+          2,
+          1
+        ],
+        "v_mid": [
+          3,
+          1
+        ],
+        "bottom_left": [
+          0,
+          2
+        ],
+        "bottom": [
+          1,
+          2
+        ],
+        "bottom_right": [
+          2,
+          2
+        ],
+        "v_bottom": [
+          3,
+          2
+        ],
+        "cliff_left": [
+          0,
+          3
+        ],
+        "cliff_mid": [
+          1,
+          3
+        ],
+        "cliff_right": [
+          2,
+          3
+        ],
+        "cliff_single": [
+          3,
+          3
+        ]
+      }
+    },
+    "ts_cliffs_low": {
+      "file": "assets/tiny-swords/tiny-swords-03.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 0,
+      "offsetY": 256,
+      "cols": 4,
+      "rows": 2,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "Low stone elevation strip (top edge row 0 + cliff face row 1)",
+      "tiles": {
+        "top_left": [
+          0,
+          0
+        ],
+        "top_mid": [
+          1,
+          0
+        ],
+        "top_right": [
+          2,
+          0
+        ],
+        "top_single": [
+          3,
+          0
+        ],
+        "cliff_left": [
+          0,
+          1
+        ],
+        "cliff_mid": [
+          1,
+          1
+        ],
+        "cliff_right": [
+          2,
+          1
+        ],
+        "cliff_single": [
+          3,
+          1
+        ]
+      }
+    },
+    "ts_cliffs_strip": {
+      "file": "assets/tiny-swords/tiny-swords-03.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 0,
+      "offsetY": 448,
+      "cols": 4,
+      "rows": 1,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "Horizontal stone ledge / terrace wall strip",
+      "tiles": {
+        "left": [
+          0,
+          0
+        ],
+        "mid": [
+          1,
+          0
+        ],
+        "right": [
+          2,
+          0
+        ],
+        "single": [
+          3,
+          0
+        ]
+      }
+    },
+    "ts_water": {
+      "file": "assets/tiny-swords/tiny-swords-10.png",
+      "cellW": 64,
+      "cellH": 64,
+      "offsetX": 0,
+      "offsetY": 0,
+      "cols": 1,
+      "rows": 1,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "description": "Seamless teal water tile",
+      "tiles": {
+        "center": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "sprites": {
+    "dungeon_bomb": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        },
+        {
+          "x": 16,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        },
+        {
+          "x": 32,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        }
+      ],
+      "description": "Bomb (unlit, yellow spark, red spark)"
+    },
+    "dungeon_potion_red": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 16,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Red health potion flask"
+    },
+    "dungeon_potion_blue": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 16,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Blue mana potion flask"
+    },
+    "dungeon_potion_green": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 32,
+          "y": 16,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Green stamina/poison potion flask"
+    },
+    "dungeon_potion_gold": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 48,
+          "y": 16,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Gold elixir potion flask"
+    },
+    "dungeon_vial_red": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 32,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Tall red potion vial"
+    },
+    "dungeon_vial_blue": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 32,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Tall blue potion vial"
+    },
+    "dungeon_vial_green": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 32,
+          "y": 32,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Tall green potion vial"
+    },
+    "dungeon_vial_gold": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 48,
+          "y": 32,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 14
+        }
+      ],
+      "description": "Tall gold potion vial"
+    },
+    "dungeon_heart": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 48,
+          "w": 16,
+          "h": 16,
+          "ax": 7,
+          "ay": 8
+        },
+        {
+          "x": 16,
+          "y": 48,
+          "w": 16,
+          "h": 16,
+          "ax": 7,
+          "ay": 8
+        },
+        {
+          "x": 32,
+          "y": 48,
+          "w": 16,
+          "h": 16,
+          "ax": 7,
+          "ay": 8
+        }
+      ],
+      "description": "Heart pickup / UI icon (full, half, empty)"
+    },
+    "dungeon_coin": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 8,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 1,
+          "y": 65,
+          "w": 6,
+          "h": 7,
+          "ax": 3,
+          "ay": 7
+        },
+        {
+          "x": 10,
+          "y": 65,
+          "w": 4,
+          "h": 7,
+          "ax": 2,
+          "ay": 7
+        },
+        {
+          "x": 19,
+          "y": 65,
+          "w": 2,
+          "h": 7,
+          "ax": 1,
+          "ay": 7
+        },
+        {
+          "x": 26,
+          "y": 65,
+          "w": 4,
+          "h": 7,
+          "ax": 2,
+          "ay": 7
+        }
+      ],
+      "description": "Spinning gold coin (4 frames)"
+    },
+    "dungeon_crate_hatch": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 20,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 1,
+          "y": 91,
+          "w": 14,
+          "h": 20,
+          "ax": 7,
+          "ay": 20
+        }
+      ],
+      "description": "Wooden crate / floor hatch prop"
+    },
+    "dungeon_mini_skull": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 5,
+          "y": 119,
+          "w": 6,
+          "h": 6,
+          "ax": 3,
+          "ay": 6
+        }
+      ],
+      "description": "Small skull floor decor"
+    },
+    "dungeon_chest_empty": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 32,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 48,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        }
+      ],
+      "description": "Empty wooden chest (closed, half-open, open)"
+    },
+    "dungeon_chest_treasure": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 96,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 32,
+          "y": 96,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 48,
+          "y": 96,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        }
+      ],
+      "description": "Treasure chest filled with gold & gems (closed, half-open, open)"
+    },
+    "dungeon_chest_mimic": {
+      "file": "assets/dungeon/dungeon-01.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 112,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 32,
+          "y": 112,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        },
+        {
+          "x": 48,
+          "y": 112,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        }
+      ],
+      "description": "Chest mimic monster (closed, teeth peek, wide jaw + tongue)"
+    },
+    "dungeon_wall_top_cap": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 48,
+      "cellH": 4,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 16,
+          "y": 12,
+          "w": 48,
+          "h": 4
+        }
+      ],
+      "description": "Top stone parapet cap strip (3x16px wide)"
+    },
+    "dungeon_banner_red": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 16,
+          "y": 32,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Red wall banner on stone brick tile"
+    },
+    "dungeon_banner_blue": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 32,
+          "y": 32,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Blue wall banner on stone brick tile"
+    },
+    "dungeon_banner_green": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 16,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Green wall banner on stone brick tile"
+    },
+    "dungeon_banner_gold": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 32,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Gold wall banner on stone brick tile"
+    },
+    "dungeon_spout_lava": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 48,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 16,
+          "h": 48,
+          "ax": 8,
+          "ay": 48
+        },
+        {
+          "x": 80,
+          "y": 0,
+          "w": 16,
+          "h": 48,
+          "ax": 8,
+          "ay": 48
+        },
+        {
+          "x": 96,
+          "y": 0,
+          "w": 16,
+          "h": 48,
+          "ax": 8,
+          "ay": 48
+        }
+      ],
+      "description": "Gargoyle lava wall spout with basin & lower wall (3 variants/frames)"
+    },
+    "dungeon_spout_lava_compact": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 32,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 64,
+          "y": 0,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        },
+        {
+          "x": 80,
+          "y": 0,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        },
+        {
+          "x": 96,
+          "y": 0,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        }
+      ],
+      "description": "Gargoyle lava wall spout head + basin only (3 variants/frames)"
+    },
+    "dungeon_spout_water": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 32,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 64,
+          "y": 48,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        },
+        {
+          "x": 80,
+          "y": 48,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        },
+        {
+          "x": 96,
+          "y": 48,
+          "w": 16,
+          "h": 32,
+          "ax": 8,
+          "ay": 32
+        }
+      ],
+      "description": "Gargoyle water wall spout + basin + lower wall (3 variants/frames)"
+    },
+    "dungeon_spout_slime": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": false,
+      "frames": [
+        {
+          "x": 64,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 16
+        }
+      ],
+      "description": "Green acid/slime drain spout on stone wall"
+    },
+    "dungeon_pillar": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 35,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 80,
+          "y": 84,
+          "w": 16,
+          "h": 35,
+          "ax": 8,
+          "ay": 28
+        }
+      ],
+      "description": "Standalone stone dungeon pillar with cracked ground base"
+    },
+    "dungeon_pillar_clean": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 28,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 80,
+          "y": 84,
+          "w": 16,
+          "h": 28,
+          "ax": 8,
+          "ay": 28
+        }
+      ],
+      "description": "Standalone stone dungeon pillar (clean shaft, no ground crack skirt)"
+    },
+    "dungeon_pillar_pedestal": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 16,
+      "cellH": 44,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 96,
+          "y": 84,
+          "w": 16,
+          "h": 44,
+          "ax": 8,
+          "ay": 28
+        }
+      ],
+      "description": "Stone pillar with attached front floor tile"
+    },
+    "dungeon_arch_tall": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 32,
+      "cellH": 52,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 32,
+          "y": 132,
+          "w": 32,
+          "h": 52,
+          "ax": 16,
+          "ay": 52
+        }
+      ],
+      "description": "Tall stone portal/door archway frame"
+    },
+    "dungeon_door_closed": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 48,
+      "cellH": 35,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 16,
+          "y": 237,
+          "w": 48,
+          "h": 35,
+          "ax": 24,
+          "ay": 35
+        }
+      ],
+      "description": "Arched iron-hinged wooden dungeon door with flanking brick wall (closed)"
+    },
+    "dungeon_door_open": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 48,
+      "cellH": 35,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 64,
+          "y": 237,
+          "w": 48,
+          "h": 35,
+          "ax": 24,
+          "ay": 35
+        }
+      ],
+      "description": "Arched wooden dungeon door frame with flanking brick wall (open)"
+    },
+    "dungeon_door_arch_closed": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 26,
+      "cellH": 35,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 27,
+          "y": 237,
+          "w": 26,
+          "h": 35,
+          "ax": 13,
+          "ay": 35
+        }
+      ],
+      "description": "Arched wooden door only (closed, no flanking walls)"
+    },
+    "dungeon_door_arch_open": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 26,
+      "cellH": 35,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 75,
+          "y": 237,
+          "w": 26,
+          "h": 35,
+          "ax": 13,
+          "ay": 35
+        }
+      ],
+      "description": "Arched wooden door only (open, no flanking walls)"
+    },
+    "dungeon_gate_tall_shadow": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 22,
+      "cellH": 48,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 69,
+          "y": 32,
+          "w": 22,
+          "h": 48,
+          "ax": 11,
+          "ay": 48
+        }
+      ],
+      "description": "Dark arched vertical dungeon corridor gate"
+    },
+    "dungeon_ladder_pit": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 32,
+          "y": 32,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Pit with wooden descent ladder"
+    },
+    "dungeon_pit": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 48,
+          "y": 32,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Dark floor pit"
+    },
+    "dungeon_stairs_down": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 0,
+          "y": 80,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Stone descending dungeon staircase tile"
+    },
+    "dungeon_spikes": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 0,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "x": 16,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "x": 32,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "x": 48,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        }
+      ],
+      "description": "Floor spike trap (4 frames: retracted, tips, mid, extended)"
+    },
+    "dungeon_button_red": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 64,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        },
+        {
+          "x": 16,
+          "y": 64,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        }
+      ],
+      "description": "Red floor pressure plate (up, pressed)"
+    },
+    "dungeon_button_blue": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 32,
+          "y": 64,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        },
+        {
+          "x": 48,
+          "y": 64,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        }
+      ],
+      "description": "Blue floor pressure plate (up, pressed)"
+    },
+    "dungeon_lever": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 32,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        },
+        {
+          "x": 48,
+          "y": 80,
+          "w": 16,
+          "h": 16,
+          "ax": 8,
+          "ay": 15
+        }
+      ],
+      "description": "Floor/wall lever switch (left, right)"
+    },
+    "dungeon_wall_pillar": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 10,
+      "cellH": 24,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 59,
+          "y": 160,
+          "w": 10,
+          "h": 24,
+          "ax": 5,
+          "ay": 24
+        }
+      ],
+      "description": "Narrow stone wall divider pillar"
+    },
+    "dungeon_wall_edge_left": {
+      "file": "assets/dungeon/dungeon-02.png",
+      "cellW": 10,
+      "cellH": 36,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 11,
+          "y": 148,
+          "w": 10,
+          "h": 36,
+          "ax": 5,
+          "ay": 36
+        }
+      ],
+      "description": "Tall vertical wall cross-section / edge piece"
+    },
+    "dungeon_gate_corridor_full": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 22,
+      "cellH": 80,
+      "scaleHint": 2.0,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 69,
+          "y": 32,
+          "w": 22,
+          "h": 80,
+          "ax": 11,
+          "ay": 80
+        }
+      ],
+      "description": "Tall dark corridor gate with extended floor apron"
+    },
+    "dungeon_skull_floor": {
+      "file": "assets/dungeon/dungeon-03.png",
+      "cellW": 16,
+      "cellH": 16,
+      "scaleHint": 1.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 21,
+          "y": 87,
+          "w": 6,
+          "h": 6,
+          "ax": 3,
+          "ay": 6
+        }
+      ],
+      "description": "Small skull floor ornament (from dungeon-03)"
+    },
+    "ts_bridge_h": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 156,
+      "cellH": 64,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 18,
+          "y": 0,
+          "w": 156,
+          "h": 64,
+          "ax": 78,
+          "ay": 32
+        }
+      ],
+      "description": "Horizontal wooden bridge with corner posts"
+    },
+    "ts_bridge_v": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 64,
+      "cellH": 158,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 81,
+          "w": 64,
+          "h": 158,
+          "ax": 32,
+          "ay": 79
+        }
+      ],
+      "description": "Vertical wooden bridge with corner posts"
+    },
+    "ts_bridge_post_broken": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 16,
+      "cellH": 27,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 64,
+          "y": 81,
+          "w": 16,
+          "h": 27,
+          "ax": 8,
+          "ay": 27
+        }
+      ],
+      "description": "Broken bridge post"
+    },
+    "ts_bridge_plank_broken": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 23,
+      "cellH": 53,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 91,
+          "y": 73,
+          "w": 23,
+          "h": 53,
+          "ax": 11,
+          "ay": 26
+        }
+      ],
+      "description": "Loose wooden bridge plank"
+    },
+    "ts_bridge_plank_broken_2": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 36,
+      "cellH": 62,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 152,
+          "y": 66,
+          "w": 36,
+          "h": 62,
+          "ax": 18,
+          "ay": 31
+        }
+      ],
+      "description": "Broken bridge post + slanted plank cluster"
+    },
+    "ts_bridge_rubble_corner": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 56,
+      "cellH": 62,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 68,
+          "y": 130,
+          "w": 56,
+          "h": 62,
+          "ax": 28,
+          "ay": 31
+        }
+      ],
+      "description": "Collapsed bridge corner planks & logs"
+    },
+    "ts_bridge_shadow_tile": {
+      "file": "assets/tiny-swords/tiny-swords-01.png",
+      "cellW": 64,
+      "cellH": 52,
+      "scaleHint": 0.5,
+      "anchor": "topLeft",
+      "trim": false,
+      "frames": [
+        {
+          "x": 128,
+          "y": 202,
+          "w": 64,
+          "h": 52
+        }
+      ],
+      "description": "Semi-transparent under-bridge water shadow (alpha 80)"
+    },
+    "ts_tile_shadow": {
+      "file": "assets/tiny-swords/tiny-swords-02.png",
+      "cellW": 74,
+      "cellH": 78,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 59,
+          "y": 57,
+          "w": 74,
+          "h": 78,
+          "ax": 37,
+          "ay": 39
+        }
+      ],
+      "description": "Semi-transparent rounded island/cliff drop shadow (alpha 80)"
+    },
+    "ts_grass_tufts": {
+      "file": "assets/tiny-swords/tiny-swords-04.png",
+      "cellW": 64,
+      "cellH": 22,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 256,
+          "y": 42,
+          "w": 64,
+          "h": 22,
+          "ax": 32,
+          "ay": 22
+        }
+      ],
+      "description": "Grass edge overhang tuft cluster"
+    },
+    "ts_sand_tufts": {
+      "file": "assets/tiny-swords/tiny-swords-04.png",
+      "cellW": 64,
+      "cellH": 14,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 576,
+          "y": 50,
+          "w": 64,
+          "h": 14,
+          "ax": 32,
+          "ay": 14
+        }
+      ],
+      "description": "Sand edge overhang tuft cluster"
+    },
+    "ts_water_foam": {
+      "file": "assets/tiny-swords/tiny-swords-05.png",
+      "cellW": 192,
+      "cellH": 192,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 576,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 960,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 1152,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        },
+        {
+          "x": 1344,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 96
+        }
+      ],
+      "description": "Animated shoreline water foam ring around a 64x64 tile (8 frames)"
+    },
+    "ts_water_rock_1": {
+      "file": "assets/tiny-swords/tiny-swords-06.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        }
+      ],
+      "description": "Animated water pebble ripple (8 frames)"
+    },
+    "ts_water_rock_2": {
+      "file": "assets/tiny-swords/tiny-swords-07.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        }
+      ],
+      "description": "Animated small water rock with foam (8 frames)"
+    },
+    "ts_water_rock_3": {
+      "file": "assets/tiny-swords/tiny-swords-08.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        }
+      ],
+      "description": "Animated medium twin water rock with foam (8 frames)"
+    },
+    "ts_water_rock_4": {
+      "file": "assets/tiny-swords/tiny-swords-09.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "center",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 64
+        }
+      ],
+      "description": "Animated large mossy water rock with foam (8 frames)"
+    },
+    "ts_mushroom_s": {
+      "file": "assets/tiny-swords/tiny-swords-11.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 33,
+          "ay": 42
+        }
+      ],
+      "description": "Small red mushroom with ground shadow"
+    },
+    "ts_mushroom_m": {
+      "file": "assets/tiny-swords/tiny-swords-12.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 34,
+          "ay": 46
+        }
+      ],
+      "description": "Medium red mushroom with ground shadow"
+    },
+    "ts_mushroom_l": {
+      "file": "assets/tiny-swords/tiny-swords-13.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 33,
+          "ay": 48
+        }
+      ],
+      "description": "Large red mushroom with ground shadow"
+    },
+    "ts_rock_s": {
+      "file": "assets/tiny-swords/tiny-swords-14.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 34,
+          "ay": 36
+        }
+      ],
+      "description": "Small teal rock"
+    },
+    "ts_rock_m": {
+      "file": "assets/tiny-swords/tiny-swords-15.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 32,
+          "ay": 39
+        }
+      ],
+      "description": "Medium teal rock"
+    },
+    "ts_rock_l": {
+      "file": "assets/tiny-swords/tiny-swords-16.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 34,
+          "ay": 48
+        }
+      ],
+      "description": "Large teal rock"
+    },
+    "ts_bush_s": {
+      "file": "assets/tiny-swords/tiny-swords-17.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 31,
+          "ay": 42
+        }
+      ],
+      "description": "Small green bush"
+    },
+    "ts_bush_m": {
+      "file": "assets/tiny-swords/tiny-swords-18.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 32,
+          "ay": 48
+        }
+      ],
+      "description": "Medium green bush"
+    },
+    "ts_bush_l": {
+      "file": "assets/tiny-swords/tiny-swords-19.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 32,
+          "ay": 52
+        }
+      ],
+      "description": "Large green bush"
+    },
+    "ts_fern_s": {
+      "file": "assets/tiny-swords/tiny-swords-20.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 33,
+          "ay": 45
+        }
+      ],
+      "description": "Small leafy fern"
+    },
+    "ts_fern_m": {
+      "file": "assets/tiny-swords/tiny-swords-21.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 36,
+          "ay": 49
+        }
+      ],
+      "description": "Medium leafy fern"
+    },
+    "ts_pumpkin_tall": {
+      "file": "assets/tiny-swords/tiny-swords-22.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 31,
+          "ay": 50
+        }
+      ],
+      "description": "Tall pumpkin with vines"
+    },
+    "ts_pumpkin_wide": {
+      "file": "assets/tiny-swords/tiny-swords-23.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 33,
+          "ay": 54
+        }
+      ],
+      "description": "Wide pumpkin with vines"
+    },
+    "ts_bone_diag": {
+      "file": "assets/tiny-swords/tiny-swords-24.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 33,
+          "ay": 46
+        }
+      ],
+      "description": "Diagonal bone prop"
+    },
+    "ts_bone_upright": {
+      "file": "assets/tiny-swords/tiny-swords-25.png",
+      "cellW": 64,
+      "cellH": 64,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "ax": 32,
+          "ay": 43
+        }
+      ],
+      "description": "Upright bone prop"
+    },
+    "ts_sign_skull": {
+      "file": "assets/tiny-swords/tiny-swords-26.png",
+      "cellW": 64,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 128,
+          "ax": 35,
+          "ay": 103
+        }
+      ],
+      "description": "Skull totem signpost with crossed red boards"
+    },
+    "ts_sign_arrow": {
+      "file": "assets/tiny-swords/tiny-swords-27.png",
+      "cellW": 64,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 128,
+          "ax": 32,
+          "ay": 104
+        }
+      ],
+      "description": "Wooden directional arrow signpost"
+    },
+    "ts_scarecrow": {
+      "file": "assets/tiny-swords/tiny-swords-28.png",
+      "cellW": 192,
+      "cellH": 192,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 168
+        }
+      ],
+      "description": "Scarecrow training dummy / field prop"
+    },
+    "ts_wood_rubble": {
+      "file": "assets/tiny-swords/tiny-swords-29.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 173
+        }
+      ],
+      "description": "Burnt / ruined timber pile"
+    },
+    "ts_gold_bag": {
+      "file": "assets/tiny-swords/tiny-swords-47.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 69,
+          "ay": 98
+        }
+      ],
+      "description": "Gold coin sack pickup ($)"
+    },
+    "ts_sheep": {
+      "file": "assets/tiny-swords/tiny-swords-48.png",
+      "cellW": 128,
+      "cellH": 128,
+      "scaleHint": 0.5,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "ax": 64,
+          "ay": 86
+        }
+      ],
+      "description": "Grazing sheep (8 frames, 128x128 cell -> ~22x19px at 0.5x)"
+    },
+    "ts_pine_tree": {
+      "file": "assets/tiny-swords/tiny-swords-52.png",
+      "cellW": 192,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        },
+        {
+          "x": 576,
+          "y": 0,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        }
+      ],
+      "description": "Animated swaying pine tree (4 frames)"
+    },
+    "ts_pine_tree_hit": {
+      "file": "assets/tiny-swords/tiny-swords-52.png",
+      "cellW": 192,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 192,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        },
+        {
+          "x": 192,
+          "y": 192,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 178
+        }
+      ],
+      "description": "Pine tree hit / shake animation (2 frames)"
+    },
+    "ts_pine_stump": {
+      "file": "assets/tiny-swords/tiny-swords-52.png",
+      "cellW": 192,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 384,
+          "w": 192,
+          "h": 192,
+          "ax": 96,
+          "ay": 176
+        }
+      ],
+      "description": "Cut pine tree stump"
+    },
+    "ts_goblin_tent": {
+      "file": "assets/tiny-swords/tiny-swords-30.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 170
+        }
+      ],
+      "description": "Red goblin tent / tribal hut"
+    },
+    "ts_watchtower_blue": {
+      "file": "assets/tiny-swords/tiny-swords-31.png",
+      "cellW": 256,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        }
+      ],
+      "description": "Blue wooden watchtower / archery tower (4 animated flag frames)"
+    },
+    "ts_watchtower_ruins": {
+      "file": "assets/tiny-swords/tiny-swords-32.png",
+      "cellW": 256,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 173
+        }
+      ],
+      "description": "Destroyed wooden watchtower ruins"
+    },
+    "ts_watchtower_build": {
+      "file": "assets/tiny-swords/tiny-swords-33.png",
+      "cellW": 256,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 178
+        }
+      ],
+      "description": "Wooden watchtower under construction"
+    },
+    "ts_watchtower_red": {
+      "file": "assets/tiny-swords/tiny-swords-34.png",
+      "cellW": 256,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        },
+        {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 192,
+          "ax": 128,
+          "ay": 171
+        }
+      ],
+      "description": "Red wooden watchtower / archery tower (4 animated flag frames)"
+    },
+    "ts_castle_blue": {
+      "file": "assets/tiny-swords/tiny-swords-35.png",
+      "cellW": 320,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 256,
+          "ax": 160,
+          "ay": 249
+        }
+      ],
+      "description": "Blue fortress castle / keep"
+    },
+    "ts_castle_build": {
+      "file": "assets/tiny-swords/tiny-swords-36.png",
+      "cellW": 320,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 256,
+          "ax": 160,
+          "ay": 246
+        }
+      ],
+      "description": "Castle under construction"
+    },
+    "ts_castle_ruins": {
+      "file": "assets/tiny-swords/tiny-swords-37.png",
+      "cellW": 320,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 256,
+          "ax": 160,
+          "ay": 253
+        }
+      ],
+      "description": "Destroyed castle rubble"
+    },
+    "ts_castle_red": {
+      "file": "assets/tiny-swords/tiny-swords-38.png",
+      "cellW": 320,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 256,
+          "ax": 160,
+          "ay": 249
+        }
+      ],
+      "description": "Red fortress castle / keep"
+    },
+    "ts_house_blue": {
+      "file": "assets/tiny-swords/tiny-swords-39.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 171
+        }
+      ],
+      "description": "Blue village cottage / house"
+    },
+    "ts_house_build": {
+      "file": "assets/tiny-swords/tiny-swords-40.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 183
+        }
+      ],
+      "description": "House under construction"
+    },
+    "ts_house_ruins": {
+      "file": "assets/tiny-swords/tiny-swords-41.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 165
+        }
+      ],
+      "description": "Destroyed house ruins"
+    },
+    "ts_house_red": {
+      "file": "assets/tiny-swords/tiny-swords-42.png",
+      "cellW": 128,
+      "cellH": 192,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 192,
+          "ax": 64,
+          "ay": 171
+        }
+      ],
+      "description": "Red village cottage / house"
+    },
+    "ts_tower_blue": {
+      "file": "assets/tiny-swords/tiny-swords-43.png",
+      "cellW": 128,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 256,
+          "ax": 64,
+          "ay": 234
+        }
+      ],
+      "description": "Blue stone guard tower / barracks"
+    },
+    "ts_tower_build": {
+      "file": "assets/tiny-swords/tiny-swords-44.png",
+      "cellW": 128,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 256,
+          "ax": 64,
+          "ay": 231
+        }
+      ],
+      "description": "Stone guard tower under construction"
+    },
+    "ts_tower_ruins": {
+      "file": "assets/tiny-swords/tiny-swords-45.png",
+      "cellW": 128,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 256,
+          "ax": 64,
+          "ay": 229
+        }
+      ],
+      "description": "Destroyed stone guard tower ruins"
+    },
+    "ts_tower_red": {
+      "file": "assets/tiny-swords/tiny-swords-46.png",
+      "cellW": 128,
+      "cellH": 256,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 256,
+          "ax": 64,
+          "ay": 234
+        }
+      ],
+      "description": "Red stone guard tower / barracks"
+    },
+    "ts_mine_active": {
+      "file": "assets/tiny-swords/tiny-swords-49.png",
+      "cellW": 192,
+      "cellH": 128,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 128,
+          "ax": 96,
+          "ay": 118
+        }
+      ],
+      "description": "Active gold mine with lit yellow portal and gold nuggets"
+    },
+    "ts_mine_ruins": {
+      "file": "assets/tiny-swords/tiny-swords-50.png",
+      "cellW": 192,
+      "cellH": 128,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 128,
+          "ax": 96,
+          "ay": 114
+        }
+      ],
+      "description": "Collapsed / destroyed gold mine"
+    },
+    "ts_mine_inactive": {
+      "file": "assets/tiny-swords/tiny-swords-51.png",
+      "cellW": 192,
+      "cellH": 128,
+      "scaleHint": 0.75,
+      "anchor": "bottomCenter",
+      "trim": true,
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 192,
+          "h": 128,
+          "ax": 96,
+          "ay": 118
+        }
+      ],
+      "description": "Inactive / dark gold mine entrance"
+    }
+  }
+}

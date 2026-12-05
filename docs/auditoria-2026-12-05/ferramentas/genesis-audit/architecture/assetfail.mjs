@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+const A = await import('/Users/rheavictor/Code/apps/genesis-rpg/src/engine/assets.js');
+const manifest = JSON.parse(readFileSync('/Users/rheavictor/Code/apps/genesis-rpg/assets/manifest.json','utf8'));
+const files = new Set([...Object.values(manifest.tilesets||{}), ...Object.values(manifest.sprites||{})].map(d=>d.file));
+const fake = () => ({ width: 64, height: 64, data: new Uint8ClampedArray(64*64*4).fill(255) });
+const ok = await A.loadAllAssets({ manifest, loadImage: fake }).catch(e => 'ERR ' + e.message);
+console.log('all ok -> sprites', ok.spriteCount, 'tilesets', ok.tilesetCount, 'files', files.size);
+const first = [...files][0];
+const r = await A.loadAllAssets({ manifest, force: true, loadImage: (u, rel) => { if (rel === first) throw new Error('404 ' + rel); return fake(); } }).catch(e => 'REJECTED: ' + e.message);
+console.log('one file fails ->', typeof r === 'string' ? r : r.spriteCount);

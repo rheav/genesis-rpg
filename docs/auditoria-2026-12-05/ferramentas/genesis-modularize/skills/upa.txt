@@ -1,0 +1,95 @@
+PARAMS: player, dt, ctx
+FUNCTION-SCOPE VARS: arguments@undefined player@3360 dt@3360 ctx@3360 act@3361
+  player: decl 3360 reads 472 [3361,3368,3374..5840,5843] writes 0 []
+  dt: decl 3360 reads 31 [3364,3371,3419..5728,5793] writes 0 []
+  ctx: decl 3360 reads 217 [3374,3386,3398..5833,5834] writes 0 []
+  act: decl 3361 reads 595 [3362,3364,3367..5836,5840] writes 1 [3361]
+
+TOP STATEMENTS:
+3361-3361 (1) VariableDeclaration const act = player.action;
+3362-3362 (1) IfStatement if (!act) return null;
+3364-3364 (1) ExpressionStatement act.elapsed += dt;
+--IF-CHAIN 3367-3411 (45)
+  3367-3411 (45) if act.id === 'sword-slash'
+--IF-CHAIN 3414-3543 (130)
+  3414-3543 (130) if act.id === 'blade-combo'
+--IF-CHAIN 3546-3625 (80)
+  3546-3625 (80) if act.id === 'dash-strike'
+--IF-CHAIN 3628-3682 (55)
+  3628-3682 (55) if act.id === 'ground-pound'
+3685-3709 (25) IfStatement if (act.id === 'arcane-bolt') { if (!act.fired && act.elapsed >= 0.14) { act.fired = true; spawnMageProjectile
+--IF-CHAIN 3712-3749 (38)
+  3712-3749 (38) if act.id === 'fireball'
+--IF-CHAIN 3752-3794 (43)
+  3752-3794 (43) if act.id === 'frost-nova'
+3797-3804 (8) IfStatement if (act.id === 'lightning-call') { act.actT += dt * 1.45; if (act.elapsed >= act.duration) { player.action = n
+--IF-CHAIN 3807-3839 (33)
+  3807-3839 (33) if act.id === 'quick-shot'
+--IF-CHAIN 3842-3896 (55)
+  3842-3896 (55) if act.id === 'dagger-flurry'
+--IF-CHAIN 3899-3973 (75)
+  3899-3973 (75) if act.id === 'arrow-volley'
+--IF-CHAIN 3976-4019 (44)
+  3976-4019 (44) if act.id === 'starfall-barrage'
+--IF-CHAIN 4024-4104 (81)
+  4024-4104 (81) if act.id === 'fire-tornado'
+--IF-CHAIN 4107-4145 (39)
+  4107-4145 (39) if act.id === 'meteor-call'
+--IF-CHAIN 4148-4215 (68)
+  4148-4215 (68) if act.id === 'blizzard-vortex'
+--IF-CHAIN 4218-4259 (42)
+  4218-4259 (42) if act.id === 'shatter-lance'
+--IF-CHAIN 4262-4303 (42)
+  4262-4303 (42) if act.id === 'holy-smite'
+--IF-CHAIN 4306-4356 (51)
+  4306-4356 (51) if act.id === 'seismic-tremor'
+--IF-CHAIN 4359-4431 (73)
+  4359-4431 (73) if act.id === 'storm-dash'
+--IF-CHAIN 4434-4516 (83)
+  4434-4516 (83) if act.id === 'blood-cleave'
+--IF-CHAIN 4519-4572 (54)
+  4519-4572 (54) if act.id === 'venom-rain'
+--IF-CHAIN 4575-4615 (41)
+  4575-4615 (41) if act.id === 'piercing-nova'
+--IF-CHAIN 4618-4671 (54)
+  4618-4671 (54) if act.id === 'shadow-reap'
+--IF-CHAIN 4674-4728 (55)
+  4674-4728 (55) if act.id === 'frost-fangs'
+--IF-CHAIN 4731-4783 (53)
+  4731-4783 (53) if act.id === 'paladin-sunblade'
+--IF-CHAIN 4786-4842 (57)
+  4786-4842 (57) if act.id === 'paladin-hammer-cleave'
+4845-4857 (13) IfStatement if (act.id === 'paladin-hammers') { const spdScale = player.weaponStance === 'sword_shield' ? 1.15 : 1.0; act.
+4860-4872 (13) IfStatement if (act.id === 'paladin-consecration') { const spdScale = player.weaponStance === 'sword_shield' ? 1.15 : 1.0;
+--IF-CHAIN 4875-4915 (41)
+  4875-4915 (41) if act.id === 'paladin-heavens-wrath'
+--IF-CHAIN 4918-4964 (47)
+  4918-4964 (47) if act.id === 'cathedral-judgment'
+--IF-CHAIN 4967-5018 (52)
+  4967-5018 (52) if act.id === 'archangel-descent'
+--IF-CHAIN 5021-5056 (36)
+  5021-5056 (36) if act.id === 'skull-bolt'
+--IF-CHAIN 5059-5135 (77)
+  5059-5135 (77) if act.id === 'hex-sigil' || act.id === 'hex-detonation'
+--IF-CHAIN 5138-5206 (69)
+  5138-5206 (69) if act.id === 'orbiting-death-skulls'
+--IF-CHAIN 5209-5278 (70)
+  5209-5278 (70) if act.id === 'plague-miasma'
+--IF-CHAIN 5281-5366 (86)
+  5281-5366 (86) if act.id === 'soul-harvest' || act.id === 'lich-reaper-form'
+--IF-CHAIN 5369-5454 (86)
+  5369-5454 (86) if act.id === 'void-black-hole'
+--IF-CHAIN 5457-5491 (35)
+  5457-5491 (35) if act.id === 'radiant-bolt'
+--IF-CHAIN 5494-5604 (111)
+  5494-5604 (111) if act.id === 'solar-piercer'
+--IF-CHAIN 5607-5676 (70)
+  5607-5676 (70) if act.id === 'sanctuary-well'
+--IF-CHAIN 5679-5724 (46)
+  5679-5724 (46) if act.id === 'judgement-of-dawn'
+--IF-CHAIN 5727-5789 (63)
+  5727-5789 (63) if act.id === 'choir-of-resurrection'
+--IF-CHAIN 5792-5841 (50)
+  5792-5841 (50) if act.id === 'cathedral-halo-storm'
+5843-5843 (1) ExpressionStatement player.action = null;
+5844-5844 (1) ReturnStatement return null;

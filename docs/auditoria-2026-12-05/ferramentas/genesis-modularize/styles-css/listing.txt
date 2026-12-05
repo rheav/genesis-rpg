@@ -1,0 +1,561 @@
+C 119-121 /* =========================== HUD Overlay & Beveled Panels =========================== */
+C 182-182 /* --- Top Left: Hero Vitals, Level, XP & Gold --- */
+C 571-571 /* --- Top Center: Biome / Wave / Kills / Time / Boss / Target HP --- */
+C 703-703 /* --- Boss Bar --- */
+C 826-826 /* --- Regular Target Bar --- */
+C 964-964 /* --- Top Right: Controls Legend & Buttons --- */
+C 1115-1115 /* --- Dynamic Banner --- */
+C 1146-1146 /* --- Bottom Center: 5-Slot Interactive Action Bar --- */
+C 1556-1558 /* =========================== Title Screen + Records =========================== */
+C 1745-1747 /* =========================== Character Select Overlay (2-Step: Class -> Visual Model) ==
+C 2469-2471 /* =========================== Non-Blocking Top-Right Upgrade Dock =======================
+C 2657-2659 /* =========================== Controls Config Modal (Mouse & Xbox) ======================
+C 3014-3016 /* =========================== World Map & Fast Travel =========================== */
+C 3214-3216 /* =========================== Inventory & Equipment Modal =========================== */
+C 3294-3296 /* =========================== In-Game Pause Menu [ESC] =========================== */
+C 3510-3512 /* =========================== NPC Shop & Quest Modal =========================== */
+C 3621-3623 /* =========================== Phase 7: Env Pills, Mastery, Blacksmith Tabs, Stash, Tormen
+1-55 :root
+57-61 *, *::before, *::after
+63-75 html, body
+77-79 .is-hidden
+81-87 .viewport-root
+89-100 .viewport-stage
+102-109 #game-canvas
+111-117 .pixel-svg
+123-132 .hud-overlay
+134-137 .hud-overlay.hero-knight
+139-142 .hud-overlay.hero-mage
+144-147 .hud-overlay.hero-ranger
+149-152 .hud-overlay.hero-paladin
+154-157 .hud-overlay.hero-necromancer
+159-162 .hud-overlay.hero-cleric
+164-173 .hud-panel
+175-180 .hud-top-row
+184-190 .hud-left-col
+192-199 .hud-hero
+201-209 .quest-tracker
+211-214 .quest-tracker.is-complete
+216-221 .quest-tracker-header
+223-228 .quest-tag
+230-238 .quest-progress
+240-244 .quest-tracker.is-complete .quest-progress
+246-251 .quest-title
+253-261 .quest-guide-row
+263-274 .quest-dir-arrow
+276-281 .quest-guide-hint
+283-286 .quest-reward
+288-299 .hero-portrait
+301-306 .hero-portrait-fallback, .hero-portrait-canvas
+308-312 .hero-portrait-canvas
+314-320 .hero-vitals
+322-328 .hero-header
+330-335 .hero-identity
+337-344 .hero-name
+346-356 .hero-level
+358-370 .defense-badge
+372-375 .defense-badge.is-idle
+377-381 .defense-badge.is-active
+383-388 .vital-row
+390-396 .vital-label
+398-406 .vital-num
+408-415 .bar-track
+417-427 .bar-track::after
+429-433 .bar-fill
+435-437 .bar-fill-hp
+439-441 .vital-hp.is-low-hp .bar-fill-hp
+443-445 .vital-hp.is-low-hp .vital-num
+447-449 .hero-knight .bar-fill-resource
+451-453 .hero-mage .bar-fill-resource
+455-457 .hero-ranger .bar-fill-resource
+459-463 .hero-paladin .bar-fill-resource
+465-469 .hero-necromancer .bar-fill-resource
+471-475 .hero-cleric .bar-fill-resource
+477-480 @keyframes lowHpPulse  [2 children: 0%, 100% | 50%]
+482-488 .hero-meta-row
+490-497 .xp-wrap
+499-504 .xp-label
+506-511 .xp-track
+513-518 .xp-fill
+520-526 .xp-num
+528-533 .hero-economy
+535-549 .gold-pill, .cores-pill, .upgrades-pill
+551-555 .cores-pill
+557-561 .upgrades-pill
+563-569 .coin-dot
+573-579 .hud-top-center
+581-590 .hud-wave-bar
+592-597 .zone-banner-pill, .dungeon-hud-metrics
+599-605 .zone-banner-name
+607-615 .zone-level-badge
+617-621 .zone-level-badge.is-safe
+623-627 .zone-level-badge.is-danger
+629-634 .biome-pill strong
+636-638 .biome-crypt .biome-pill strong
+640-642 .biome-sanctum .biome-pill strong
+644-646 .biome-courtyard .biome-pill strong
+648-652 .stat-pill
+654-658 .stat-k
+660-663 .stat-pill strong
+665-667 .stat-sep
+669-679 .combo-badge
+681-685 .combo-badge.is-hot
+687-692 .combo-badge.is-blazing
+694-696 .combo-badge.is-pop
+698-701 @keyframes comboPop  [2 children: 0% | 100%]
+705-716 .boss-hud
+718-723 .boss-header
+725-731 .boss-title-wrap
+733-737 .boss-name-row
+739-743 .boss-crown
+745-753 .boss-name
+755-759 .boss-subtitle
+761-766 .boss-flags
+768-775 .boss-flag
+777-782 .flag-enraged
+784-788 .flag-staggered
+790-793 .boss-hp-track
+795-797 .bar-fill-boss
+799-804 .boss-posture-wrap
+806-809 .boss-posture-track
+811-816 .boss-posture-text
+818-820 .bar-fill-posture
+822-824 .boss-hud.is-staggered .bar-fill-posture
+828-835 .target-panel
+837-842 .target-header
+844-849 .target-title-wrap
+851-861 .target-name
+863-871 .target-kind
+873-877 .target-kind.kind-boss
+879-886 .target-hp-text
+888-891 .target-bar-track
+893-895 .target-posture-wrap
+897-900 .target-posture-track
+902-904 .bar-fill-target
+906-910 .target-statuses
+912-914 .target-statuses:empty
+916-926 .status-tag
+928-932 .status-tag.status-burning
+934-938 .status-tag.status-frozen
+940-944 .status-tag.status-stunned
+946-950 .status-tag.status-shocked
+952-956 .status-tag.status-bleeding
+958-962 .status-tag.status-staggered
+966-972 .hud-top-right
+974-979 .controls-top-row
+981-991 .gamepad-pill
+993-1002 .controls-legend
+1004-1012 .hud-actions
+1014-1024 .minimap-wrap
+1026-1028 .minimap-wrap:hover
+1030-1036 .minimap-header
+1038-1046 .minimap-zone
+1048-1054 .minimap-dungeons
+1056-1065 #minimap-canvas
+1067-1086 .hud-btn
+1088-1092 .hud-btn:hover
+1094-1096 .hud-btn:active
+1098-1102 .hud-btn.is-muted
+1104-1108 .hud-btn.is-fullscreen
+1110-1113 .hud-btn-accent
+1117-1126 .hud-banner
+1128-1130 .hud-banner.is-animate
+1132-1139 .hud-banner-text
+1141-1144 @keyframes bannerIn  [2 children: 0% | 100%]
+1148-1154 .hud-bottom-row
+1156-1176 .interact-prompt
+1178-1181 .interact-prompt:hover
+1183-1195 .interact-key
+1197-1200 .interact-text
+1202-1207 .bottom-bars-row
+1209-1215 .potion-bar
+1217-1237 .potion-slot
+1239-1242 .potion-slot:hover:not(.is-empty)
+1244-1247 .potion-slot.is-empty
+1249-1254 .potion-top
+1256-1260 .potion-count
+1262-1269 .potion-label
+1271-1276 .potion-vial
+1278-1278 .vial-hp
+1279-1279 .vial-mp
+1281-1286 .sprint-state-text
+1288-1293 .sprint-icon
+1295-1301 .sprint-slot.is-active
+1303-1305 .sprint-slot.is-active .sprint-state-text
+1307-1311 .stance-slot
+1313-1316 .stance-slot.is-hammer
+1318-1322 .stance-slot.is-sword-shield
+1324-1329 .stance-mode-tag
+1331-1333 .stance-slot.is-sword-shield .stance-mode-tag
+1335-1340 .stance-label
+1342-1344 .stance-slot.is-sword-shield .stance-label
+1346-1350 .stance-slot.stance-necromancer.is-primary-stance
+1352-1356 .stance-slot.stance-necromancer.is-alt-stance
+1358-1358 .stance-slot.stance-necromancer .stance-mode-tag
+1359-1359 .stance-slot.stance-necromancer .stance-label
+1361-1365 .stance-slot.stance-cleric.is-primary-stance
+1367-1371 .stance-slot.stance-cleric.is-alt-stance
+1373-1373 .stance-slot.stance-cleric .stance-mode-tag
+1374-1374 .stance-slot.stance-cleric .stance-label
+1376-1382 .action-bar
+1384-1406 .action-slot
+1408-1411 .action-slot:hover
+1413-1415 .action-slot:active
+1417-1419 .action-slot.is-ready
+1421-1426 .action-slot.is-ready:hover
+1428-1434 .action-slot.is-active
+1436-1440 .action-slot.is-insufficient
+1442-1444 .action-slot.is-insufficient .slot-cost
+1446-1450 .action-slot.is-cooldown
+1452-1462 .slot-cd-fill
+1464-1466 .action-slot:not(.is-cooldown) .slot-cd-fill
+1468-1475 .slot-top
+1477-1482 .slot-top-left
+1484-1496 .slot-key
+1498-1511 .slot-mouse-badge
+1513-1515 .slot-mouse-badge:empty
+1517-1522 .slot-cost
+1524-1536 .slot-name
+1538-1550 .slot-cd-text
+1552-1554 .slot-cd-text:empty
+1560-1576 .title-overlay, .select-overlay, .mouse-overlay, .map-overlay, .inventory-overlay, .npc-overlay, .stash-overla
+1578-1587 .title-overlay.is-open, .select-overlay.is-open, .mouse-overlay.is-open, .map-overlay.is-open, .inventory-over
+1589-1610 .title-modal, .select-modal, .mouse-modal, .map-modal, .inventory-modal, .npc-modal, .stash-modal, .menu-modal
+1612-1616 .title-modal
+1618-1623 .title-header
+1625-1632 .title-crest
+1634-1641 .title-heading
+1643-1649 .title-subtitle
+1651-1657 .title-cta-row
+1659-1668 .title-continue-btn
+1670-1673 .title-play-btn
+1675-1683 .continue-summary
+1685-1693 .records-panel
+1695-1703 .records-header
+1705-1707 .records-runs
+1709-1713 .records-grid
+1715-1722 .record-cell
+1724-1729 .record-k
+1731-1736 .record-v
+1738-1743 .title-footer, .upgrade-footer
+1749-1755 .select-modal
+1757-1760 .select-modal.hero-theme-mage
+1762-1765 .select-modal.hero-theme-ranger
+1767-1770 .select-modal.hero-theme-paladin
+1772-1775 .select-modal.hero-theme-necromancer
+1777-1780 .select-modal.hero-theme-cleric
+1782-1784 .select-header
+1786-1792 .select-title-bar
+1794-1799 .select-heading-copy
+1801-1808 .select-eyebrow
+1810-1818 .select-title
+1820-1824 .select-step-pills
+1826-1835 .step-pill
+1837-1841 .step-pill.is-active
+1843-1846 .step-pill.is-ready
+1848-1851 .step-pill-arrow
+1853-1858 .select-step-section, .select-visual-step
+1860-1866 .select-visual-step
+1868-1873 .select-visual-step.is-step-focused
+1875-1880 .select-step-bar
+1882-1890 .select-step-heading
+1892-1895 .select-step-note
+1897-1901 .select-cards
+1903-1917 .hero-card
+1919-1922 .hero-card:hover
+1924-1931 .hero-card.is-selected.hero-card-knight, .hero-card.is-selected
+1933-1939 .hero-card.is-selected.hero-card-mage
+1941-1947 .hero-card.is-selected.hero-card-ranger
+1949-1955 .hero-card.is-selected.hero-card-paladin
+1957-1963 .hero-card.is-selected.hero-card-necromancer
+1965-1971 .hero-card.is-selected.hero-card-cleric
+1973-1984 .hero-card.is-selected::after
+1986-1989 .hero-card.is-selected.hero-card-mage::after
+1991-1994 .hero-card.is-selected.hero-card-ranger::after
+1996-1999 .hero-card.is-selected.hero-card-paladin::after
+2001-2004 .hero-card.is-selected.hero-card-necromancer::after
+2006-2009 .hero-card.is-selected.hero-card-cleric::after
+2011-2015 .hero-card-top
+2017-2023 .hero-card-portrait
+2025-2027 .hero-card.is-selected .hero-card-portrait
+2029-2031 .hero-card.is-selected.hero-card-mage .hero-card-portrait
+2033-2035 .hero-card.is-selected.hero-card-ranger .hero-card-portrait
+2037-2039 .hero-card.is-selected.hero-card-paladin .hero-card-portrait
+2041-2043 .hero-card.is-selected.hero-card-necromancer .hero-card-portrait
+2045-2047 .hero-card.is-selected.hero-card-cleric .hero-card-portrait
+2049-2052 .hero-card-heading
+2054-2059 .hero-card-title-row
+2061-2072 .hero-card-name
+2074-2079 .hero-card-sub
+2081-2083 .hero-card-sub.sub-ranger
+2085-2087 .hero-card-sub.sub-paladin
+2089-2091 .hero-card-sub.sub-necromancer
+2093-2095 .hero-card-sub.sub-cleric
+2097-2104 .hero-card-tag
+2106-2110 .tag-stamina
+2112-2116 .tag-mana
+2118-2122 .tag-focus
+2124-2128 .tag-faith
+2130-2134 .tag-soul
+2136-2140 .tag-grace
+2142-2145 .hero-card-ranger .kit-key
+2147-2150 .hero-card-paladin .kit-key
+2152-2155 .hero-card-necromancer .kit-key
+2157-2160 .hero-card-cleric .kit-key
+2162-2171 .hero-card-fantasy
+2173-2177 .hero-card-stats
+2179-2187 .mini-stat
+2189-2195 .mini-k
+2197-2204 .mini-v
+2206-2214 .hero-card-kit, .hero-card-skills
+2216-2222 .kit-summary-row, .skill-row
+2224-2226 .skill-row
+2228-2238 .kit-key
+2240-2243 .hero-card-mage .kit-key
+2245-2251 .kit-info
+2253-2260 .kit-label, .skill-row-name
+2262-2270 .kit-desc, .skill-row-desc
+2272-2276 .select-model-cards
+2278-2293 .model-card
+2295-2298 .model-card:hover
+2300-2306 .model-card.is-selected
+2308-2319 .model-card.is-selected::after
+2321-2333 .model-card-stage
+2335-2337 .model-card.is-selected .model-card-stage
+2339-2343 .model-card-fallback
+2345-2351 .model-preview-canvas
+2353-2358 .model-card-body
+2360-2365 .model-card-title-row
+2367-2372 .model-card-title
+2374-2383 .model-card-badge
+2385-2389 .model-card-badge.is-default
+2391-2400 .model-card-desc
+2402-2407 .model-card-meta
+2409-2415 .select-footer
+2417-2423 .select-summary-wrap
+2425-2434 .select-choice-pill
+2436-2439 .select-hint
+2441-2458 .enter-arena-btn
+2460-2463 .enter-arena-btn:hover
+2465-2467 .enter-arena-btn:active
+2473-2488 .upgrade-dock
+2490-2492 .upgrade-dock.is-open
+2494-2497 @keyframes upgradeDockIn  [2 children: 0% | 100%]
+2499-2506 .upgrade-dock-header
+2508-2518 .upgrade-dock-eyebrow
+2520-2530 .upgrade-queue-badge
+2532-2536 .upgrade-cards
+2538-2556 .upgrade-card
+2558-2562 .upgrade-card:hover
+2564-2566 .upgrade-card.rarity-epic
+2568-2570 .upgrade-card.rarity-epic:hover
+2572-2574 .upgrade-card.rarity-rare
+2576-2578 .upgrade-card.rarity-rare:hover
+2580-2585 .upgrade-card-top
+2587-2592 .upgrade-title-row
+2594-2600 .upgrade-rarity-dot
+2602-2604 .rarity-rare .upgrade-rarity-dot
+2606-2608 .rarity-epic .upgrade-rarity-dot
+2610-2612 .rarity-common .upgrade-rarity-dot
+2614-2624 .upgrade-card-title
+2626-2636 .upgrade-tag
+2638-2642 .upgrade-tag.tag-rarity-epic
+2644-2648 .upgrade-tag.tag-rarity-rare
+2650-2655 .upgrade-card-desc
+2661-2665 .mouse-modal
+2667-2673 .controls-title-row
+2675-2682 .controls-tabs
+2684-2697 .controls-tab
+2699-2701 .controls-tab:hover
+2703-2708 .controls-tab.is-active
+2710-2714 .controls-panel
+2716-2720 .mouse-bind-rows
+2722-2730 .mouse-row
+2732-2738 .xbox-status-bar
+2740-2751 .gamepad-status-pill
+2753-2760 .gamepad-status-pill::before
+2762-2767 .gamepad-status-pill.is-connected
+2769-2772 .gamepad-status-pill.is-connected::before
+2774-2782 .xbox-stick-hint
+2784-2788 .xbox-bind-rows
+2790-2804 .xbox-row
+2806-2809 .xbox-row:hover
+2811-2817 .xbox-row.is-capturing
+2819-2824 .xbox-row-meta
+2826-2833 .xbox-row-label
+2835-2841 .xbox-row-sub
+2843-2854 .xbox-btn-pill
+2856-2860 .xbox-row.is-capturing .xbox-btn-pill
+2862-2869 .xbox-capture-box
+2871-2875 .xbox-capture-box.is-capturing
+2877-2882 .xbox-capture-header
+2884-2888 .xbox-capture-prompt
+2890-2893 .xbox-capture-box.is-capturing .xbox-capture-prompt
+2895-2898 .xbox-cancel-btn
+2900-2904 .xbox-button-chips
+2906-2919 .xbox-chip-btn
+2921-2925 .xbox-chip-btn:hover
+2927-2931 .xbox-chip-btn.is-current
+2933-2936 .xbox-chip-btn.is-in-use
+2938-2949 .mouse-btn-badge
+2951-2956 .mouse-btn-meta
+2958-2962 .mouse-btn-label
+2964-2967 .mouse-btn-hint
+2969-2989 .mouse-select
+2991-2993 .mouse-select:hover
+2995-3001 .mouse-footer
+3003-3007 .mouse-hint
+3009-3012 .mouse-done-btn
+3018-3022 .map-modal
+3024-3030 .map-header
+3032-3034 .map-title
+3036-3040 .map-header-badges
+3042-3051 .map-pill
+3053-3057 .map-pill-accent
+3059-3064 .map-body
+3066-3070 .map-canvas-col
+3072-3076 .map-canvas-frame
+3078-3085 #worldmap-canvas
+3087-3094 .map-legend
+3096-3100 .legend-item
+3102-3107 .legend-dot
+3109-3109 .dot-player
+3110-3110 .dot-campfire
+3111-3111 .dot-dungeon
+3112-3112 .dot-cleared
+3113-3113 .dot-boss
+3115-3120 .map-side-col
+3122-3129 .map-section
+3131-3137 .map-section-title
+3139-3143 .map-list
+3145-3154 .map-list-row
+3156-3161 .map-row-main
+3163-3169 .map-row-name
+3171-3174 .map-row-sub
+3176-3184 .map-status-tag
+3186-3190 .map-status-tag.is-cleared
+3192-3195 .map-status-tag.is-locked
+3197-3200 .map-travel-btn
+3202-3205 .map-travel-btn:disabled
+3207-3212 .map-footer
+3218-3222 .inventory-modal
+3224-3229 .inv-stats-bar
+3231-3237 .inv-materials-bar, .npc-materials-row
+3239-3243 .inv-materials-bar
+3245-3252 .inv-materials-label
+3254-3265 .material-pill
+3267-3273 .material-dot
+3275-3280 .npc-currency-wrap
+3282-3284 .npc-mat-req
+3286-3288 .npc-mat-req.is-ready
+3290-3292 .npc-mat-req.is-missing
+3298-3302 .menu-modal
+3304-3306 .menu-header
+3308-3312 .menu-actions-grid
+3314-3319 .menu-action-btn
+3321-3323 .menu-action-wide
+3325-3332 .menu-controls-legend
+3334-3339 .menu-legend-title
+3341-3347 .menu-legend-grid
+3349-3351 .menu-legend-grid strong
+3353-3356 .menu-close-btn
+3358-3368 .inv-stat-chip
+3370-3374 .inv-stat-chip span
+3376-3381 .inv-body
+3383-3391 .inv-equipped-col, .inv-backpack-col
+3393-3397 .inv-backpack-head
+3399-3403 .inv-bag-count
+3405-3409 .inv-equipped-slots
+3411-3420 .inv-slot-card, .inv-bag-item
+3422-3427 .inv-slot-card.is-empty, .inv-bag-empty
+3429-3436 .inv-bag-empty
+3438-3438 .item-rarity-common
+3439-3439 .item-rarity-rare
+3440-3440 .item-rarity-epic
+3441-3441 .item-rarity-legendary
+3443-3448 .item-head
+3450-3456 .item-slot-label
+3458-3466 .item-aura-badge
+3468-3468 .item-aura-ice
+3469-3469 .item-aura-lightning
+3470-3470 .item-aura-blood
+3471-3471 .item-aura-fire
+3473-3480 .item-name
+3482-3482 .item-rarity-rare .item-name
+3483-3483 .item-rarity-epic .item-name
+3484-3484 .item-rarity-legendary .item-name
+3486-3490 .item-stats
+3492-3496 .inv-backpack-grid
+3498-3502 .item-actions
+3504-3508 .item-btn
+3514-3517 .npc-modal
+3519-3524 .npc-header
+3526-3530 .npc-identity
+3532-3538 .npc-portrait
+3540-3544 .npc-subtitle
+3546-3550 .npc-currency
+3552-3556 .npc-content
+3558-3566 .npc-row
+3568-3573 .npc-row-info
+3575-3579 .npc-row-title
+3581-3584 .npc-row-desc
+3586-3590 .npc-row-meta
+3592-3596 .npc-action-btn
+3598-3601 .npc-action-btn:disabled
+3603-3610 .npc-quest-card
+3612-3619 .npc-quest-foot
+3625-3631 .hud-env-pills
+3633-3644 .env-pill
+3646-3650 .env-pill.phase-dawn
+3652-3656 .env-pill.phase-day
+3658-3662 .env-pill.phase-dusk
+3664-3668 .env-pill.phase-night
+3670-3675 .env-pill.env-torment
+3677-3683 .env-pill.env-boss-rush
+3685-3694 .title-boss-rush-btn
+3696-3702 .title-boss-rush-btn:disabled, .map-boss-rush-btn:disabled
+3704-3710 .torment-bar-wrap
+3712-3721 .map-torment-bar
+3723-3728 .torment-bar-label
+3730-3735 .torment-selector
+3737-3740 .torment-btn
+3742-3747 .torment-btn.is-active
+3749-3752 .torment-btn:disabled
+3754-3760 .map-boss-rush-btn
+3762-3769 .upgrade-dock.is-mastery
+3771-3773 .upgrade-dock.is-mastery .upgrade-dock-header
+3775-3778 .upgrade-dock.is-mastery .upgrade-dock-eyebrow
+3780-3783 .upgrade-card.is-mastery
+3785-3788 .upgrade-card.is-mastery:hover
+3790-3792 .upgrade-card.is-mastery .upgrade-rarity-dot
+3794-3798 .upgrade-tag.tag-mastery
+3800-3805 .npc-tabs
+3807-3822 .npc-tab
+3824-3827 .npc-tab:hover
+3829-3833 .npc-tab.is-active
+3835-3842 .npc-tab-panel
+3844-3850 .bs-section-label
+3852-3856 .bs-item-grid
+3858-3871 .bs-item-chip
+3873-3875 .bs-item-chip:hover:not(:disabled)
+3877-3881 .bs-item-chip.is-selected
+3883-3887 .bs-item-chip:disabled, .bs-item-chip.is-disabled
+3889-3893 .bs-elem-row
+3895-3908 .bs-elem-btn
+3910-3910 .bs-elem-btn.bs-elem-fire
+3911-3911 .bs-elem-btn.bs-elem-ice
+3912-3912 .bs-elem-btn.bs-elem-lightning
+3913-3913 .bs-elem-btn.bs-elem-blood
+3915-3918 .bs-elem-btn.is-selected
+3920-3928 .bs-action-bar
+3930-3934 .bs-cost-text
+3936-3940 .stash-modal
+3942-3947 .stash-body
+3949-3956 .stash-col
+3958-3965 .stash-grid
+3967-3969 .stash-vault-grid
+3971-3979 .stash-card
+3981-3989 .stash-card-empty
+3991-3995 .stash-btn
+3997-4000 .stash-btn:disabled
+4002-4017 .hud-btn:focus-visible, .action-slot:focus-visible, .potion-slot:focus-visible, .hero-card:focus-visible, .ent

@@ -1,0 +1,39 @@
+# createPlayer params: heroId = 'knight', wxOrOpts = 580, wzArg = 220, optsArg = null  lines 640-1695
+641-641 (1) let wx
+    reads=[]
+642-642 (1) let wz
+    reads=[]
+643-643 (1) let opts
+    reads=[]
+644-652 (9) IfStatement  :: if (wxOrOpts && typeof wxOrOpts === 'object') {     opts = wxOrOpts;  
+    reads=[wxOrOpts,opts,wx,wz,wzArg,optsArg]
+    WRITES=[opts,wx,wz]
+654-654 (1) const id
+    reads=[heroId]
+655-655 (1) const meta
+    reads=[id]
+656-657 (2) const requestedStyle
+    reads=[opts]
+658-660 (3) const initialVisualStyle
+    reads=[requestedStyle,id]
+662-678 (17) const skillSlots
+    reads=[meta]
+680-680 (1) let animClock
+    reads=[]
+681-681 (1) let walkClock
+    reads=[]
+682-682 (1) let stepTimer
+    reads=[]
+683-683 (1) let campfireHealTimer
+    reads=[]
+684-684 (1) let lastInput
+    reads=[]
+685-685 (1) let hurtElapsed
+    reads=[]
+687-1691 (1005) const player
+    reads=[id,meta,initialVisualStyle,wx,wz,skillSlots,lastInput,animClock,hurtElapsed,campfireHealTimer,walkClock,stepTimer]
+    WRITES=[lastInput,animClock,hurtElapsed,campfireHealTimer,walkClock,stepTimer]
+1693-1693 (1) ExpressionStatement  :: player.recomputeStats();
+    reads=[player]
+1694-1694 (1) RETURN
+    reads=[player]

@@ -1,0 +1,148 @@
+# src/game/heroes.js  (1696 lines)
+## imports
+L1 from ../../vendor/pixelfx/src/core/index.js: createFx, poseAt, STAND, READY, PAL, clamp
+L9 from ../../vendor/pixelfx/src/fx/impacts/hit-flash.js: hitFlashMod
+L10 from ../../vendor/pixelfx/src/fx/holy/heal.js: healMod
+L11 from ../../vendor/pixelfx/src/fx/arcane/mana-burst.js: manaBurstMod
+L12 from ../../vendor/pixelfx/src/fx/pickups/collect-burst.js: collectBurstMod
+L14 from ./skills.js: PALETTE_MAPS, DEFENSE_POSES, HURT_POSE_TRACK, buildActorFromPose, clampPosSafe, createPlayerCompanion, normalizeYaw, resolvePlayerDefense, setPlayerSprint, snapYaw, spawnFloatingText, startPlayerAction, stopPlayerDefense, turnTowardYaw, updatePlayerAction, updatePlayerCompanion
+L33 from ./upgrades.js: createDefaultMods, recomputePlayerMods, applyUpgradeToPlayer, applyMasteryChoice, getActiveMasteryForSkill, rollMasteryChoices, rollUpgradeChoices, grantPlayerXp, xpRequiredForLevel
+L44 from ./inventory.js: GEAR_SLOTS, MAX_BACKPACK_SIZE, RARITY_META, addFarmMaterial, cloneGearItem, computeGearStats, createDefaultMaterials, createQuestState, getQuestSnapshot, giveItemToPlayer, normalizeMaterials, normalizeQuestState
+L58 from ./storage.js: loadHeroVisualStyles, saveHeroVisualStyle
+L59 from ../engine/camera.js: Z_SCALE
+## top-level
+32-32 (1) export-list snapYaw  deps=[]
+61-65 (5) export const:CallExpression HERO_VISUAL_MODELS  deps=[]
+67-67 (1) const:NewExpression VALID_VISUAL_MODEL_IDS  deps=[HERO_VISUAL_MODELS]
+69-74 (6) export FunctionDeclaration getHeroVisualStyle  deps=[HEROES,loadHeroVisualStyles,VALID_VISUAL_MODEL_IDS]
+76-446 (371) export const:ObjectExpression HEROES  deps=[]
+448-555 (108) FunctionDeclaration computeIdlePose  deps=[READY,STAND]
+557-638 (82) FunctionDeclaration computeWalkPose  deps=[READY]
+640-1695 (1056) export FunctionDeclaration createPlayer  deps=[HEROES,VALID_VISUAL_MODEL_IDS,getHeroVisualStyle,xpRequiredForLevel,createDefaultMaterials,createQuestState,createPlayerCompanion,createDefaultMods,PALETTE_MAPS,computeIdlePose,computeGearStats,recomputePlayerMods,getActiveMasteryForSkill,setPlayerSprint,saveHeroVisualStyle,PAL,createFx,collectBurstMod,spawnFloatingText,applyMasteryChoice,rollMasteryChoices,buildActorFromPose,healMod,manaBurstMod,giveItemToPlayer,addFarmMaterial,cloneGearItem,GEAR_SLOTS,MAX_BACKPACK_SIZE,RARITY_META,normalizeMaterials,getQuestSnapshot,normalizeQuestState,applyUpgradeToPlayer,grantPlayerXp,rollUpgradeChoices,startPlayerAction,Z_SCALE,snapYaw,STAND,stopPlayerDefense,updatePlayerAction,normalizeYaw,turnTowardYaw,clampPosSafe,updatePlayerCompanion,poseAt,HURT_POSE_TRACK,DEFENSE_POSES,computeWalkPose,clamp,resolvePlayerDefense,hitFlashMod]
+
+# src/engine/organicSprites.js  (1540 lines)
+## imports
+L1 from ../../vendor/pixelfx/src/core/index.js: createFrame, clearFrame, composite, SKINS, hex, mix, clamp
+## top-level
+11-11 (1) const:CallExpression BAYER  deps=[]
+12-12 (1) const:BinaryExpression INK_ORGANIC  deps=[hex]
+16-27 (12) const:ObjectExpression MAT  deps=[]
+29-29 (1) export const:ArrayExpression ORGANIC_MODEL_IDS  deps=[]
+31-74 (44) export const:ObjectExpression ORGANIC_MODEL_META  deps=[]
+76-107 (32) export const:ObjectExpression CLASS_MODEL_DESCRIPTIONS  deps=[]
+109-109 (1) export const:NewExpression ORGANIC_HERO_IDS  deps=[]
+112-392 (281) const:ObjectExpression CLASS_PRESETS  deps=[]
+394-397 (4) const:ObjectExpression COMPACT_POOL  deps=[]
+399-399 (1) const:NewExpression GRID_POOL  deps=[]
+400-411 (12) FunctionDeclaration getWorkGrid  deps=[GRID_POOL]
+413-417 (5) FunctionDeclaration toUint32  deps=[hex]
+419-427 (9) FunctionDeclaration pSet  deps=[MAT,hex]
+429-444 (16) FunctionDeclaration pDisk  deps=[MAT,pSet]
+446-454 (9) FunctionDeclaration pLineThick  deps=[MAT,pDisk]
+456-462 (7) FunctionDeclaration snapYaw24  deps=[]
+464-479 (16) FunctionDeclaration resolveDirection  deps=[snapYaw24]
+481-490 (10) FunctionDeclaration resolveAnimMode  deps=[]
+494-561 (68) FunctionDeclaration drawOpenHardcoverBook  deps=[pSet,MAT]
+563-614 (52) FunctionDeclaration drawSolidStaffFinial  deps=[pLineThick,MAT,pDisk,pSet]
+616-638 (23) FunctionDeclaration drawSolidSword  deps=[pLineThick,MAT,pSet]
+640-661 (22) FunctionDeclaration drawSolidMaul  deps=[pLineThick,MAT,pDisk]
+663-687 (25) FunctionDeclaration drawSolidScythe  deps=[pLineThick,MAT,pDisk]
+689-703 (15) FunctionDeclaration drawSolidKiteShield  deps=[pSet,MAT]
+705-740 (36) FunctionDeclaration drawSolidBow  deps=[pDisk,MAT,pLineThick]
+742-752 (11) FunctionDeclaration drawFetishSkull  deps=[pDisk,MAT,pSet]
+756-963 (208) FunctionDeclaration drawHeadgearAndHair  deps=[pDisk,MAT,pSet,pLineThick]
+967-1304 (338) FunctionDeclaration drawOrganicHeroToGrid  deps=[ORGANIC_MODEL_META,CLASS_PRESETS,pLineThick,MAT,pDisk,pSet,drawHeadgearAndHair,drawSolidStaffFinial,drawSolidBow,drawOpenHardcoverBook,drawFetishSkull,drawSolidScythe,drawSolidSword,drawSolidKiteShield,drawSolidMaul]
+1308-1329 (22) FunctionDeclaration resolveSkin  deps=[SKINS,hex,toUint32,clamp]
+1331-1347 (17) FunctionDeclaration sampleSourceWithEyePriority  deps=[clamp,MAT]
+1349-1456 (108) FunctionDeclaration blitGridScaled  deps=[COMPACT_POOL,sampleSourceWithEyePriority,toUint32,clamp,resolveSkin,mix,INK_ORGANIC,BAYER,MAT]
+1461-1480 (20) export FunctionDeclaration renderOrganicHero  deps=[ORGANIC_HERO_IDS,ORGANIC_MODEL_META,resolveDirection,resolveAnimMode,getWorkGrid,drawOrganicHeroToGrid,blitGridScaled]
+1482-1482 (1) const:NewExpression PREVIEW_BG_CACHE  deps=[]
+1483-1499 (17) FunctionDeclaration getPreviewBg  deps=[PREVIEW_BG_CACHE,hex]
+1504-1539 (36) export FunctionDeclaration renderOrganicHeroPreview  deps=[createFrame,getPreviewBg,ORGANIC_MODEL_META,renderOrganicHero,composite]
+
+# src/game/upgrades.js  (1066 lines)
+## imports
+L1 from ../../vendor/pixelfx/src/core/index.js: createFx, posed, PAL, hex
+L7 from ../../vendor/pixelfx/src/fx/ui/level-up.js: levelUpMod
+L8 from ../../vendor/pixelfx/src/fx/pickups/collect-burst.js: collectBurstMod
+## top-level
+10-10 (1) let:Literal upgradeSeed  deps=[]
+11-11 (1) const:ArrowFunctionExpression nextSeed  deps=[upgradeSeed]
+13-259 (247) export const:ArrayExpression UPGRADE_POOL  deps=[]
+261-263 (3) export const:CallExpression UPGRADE_BY_ID  deps=[UPGRADE_POOL]
+265-638 (374) export const:ObjectExpression MASTERY_BRANCHES  deps=[]
+640-646 (7) export const:CallExpression MASTERY_BY_ID  deps=[MASTERY_BRANCHES]
+648-659 (12) export FunctionDeclaration rollMasteryChoices  deps=[MASTERY_BRANCHES]
+661-672 (12) export FunctionDeclaration getActiveMasteryForSkill  deps=[MASTERY_BY_ID]
+674-699 (26) export FunctionDeclaration applyMasteryChoice  deps=[MASTERY_BY_ID,createFx,collectBurstMod,PAL,nextSeed]
+701-704 (4) export FunctionDeclaration xpRequiredForLevel  deps=[]
+706-727 (22) export FunctionDeclaration createDefaultMods  deps=[]
+729-741 (13) FunctionDeclaration getUpgradeStacks  deps=[]
+743-834 (92) export FunctionDeclaration recomputePlayerMods  deps=[createDefaultMods,UPGRADE_BY_ID]
+836-886 (51) FunctionDeclaration buildFallbackActor  deps=[posed,hex]
+891-929 (39) export FunctionDeclaration rollUpgradeChoices  deps=[UPGRADE_POOL,getUpgradeStacks]
+935-989 (55) export FunctionDeclaration applyUpgradeToPlayer  deps=[UPGRADE_BY_ID,recomputePlayerMods,createFx,collectBurstMod,PAL,nextSeed]
+995-1065 (71) export FunctionDeclaration grantPlayerXp  deps=[xpRequiredForLevel,recomputePlayerMods,buildFallbackActor,PAL,createFx,levelUpMod,nextSeed,rollMasteryChoices]
+
+# src/game/inventory.js  (1814 lines)
+## imports
+L1 from ../../vendor/pixelfx/src/core/index.js: createFx, PAL
+L2 from ../../vendor/pixelfx/src/fx/holy/heal.js: healMod
+L3 from ../../vendor/pixelfx/src/fx/arcane/mana-burst.js: manaBurstMod
+L4 from ../../vendor/pixelfx/src/fx/holy/blessing.js: blessingMod
+L5 from ../../vendor/pixelfx/src/fx/pickups/collect-burst.js: collectBurstMod
+L6 from ./upgrades.js: grantPlayerXp
+## top-level
+8-8 (1) export const:ArrayExpression GEAR_SLOTS  deps=[]
+9-9 (1) export const:ArrayExpression RARITY_ORDER  deps=[]
+10-10 (1) export const:Literal MAX_BACKPACK_SIZE  deps=[]
+11-11 (1) export const:Literal MAX_STASH_SIZE  deps=[]
+12-12 (1) export const:Literal ENCHANT_GOLD_COST  deps=[]
+13-13 (1) export const:Literal ENCHANT_CORE_COST  deps=[]
+14-14 (1) export const:Literal FUSE_GOLD_COST  deps=[]
+16-16 (1) export const:ArrayExpression VALID_FARM_MATERIAL_IDS  deps=[]
+18-47 (30) export const:CallExpression FARM_MATERIALS  deps=[]
+49-56 (8) export FunctionDeclaration createDefaultMaterials  deps=[]
+58-66 (9) export FunctionDeclaration normalizeMaterials  deps=[createDefaultMaterials,VALID_FARM_MATERIAL_IDS]
+68-83 (16) export FunctionDeclaration addFarmMaterial  deps=[FARM_MATERIALS,createDefaultMaterials]
+85-90 (6) export const:ObjectExpression RARITY_META  deps=[]
+92-92 (1) let:Literal invSeed  deps=[]
+93-93 (1) let:Literal itemUidSeq  deps=[]
+94-94 (1) const:ArrowFunctionExpression nextSeed  deps=[invSeed]
+96-106 (11) FunctionDeclaration normalizeBonuses  deps=[]
+108-115 (8) FunctionDeclaration normalizeVisuals  deps=[]
+117-130 (14) FunctionDeclaration buildTemplate  deps=[RARITY_META,normalizeBonuses,normalizeVisuals]
+132-658 (527) export const:ArrayExpression GEAR_POOL  deps=[buildTemplate]
+660-660 (1) const:CallExpression TEMPLATE_BY_ID  deps=[GEAR_POOL]
+662-678 (17) export FunctionDeclaration cloneGearItem  deps=[RARITY_META,itemUidSeq,GEAR_SLOTS,normalizeBonuses,normalizeVisuals]
+680-686 (7) export FunctionDeclaration createItemFromTemplate  deps=[TEMPLATE_BY_ID,GEAR_POOL,cloneGearItem,itemUidSeq]
+688-715 (28) FunctionDeclaration pickWeightedRarity  deps=[RARITY_META,RARITY_ORDER]
+717-729 (13) export FunctionDeclaration rollLootItem  deps=[pickWeightedRarity,GEAR_POOL,createItemFromTemplate]
+731-810 (80) export FunctionDeclaration computeGearStats  deps=[GEAR_SLOTS]
+812-852 (41) export FunctionDeclaration giveItemToPlayer  deps=[cloneGearItem,createFx,collectBurstMod,PAL,nextSeed,MAX_BACKPACK_SIZE,RARITY_META]
+856-884 (29) export const:ObjectExpression BLACKSMITH_OFFERS  deps=[]
+886-891 (6) export FunctionDeclaration getBlacksmithCost  deps=[BLACKSMITH_OFFERS]
+893-912 (20) export FunctionDeclaration getBlacksmithMaterialCost  deps=[FARM_MATERIALS]
+914-934 (21) export FunctionDeclaration getBlacksmithOffers  deps=[BLACKSMITH_OFFERS,getBlacksmithCost,getBlacksmithMaterialCost]
+936-1001 (66) export FunctionDeclaration applyBlacksmithUpgrade  deps=[BLACKSMITH_OFFERS,createDefaultMaterials,getBlacksmithCost,getBlacksmithMaterialCost,createFx,blessingMod,PAL,nextSeed]
+1003-1003 (1) export const:Identifier upgradeBlacksmithRank  deps=[applyBlacksmithUpgrade]
+1005-1053 (49) export const:ObjectExpression ALCHEMIST_OFFERS  deps=[]
+1055-1075 (21) export FunctionDeclaration getAlchemistOffers  deps=[ALCHEMIST_OFFERS]
+1077-1165 (89) export FunctionDeclaration buyAlchemistOffer  deps=[ALCHEMIST_OFFERS,createDefaultMaterials,createFx,healMod,PAL,nextSeed,manaBurstMod,rollLootItem,giveItemToPlayer,RARITY_META]
+1169-1169 (1) const:ObjectExpression VANE_COORDS  deps=[]
+1171-1232 (62) export const:ArrayExpression QUEST_CHAIN  deps=[]
+1234-1283 (50) FunctionDeclaration resolveQuestGuideFields  deps=[VANE_COORDS]
+1285-1304 (20) FunctionDeclaration makeActiveQuestFromDef  deps=[resolveQuestGuideFields]
+1306-1313 (8) export FunctionDeclaration createQuestState  deps=[makeActiveQuestFromDef,QUEST_CHAIN]
+1315-1337 (23) export FunctionDeclaration normalizeQuestState  deps=[createQuestState,QUEST_CHAIN,makeActiveQuestFromDef]
+1339-1363 (25) export FunctionDeclaration getQuestSnapshot  deps=[createQuestState,QUEST_CHAIN,resolveQuestGuideFields]
+1365-1375 (11) export FunctionDeclaration acceptQuest  deps=[createQuestState]
+1381-1452 (72) export FunctionDeclaration advanceQuests  deps=[createQuestState,QUEST_CHAIN,resolveQuestGuideFields]
+1454-1511 (58) export FunctionDeclaration claimQuest  deps=[createQuestState,QUEST_CHAIN,createItemFromTemplate,giveItemToPlayer,grantPlayerXp,makeActiveQuestFromDef,advanceQuests]
+1515-1560 (46) export const:ObjectExpression ENCHANT_ELEMENTS  deps=[]
+1562-1600 (39) FunctionDeclaration resolveEnchantTarget  deps=[GEAR_SLOTS]
+1602-1681 (80) export FunctionDeclaration enchantItem  deps=[ENCHANT_ELEMENTS,resolveEnchantTarget,ENCHANT_GOLD_COST,ENCHANT_CORE_COST,normalizeBonuses,normalizeVisuals,RARITY_META,createFx,blessingMod,PAL,nextSeed]
+1683-1750 (68) export FunctionDeclaration fuseBackpackItems  deps=[RARITY_ORDER,FUSE_GOLD_COST,rollLootItem,createFx,collectBurstMod,PAL,nextSeed,RARITY_META]
+1752-1781 (30) export FunctionDeclaration stashStoreItem  deps=[MAX_STASH_SIZE,cloneGearItem]
+1783-1813 (31) export FunctionDeclaration stashTakeItem  deps=[MAX_BACKPACK_SIZE,cloneGearItem]
+

@@ -1,0 +1,181 @@
+# /Users/rheavictor/Code/apps/genesis-rpg/src/world/sceneManager.js
+## Top-level
+1-1	import ../../vendor/pixelfx/src/core/index.js
+2-2	import ../../vendor/pixelfx/src/fx/pickups/chest-open.js
+3-3	import ../../vendor/pixelfx/src/fx/shadow/dark-explosion.js
+4-4	import ../../vendor/pixelfx/src/fx/holy/heal-aoe.js
+5-5	import ../../vendor/pixelfx/src/fx/arcane/portal.js
+6-6	import ./overworld.js
+7-7	import ./dungeons.js
+9-9	const MAIN_DUNGEON_IDS
+10-10	const TOTAL_DUNGEONS
+11-11	const DYNAMIC_EVENT_INTERVAL
+12-12	const DYNAMIC_EVENT_DURATION
+13-68	const DYNAMIC_EVENT_SPOTS
+69-69	let fxSeed
+70-70	const nextFxSeed
+72-87	function pushWorldFx
+89-91	function dist2D
+93-93	const YAW_STEP
+95-104	function snapYaw
+106-111	function shortestAngleDiff
+116-1355	export function createSceneManager
+
+## createSceneManager body statements (116-1355)
+117-117	let overworld = createOverworld(…)
+118-118	const dungeons
+119-119	let activeScene
+120-120	let activeId
+122-122	const clearedDungeons
+123-123	const unlockedCampfires
+124-124	const openedChests
+125-125	const pendingDungeonStates
+126-126	const firstCf
+127-132	let lastCampfire = {object}
+134-134	let activeEvent
+135-135	let eventCooldown
+136-136	let eventSeq
+137-137	let eventSpotIdx
+138-138	let tormentLevel
+139-139	let unlockedTorment
+140-140	let bossRushCleared
+142-147	function setUnlockedTorment
+149-156	function updateTormentUnlock
+158-165	function setTormentLevel
+167-172	let transition = {object}
+174-189	function syncSceneChests
+191-215	function applyPendingDungeonState
+217-228	function getOrCreateDungeon
+230-238	function findEntranceForDungeon
+240-247	function unlockCampfire
+249-258	function getActiveCampfireAt
+260-282	function getRegionAt
+284-415	function getNearbyInteractable
+417-437	function triggerMimicChest
+439-484	function openTreasureChest
+486-514	function enterBossRush
+516-546	function enterDungeon
+548-577	function exitDungeon
+579-616	function fastTravel
+618-701	function interact
+703-721	function markDungeonCleared
+723-726	let lastKnownPlayerPos = {object}
+728-775	function spawnDynamicEvent
+777-792	function completeDynamicEvent
+794-895	function update
+897-1043	function getMinimapData
+1045-1064	function getWorldMapData
+1066-1101	function exportWorldState
+1103-1217	function restoreWorldState
+1219-1265	function reset
+1267-1354	ReturnStatement
+
+## Inner units: closure vars (R=read W=reassign M=mutate) [module-level refs]
+142-147	fn setUnlockedTorment
+	R: tormentLevel, unlockedTorment
+	W: tormentLevel, unlockedTorment	M: -
+	module: -
+149-156	fn updateTormentUnlock
+	R: clearedDungeons, unlockedTorment
+	W: unlockedTorment	M: -
+	module: TOTAL_DUNGEONS
+158-165	fn setTormentLevel
+	R: tormentLevel, unlockedTorment
+	W: tormentLevel	M: -
+	module: -
+174-189	fn syncSceneChests
+	R: openedChests
+	W: -	M: openedChests.add()
+	module: -
+191-215	fn applyPendingDungeonState
+	R: clearedDungeons, pendingDungeonStates, syncSceneChests
+	W: -	M: pendingDungeonStates.delete()
+	module: -
+217-228	fn getOrCreateDungeon
+	R: applyPendingDungeonState, dungeons
+	W: -	M: dungeons.set()
+	module: DUNGEON_DEFS, createDungeonScene
+230-238	fn findEntranceForDungeon
+	R: overworld
+	W: -	M: -
+	module: -
+240-247	fn unlockCampfire
+	R: overworld, unlockedCampfires
+	W: -	M: unlockedCampfires.add()
+	module: -
+249-258	fn getActiveCampfireAt
+	R: activeId, overworld
+	W: -	M: -
+	module: dist2D
+260-282	fn getRegionAt
+	R: activeId, activeScene, overworld
+	W: -	M: -
+	module: -
+284-415	fn getNearbyInteractable
+	R: activeScene
+	W: -	M: -
+	module: dist2D
+417-437	fn triggerMimicChest
+	R: openedChests
+	W: -	M: openedChests.add()
+	module: darkExplosionMod, pushWorldFx
+439-484	fn openTreasureChest
+	R: openedChests, triggerMimicChest
+	W: -	M: openedChests.add()
+	module: PAL, chestOpenMod, pushWorldFx
+486-514	fn enterBossRush
+	R: dungeons
+	W: activeId, activeScene, lastKnownPlayerPos	M: dungeons.set()
+	module: createDungeonScene
+516-546	fn enterDungeon
+	R: enterBossRush, getOrCreateDungeon
+	W: activeId, activeScene, lastKnownPlayerPos	M: -
+	module: -
+548-577	fn exitDungeon
+	R: activeId, findEntranceForDungeon, overworld
+	W: activeId, activeScene, lastKnownPlayerPos	M: -
+	module: -
+579-616	fn fastTravel
+	R: activeId, overworld, unlockedCampfires
+	W: activeId, activeScene, lastCampfire, lastKnownPlayerPos	M: -
+	module: -
+618-701	fn interact
+	R: activeId, activeScene, enterBossRush, enterDungeon, exitDungeon, getNearbyInteractable, openTreasureChest, overworld, unlockCampfire
+	W: lastCampfire	M: -
+	module: healAoeMod, pushWorldFx
+703-721	fn markDungeonCleared
+	R: activeId, clearedDungeons, dungeons, updateTormentUnlock
+	W: bossRushCleared	M: clearedDungeons.add()
+	module: DUNGEON_DEFS
+728-775	fn spawnDynamicEvent
+	R: activeEvent, activeId, eventSeq, eventSpotIdx, overworld
+	W: activeEvent, eventCooldown, eventSeq, eventSpotIdx	M: overworld.activeEvent=
+	module: DYNAMIC_EVENT_DURATION, DYNAMIC_EVENT_INTERVAL, DYNAMIC_EVENT_SPOTS, portalMod, pushWorldFx
+777-792	fn completeDynamicEvent
+	R: activeEvent, activeId, overworld
+	W: activeEvent, eventCooldown	M: activeEvent.completed=, overworld.activeEvent=
+	module: DYNAMIC_EVENT_INTERVAL, healAoeMod, pushWorldFx
+794-895	fn update
+	R: activeEvent, activeId, activeScene, completeDynamicEvent, eventCooldown, overworld, spawnDynamicEvent, unlockCampfire
+	W: activeEvent, eventCooldown, lastCampfire, lastKnownPlayerPos	M: activeEvent._sawMonsters=, activeEvent.completed=, activeEvent.spawned=, activeEvent.timeLeft=, overworld.activeEvent=
+	module: DYNAMIC_EVENT_INTERVAL, dist2D, shortestAngleDiff, snapYaw
+897-1043	fn getMinimapData
+	R: activeEvent, activeId, activeScene, bossRushCleared, clearedDungeons, getRegionAt, lastCampfire, overworld, tormentLevel, unlockedCampfires, unlockedTorment
+	W: -	M: -
+	module: TOTAL_DUNGEONS
+1045-1064	fn getWorldMapData
+	R: activeEvent, getMinimapData, overworld
+	W: -	M: -
+	module: -
+1066-1101	fn exportWorldState
+	R: activeId, bossRushCleared, clearedDungeons, dungeons, lastCampfire, lastKnownPlayerPos, openedChests, overworld, pendingDungeonStates, syncSceneChests, tormentLevel, unlockedCampfires, unlockedTorment
+	W: -	M: -
+	module: DUNGEON_DEFS
+1103-1217	fn restoreWorldState
+	R: activeId, activeScene, clearedDungeons, dungeons, getOrCreateDungeon, lastCampfire, openedChests, overworld, pendingDungeonStates, setUnlockedTorment, syncSceneChests, unlockCampfire, unlockedCampfires, unlockedTorment
+	W: activeEvent, activeId, activeScene, bossRushCleared, eventCooldown, lastCampfire, lastKnownPlayerPos, overworld, tormentLevel, transition, unlockedTorment	M: clearedDungeons.add(), clearedDungeons.clear(), dungeons.clear(), openedChests.add(), openedChests.clear(), overworld.activeEvent=, pendingDungeonStates.clear(), pendingDungeonStates.set(), unlockedCampfires.add(), unlockedCampfires.clear()
+	module: DUNGEON_DEFS, DYNAMIC_EVENT_INTERVAL, TOTAL_DUNGEONS, createOverworld
+1219-1265	fn reset
+	R: clearedDungeons, dungeons, openedChests, overworld, pendingDungeonStates, tormentLevel, unlockedCampfires, unlockedTorment
+	W: activeEvent, activeId, activeScene, bossRushCleared, eventCooldown, lastCampfire, lastKnownPlayerPos, overworld, tormentLevel, transition, unlockedTorment	M: clearedDungeons.clear(), dungeons.clear(), openedChests.clear(), overworld.activeEvent=, pendingDungeonStates.clear(), unlockedCampfires.add(), unlockedCampfires.clear()
+	module: DYNAMIC_EVENT_INTERVAL, createOverworld

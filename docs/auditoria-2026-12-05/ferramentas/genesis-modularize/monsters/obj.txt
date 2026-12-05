@@ -1,0 +1,113 @@
+1102	1	FIELD	monsters = []
+1103	1	FIELD	projectiles = []
+1104	1	FIELD	destructibles = []
+1105	1	FIELD	pickups = []
+1106	1	FIELD	worldFx = []
+1107	1	FIELD	floatingTexts = []
+1108	1	FIELD	timedEvents = []
+1109	1	FIELD	portal = null
+1110	1	FIELD	activeScene = null
+1111	1	FIELD	mode = 'arena'
+1112	1	FIELD	biome = 'courtyard'
+1113	1	FIELD	wave = 1
+1114	1	FIELD	kills = 0
+1115	1	FIELD	lastTargetId = null
+1116	1	FIELD	lastTargetTimer = 0
+1117	1	FIELD	waveClearTimer = 0
+1118	1	FIELD	waveClearedNotified = false
+1119	1	FIELD	poisonPoolTimer = 0.3
+1120	1	FIELD	bossRushWave = 0
+1121	1	FIELD	bossRushElapsed = 0
+1122	1	FIELD	bossRushDone = false
+1124-1129	6	MethodDeclaration	getTorment
+	R: 
+	W: 
+	calls: 
+	module: 
+1131-1135	5	MethodDeclaration	markTarget
+	R: 
+	W: lastTargetId lastTargetTimer
+	calls: 
+	module: 
+1137-1142	6	MethodDeclaration	spawnPickup
+	R: pickups
+	W: 
+	calls: 
+	module: imp:clampPosSafe createPickupEntry
+1144-1148	5	MethodDeclaration	spawnGearDrop
+	R: 
+	W: 
+	calls: getTorment spawnPickup
+	module: imp:rollLootItem
+1150-1152	3	MethodDeclaration	spawnCoreDrop
+	R: 
+	W: 
+	calls: spawnPickup
+	module: 
+1154-1156	3	MethodDeclaration	spawnMaterialDrop
+	R: 
+	W: 
+	calls: spawnPickup
+	module: 
+1158-1208	51	MethodDeclaration	spawnFromCampSpec
+	R: monsters worldFx
+	W: 
+	calls: getTorment
+	module: imp:clampPosSafe makeSkull makeSkeleton makeArcher makeSummoner makeSlime makeGhost makeCultist applyEliteAffix applyTormentScaling imp:createFx imp:poofMod imp:PAL mSeed
+1210-1261	52	MethodDeclaration	spawnDynamicEventEncounters
+	R: 
+	W: 
+	calls: spawnFromCampSpec
+	module: imp:spawnWorldFx imp:portalMod imp:PAL imp:darkExplosionMod imp:emitSfx
+1263-1274	12	MethodDeclaration	spawnMimicAmbush
+	R: monsters
+	W: 
+	calls: markTarget
+	module: makeMimic imp:clampPosSafe
+1276-1392	117	MethodDeclaration	syncWithScene
+	R: monsters projectiles destructibles pickups worldFx floatingTexts timedEvents activeScene
+	W: activeScene waveClearTimer waveClearedNotified lastTargetId lastTargetTimer mode biome portal bossRushWave bossRushDone
+	calls: spawnFromCampSpec startBossRushWave getTorment
+	module: makeDummy makeBoss applyTormentScaling
+1394-1428	35	MethodDeclaration	startBossRushWave
+	R: activeScene monsters
+	W: mode biome bossRushWave bossRushElapsed bossRushDone portal waveClearTimer waveClearedNotified
+	calls: getTorment markTarget
+	module: chooseClearSpawn makeBoss applyTormentScaling imp:spawnWorldFx imp:darkExplosionMod imp:emitSfx
+1430-1511	82	MethodDeclaration	damageDestructible
+	R: destructibles activeScene monsters
+	W: 
+	calls: damageDestructible spawnPickup
+	module: imp:spawnWorldFx imp:hitSparkMod imp:PAL imp:emitSfx imp:barrelExplosionMod imp:applyDamageToMonster imp:poofMod
+1513-1520	8	MethodDeclaration	getBossEnemy
+	R: monsters mode activeScene
+	W: 
+	calls: 
+	module: 
+1522-1537	16	MethodDeclaration	getBossSnapshot
+	R: 
+	W: 
+	calls: getBossEnemy
+	module: 
+1539-1570	32	MethodDeclaration	getTargetEnemy
+	R: lastTargetId lastTargetTimer monsters mode
+	W: 
+	calls: getBossEnemy
+	module: 
+1572-1715	144	MethodDeclaration	spawnWave
+	R: wave monsters projectiles destructibles worldFx
+	W: mode activeScene wave biome waveClearTimer waveClearedNotified portal
+	calls: markTarget
+	module: getBiomeForWave makeDummy chooseClearSpawn nextDestructibleId makeBoss imp:spawnWorldFx imp:darkExplosionMod imp:emitSfx makeSkull makeSkeleton makeArcher makeSummoner makeSlime makeGhost makeCultist applyEliteAffix imp:createFx imp:poofMod imp:PAL mSeed
+	MODULE-WRITE: nextDestructibleId
+1717-1733	17	MethodDeclaration	resetArena
+	R: monsters projectiles destructibles pickups worldFx floatingTexts timedEvents
+	W: portal kills lastTargetId lastTargetTimer waveClearTimer waveClearedNotified
+	calls: spawnWave
+	module: 
+1735-2670	936	MethodDeclaration	update
+	R: activeScene mode lastTargetTimer poisonPoolTimer timedEvents destructibles pickups worldFx floatingTexts projectiles monsters portal bossRushDone waveClearTimer waveClearedNotified bossRushWave bossRushElapsed wave
+	W: activeScene lastTargetTimer poisonPoolTimer kills portal bossRushElapsed waveClearTimer waveClearedNotified bossRushDone
+	calls: spawnFromCampSpec getTorment spawnPickup spawnGearDrop spawnCoreDrop spawnMaterialDrop spawnWave startBossRushWave
+	module: imp:getZScale imp:spawnWorldFx imp:hitSparkMod imp:PAL imp:clampPosSafe imp:spawnFloatingText imp:emitSfx imp:grantPlayerXp imp:advanceQuests imp:addFarmMaterial imp:FARM_MATERIALS imp:giveItemToPlayer imp:RARITY_META imp:collectBurstMod imp:getWorldBounds imp:resolveIncomingProjectileOnPlayer imp:smallExplosionMod imp:buildActorFromPose computeEnemyIdlePose imp:createFx imp:cursedMod mSeed updateMonsterStatuses imp:darkExplosionMod imp:applyDamageToMonster imp:VOID_PAL imp:chestOpenMod resolveMonsterMaterialDrop imp:acidSplashMod imp:poofMod updateMonsterAI imp:snapYaw imp:STAND imp:poseAt imp:HURT_POSE_TRACK computeEnemyWalkPose getBiomeForWave imp:portalMod imp:BIOMES
+	other: manager-as-value@2273 manager-as-value@2356 manager-as-value@2365 manager-as-value@2452

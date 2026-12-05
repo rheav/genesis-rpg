@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genesis Arena — Novo Formato Orgânico de Personagens &amp; Clérigo</title>
+    <link rel="stylesheet" href="./cleric-variants.css" />
+  </head>
+  <body>
+    <div class="cv-page">
+      <div id="file-warning-banner" class="file-warning is-hidden" role="alert">
+        <strong>Modo file:// detectado:</strong> rode <code>npm run build &amp;&amp; npm start</code> e acesse
+        <code>http://127.0.0.1:8080/mockups/cleric-variants.html</code>.
+      </div>
+
+      <header class="cv-header">
+        <div>
+          <p class="cv-eyebrow">GENESIS ARENA // DIREÇÃO DE ARTE &amp; PROPORÇÃO HUMANA</p>
+          <h1 class="cv-title">
+            Formato de Personagem: Orgânico &amp; Humano
+            <span class="cv-title-sub">Fim do boneco alto/etéreo 24×38 · Clérigo c/ Cajado &amp; Livro</span>
+          </h1>
+        </div>
+        <div class="cv-header-actions">
+          <a href="../index.html" class="cv-btn cv-btn-accent">← Voltar ao Jogo Live</a>
+        </div>
+      </header>
+
+      <!-- Section 1: 4 Format Cards at Crisp Inspection Zoom -->
+      <section class="cv-panel" aria-label="Comparação de formatos pixel art humanos">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">ZOOM DE INSPEÇÃO · COMPARAÇÃO DIRETA DE PROPORÇÃO, ROSTO E EQUIPAMENTO</p>
+            <h2 class="panel-title">Atual ("Alto / Etéreo") vs 3 Formatos Humanos em Pixel Art</h2>
+          </div>
+          <span class="cv-pill">Pés no chão · Zero halo flutuante · Objetos sólidos</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <span class="control-label">Direção</span>
+            <div class="btn-strip" role="group" aria-label="Direções">
+              <button type="button" class="cv-btn cv-btn-sm is-active" data-dir="S">Frente (Sul)</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-dir="SE">Diagonal (SE)</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-dir="E">Lado (Leste)</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-dir="W">Lado (Oeste)</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-dir="N">Costas (Norte)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Animação</span>
+            <div class="btn-strip" role="group" aria-label="Animação">
+              <button type="button" class="cv-btn cv-btn-sm is-active" data-anim="idle">Parado (Idle)</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-anim="walk">Andando</button>
+              <button type="button" class="cv-btn cv-btn-sm" data-anim="cast">Usando Magia</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="format-grid">
+          <!-- Atual -->
+          <article class="format-card is-legacy">
+            <span class="format-badge">ATUAL DO JOGO</span>
+            <h3 class="format-name">Esqueleto 24×38 (rig.js)</h3>
+            <p class="format-sub">Proporção 1 : 2.8 (alto/magro) · Cabeça 5×5 · Halo etéreo</p>
+            <div class="canvas-stage">
+              <canvas id="cv-card-legacy" class="card-canvas" width="64" height="64" aria-label="Personagem atual do jogo"></canvas>
+            </div>
+            <ul class="format-specs">
+              <li><strong>Rosto:</strong> 5×5 px (não dá p/ ver rosto/cabelo)</li>
+              <li><strong>Armas:</strong> Pixels colados difíceis de ler</li>
+              <li><strong>Visual:</strong> Blocado demais e "etéreo"</li>
+            </ul>
+            <button type="button" class="cv-btn cv-btn-sm" disabled>Formato Atual</button>
+          </article>
+
+          <!-- Modelo 1 -->
+          <article class="format-card is-recommended is-chosen">
+            <span class="format-badge">MODELO 1 · RECOMENDADO</span>
+            <h3 class="format-name">Orgânico HD (32-bit)</h3>
+            <p class="format-sub">Grade 56×56 · Proporção ~1 : 1.68 · Estilo Fire Emblem / Pixel Knight</p>
+            <div class="canvas-stage">
+              <canvas id="cv-card-hd_tactics" class="card-canvas" width="64" height="64" aria-label="Modelo 1 Orgânico HD"></canvas>
+            </div>
+            <ul class="format-specs">
+              <li><strong>Rosto:</strong> Cabelo ondulado, olhos, nariz &amp; queixo nítidos</li>
+              <li><strong>Cajado:</strong> Madeira de carvalho + sol sólido de latão</li>
+              <li><strong>Livro:</strong> Capa bordô/ouro aberta c/ texto nas páginas</li>
+            </ul>
+            <button type="button" class="cv-btn cv-btn-sm is-active" data-pick-style="hd_tactics">Comparar no Mapa ✦</button>
+          </article>
+
+          <!-- Modelo 2 -->
+          <article class="format-card">
+            <span class="format-badge">MODELO 2</span>
+            <h3 class="format-name">16-bit Compacto (JRPG)</h3>
+            <p class="format-sub">Grade 48×48 · Proporção ~1 : 1.48 · Estilo Chrono / Sea of Stars</p>
+            <div class="canvas-stage">
+              <canvas id="cv-card-snes_compact" class="card-canvas" width="64" height="64" aria-label="Modelo 2 16-bit Compacto"></canvas>
+            </div>
+            <ul class="format-specs">
+              <li><strong>Silhueta:</strong> Mais baixa e acolhedora, zero aparência comprida</li>
+              <li><strong>Roupa:</strong> Capuz abaixado atrás + estola celeste limpa</li>
+              <li><strong>Leitura:</strong> Rosto maior e objetos limpos no combate</li>
+            </ul>
+            <button type="button" class="cv-btn cv-btn-sm" data-pick-style="snes_compact">Comparar no Mapa ✦</button>
+          </article>
+
+          <!-- Modelo 3 -->
+          <article class="format-card">
+            <span class="format-badge">MODELO 3</span>
+            <h3 class="format-name">Robusto Tiny Swords</h3>
+            <p class="format-sub">Grade 52×48 · Proporção ~1 : 1.38 · Encaixe c/ árvores &amp; slimes</p>
+            <div class="canvas-stage">
+              <canvas id="cv-card-tiny_sturdy" class="card-canvas" width="64" height="64" aria-label="Modelo 3 Robusto Tiny Swords"></canvas>
+            </div>
+            <ul class="format-specs">
+              <li><strong>Corpo:</strong> Ombros largos, mais encorpado e firme no chão</li>
+              <li><strong>Visual:</strong> Cabelo prata c/ faixa dourada + xale turquesa</li>
+              <li><strong>Armas:</strong> Cajado-lanterna sólido &amp; tomo grosso espesso</li>
+            </ul>
+            <button type="button" class="cv-btn cv-btn-sm" data-pick-style="tiny_sturdy">Comparar no Mapa ✦</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Real In-Game World Scale Test -->
+      <section class="world-row" aria-label="Teste em tamanho real ao lado das árvores e pisos do jogo">
+        <article class="cv-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">ESCALA REAL DO JOGO (TILES 32×32 + PINHEIRO DO TINY SWORDS)</p>
+              <h2 class="panel-title">No Mapa Real: Atual vs <span id="world-chosen-name">Orgânico HD (32-bit)</span></h2>
+            </div>
+            <div class="control-group">
+              <label for="world-scale-slider" class="control-label">Escala:</label>
+              <input id="world-scale-slider" type="range" min="0.55" max="1.05" step="0.02" value="0.72" />
+              <span id="world-scale-val" class="cv-pill">0.72× (~30 px altura)</span>
+            </div>
+          </div>
+
+          <div class="world-stage-wrap">
+            <canvas id="world-scale-canvas" class="world-canvas" width="440" height="220" aria-label="Comparação em escala real no mapa do jogo"></canvas>
+          </div>
+
+          <div class="controls-bar">
+            <span class="control-label">Repare como no tamanho real (<code>~0.72×</code>) o novo modelo fica <strong>menos alto</strong>, <strong>mais sólido</strong> e <strong>100% reconhecível</strong> perto da árvore.</span>
+            <div class="btn-strip">
+              <button type="button" id="btn-cast-heal" class="cv-btn cv-btn-sm">Testar Magia Área</button>
+              <button type="button" id="btn-cast-arrow" class="cv-btn cv-btn-sm cv-btn-accent">Testar Flecha Divina</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cv-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-eyebrow">O QUE MUDOU NA RAIZ</p>
+              <h2 class="panel-title">Por Que Agora Parece Uma Pessoa</h2>
+            </div>
+          </div>
+
+          <table class="diff-table">
+            <thead>
+              <tr>
+                <th>Ponto</th>
+                <th>Antes (rig.js)</th>
+                <th>Novo Formato Orgânico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Altura / Largura</strong></td>
+                <td class="diff-old">Esticado 1 : 2.8 (parece alto e fino)</td>
+                <td class="diff-new">Natural 1 : 1.4 – 1.7 (ombros &amp; tronco proporcionais)</td>
+              </tr>
+              <tr>
+                <td><strong>Pixelização</strong></td>
+                <td class="diff-old">24×38 px grosseiro (sem detalhes)</td>
+                <td class="diff-new">48×48 / 56×56 px nítido escalado suave como o Tiny Swords</td>
+              </tr>
+              <tr>
+                <td><strong>Rosto &amp; Cabelo</strong></td>
+                <td class="diff-old">Bola de 5 px com 1 ponto escuro</td>
+                <td class="diff-new">Cabelo c/ franja, olhos com íris, nariz, queixo &amp; pescoço</td>
+              </tr>
+              <tr>
+                <td><strong>Cajado &amp; Livro</strong></td>
+                <td class="diff-old">Pixels brilhantes soltos ("etéreo")</td>
+                <td class="diff-new">Carvalho + latão maciço e livro encadernado c/ texto legível</td>
+              </tr>
+              <tr>
+                <td><strong>Halos / Pés</strong></td>
+                <td class="diff-old">Anel brilhando solto / flutuação</td>
+                <td class="diff-new">Botas de couro firmes no chão + dobra natural do tecido</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- Section 3: Next step for all 6 heroes -->
+      <section class="cv-panel" aria-label="Como aplicar essa melhoria visual em todo o elenco">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">APLICAÇÃO NO ELENCO COMPLETO (SE VOCÊ APROVAR UM DESSES ESTILOS)</p>
+            <h2 class="panel-title">Outras Melhorias Para Todos os Personagens Neste Novo Formato</h2>
+          </div>
+        </div>
+
+        <div class="upgrades-grid">
+          <article class="upgrade-card">
+            <span class="upgrade-badge">ENGINE · TROCA DO RIG 3D</span>
+            <h3 class="upgrade-title">Adeus boneco de elipsóides <code>rig.js</code></h3>
+            <ul class="upgrade-list">
+              <li>Trocar o boneco procedural estreito por <strong>sprites pixel-art 2× em 5 direções (N, S, L, O, SE)</strong> escalados a <code>0.72×–0.80×</code> (como árvores e props de <em>Tiny Swords</em> em <code>manifest.json</code>).</li>
+              <li>Contorno quente (<code>#1d1522</code>) no lugar de preto puro <code>#000</code> dá um aspecto muito mais vivo e orgânico.</li>
+            </ul>
+          </article>
+
+          <article class="upgrade-card">
+            <span class="upgrade-badge">GUERREIRO &amp; PALADINO</span>
+            <h3 class="upgrade-title">Armadura Placa Real &amp; Rosto Humano</h3>
+            <ul class="upgrade-list">
+              <li>Dar um <strong>Cavaleiro</strong> com elmo completo robusto e <strong>Paladino</strong> igual à sua imagem referência (<em>cabeça descoberta ou elmo aberto, tabardo branco + ouro, escudo torre e martelo celestial sólido</em>).</li>
+              <li>Camada de capa vermelha/branca com dobras naturais nos ombros.</li>
+            </ul>
+          </article>
+
+          <article class="upgrade-card">
+            <span class="upgrade-badge">MAGO, NECRO &amp; ARQUEIRA</span>
+            <h3 class="upgrade-title">Silhuetas Claras Sem Ruído Visual</h3>
+            <ul class="upgrade-list">
+              <li><strong>Mago:</strong> chapéu/barba bem separados do rosto e dobras de lã orgânicas.</li>
+              <li><strong>Necromante:</strong> capuz profundo com sombra nos olhos + foice de ferro e osso sólida (sem excesso de fumaça tampando o corpo).</li>
+              <li><strong>Arqueira:</strong> capuz de caçadora + arco recurvo + aljava nítida nas costas.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./cleric-variants.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+activeHeroMeta           W: applyHeroTheme | R: activeSlotsMeta updateState
+activeSlotsMeta          W: applyHeroTheme | R: applyMouseBadgesToActionBar renderMouseBindRows resolveActionSlots
+selectedHeroId           W: applySelectHighlight applyHeroTheme confirmHeroSelection showSelect setHeroMeta | R: getSelectedHeroId resolveVisualStyleForHero renderSelectModelCanvases ensureExternalUiModules renderVisualStepSection selectHeroStep1 setSelectedVisualStyle selectVisualStyleFromUI @4876:dom.selectModelCards)  @4904:dom.btnEnterArena, 'cl
+selectedVisualStyle      W: ensureExternalUiModules applyVisualStyleHighlight renderVisualStepSection confirmHeroSelection | R: getSelectedVisualStyle @4904:dom.btnEnterArena, 'cl
+activeVisualStyle        W: ensureExternalUiModules setSelectedVisualStyle applyHeroTheme updateState | R: 
+visualStyleByHero        W:  | R: resolveVisualStyleForHero ensureExternalUiModules setSelectedVisualStyle confirmHeroSelection showSelect setHeroMeta updateState
+cachedHeroesMeta         W: showTitle showSelect | R: 
+externalOrganicMod       W: ensureExternalUiModules | R: renderHeroPortrait renderSelectModelCanvases startSelectPreviewLoop updateSelectSummaryBar renderVisualStepSection updateState
+externalHeroesMod        W: ensureExternalUiModules | R: resolveVisualStyleForHero updateSelectSummaryBar renderVisualStepSection
+externalStorageMod       W: ensureExternalUiModules | R: normalizeGamepadBindsLocal formatXboxButtonText @5067:dom.btnMouseReset, 'cl
+externalInventoryMod     W: ensureExternalUiModules | R: renderInventoryContents renderNpcModalContents
+externalRendererMod      W: ensureExternalUiModules | R: drawMinimap
+externalModulesLoading   W: ensureExternalUiModules | R: 
+latestMaterials          W: renderInventoryContents renderNpcModalContents updateState | R: 
+latestMinimapGuide       W: updateState | R: ensureExternalUiModules drawMinimap
+lastMinimapData          W: drawMinimap | R: ensureExternalUiModules
+selectPreviewTimer       W: stopSelectPreviewLoop startSelectPreviewLoop | R: 
+selectPreviewClock       W: startSelectPreviewLoop | R: renderSelectModelCanvases renderVisualStepSection
+lastSavedRun             W: showTitle | R: @4842:dom.btnContinue) {
+activeUpgradeCards       W: showUpgrades hideUpgrades | R: pickUpgradeByIndex
+activeMapCampfires       W: openWorldMap | R: @5096:dom.mapFastTravelList)
+lastInvState             W: renderInventoryContents updateState | R: ensureExternalUiModules openInventory renderNpcModalContents renderStashContents @5115:dom.btnInventory) {
+activeBagItems           W: renderInventoryContents | R: @5150:dom.invBackpackGrid) {
+lastNpcState             W: renderNpcModalContents | R: ensureExternalUiModules openNpcModal updateState @5193:dom.npcContent) {
+activeNpcRole            W: renderNpcModalContents | R: openNpcModal updateState
+activeNpcOffers          W: renderNpcModalContents | R: @5193:dom.npcContent) {
+activeNpcQuest           W: renderNpcModalContents | R: @5193:dom.npcContent) {
+activeBlacksmithTab      W: openNpcModal closeNpcModal @5193:dom.npcContent) { | R: renderNpcModalContents
+bsSelectedTargetKey      W: renderNpcModalContents @5193:dom.npcContent) { | R: 
+bsSelectedElement        W: @5193:dom.npcContent) { | R: renderNpcModalContents
+bsSelectedFuseIndices    W: renderNpcModalContents openNpcModal closeNpcModal @5193:dom.npcContent) { | R: 
+activeEnchantCandidates  W: renderNpcModalContents | R: @5193:dom.npcContent) {
+activeFuseBag            W: renderNpcModalContents | R: @5193:dom.npcContent) {
+lastStashState           W: renderStashContents | R: openStashModal
+activeStashBag           W: renderStashContents | R: @5310:dom.stashOverlay) {
+activeStashVault         W: renderStashContents | R: @5310:dom.stashOverlay) {
+currentTormentLevel      W: syncTormentAndBossRushUi | R: 
+currentUnlockedTorment   W: syncTormentAndBossRushUi | R: 
+currentBossRushUnlocked  W: syncTormentAndBossRushUi | R: 
+currentMouseBinds        W: setMouseBinds @5049:dom.mouseBindRows) { | R: applyMouseBadgesToActionBar renderMouseBindRows @5067:dom.btnMouseReset, 'cl
+activeControlsTab        W: setControlsTab | R: ensureExternalUiModules setGamepadBinds isGamepadCapturing openMouseConfig @4927:typeof window !== 'und @5067:dom.btnMouseReset, 'cl
+currentGamepadBinds      W: ensureExternalUiModules assignXboxButton setGamepadBinds @5067:dom.btnMouseReset, 'cl | R: renderXboxCaptureSection renderXboxBindRows
+currentGamepadStatus     W: setGamepadStatus updateState | R: renderGamepadStatusUI
+capturingXboxAction      W: assignXboxButton setControlsTab openMouseConfig closeMouseConfig @4927:typeof window !== 'und @5018:dom.xboxBindRows) { @5041:dom.btnXboxCancelCaptu @5067:dom.btnMouseReset, 'cl | R: renderXboxCaptureSection renderXboxBindRows isGamepadCapturing applyCapturedGamepadButton @5031:dom.xboxButtonChips) {
+lastXboxCaptureFeedback  W: assignXboxButton setControlsTab openMouseConfig closeMouseConfig @5018:dom.xboxBindRows) { @5067:dom.btnMouseReset, 'cl | R: renderXboxCaptureSection
+bannerTimer              W: showBanner | R: destroy
+comboPopTimer            W: updateState | R: destroy
+terrainOffscreen         W: renderMapCanvas | R: 

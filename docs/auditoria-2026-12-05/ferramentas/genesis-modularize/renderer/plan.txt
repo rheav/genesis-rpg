@@ -1,0 +1,176 @@
+
+## render/pixel.js  (~85 linhas movidas)
+  cortes: 21-21, 376-380, 414-481, 2633-2647
+  exports usados fora: BAYER, addGlow, addLightPixel, blendTelegraphPixel, putPixel, resolveSkin, tintColor, toUint32Color
+  import ext ../../vendor/pixelfx/src/core/index.js: SKINS, clamp, hex, mix
+
+## render/palette.js  (~298 linhas movidas)
+  cortes: 23-210, 217-296, 2600-2613, 3357-3382, 3867-3869
+  exports usados fora: AIM_CORE, AIM_DEFAULT, BUTTON_BLUE_RGB, BUTTON_RED_RGB, CHEST_GLOW_RGB, CORE_COL, CORE_HI, CORE_MID, DESTR, ELEMENT_AURA, ENRAGE_RIM, EVENT_AMBUSH_COL, EVENT_AMBUSH_HI, EVENT_RIFT_COL, EVENT_RIFT_HI, GEAR, GHOST_DEFAULT, HP_BG, HP_FILL, HP_HI, HP_INK, INTERACT_RING_CORE, INTERACT_RING_DEFAULT, KEYCAP_FACE, KEYCAP_GLOW_RGB, KEYCAP_GLYPH, KEYCAP_HI, KEYCAP_INK, KEYCAP_SHADE, LAVA_GLOW_RGB, MINE_GLOW_RGB, NPC_PALETTES, PIL_THEMES, POSTURE_FILL, POSTURE_HI, RARITY_COLORS, SHADOW_RGB, SLIME_GLOW_RGB, STAGGER_FILL, STAGGER_HI, SYMBOL_UINT32, TEL_BRIGHT, TEL_EDGE, TEL_FILL_RGB, TEL_HOT_RGB, TEXT_DEFAULT_GOLD, TEXT_DEFAULT_WHITE, TEXT_OUTLINE_DEFAULT, WEATHER_COL, WORLD_VOID_COL
+  import ext ../../vendor/pixelfx/src/core/index.js: DUMMY_PAL, hex
+
+## render/spriteTables.js  (~81 linhas movidas)
+  cortes: 212-215, 298-370, 3870-3876
+  exports usados fora: AUTO_ANIM_FPS, FLAT_GROUND_SPRITES, KEY_GLYPHS, NO_SHADOW_SPRITES, NPC_BADGE_GLYPHS, TEXT_OUTLINE_OFFSETS
+
+## render/posedSprite.js  (~169 linhas movidas)
+  cortes: 372-372, 382-412, 512-529, 550-559, 2159-2269
+  exports usados fora: blitPosed
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp, hex, mix, posed, skeleton
+  import ext ./organicSprites.js: ORGANIC_HERO_IDS, renderOrganicHero
+  import render/palette.js: ELEMENT_AURA, ENRAGE_RIM, GHOST_DEFAULT, SYMBOL_UINT32
+  import render/pixel.js: BAYER, addGlow, addLightPixel, putPixel, resolveSkin, tintColor, toUint32Color
+  import render/gear/backAttachments.js: drawBackAttachments
+  import render/gear/frontAttachments.js: drawFrontAttachments
+
+## render/worldObjects.js  (~289 linhas movidas)
+  cortes: 373-374, 2327-2574, 3753-3795
+  exports usados fora: drawBossRushShrine, drawDestructible, drawPillar, drawStashOverlay
+  import ext ../../vendor/pixelfx/src/core/index.js: rand
+  import render/palette.js: DESTR, EVENT_RIFT_COL, GEAR, HP_FILL, HP_HI, KEYCAP_INK, MINE_GLOW_RGB, PIL_THEMES, WEATHER_COL
+  import render/pixel.js: addGlow, putPixel, resolveSkin, tintColor
+  import render/overlays.js: drawTinyBar
+
+## render/gear/gearCore.js  (~116 linhas movidas)
+  cortes: 483-510, 531-548, 561-590, 612-620, 1784-1817
+  exports usados fora: commitGearPixels, computeWeaponDir, drawBackCloak, drawBuckler, drawKiteShield, drawPauldron, setGear, tintGearCol
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp, mix
+  import render/pixel.js: putPixel
+  import render/palette.js: GEAR
+
+## render/gear/legacyHeroParts.js  (~248 linhas movidas)
+  cortes: 592-610, 622-833, 987-1009
+  exports usados fora: drawBoneRibPauldron, drawClericHalo, drawHolyGreatbow, drawPaladinHalo, drawPhylacterySkull, drawQuiver, drawRecurveBow, drawSacredChaliceOrTome, drawWarlockSleeve
+  import render/gear/gearCore.js: setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/pixel.js: addGlow, addLightPixel, putPixel
+
+## render/gear/backAttachments.js  (~151 linhas movidas)
+  cortes: 835-985
+  exports usados fora: drawBackAttachments
+  import render/gear/gearCore.js: commitGearPixels, drawBackCloak, drawBuckler, drawKiteShield, drawPauldron, setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/gear/legacyHeroParts.js: drawBoneRibPauldron, drawClericHalo, drawHolyGreatbow, drawPaladinHalo, drawPhylacterySkull, drawQuiver, drawRecurveBow, drawSacredChaliceOrTome, drawWarlockSleeve
+  import render/gear/handWeapon.js: drawHandWeapon
+
+## render/gear/legacyHeroFrontA.js  (~336 linhas movidas)
+  cortes: 1011-1257, 1336-1425
+  exports usados fora: drawPaladinFrontGear, drawRangerGear, drawWarlockRobeAndGear
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp
+  import render/gear/gearCore.js: drawBackCloak, drawKiteShield, drawPauldron, setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/pixel.js: addGlow
+  import render/gear/legacyHeroParts.js: drawQuiver, drawRecurveBow, drawWarlockSleeve
+
+## render/gear/npcGear.js  (~76 linhas movidas)
+  cortes: 1259-1334
+  exports usados fora: drawNpcFrontGear
+  import render/gear/gearCore.js: drawBackCloak, drawPauldron, setGear
+  import render/palette.js: GEAR
+
+## render/gear/legacyHeroFrontB.js  (~218 linhas movidas)
+  cortes: 1427-1645
+  exports usados fora: drawClericFrontGear, drawNecroFrontGear
+  import render/gear/gearCore.js: drawBackCloak, drawPauldron, setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/gear/legacyHeroParts.js: drawBoneRibPauldron, drawHolyGreatbow, drawPhylacterySkull, drawSacredChaliceOrTome
+  import render/pixel.js: addGlow
+
+## render/gear/frontAttachments.js  (~136 linhas movidas)
+  cortes: 1647-1782
+  exports usados fora: drawFrontAttachments
+  import render/gear/gearCore.js: commitGearPixels, drawBackCloak, drawBuckler, drawKiteShield, drawPauldron, setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/pixel.js: addGlow, putPixel
+  import render/gear/legacyHeroFrontA.js: drawPaladinFrontGear, drawRangerGear, drawWarlockRobeAndGear
+  import render/gear/legacyHeroFrontB.js: drawClericFrontGear, drawNecroFrontGear
+  import render/gear/npcGear.js: drawNpcFrontGear
+  import render/gear/handWeapon.js: drawHandWeapon
+
+## render/gear/handWeapon.js  (~339 linhas movidas)
+  cortes: 1819-2157
+  exports usados fora: drawHandWeapon
+  import render/gear/gearCore.js: computeWeaponDir, setGear, tintGearCol
+  import render/palette.js: GEAR
+  import render/pixel.js: addGlow
+
+## render/sprites.js  (~230 linhas movidas)
+  cortes: 2271-2325, 2902-3081
+  exports usados fora: drawEntityShadow, drawGroundShadow, drawPillarShadow, drawSpriteEntity, isGroundOverlayProp
+  import ext ./assets.js: blitBuffer, getSprite
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp
+  import render/palette.js: BUTTON_BLUE_RGB, BUTTON_RED_RGB, CHEST_GLOW_RGB, LAVA_GLOW_RGB, MINE_GLOW_RGB, SHADOW_RGB, SLIME_GLOW_RGB
+  import render/spriteTables.js: AUTO_ANIM_FPS, FLAT_GROUND_SPRITES, NO_SHADOW_SPRITES
+  import render/pixel.js: addGlow, toUint32Color
+
+## render/overlays.js  (~189 linhas movidas)
+  cortes: 2576-2598, 2615-2631, 2853-2900, 3878-3956, 4106-4127
+  exports usados fora: blitTransitionFrame, drawCompactFloatingText, drawMonsterBars, drawTinyBar, shouldDrawMonsterBar
+  import ext ../../vendor/pixelfx/src/core/index.js: FONTS, clamp, mix, textWidth
+  import render/palette.js: AIM_CORE, HP_BG, HP_FILL, HP_HI, HP_INK, POSTURE_FILL, POSTURE_HI, STAGGER_FILL, STAGGER_HI, TEXT_DEFAULT_GOLD, TEXT_DEFAULT_WHITE, TEXT_OUTLINE_DEFAULT
+  import render/pixel.js: putPixel, toUint32Color
+  import render/spriteTables.js: TEXT_OUTLINE_OFFSETS
+
+## render/groundMarks.js  (~279 linhas movidas)
+  cortes: 2649-2851, 3547-3626
+  exports usados fora: drawAimCursor, drawPoisonPoolGround, drawSprintTrail, drawTelegraph
+  import ext ./camera.js: Z_SCALE
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp
+  import render/pixel.js: addGlow, addLightPixel, blendTelegraphPixel, putPixel, toUint32Color
+  import render/palette.js: AIM_CORE, AIM_DEFAULT, BUTTON_BLUE_RGB, SLIME_GLOW_RGB, TEL_BRIGHT, TEL_EDGE, TEL_FILL_RGB, TEL_HOT_RGB, WEATHER_COL
+  import render/fxEntry.js: drawFxEntry
+
+## render/interactables.js  (~268 linhas movidas)
+  cortes: 3083-3355
+  exports usados fora: drawEventBeaconColumn, drawEventBeaconGround, drawGroundRing, drawKeyPrompt, drawNpcBadge, drawSpecialPickup
+  import ext ./camera.js: Z_SCALE
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp
+  import render/pixel.js: addGlow, addLightPixel, blendTelegraphPixel, putPixel, toUint32Color
+  import render/palette.js: BUTTON_BLUE_RGB, CORE_COL, CORE_HI, CORE_MID, EVENT_AMBUSH_COL, EVENT_AMBUSH_HI, EVENT_RIFT_COL, EVENT_RIFT_HI, GEAR, INTERACT_RING_CORE, INTERACT_RING_DEFAULT, KEYCAP_FACE, KEYCAP_GLOW_RGB, KEYCAP_GLYPH, KEYCAP_HI, KEYCAP_INK, KEYCAP_SHADE, LAVA_GLOW_RGB, RARITY_COLORS
+  import render/spriteTables.js: KEY_GLYPHS, NPC_BADGE_GLYPHS
+
+## render/environment.js  (~227 linhas movidas)
+  cortes: 3384-3545, 3797-3865
+  exports usados fora: applyAmbientTint, copyBgSlice, drawTileGridToSlice, drawWeatherOverlay, resolveNightFactor, resolveTwilightFactor
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp, rand
+  import ext ./assets.js: blitBuffer, getTile
+  import render/palette.js: MINE_GLOW_RGB, SLIME_GLOW_RGB, WEATHER_COL, WORLD_VOID_COL
+  import render/pixel.js: addGlow, putPixel
+
+## render/companion.js  (~124 linhas movidas)
+  cortes: 3628-3751
+  exports usados fora: drawCompanion
+  import render/pixel.js: addGlow, putPixel
+  import render/palette.js: CHEST_GLOW_RGB, CORE_COL, CORE_HI, GEAR, WEATHER_COL
+  import render/gear/gearCore.js: commitGearPixels, setGear
+
+## render/fxEntry.js  (~144 linhas movidas)
+  cortes: 3958-4104
+  exports usados fora: drawFxEntry, drawFxGroup
+  import ext ../../vendor/pixelfx/src/core/index.js: clearFrame, createFrame
+
+## render/minimap.js  (~273 linhas movidas)
+  cortes: 4129-4403
+  exports usados fora: drawMinimap
+  import ext ../../vendor/pixelfx/src/core/index.js: clamp
+
+## renderer.js (facade, createRenderer)  (~817 linhas movidas)
+  cortes: 4405-5221
+  exports usados fora: -
+  import ext ./camera.js: FRAME_H, FRAME_W, MAX_FRAME_W, MIN_FRAME_W
+  import ext ../../vendor/pixelfx/src/core/index.js: STAND, clamp, clearFrame, composite, createFrame
+  import ext ./organicSprites.js: ORGANIC_HERO_IDS
+  import render/sprites.js: drawEntityShadow, drawGroundShadow, drawPillarShadow, drawSpriteEntity, isGroundOverlayProp
+  import render/fxEntry.js: drawFxEntry, drawFxGroup
+  import render/environment.js: applyAmbientTint, copyBgSlice, drawTileGridToSlice, drawWeatherOverlay, resolveNightFactor, resolveTwilightFactor
+  import render/palette.js: ENRAGE_RIM, HP_FILL, HP_HI, NPC_PALETTES, WORLD_VOID_COL
+  import render/groundMarks.js: drawAimCursor, drawPoisonPoolGround, drawSprintTrail, drawTelegraph
+  import render/interactables.js: drawEventBeaconColumn, drawEventBeaconGround, drawGroundRing, drawKeyPrompt, drawNpcBadge, drawSpecialPickup
+  import render/worldObjects.js: drawBossRushShrine, drawDestructible, drawPillar, drawStashOverlay
+  import render/overlays.js: blitTransitionFrame, drawCompactFloatingText, drawMonsterBars, drawTinyBar, shouldDrawMonsterBar
+  import render/companion.js: drawCompanion
+  import render/posedSprite.js: blitPosed
+  import render/pixel.js: addGlow
+  import render/minimap.js: drawMinimap
+
+CYCLES: none

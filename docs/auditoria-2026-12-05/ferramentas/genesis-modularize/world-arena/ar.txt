@@ -1,0 +1,37 @@
+# /Users/rheavictor/Code/apps/genesis-rpg/src/engine/arena.js  (747 linhas, 15 stmts top-level)
+
+## Top-level
+1-1	import ../../vendor/pixelfx/src/core/index.js
+2-2	import ../../vendor/pixelfx/src/fx/fire/brazier.js
+3-3	import ../../vendor/pixelfx/src/fx/fire/campfire.js
+4-4	import ../../vendor/pixelfx/src/fx/ice/ice-crystal.js
+5-5	import ../../vendor/pixelfx/src/fx/lightning/tesla-coil.js
+6-6	import ./camera.js
+8-8	(1)	export const WORLD_WIDTH	| deps local: - | imports: -
+9-9	(1)	export const WORLD_BOUNDS	| deps local: - | imports: -
+11-11	(1)	const BAYER	| deps local: - | imports: -
+13-197	(185)	export const BIOMES	| deps local: - | imports: hex
+199-211	(13)	Function buildRowTable	| deps local: - | imports: HORIZON_Y,FRAME_H
+213-495	(283)	Function renderBiomeBuffer	| deps local: BIOMES,buildRowTable,BAYER | imports: rand,clamp,HORIZON_Y,mix,Z_SCALE
+497-506	(10)	Function createBiomePillars	| deps local: - | imports: -
+508-675	(168)	Function createBiomeProps	| deps local: - | imports: createFx,brazierMod,PAL,iceCrystalMod,teslaCoilMod,campfireMod
+677-746	(70)	export Function createArena	| deps local: WORLD_WIDTH,BIOMES,renderBiomeBuffer,createBiomePillars,createBiomeProps,WORLD_BOUNDS | imports: FRAME_H,clamp
+
+## Código que roda no import (chamadas em inicializadores top-level)
+13-197	BIOMES: hex
+
+## Factory createArena 677-746 (70 linhas); params: initialBiome = 'courtyard'
+### Estado de closure (let/const/var no corpo)
+678-678	const width = WORLD_WIDTH
+679-679	const height = FRAME_H
+680-680	const bgBuffer = new Uint32Array(width * height)
+681-681	const pillars = []
+682-682	const props = []
+683-683	const colliders = []
+685-742	const arena = { width, height, bgBuffer, props, pillar
+### Funções internas e outros statements
+744-744	(1)	ExpressionStatement: arena.setBiome(initialBiome);
+	  uses: arena,initialBiome
+745-745	(1)	ReturnStatement
+	  uses: arena
+### Nomes top-level usados pela factory: WORLD_WIDTH, FRAME_H, BIOMES, renderBiomeBuffer, createBiomePillars, createBiomeProps, clamp, WORLD_BOUNDS

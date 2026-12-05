@@ -1,0 +1,48 @@
+77-77	1	First	BIOME_CYCLE	<- 
+78-78	1	First	YAW_STEP	<- 
+80-91	12	Function	steerMonsterYawToAngle	<- imp:normalizeYaw YAW_STEP imp:turnTowardYaw imp:snapYaw
+93-102	10	Function	steerMonsterYaw	<- imp:Z_SCALE imp:snapYaw steerMonsterYawToAngle
+104-107	4	export Function	getBiomeForWave	<- BIOME_CYCLE
+109-198	90	First	BOSS_PALETTES	<- imp:createPaletteMap
+200-200	1	First	nextMonsterId	<- 
+201-201	1	First	nextDestructibleId	<- 
+202-202	1	First	nextPickupId	<- 
+203-203	1	First	nextFxSeed	<- 
+204-204	1	First	mSeed	<- nextFxSeed
+206-240	35	Function	computeEnemyIdlePose	<- imp:READY imp:STAND
+242-262	21	Function	computeEnemyWalkPose	<- imp:READY
+264-285	22	Function	getActiveStatusList	<- 
+287-324	38	Function	makeDummy	<- nextMonsterId imp:Target getActiveStatusList
+326-378	53	Function	makeSkull	<- imp:createFx imp:flyingSkullMod mSeed nextMonsterId getActiveStatusList
+380-431	52	Function	makeSkeleton	<- nextMonsterId computeEnemyIdlePose imp:PALETTE_MAPS getActiveStatusList
+433-484	52	Function	makeCultist	<- nextMonsterId computeEnemyIdlePose imp:PALETTE_MAPS getActiveStatusList
+486-537	52	Function	makeArcher	<- nextMonsterId computeEnemyIdlePose imp:PALETTE_MAPS getActiveStatusList
+539-591	53	Function	makeSummoner	<- nextMonsterId computeEnemyIdlePose imp:PALETTE_MAPS getActiveStatusList
+593-642	50	Function	makeSlime	<- imp:createFx imp:slimeMod mSeed nextMonsterId getActiveStatusList
+644-694	51	Function	makeGhost	<- imp:createFx imp:ghostMod mSeed nextMonsterId imp:PALETTE_MAPS getActiveStatusList
+696-696	1	export First	ELITE_AFFIXES	<- 
+698-704	7	First	ELITE_TITLES	<- 
+706-712	7	Function	getEnemyActorDesc	<- imp:buildActorFromPose imp:buildBoxActor
+714-748	35	Function	attachSingleEliteAffix	<- getEnemyActorDesc imp:createFx imp:rageMod mSeed imp:statusFrozenMod imp:burningMod imp:divineShieldMod imp:PAL imp:hasteMod
+750-778	29	export Function	applyEliteAffix	<- ELITE_AFFIXES ELITE_TITLES attachSingleEliteAffix
+780-797	18	export Function	applyTormentScaling	<- ELITE_AFFIXES attachSingleEliteAffix
+799-823	25	Function	dealMonsterDamage	<- imp:spawnFloatingText imp:PAL imp:spawnWorldFx imp:hitSparkMod imp:smallExplosionMod
+825-882	58	Function	makeMimic	<- nextMonsterId computeEnemyIdlePose BOSS_PALETTES getActiveStatusList
+884-978	95	Function	makeBoss	<- BOSS_PALETTES nextMonsterId computeEnemyIdlePose getActiveStatusList
+980-985	6	Function	makeAnglePair	<- imp:Z_SCALE
+987-998	12	Function	chooseClearSpawn	<- imp:clampPosSafe
+1000-1005	6	Function	getMaterialPalette	<- imp:PAL
+1007-1041	35	Function	resolveMonsterMaterialDrop	<- imp:FARM_MATERIALS
+1043-1098	56	Function	createPickupEntry	<- imp:createFx imp:heartPickupMod mSeed imp:crystalShardMod imp:PAL imp:coinSpinMod imp:FARM_MATERIALS imp:gemSpinMod getMaterialPalette imp:rollLootItem imp:powerStarMod imp:xpOrbMod nextPickupId
+1100-2674	1575	export Function	createMonsterManager	<- imp:clampPosSafe createPickupEntry imp:rollLootItem makeSkull makeSkeleton makeArcher makeSummoner makeSlime makeGhost makeCultist applyEliteAffix applyTormentScaling imp:createFx imp:poofMod imp:PAL mSeed imp:spawnWorldFx imp:portalMod imp:darkExplosionMod imp:emitSfx makeMimic makeDummy makeBoss chooseClearSpawn imp:hitSparkMod imp:barrelExplosionMod imp:applyDamageToMonster getBiomeForWave nextDestructibleId imp:getZScale imp:spawnFloatingText imp:grantPlayerXp imp:advanceQuests imp:addFarmMaterial imp:FARM_MATERIALS imp:giveItemToPlayer imp:RARITY_META imp:collectBurstMod imp:getWorldBounds imp:resolveIncomingProjectileOnPlayer imp:smallExplosionMod imp:buildActorFromPose computeEnemyIdlePose imp:cursedMod updateMonsterStatuses imp:VOID_PAL imp:chestOpenMod resolveMonsterMaterialDrop imp:acidSplashMod updateMonsterAI imp:snapYaw imp:STAND imp:poseAt imp:HURT_POSE_TRACK computeEnemyWalkPose imp:BIOMES
+2676-2830	155	Function	updateMonsterStatuses	<- imp:applyDamageToMonster imp:PAL imp:VOID_PAL
+2832-2856	25	Function	findChaseTarget	<- 
+2858-2916	59	Function	stepChaseWithSlide	<- imp:clampPosSafe
+2918-3695	778	Function	updateMonsterAI	<- imp:Z_SCALE steerMonsterYaw imp:emitSfx imp:clampPosSafe imp:clamp steerMonsterYawToAngle imp:READY executeSkeletonCleave executeCultistSpell executeArcherShot executeSummonerSpell executeSlimeSplat executeBossPattern dealMonsterDamage findChaseTarget stepChaseWithSlide
+3697-3726	30	Function	executeSkeletonCleave	<- imp:getZScale imp:snapYaw imp:spawnWorldFx imp:heavyCleaveMod imp:PAL imp:emitSfx imp:Z_SCALE dealMonsterDamage
+3728-3772	45	Function	executeArcherShot	<- imp:Z_SCALE makeAnglePair imp:createFx imp:arrowMod mSeed imp:PAL imp:spawnWorldFx imp:hitSparkMod dealMonsterDamage imp:emitSfx
+3774-3853	80	Function	executeSummonerSpell	<- imp:Z_SCALE imp:spawnWorldFx imp:summonRiseMod imp:emitSfx imp:clampPosSafe makeSkeleton makeSkull imp:poofMod imp:PAL makeAnglePair imp:createFx imp:fireballMod mSeed imp:smallExplosionMod dealMonsterDamage
+3855-3869	15	Function	executeSlimeSplat	<- imp:Z_SCALE imp:clampPosSafe imp:spawnWorldFx imp:acidSplashMod imp:emitSfx dealMonsterDamage
+3871-3909	39	Function	spawnBossProjectile	<- imp:Z_SCALE makeAnglePair imp:createFx imp:fireballMod mSeed imp:spawnWorldFx imp:smallExplosionMod
+3911-4081	171	Function	executeBossPattern	<- imp:Z_SCALE imp:snapYaw imp:spawnWorldFx imp:heavyCleaveMod imp:PAL imp:emitSfx spawnBossProjectile imp:smallExplosionMod imp:clampPosSafe imp:meteorMod imp:getZScale imp:flamePillarMod imp:lightningStrikeMod
+4083-4150	68	Function	executeCultistSpell	<- imp:Z_SCALE imp:spawnWorldFx imp:darkExplosionMod imp:emitSfx imp:getZScale dealMonsterDamage makeAnglePair imp:createFx imp:fireballMod mSeed imp:PAL imp:smallExplosionMod imp:hitSparkMod

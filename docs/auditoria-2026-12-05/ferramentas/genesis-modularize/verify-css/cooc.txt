@@ -1,0 +1,7 @@
+## npc-currency + stash-modal  (1)
+   3546[npc.css] .npc-currency  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## npc-currency + stash-body  (1)
+   3546[npc.css] .npc-currency  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,align-items,gap
+## npc-tab-panel + stash-card-empty  (1)
+   3835[npc.css] .npc-tab-panel  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display
+groups 1082 kept 3

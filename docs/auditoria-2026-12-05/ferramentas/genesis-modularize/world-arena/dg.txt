@@ -1,0 +1,121 @@
+# /Users/rheavictor/Code/apps/genesis-rpg/src/world/dungeons.js  (1339 linhas, 26 stmts top-level)
+
+## Top-level
+1-1	import ../../vendor/pixelfx/src/core/index.js
+2-2	import ../../vendor/pixelfx/src/fx/fire/brazier.js
+3-3	import ../../vendor/pixelfx/src/fx/fire/torch.js
+4-4	import ../../vendor/pixelfx/src/fx/ice/ice-crystal.js
+5-5	import ../../vendor/pixelfx/src/fx/lightning/tesla-coil.js
+6-6	import ../../vendor/pixelfx/src/fx/arcane/portal.js
+7-7	import ../../vendor/pixelfx/src/fx/holy/blessing.js
+8-8	import ../engine/assets.js
+10-10	(1)	export const DUNGEON_COLS	| deps local: - | imports: -
+11-11	(1)	export const DUNGEON_ROWS	| deps local: - | imports: -
+12-12	(1)	export const DUNGEON_TILE_SIZE	| deps local: - | imports: -
+13-13	(1)	export const DUNGEON_WIDTH	| deps local: DUNGEON_COLS,DUNGEON_TILE_SIZE | imports: -
+14-14	(1)	export const DUNGEON_HEIGHT	| deps local: DUNGEON_ROWS,DUNGEON_TILE_SIZE | imports: -
+16-16	(1)	const SOLID_NONE	| deps local: - | imports: -
+17-17	(1)	const SOLID_WALL	| deps local: - | imports: -
+18-18	(1)	const SOLID_PIT	| deps local: - | imports: -
+19-19	(1)	const SOLID_DOOR	| deps local: - | imports: -
+21-252	(232)	export const DUNGEON_DEFS	| deps local: - | imports: PAL
+254-254	(1)	const SPIKE_CYCLE	| deps local: - | imports: -
+256-263	(8)	Function computeSpikeFrame	| deps local: SPIKE_CYCLE | imports: -
+265-274	(10)	Function resolveCirclePush	| deps local: - | imports: -
+276-299	(24)	Function resolveRectPush	| deps local: - | imports: clamp
+301-308	(8)	Function tintRect	| deps local: - | imports: mix
+310-388	(79)	Function bakeDungeonBuffer	| deps local: DUNGEON_TILE_SIZE,tintRect | imports: isAssetsLoaded,hex,mix,rand,getTile,blitBuffer
+393-1334	(942)	export Function createDungeonScene	| deps local: DUNGEON_DEFS,DUNGEON_COLS,DUNGEON_ROWS,DUNGEON_TILE_SIZE,u32,SOLID_WALL,SOLID_PIT,SOLID_DOOR,SOLID_NONE,bakeDungeonBuffer,resolveRectPush,resolveCirclePush,computeSpikeFrame | imports: createFx,portalMod,PAL,torchMod,rand,teslaCoilMod,brazierMod,iceCrystalMod,isAssetsLoaded,clamp,blessingMod
+1336-1338	(3)	Function u32	| deps local: - | imports: hex
+
+## Código que roda no import (chamadas em inicializadores top-level)
+
+## Factory createDungeonScene 393-1334 (942 linhas); params: dungeonId = 'crypt_courtyard'
+### Estado de closure (let/const/var no corpo)
+394-394	const def = DUNGEON_DEFS[dungeonId] || DUNGEON_DEFS.crypt_courtyard
+395-395	const cols = def.cols || DUNGEON_COLS
+396-396	const rows = def.rows || DUNGEON_ROWS
+397-397	const width = cols * DUNGEON_TILE_SIZE
+398-398	const height = rows * DUNGEON_TILE_SIZE
+399-399	const total = cols * rows
+400-400	const grid = new Array(total)
+401-401	const solidGrid = new Uint8Array(total)
+402-402	const minimapColors = new Uint32Array(total)
+404-404	const props = []
+405-405	const groundOverlays = []
+406-406	const spikes = []
+407-407	const buttons = []
+408-408	const chests = []
+409-409	const levers = []
+410-410	const doors = []
+411-411	const destructibles = []
+412-412	const colliders = []
+413-413	const pillarColliders = []
+414-414	const vanguardSpawns = []
+415-415	let bossSpawn = null
+416-416	let spawnPoint = { wx: 208, wz: 752 }
+417-425	let exitPortal = { id: `exit_${def.id}`, dungeonId: def.id, activ
+427-427	const doorCells = new Set()
+428-428	const doorCoordList = []
+429-429	const secretCoordList = []
+447-447	const miniWall = u32(def.minimapWall)
+448-448	const miniFloor = u32(def.minimapFloor)
+449-449	const miniPit = u32('#08070d')
+450-450	const miniSpike = u32('#6b414c')
+451-451	const miniDoor = u32('#b57c3b')
+453-456	const isWallAt = (c, r) => { if (c < 0 || r < 0 || c >= cols || r >= rows
+458-458	let monsterCounter = 1
+459-459	let chestCounter = 1
+460-460	let destCounter = 1
+461-461	let pillarCounter = 1
+462-462	let wallDecorSlot = 0
+896-896	const sanctumCenterWx = bossSpawn ? bossSpawn.wx : Math.round(width * 0.5)
+897-909	const ambientSpots = def.isBossRush ? [ [224, 160], [896, 160
+941-941	let bgBuffer = null
+942-942	let bgBakedWithAssets = false
+943-943	let clock = 0
+1134-1331	const scene = { id: def.id, dungeonId: def.id, name: def.name,
+### Funções internas e outros statements
+431-445	(15)	ForStatement: for (let r = 0; r < rows; r++) { const rowStr = def.layout[r] || '
+	  uses: rows,def,cols,grid,doorCells,doorCoordList,secretCoordList
+453-456	(4)	const isWallAt (arrow)
+	  state R: cols,rows,grid
+	  state W(reassign): -  MUT: -
+	  calls inner/params: -
+464-797	(334)	ForStatement: for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) { 
+	  uses: rows,cols,grid,solidGrid,minimapColors,miniWall,wallDecorSlot,props,def,miniPit,miniDoor,miniFloor,buttons,chests,miniSpike,spikes,groundOverlays,spawnPoint,exitPortal,pillarCounter,colliders,pillarColliders,levers,chestCounter,destructibles,destCounter,monsterCounter,vanguardSpawns,bossSpawn,isWallAt
+800-844	(45)	IfStatement: if (doorCoordList.length > 0) { let minC = cols; let maxC = -1
+	  uses: doorCoordList,cols,rows,colliders,doors
+847-893	(47)	IfStatement: if (secretCoordList.length > 0) { let minC = cols; let maxC = 
+	  uses: secretCoordList,cols,rows,colliders,doors
+910-937	(28)	ForStatement: for (let idx = 0; idx < ambientSpots.length; idx++) { const [ax, a
+	  uses: ambientSpots,def,props,colliders
+939-939	(1)	ExpressionStatement: props.sort((a, b) => a.wz - b.wz);
+	  uses: props
+945-954	(10)	function ensureBgBuffer
+	  state R: bgBuffer,width,height,bgBakedWithAssets,def,grid,doorCells,cols,rows
+	  state W(reassign): bgBuffer,bgBakedWithAssets  MUT: -
+	  calls inner/params: ensureBgBuffer
+956-1017	(62)	function clampPos
+	  state R: width,height,cols,rows,solidGrid,colliders
+	  state W(reassign): -  MUT: -
+	  calls inner/params: clampPos
+1019-1042	(24)	function isWalkBlocked
+	  state R: width,height,cols,rows,solidGrid,colliders
+	  state W(reassign): -  MUT: -
+	  calls inner/params: isWalkBlocked
+1044-1068	(25)	function isWallBlocked
+	  state R: width,height,cols,rows,solidGrid,colliders
+	  state W(reassign): -  MUT: -
+	  calls inner/params: isWallBlocked
+1070-1093	(24)	function fillBackground
+	  state R: def,height,width
+	  state W(reassign): -  MUT: -
+	  calls inner/params: fillBackground,ensureBgBuffer
+1095-1132	(38)	function update
+	  state R: clock,spikes,scene,props,chests,exitPortal
+	  state W(reassign): clock  MUT: -
+	  calls inner/params: update
+1333-1333	(1)	ReturnStatement
+	  uses: scene
+### Nomes top-level usados pela factory: DUNGEON_DEFS, DUNGEON_COLS, DUNGEON_ROWS, DUNGEON_TILE_SIZE, createFx, portalMod, u32, SOLID_WALL, PAL, torchMod, SOLID_PIT, SOLID_DOOR, SOLID_NONE, rand, teslaCoilMod, brazierMod, iceCrystalMod, isAssetsLoaded, bakeDungeonBuffer, clamp, resolveRectPush, resolveCirclePush, computeSpikeFrame, blessingMod

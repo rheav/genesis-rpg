@@ -1,0 +1,10 @@
+import inspector from 'node:inspector';
+import fs from 'node:fs';
+const s = new inspector.Session(); s.connect();
+const post = (m, p) => new Promise((res, rej) => s.post(m, p, (e, r) => (e ? rej(e) : res(r))));
+await post('HeapProfiler.enable');
+await post('HeapProfiler.startSampling', { samplingInterval: 16384, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+process.argv = [process.argv[0], 'bench.mjs', ...process.argv.slice(2)];
+await import('./bench.mjs');
+const { profile } = await post('HeapProfiler.stopSampling');
+fs.writeFileSync(process.env.OUT, JSON.stringify(profile));

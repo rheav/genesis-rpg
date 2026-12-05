@@ -1,0 +1,171 @@
+2051-2051  state cleanups
+2052-2056     5 listen | base: cleanups | reads:   
+2058-2238   181 dom | base:  | reads:   
+2240-2251    12 actionSlots | base: dom | reads:   
+2253-2253  state activeHeroMeta
+2254-2254  state activeSlotsMeta
+2255-2255  state selectedHeroId
+2256-2256  state selectedVisualStyle
+2257-2257  state activeVisualStyle
+2258-2258  state visualStyleByHero
+2259-2259  state cachedHeroesMeta
+2260-2260  state externalOrganicMod
+2261-2261  state externalHeroesMod
+2262-2262  state externalStorageMod
+2263-2263  state externalInventoryMod
+2264-2264  state externalRendererMod
+2265-2265  state externalModulesLoading
+2266-2266  state latestMaterials
+2267-2267  state latestMinimapGuide
+2268-2268  state lastMinimapData
+2269-2269  state selectPreviewTimer
+2270-2270  state selectPreviewClock
+2271-2271  state lastSavedRun
+2272-2272  state activeUpgradeCards
+2273-2273  state activeMapCampfires
+2274-2274  state lastInvState
+2275-2275  state activeBagItems
+2276-2276  state lastNpcState
+2277-2277  state activeNpcRole
+2278-2278  state activeNpcOffers
+2279-2279  state activeNpcQuest
+2280-2280  state activeBlacksmithTab
+2281-2281  state bsSelectedTargetKey
+2282-2282  state bsSelectedElement
+2283-2283  state bsSelectedFuseIndices
+2284-2284  state activeEnchantCandidates
+2285-2285  state activeFuseBag
+2286-2286  state lastStashState
+2287-2287  state activeStashBag
+2288-2288  state activeStashVault
+2289-2289  state currentTormentLevel
+2290-2290  state currentUnlockedTorment
+2291-2291  state currentBossRushUnlocked
+2292-2292  state currentMouseBinds
+2293-2293  state activeControlsTab
+2294-2294  state currentGamepadBinds
+2295-2295  state currentGamepadStatus
+2296-2296  state capturingXboxAction
+2297-2297  state lastXboxCaptureFeedback
+2298-2298  state bannerTimer
+2299-2299  state comboPopTimer
+2300-2300  state terrainOffscreen
+2302-2318    17 cache | base:  | reads:   
+2320-2322     3 getSelectedHeroId | base:  | reads: selectedHeroId  
+2324-2326     3 getSelectedVisualStyle | base:  | reads: selectedVisualStyle  
+2328-2344    17 resolveVisualStyleForHero | base:  | reads: externalHeroesMod,selectedHeroId,visualStyleByHero  
+2346-2375    30 renderHeroPortrait | base: dom+cache | reads: externalOrganicMod,resolveVisualStyleForHero  | mut: cache,dom
+2377-2395    19 renderSelectModelCanvases | base: dom | reads: externalOrganicMod,selectPreviewClock,selectedHeroId  
+2397-2402     6 stopSelectPreviewLoop | base:  | reads: selectPreviewTimer | WRITES: selectPreviewTimer 
+2404-2417    14 startSelectPreviewLoop | base: dom | reads: externalOrganicMod,renderSelectModelCanvases,selectPreviewClock,stopSelectPreviewLoop | WRITES: selectPreviewClock,selectPreviewTimer 
+2419-2514    96 ensureExternalUiModules | base: dom+cache | reads: activeControlsTab,activeVisualStyle,currentGamepadBinds,drawMinimap,externalHeroesMod,externalInventoryMod,externalModulesLoading,externalOrganicMod,externalRendererMod,externalStorageMod,lastInvState,lastMinimapData,lastNpcState,latestMinimapGuide,normalizeGamepadBindsLocal,renderHeroPortrait,renderInventoryContents,renderNpcModalContents,renderVisualStepSection,renderXboxBindRows,resolveVisualStyleForHero,selectedHeroId,selectedVisualStyle,visualStyleByHero | WRITES: activeVisualStyle,currentGamepadBinds,externalHeroesMod,externalInventoryMod,externalModulesLoading,externalOrganicMod,externalRendererMod,externalStorageMod,selectedVisualStyle | mut: cache
+2516-2529    14 applySelectModalTheme | base: dom | reads:   
+2531-2543    13 updateSelectSummaryBar | base: dom | reads: externalHeroesMod,externalOrganicMod  | mut: dom
+2545-2556    12 applyVisualStyleHighlight | base: dom | reads:  | WRITES: selectedVisualStyle 
+2558-2583    26 renderVisualStepSection | base: dom | reads: applySelectModalTheme,externalHeroesMod,externalOrganicMod,renderSelectModelCanvases,resolveVisualStyleForHero,selectPreviewClock,selectedHeroId,updateSelectSummaryBar | WRITES: selectedVisualStyle | mut: dom
+2585-2594    10 applySelectHighlight | base: dom | reads:  | WRITES: selectedHeroId 
+2596-2607    12 selectHeroStep1 | base: dom | reads: applySelectHighlight,ensureExternalUiModules,renderVisualStepSection,resolveVisualStyleForHero,selectedHeroId  
+2609-2624    16 setSelectedVisualStyle | base: cache | reads: applyVisualStyleHighlight,renderHeroPortrait,selectedHeroId,updateSelectSummaryBar,visualStyleByHero | WRITES: activeVisualStyle | mut: cache,visualStyleByHero
+2626-2639    14 selectVisualStyleFromUI | base: dom+callbacks | reads: selectedHeroId,setSelectedVisualStyle  
+2641-2704    64 syncStanceButton | base: dom+cache | reads:   | mut: dom
+2706-2773    68 applyHeroTheme | base: dom+cache | reads: actionSlots,activeSlotsMeta,applyMouseBadgesToActionBar,ensureExternalUiModules,renderHeroPortrait,renderMouseBindRows,resolveVisualStyleForHero,syncStanceButton | WRITES: activeHeroMeta,activeSlotsMeta,activeVisualStyle,selectedHeroId | mut: cache,dom
+2775-2788    14 applyMouseBadgesToActionBar | base:  | reads: actionSlots,activeSlotsMeta,currentMouseBinds  
+2790-2810    21 normalizeGamepadBindsLocal | base:  | reads: externalStorageMod  
+2812-2821    10 formatXboxButtonText | base:  | reads: externalStorageMod  
+2823-2842    20 renderGamepadStatusUI | base: dom | reads: currentGamepadStatus  | mut: dom
+2844-2855    12 setGamepadStatus | base:  | reads: currentGamepadStatus,renderGamepadStatusUI | WRITES: currentGamepadStatus 
+2857-2913    57 renderXboxCaptureSection | base: dom | reads: capturingXboxAction,currentGamepadBinds,formatXboxButtonText,lastXboxCaptureFeedback  | mut: dom
+2915-2941    27 renderXboxBindRows | base: dom | reads: capturingXboxAction,currentGamepadBinds,formatXboxButtonText,renderGamepadStatusUI,renderXboxCaptureSection  | mut: dom
+2943-2973    31 assignXboxButton | base: callbacks | reads: currentGamepadBinds,formatXboxButtonText,normalizeGamepadBindsLocal,renderXboxBindRows | WRITES: capturingXboxAction,currentGamepadBinds,lastXboxCaptureFeedback 
+2975-2980     6 setGamepadBinds | base: dom | reads: activeControlsTab,normalizeGamepadBindsLocal,renderXboxBindRows | WRITES: currentGamepadBinds 
+2982-2988     7 isGamepadCapturing | base: dom | reads: activeControlsTab,capturingXboxAction  
+2990-2993     4 applyCapturedGamepadButton | base:  | reads: assignXboxButton,capturingXboxAction,isGamepadCapturing  
+2995-3030    36 setControlsTab | base: dom | reads: renderMouseBindRows,renderXboxBindRows | WRITES: activeControlsTab,capturingXboxAction,lastXboxCaptureFeedback | mut: dom
+3032-3063    32 renderMouseBindRows | base: dom | reads: activeSlotsMeta,currentMouseBinds  | mut: dom
+3065-3071     7 setMouseBinds | base: dom | reads: applyMouseBadgesToActionBar,renderMouseBindRows | WRITES: currentMouseBinds 
+3073-3089    17 openMenu | base: dom+callbacks | reads: closeInventory,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,hideSelect,hideTitle  
+3091-3101    11 closeMenu | base: dom+callbacks | reads:   
+3103-3105     3 isMenuOpen | base: dom | reads:   
+3107-3127    21 openMouseConfig | base: dom+callbacks | reads: activeControlsTab,closeInventory,closeMenu,closeNpcModal,closeStashModal,closeWorldMap,ensureExternalUiModules,hideSelect,hideTitle,setControlsTab | WRITES: capturingXboxAction,lastXboxCaptureFeedback 
+3129-3140    12 closeMouseConfig | base: dom+callbacks | reads:  | WRITES: capturingXboxAction,lastXboxCaptureFeedback 
+3142-3380   239 renderMapCanvas | base:  | reads: terrainOffscreen | WRITES: terrainOffscreen | mut: terrainOffscreen
+3382-3384     3 getMinimapCanvas | base: dom | reads:   
+3386-3388     3 getWorldMapCanvas | base: dom | reads:   
+3390-3404    15 drawMinimap | base: dom | reads: ensureExternalUiModules,externalRendererMod,latestMinimapGuide,renderMapCanvas | WRITES: lastMinimapData 
+3406-3441    36 syncTormentAndBossRushUi | base: dom | reads: currentBossRushUnlocked,currentTormentLevel,currentUnlockedTorment | WRITES: currentBossRushUnlocked,currentTormentLevel,currentUnlockedTorment | mut: dom
+3443-3488    46 openWorldMap | base: dom | reads: activeMapCampfires,closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,hideSelect,hideTitle,renderMapCanvas,syncTormentAndBossRushUi | WRITES: activeMapCampfires | mut: dom
+3490-3499    10 closeWorldMap | base: dom+callbacks | reads:   
+3501-3507     7 computeCollectionSig | base:  | reads:   
+3509-3552    44 renderInventoryContents | base: dom+cache | reads: activeBagItems,computeCollectionSig,externalInventoryMod,latestMaterials | WRITES: activeBagItems,lastInvState,latestMaterials | mut: cache,dom
+3554-3568    15 openInventory | base: dom | reads: closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,hideSelect,hideTitle,lastInvState,renderInventoryContents  
+3570-3579    10 closeInventory | base: dom+callbacks | reads:   
+3581-3680   100 renderNpcModalContents | base: dom | reads: activeBlacksmithTab,activeEnchantCandidates,activeFuseBag,bsSelectedElement,bsSelectedFuseIndices,bsSelectedTargetKey,externalInventoryMod,lastInvState,latestMaterials | WRITES: activeEnchantCandidates,activeFuseBag,activeNpcOffers,activeNpcQuest,activeNpcRole,bsSelectedFuseIndices,bsSelectedTargetKey,lastNpcState,latestMaterials | mut: dom
+3682-3702    21 openNpcModal | base: dom | reads: activeNpcRole,closeInventory,closeMenu,closeMouseConfig,closeStashModal,closeWorldMap,hideSelect,hideTitle,lastNpcState,renderNpcModalContents | WRITES: activeBlacksmithTab,bsSelectedFuseIndices 
+3704-3717    14 closeNpcModal | base: dom+callbacks | reads:  | WRITES: activeBlacksmithTab,bsSelectedFuseIndices 
+3719-3772    54 renderStashContents | base: dom+cache | reads: activeStashBag,activeStashVault,computeCollectionSig,lastInvState | WRITES: activeStashBag,activeStashVault,lastStashState | mut: cache,dom
+3774-3788    15 openStashModal | base: dom | reads: closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeWorldMap,hideSelect,hideTitle,lastStashState,renderStashContents  
+3790-3799    10 closeStashModal | base: dom+callbacks | reads:   
+3801-3810    10 setFullscreenState | base: dom+cache | reads:   | mut: cache,dom
+3812-3824    13 formatSavedRunSummary | base:  | reads:   
+3826-3920    95 showTitle | base: dom | reads: closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,formatSavedRunSummary,hideSelect,hideUpgrades,lastSavedRun,syncTormentAndBossRushUi | WRITES: cachedHeroesMeta,lastSavedRun | mut: dom
+3922-3927     6 hideTitle | base: dom | reads:   
+3929-3939    11 confirmHeroSelection | base: callbacks | reads: applySelectHighlight,applyVisualStyleHighlight,hideSelect,resolveVisualStyleForHero,selectedHeroId,selectedVisualStyle,visualStyleByHero | WRITES: selectedHeroId,selectedVisualStyle | mut: visualStyleByHero
+3941-4000    60 showSelect | base: dom+cache | reads: applySelectHighlight,cachedHeroesMeta,closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,ensureExternalUiModules,hideTitle,selectHeroStep1,selectedHeroId,startSelectPreviewLoop,visualStyleByHero | WRITES: cachedHeroesMeta,selectedHeroId | mut: dom,visualStyleByHero
+4002-4008     7 hideSelect | base: dom | reads: stopSelectPreviewLoop  
+4010-4046    37 showUpgrades | base: dom | reads: activeUpgradeCards | WRITES: activeUpgradeCards | mut: dom
+4048-4058    11 hideUpgrades | base: dom | reads:  | WRITES: activeUpgradeCards 
+4060-4065     6 pickUpgradeByIndex | base: callbacks | reads: activeUpgradeCards,hideUpgrades  
+4067-4073     7 setHeroMeta | base: cache | reads: applyHeroTheme,resolveVisualStyleForHero,visualStyleByHero | WRITES: selectedHeroId | mut: visualStyleByHero
+4075-4137    63 resolveActionSlots | base:  | reads: activeSlotsMeta  
+4139-4805   667 updateState | base: dom+cache | reads: actionSlots,activeHeroMeta,activeNpcRole,applyHeroTheme,comboPopTimer,currentGamepadStatus,drawMinimap,externalOrganicMod,lastNpcState,latestMaterials,latestMinimapGuide,renderGamepadStatusUI,renderHeroPortrait,renderInventoryContents,renderNpcModalContents,renderStashContents,resolveActionSlots,resolveVisualStyleForHero,setFullscreenState,syncStanceButton,syncTormentAndBossRushUi,visualStyleByHero | WRITES: activeVisualStyle,comboPopTimer,currentGamepadStatus,lastInvState,latestMaterials,latestMinimapGuide | mut: cache,dom,visualStyleByHero
+4807-4833    27 showBanner | base: dom | reads: bannerTimer | WRITES: bannerTimer | mut: dom
+4836-4840     5 listen(dom.btnPlay, 'click', () => { | base: dom+listen+callbacks | reads: hideTitle  
+4842-4848     7 if (dom.btnContinue) { | base: dom+listen+callbacks | reads: hideTitle,lastSavedRun  
+4850-4874    25 if (dom.selectCards) { | base: dom+listen | reads: selectHeroStep1  
+4876-4902    27 if (dom.selectModelCards) { | base: dom+listen | reads: confirmHeroSelection,selectVisualStyleFromUI,selectedHeroId  
+4904-4907     4 listen(dom.btnEnterArena, 'click', () => { | base: dom+listen | reads: confirmHeroSelection,selectedHeroId,selectedVisualStyle  
+4909-4925    17 if (dom.upgradeDock) { | base: dom+listen | reads: pickUpgradeByIndex  
+4927-5002    76 if (typeof window !== 'undefined' && window.addEventListener | base: dom+listen+callbacks | reads: activeControlsTab,capturingXboxAction,closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,hideTitle,renderXboxBindRows | WRITES: capturingXboxAction 
+5004-5009     6 if (dom.tabControlsMouse) { | base: dom+listen | reads: setControlsTab  
+5011-5016     6 if (dom.tabControlsXbox) { | base: dom+listen | reads: setControlsTab  
+5018-5029    12 if (dom.xboxBindRows) { | base: dom+listen | reads: capturingXboxAction,renderXboxBindRows | WRITES: capturingXboxAction,lastXboxCaptureFeedback 
+5031-5039     9 if (dom.xboxButtonChips) { | base: dom+listen | reads: assignXboxButton,capturingXboxAction  
+5041-5047     7 if (dom.btnXboxCancelCapture) { | base: dom+listen | reads: renderXboxBindRows | WRITES: capturingXboxAction 
+5049-5060    12 if (dom.mouseBindRows) { | base: dom+listen+callbacks | reads: applyMouseBadgesToActionBar,currentMouseBinds | WRITES: currentMouseBinds 
+5062-5065     4 listen(dom.btnMouse, 'click', () => { | base: dom+listen | reads: openMouseConfig  
+5067-5081    15 listen(dom.btnMouseReset, 'click', () => { | base: dom+listen+callbacks | reads: activeControlsTab,currentGamepadBinds,currentMouseBinds,externalStorageMod,normalizeGamepadBindsLocal,renderMouseBindRows,renderXboxBindRows,setMouseBinds | WRITES: capturingXboxAction,currentGamepadBinds,lastXboxCaptureFeedback 
+5083-5086     4 listen(dom.btnMouseDone, 'click', () => { | base: dom+listen | reads: closeMouseConfig  
+5088-5094     7 if (dom.mouseOverlay) { | base: dom+listen | reads: closeMouseConfig  
+5096-5108    13 if (dom.mapFastTravelList) { | base: dom+listen+callbacks | reads: activeMapCampfires,closeWorldMap  
+5110-5113     4 listen(dom.btnMap, 'click', () => { | base: dom+listen+callbacks | reads:   
+5115-5127    13 if (dom.btnInventory) { | base: dom+listen+callbacks | reads: closeInventory,lastInvState,openInventory  
+5129-5134     6 if (dom.btnInventoryClose) { | base: dom+listen | reads: closeInventory  
+5136-5148    13 if (dom.inventoryOverlay) { | base: dom+listen | reads: closeInventory  
+5150-5170    21 if (dom.invBackpackGrid) { | base: dom+listen+callbacks | reads: activeBagItems,openInventory  
+5172-5177     6 if (dom.btnNpcClose) { | base: dom+listen | reads: closeNpcModal  
+5179-5191    13 if (dom.npcOverlay) { | base: dom+listen | reads: closeNpcModal  
+5193-5301   109 if (dom.npcContent) { | base: dom+listen+callbacks | reads: activeEnchantCandidates,activeFuseBag,activeNpcOffers,activeNpcQuest,bsSelectedElement,bsSelectedFuseIndices,bsSelectedTargetKey,lastNpcState,openNpcModal,renderNpcModalContents | WRITES: activeBlacksmithTab,bsSelectedElement,bsSelectedFuseIndices,bsSelectedTargetKey 
+5303-5308     6 if (dom.btnStashClose) { | base: dom+listen | reads: closeStashModal  
+5310-5338    29 if (dom.stashOverlay) { | base: dom+listen+callbacks | reads: activeStashBag,activeStashVault,closeStashModal,openStashModal  
+5340-5350    11 for (const selectorEl of [dom.titleTormentSelector, dom.mapT | base: dom+listen+callbacks | reads: syncTormentAndBossRushUi  
+5352-5359     8 if (dom.btnBossRush) { | base: dom+listen+callbacks | reads: hideTitle  
+5361-5368     8 if (dom.btnMapBossRush) { | base: dom+listen+callbacks | reads: closeWorldMap  
+5370-5376     7 if (dom.btnSprint) { | base: dom+listen+callbacks | reads:   
+5378-5384     7 if (dom.btnStance) { | base: dom+listen+callbacks | reads:   
+5386-5392     7 if (dom.btnPotionHp) { | base: dom+listen+callbacks | reads:   
+5394-5400     7 if (dom.btnPotionMp) { | base: dom+listen+callbacks | reads:   
+5402-5404     3 listen(dom.minimapWrap, 'click', () => { | base: dom+listen+callbacks | reads:   
+5406-5409     4 listen(dom.interactPrompt, 'click', () => { | base: dom+listen+callbacks | reads:   
+5411-5414     4 listen(dom.btnMapClose, 'click', () => { | base: dom+listen | reads: closeWorldMap  
+5416-5422     7 if (dom.mapOverlay) { | base: dom+listen | reads: closeWorldMap  
+5424-5434    11 if (dom.actionBar) { | base: dom+listen+callbacks | reads:   
+5436-5445    10 if (dom.btnMenu) { | base: dom+listen | reads: closeMenu,isMenuOpen,openMenu  
+5447-5452     6 if (dom.btnMenuClose) { | base: dom+listen | reads: closeMenu  
+5454-5466    13 if (dom.menuOverlay) { | base: dom+listen | reads: closeMenu  
+5468-5471     4 listen(dom.btnFullscreen, 'click', () => { | base: dom+listen+callbacks | reads:   
+5473-5476     4 listen(dom.btnMute, 'click', () => { | base: dom+listen+callbacks | reads:   
+5478-5482     5 listen(dom.btnRespawn, 'click', () => { | base: dom+listen+callbacks | reads: closeMenu  
+5484-5489     6 listen(dom.btnSwitchHero, 'click', () => { | base: dom+listen+callbacks | reads: closeMenu,showSelect  
+5491-5491     1 applyMouseBadgesToActionBar(); | base:  | reads: applyMouseBadgesToActionBar  
+5493-5501     9 destroy | base: cleanups | reads: bannerTimer,comboPopTimer,stopSelectPreviewLoop  
+5503-5539    37 return { | base:  | reads: applyCapturedGamepadButton,closeInventory,closeMenu,closeMouseConfig,closeNpcModal,closeStashModal,closeWorldMap,destroy,drawMinimap,getMinimapCanvas,getSelectedHeroId,getSelectedVisualStyle,getWorldMapCanvas,hideSelect,hideTitle,hideUpgrades,isGamepadCapturing,isMenuOpen,openInventory,openMenu,openMouseConfig,openNpcModal,openStashModal,openWorldMap,setFullscreenState,setGamepadBinds,setGamepadStatus,setHeroMeta,setMouseBinds,setSelectedVisualStyle,showBanner,showSelect,showTitle,showUpgrades,updateState  

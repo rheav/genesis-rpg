@@ -1,0 +1,21 @@
+const mem = new Map();
+globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+const R = '/Users/rheavictor/Code/apps/genesis-rpg/src/';
+const { createPlayer } = await import(R + 'game/heroes.js');
+const { createMonsterManager } = await import(R + 'game/monsters.js');
+const { createSceneManager } = await import(R + 'world/sceneManager.js');
+const { createCamera } = await import(R + 'engine/camera.js');
+const I = await import(R + 'game/inventory.js');
+const sm = createSceneManager(); const ow = sm.overworld; const camera = createCamera(ow.worldWidth, 800, ow.worldHeight, 450); const mm = createMonsterManager();
+const player = createPlayer('mage', { wx: ow.spawnPoint.wx, wz: ow.spawnPoint.wz });
+for (let i = 0; i < 16; i++) I.giveItemToPlayer(player, I.rollLootItem(null, 'mage', 1), {});
+const ctx = { sceneManager: sm, camera, monsterManager: mm, player, playSfx() {}, showBanner() {}, addShake() {}, addHitstop() {} };
+sm.reset(ctx, player, {});
+const N = 3000;
+for (let i = 0; i < 300; i++) { player.getHudSnapshot(); sm.getMinimapData(player, mm.monsters); }
+let t = performance.now(); let s; for (let i = 0; i < N; i++) s = player.getHudSnapshot(); const a = (performance.now() - t) / N;
+t = performance.now(); let m; for (let i = 0; i < N; i++) m = sm.getMinimapData(player, mm.monsters); const b = (performance.now() - t) / N;
+const j1 = JSON.stringify(s).length, j2 = JSON.stringify(m).length;
+console.log(`getHudSnapshot: ${a.toFixed(3)} ms/call, ~${j1} bytes JSON, ${Object.keys(s).length} top-level keys`);
+console.log(`getMinimapData: ${b.toFixed(3)} ms/call, ~${j2} bytes JSON, monsters ${mm.monsters.length}`);
+console.log(`=> per second at 60fps: ~${((j1 + j2) * 60 / 1024).toFixed(0)} KB of fresh objects just for HUD data (excl. DOM work)`);

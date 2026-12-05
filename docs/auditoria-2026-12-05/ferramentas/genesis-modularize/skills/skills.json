@@ -1,0 +1,5513 @@
+[
+ {
+  "start": 1,
+  "end": 11,
+  "range": [
+   0,
+   142
+  ],
+  "kind": "import",
+  "names": [
+   "createFx",
+   "poseAt",
+   "posed",
+   "STAND",
+   "READY",
+   "DUMMY_PAL",
+   "PAL",
+   "hex",
+   "clamp"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 11,
+  "deps": {},
+  "usedBy": [
+   "createPaletteMap",
+   "createPaletteMap",
+   "buildActorFromPose",
+   "buildBoxActor",
+   "clampPosSafe",
+   "spawnWorldFx",
+   "resolveFloatingTextColor",
+   "addTimedPlayerFx",
+   "applyStatusToMonster",
+   "setPlayerSprint",
+   "createPlayerCompanion",
+   "updatePlayerCompanion",
+   "triggerChainArc",
+   "spawnScorchedPool",
+   "applyDamageToMonster",
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "reflectProjectile",
+   "triggerPaladinParryBonus",
+   "triggerPaladinParryBonus",
+   "tryParryProjectiles",
+   "tryParryProjectiles",
+   "startPlayerAction",
+   "startPlayerAction",
+   "startPlayerAction",
+   "startRangerStarfall",
+   "startMageMeteorCall",
+   "startMageFireball",
+   "startMageFireball",
+   "startMageLightningCall",
+   "startMageLightningCall",
+   "spawnConsecrationZone",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "spawnBlessedHammers",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "updatePlayerAction",
+   "updatePlayerAction",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "spawnMageProjectile",
+   "resolvePlayerDefense",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 13,
+  "end": 13,
+  "range": [
+   144,
+   226
+  ],
+  "kind": "import",
+  "names": [
+   "swordSlashMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 14,
+  "end": 14,
+  "range": [
+   227,
+   311
+  ],
+  "kind": "import",
+  "names": [
+   "doubleSlashMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 15,
+  "end": 15,
+  "range": [
+   312,
+   396
+  ],
+  "kind": "import",
+  "names": [
+   "heavyCleaveMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 16,
+  "end": 16,
+  "range": [
+   397,
+   479
+  ],
+  "kind": "import",
+  "names": [
+   "swordComboMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 17,
+  "end": 17,
+  "range": [
+   480,
+   562
+  ],
+  "kind": "import",
+  "names": [
+   "dashStrikeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 18,
+  "end": 18,
+  "range": [
+   563,
+   647
+  ],
+  "kind": "import",
+  "names": [
+   "groundPoundMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 19,
+  "end": 19,
+  "range": [
+   648,
+   732
+  ],
+  "kind": "import",
+  "names": [
+   "groundSlamMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 20,
+  "end": 20,
+  "range": [
+   733,
+   818
+  ],
+  "kind": "import",
+  "names": [
+   "divineShieldMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 21,
+  "end": 21,
+  "range": [
+   819,
+   905
+  ],
+  "kind": "import",
+  "names": [
+   "shieldBlockMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 22,
+  "end": 22,
+  "range": [
+   906,
+   979
+  ],
+  "kind": "import",
+  "names": [
+   "parryMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "tryParryProjectiles",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 23,
+  "end": 23,
+  "range": [
+   980,
+   1056
+  ],
+  "kind": "import",
+  "names": [
+   "blessingMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "spawnParryRadiantBurst"
+  ]
+ },
+ {
+  "start": 25,
+  "end": 25,
+  "range": [
+   1058,
+   1146
+  ],
+  "kind": "import",
+  "names": [
+   "fireballThrowMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 26,
+  "end": 26,
+  "range": [
+   1147,
+   1223
+  ],
+  "kind": "import",
+  "names": [
+   "fireballMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 27,
+  "end": 27,
+  "range": [
+   1224,
+   1319
+  ],
+  "kind": "import",
+  "names": [
+   "smallExplosionMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 28,
+  "end": 28,
+  "range": [
+   1320,
+   1408
+  ],
+  "kind": "import",
+  "names": [
+   "plasmaShotMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "reflectProjectile",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 29,
+  "end": 29,
+  "range": [
+   1409,
+   1494
+  ],
+  "kind": "import",
+  "names": [
+   "spellChargeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startMageFireball"
+  ]
+ },
+ {
+  "start": 30,
+  "end": 30,
+  "range": [
+   1495,
+   1573
+  ],
+  "kind": "import",
+  "names": [
+   "frostNovaMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 31,
+  "end": 31,
+  "range": [
+   1574,
+   1645
+  ],
+  "kind": "import",
+  "names": [
+   "freezeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "applyStatusToMonster"
+  ]
+ },
+ {
+  "start": 32,
+  "end": 32,
+  "range": [
+   1646,
+   1726
+  ],
+  "kind": "import",
+  "names": [
+   "iceShatterMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "applyDamageToMonster"
+  ]
+ },
+ {
+  "start": 33,
+  "end": 33,
+  "range": [
+   1727,
+   1815
+  ],
+  "kind": "import",
+  "names": [
+   "lightningCallMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 34,
+  "end": 34,
+  "range": [
+   1816,
+   1912
+  ],
+  "kind": "import",
+  "names": [
+   "lightningStrikeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startMageLightningCall"
+  ]
+ },
+ {
+  "start": 35,
+  "end": 35,
+  "range": [
+   1913,
+   2007
+  ],
+  "kind": "import",
+  "names": [
+   "chainLightningMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "triggerChainArc"
+  ]
+ },
+ {
+  "start": 36,
+  "end": 36,
+  "range": [
+   2008,
+   2095
+  ],
+  "kind": "import",
+  "names": [
+   "thunderclapMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 37,
+  "end": 37,
+  "range": [
+   2096,
+   2178
+  ],
+  "kind": "import",
+  "names": [
+   "forceFieldMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 38,
+  "end": 38,
+  "range": [
+   2179,
+   2258
+  ],
+  "kind": "import",
+  "names": [
+   "blinkOutMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 39,
+  "end": 39,
+  "range": [
+   2259,
+   2336
+  ],
+  "kind": "import",
+  "names": [
+   "blinkInMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 41,
+  "end": 41,
+  "range": [
+   2338,
+   2418
+  ],
+  "kind": "import",
+  "names": [
+   "hitFlashMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "HURT_POSE_TRACK",
+   "applyDamageToMonster"
+  ]
+ },
+ {
+  "start": 42,
+  "end": 42,
+  "range": [
+   2419,
+   2499
+  ],
+  "kind": "import",
+  "names": [
+   "hitSparkMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "applyDamageToMonster",
+   "triggerPaladinParryBonus",
+   "startPlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 43,
+  "end": 43,
+  "range": [
+   2500,
+   2578
+  ],
+  "kind": "import",
+  "names": [
+   "critHitMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "applyDamageToMonster"
+  ]
+ },
+ {
+  "start": 44,
+  "end": 44,
+  "range": [
+   2579,
+   2658
+  ],
+  "kind": "import",
+  "names": [
+   "ricochetMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "reflectProjectile"
+  ]
+ },
+ {
+  "start": 45,
+  "end": 45,
+  "range": [
+   2659,
+   2736
+  ],
+  "kind": "import",
+  "names": [
+   "fireRingMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "spawnScorchedPool"
+  ]
+ },
+ {
+  "start": 46,
+  "end": 46,
+  "range": [
+   2737,
+   2820
+  ],
+  "kind": "import",
+  "names": [
+   "earthSpikeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 47,
+  "end": 47,
+  "range": [
+   2821,
+   2890
+  ],
+  "kind": "import",
+  "names": [
+   "poofMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 48,
+  "end": 48,
+  "range": [
+   2891,
+   2963
+  ],
+  "kind": "import",
+  "names": [
+   "hasteMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "setPlayerSprint"
+  ]
+ },
+ {
+  "start": 49,
+  "end": 49,
+  "range": [
+   2964,
+   3044
+  ],
+  "kind": "import",
+  "names": [
+   "arrowShotMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 50,
+  "end": 50,
+  "range": [
+   3045,
+   3122
+  ],
+  "kind": "import",
+  "names": [
+   "arrowMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 51,
+  "end": 51,
+  "range": [
+   3123,
+   3209
+  ],
+  "kind": "import",
+  "names": [
+   "daggerFlurryMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 52,
+  "end": 52,
+  "range": [
+   3210,
+   3290
+  ],
+  "kind": "import",
+  "names": [
+   "clawSwipeMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 53,
+  "end": 53,
+  "range": [
+   3291,
+   3370
+  ],
+  "kind": "import",
+  "names": [
+   "starFallMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startRangerStarfall"
+  ]
+ },
+ {
+  "start": 54,
+  "end": 54,
+  "range": [
+   3371,
+   3454
+  ],
+  "kind": "import",
+  "names": [
+   "fireTornadoMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 55,
+  "end": 55,
+  "range": [
+   3455,
+   3537
+  ],
+  "kind": "import",
+  "names": [
+   "meteorCallMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 56,
+  "end": 56,
+  "range": [
+   3538,
+   3610
+  ],
+  "kind": "import",
+  "names": [
+   "meteorMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startMageMeteorCall"
+  ]
+ },
+ {
+  "start": 57,
+  "end": 57,
+  "range": [
+   3611,
+   3699
+  ],
+  "kind": "import",
+  "names": [
+   "blizzardVortexMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 58,
+  "end": 58,
+  "range": [
+   3700,
+   3776
+  ],
+  "kind": "import",
+  "names": [
+   "iceLanceMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 59,
+  "end": 59,
+  "range": [
+   3777,
+   3857
+  ],
+  "kind": "import",
+  "names": [
+   "holySmiteMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 60,
+  "end": 60,
+  "range": [
+   3858,
+   3928
+  ],
+  "kind": "import",
+  "names": [
+   "smiteMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 61,
+  "end": 61,
+  "range": [
+   3929,
+   4014
+  ],
+  "kind": "import",
+  "names": [
+   "poisonCloudMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 62,
+  "end": 62,
+  "range": [
+   4015,
+   4097
+  ],
+  "kind": "import",
+  "names": [
+   "scytheReapMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 63,
+  "end": 63,
+  "range": [
+   4098,
+   4170
+  ],
+  "kind": "import",
+  "names": [
+   "birdMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "createPlayerCompanion"
+  ]
+ },
+ {
+  "start": 64,
+  "end": 64,
+  "range": [
+   4171,
+   4243
+  ],
+  "kind": "import",
+  "names": [
+   "wispMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "createPlayerCompanion"
+  ]
+ },
+ {
+  "start": 65,
+  "end": 65,
+  "range": [
+   4244,
+   4325
+  ],
+  "kind": "import",
+  "names": [
+   "arcaneOrbMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {}
+ },
+ {
+  "start": 66,
+  "end": 66,
+  "range": [
+   4326,
+   4394
+  ],
+  "kind": "import",
+  "names": [
+   "healMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "triggerPaladinParryBonus"
+  ]
+ },
+ {
+  "start": 67,
+  "end": 67,
+  "range": [
+   4395,
+   4482
+  ],
+  "kind": "import",
+  "names": [
+   "blessedHammerMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "spawnBlessedHammers"
+  ]
+ },
+ {
+  "start": 68,
+  "end": 68,
+  "range": [
+   4483,
+   4567
+  ],
+  "kind": "import",
+  "names": [
+   "consecrationMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "spawnConsecrationZone",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 69,
+  "end": 69,
+  "range": [
+   4568,
+   4659
+  ],
+  "kind": "import",
+  "names": [
+   "celestialCleaveMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 70,
+  "end": 70,
+  "range": [
+   4660,
+   4741
+  ],
+  "kind": "import",
+  "names": [
+   "holyPillarMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 71,
+  "end": 71,
+  "range": [
+   4742,
+   4826
+  ],
+  "kind": "import",
+  "names": [
+   "resurrectionMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 72,
+  "end": 72,
+  "range": [
+   4827,
+   4906
+  ],
+  "kind": "import",
+  "names": [
+   "holyArrowMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 73,
+  "end": 73,
+  "range": [
+   4907,
+   4988
+  ],
+  "kind": "import",
+  "names": [
+   "skullBoltMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 74,
+  "end": 74,
+  "range": [
+   4989,
+   5076
+  ],
+  "kind": "import",
+  "names": [
+   "plagueMiasmaMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 75,
+  "end": 75,
+  "range": [
+   5077,
+   5156
+  ],
+  "kind": "import",
+  "names": [
+   "hexSigilMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 76,
+  "end": 76,
+  "range": [
+   5157,
+   5238
+  ],
+  "kind": "import",
+  "names": [
+   "blackHoleMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 77,
+  "end": 77,
+  "range": [
+   5239,
+   5328
+  ],
+  "kind": "import",
+  "names": [
+   "darkExplosionMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 78,
+  "end": 78,
+  "range": [
+   5329,
+   5399
+  ],
+  "kind": "import",
+  "names": [
+   "batMod"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "createPlayerCompanion"
+  ]
+ },
+ {
+  "start": 79,
+  "end": 79,
+  "range": [
+   5400,
+   5457
+  ],
+  "kind": "import",
+  "names": [
+   "getActiveMasteryForSkill"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 80,
+  "end": 80,
+  "range": [
+   5458,
+   5504
+  ],
+  "kind": "import",
+  "names": [
+   "Z_SCALE"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "getZScale",
+   "makeProjectileAngle"
+  ]
+ },
+ {
+  "start": 81,
+  "end": 81,
+  "range": [
+   5505,
+   5555
+  ],
+  "kind": "import",
+  "names": [
+   "WORLD_BOUNDS"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "getWorldBounds"
+  ]
+ },
+ {
+  "start": 83,
+  "end": 99,
+  "range": [
+   5557,
+   5862
+  ],
+  "kind": "const",
+  "names": [
+   "STEEL_HEX"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 17,
+  "deps": {},
+  "usedBy": [
+   "createPaletteMap"
+  ]
+ },
+ {
+  "start": 101,
+  "end": 101,
+  "range": [
+   5864,
+   5883
+  ],
+  "kind": "let",
+  "names": [
+   "nextSeed"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {
+   "nextSeed": {
+    "r": 0,
+    "w": 1
+   }
+  },
+  "usedBy": [
+   "seed"
+  ]
+ },
+ {
+  "start": 102,
+  "end": 102,
+  "range": [
+   5884,
+   5939
+  ],
+  "kind": "const",
+  "names": [
+   "seed"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {
+   "nextSeed": {
+    "r": 1,
+    "w": 1
+   }
+  },
+  "usedBy": [
+   "spawnWorldFx",
+   "addTimedPlayerFx",
+   "applyStatusToMonster",
+   "setPlayerSprint",
+   "createPlayerCompanion",
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "tryParryProjectiles",
+   "startPlayerAction",
+   "startMageFireball",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 107,
+  "end": 107,
+  "range": [
+   6034,
+   6147
+  ],
+  "kind": "const",
+  "names": [
+   "VOID_PAL"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "resolveFloatingTextColor",
+   "updatePlayerCompanion",
+   "updatePlayerAction",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 108,
+  "end": 108,
+  "range": [
+   6148,
+   6263
+  ],
+  "kind": "const",
+  "names": [
+   "PLAGUE_PAL"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "resolveFloatingTextColor",
+   "updatePlayerAction",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 110,
+  "end": 121,
+  "range": [
+   6265,
+   6702
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "createPaletteMap"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 12,
+  "deps": {
+   "DUMMY_PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "hex": {
+    "r": 4,
+    "w": 0
+   },
+   "STEEL_HEX": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "PALETTE_MAPS"
+  ]
+ },
+ {
+  "start": 123,
+  "end": 359,
+  "range": [
+   6704,
+   10857
+  ],
+  "kind": "const",
+  "names": [
+   "PALETTE_MAPS"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 237,
+  "deps": {
+   "createPaletteMap": {
+    "r": 11,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 365,
+  "end": 396,
+  "range": [
+   11029,
+   11865
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "buildActorFromPose"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 32,
+  "deps": {
+   "posed": {
+    "r": 1,
+    "w": 0
+   },
+   "buildBoxActor": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "getActorDescForMonster",
+   "spawnParryRadiantBurst",
+   "setPlayerSprint",
+   "triggerPaladinParryBonus",
+   "startPlayerAction",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 401,
+  "end": 429,
+  "range": [
+   11962,
+   12684
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "buildBoxActor"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 29,
+  "deps": {
+   "hex": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "buildActorFromPose",
+   "getActorDescForMonster",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 431,
+  "end": 443,
+  "range": [
+   12686,
+   13179
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "getCombatWorld"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 13,
+  "deps": {},
+  "usedBy": [
+   "spawnWorldFx",
+   "spawnFloatingText",
+   "findBestAimPoint",
+   "updatePlayerCompanion",
+   "triggerChainArc",
+   "spawnScorchedPool",
+   "hitDestructiblesInBox",
+   "applyDamageToMonster",
+   "hitMonstersInBox",
+   "reflectProjectile",
+   "tryParryProjectiles",
+   "startPlayerAction",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 445,
+  "end": 447,
+  "range": [
+   13181,
+   13271
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "emitSfx"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 3,
+  "deps": {},
+  "usedBy": [
+   "updatePlayerCompanion",
+   "triggerChainArc",
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "tryParryProjectiles",
+   "startPlayerAction",
+   "startRangerDaggerFlurry",
+   "startRangerArrowVolley",
+   "startRangerStarfall",
+   "startMageFireTornado",
+   "startMageMeteorCall",
+   "startMageBlizzardVortex",
+   "startMageShatterLance",
+   "startKnightHolySmite",
+   "startKnightSeismicTremor",
+   "startKnightStormDash",
+   "startKnightBloodCleave",
+   "startRangerVenomRain",
+   "startRangerPiercingNova",
+   "startRangerShadowReap",
+   "startRangerFrostFangs",
+   "startKnightSlash",
+   "startKnightBladeCombo",
+   "startKnightDashStrike",
+   "startKnightGroundPound",
+   "startMageBolt",
+   "startMageFireball",
+   "startMageFrostNova",
+   "startMageLightningCall",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "startPaladinStrike",
+   "startPaladinBlessedHammers",
+   "startPaladinConsecration",
+   "startPaladinHeavensWrath",
+   "startPaladinCathedralJudgment",
+   "startPaladinArchangelDescent",
+   "startNecroSkullBolt",
+   "startNecroHexSigil",
+   "startNecroOrbitSkulls",
+   "startNecroPlagueMiasma",
+   "startNecroSoulHarvest",
+   "startNecroVoidBlackHole",
+   "startClericRadiantBolt",
+   "startClericSolarPiercer",
+   "startClericSanctuaryWell",
+   "startClericJudgementOfDawn",
+   "startClericChoirResurrection",
+   "startClericHaloStorm",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 449,
+  "end": 451,
+  "range": [
+   13273,
+   13412
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "getZScale"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 3,
+  "deps": {
+   "Z_SCALE": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "getPlayerAimVector",
+   "findBestAimPoint",
+   "updatePlayerCompanion",
+   "triggerChainArc",
+   "spawnScorchedPool",
+   "reflectProjectile",
+   "tryParryProjectiles",
+   "startPlayerAction",
+   "startRangerStarfall",
+   "startMageMeteorCall",
+   "startMageBlizzardVortex",
+   "startRangerVenomRain",
+   "startMageLightningCall",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "startPaladinHeavensWrath",
+   "startPaladinCathedralJudgment",
+   "startPaladinArchangelDescent",
+   "resolveTargetedPoint",
+   "resolveActionAngle",
+   "updatePlayerAction",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 453,
+  "end": 453,
+  "range": [
+   13414,
+   13442
+  ],
+  "kind": "const",
+  "names": [
+   "YAW_STEPS"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "YAW_STEP"
+  ]
+ },
+ {
+  "start": 454,
+  "end": 454,
+  "range": [
+   13443,
+   13493
+  ],
+  "kind": "const",
+  "names": [
+   "YAW_STEP"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 1,
+  "deps": {
+   "YAW_STEPS": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "snapYaw"
+  ]
+ },
+ {
+  "start": 456,
+  "end": 462,
+  "range": [
+   13495,
+   13719
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "normalizeYaw"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 7,
+  "deps": {},
+  "usedBy": [
+   "snapYaw",
+   "turnTowardYaw"
+  ]
+ },
+ {
+  "start": 464,
+  "end": 468,
+  "range": [
+   13721,
+   13869
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "snapYaw"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 5,
+  "deps": {
+   "normalizeYaw": {
+    "r": 2,
+    "w": 0
+   },
+   "YAW_STEP": {
+    "r": 2,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "syncPlayerYawFromAim",
+   "cleanPose",
+   "resolveActionAngle",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 470,
+  "end": 476,
+  "range": [
+   13871,
+   14269
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "turnTowardYaw"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 7,
+  "deps": {
+   "normalizeYaw": {
+    "r": 2,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 478,
+  "end": 484,
+  "range": [
+   14271,
+   14456
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "syncPlayerYawFromAim"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 7,
+  "deps": {
+   "snapYaw": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction",
+   "startRangerQuickShot",
+   "startRangerDaggerFlurry",
+   "startRangerArrowVolley",
+   "startRangerStarfall",
+   "startMageFireTornado",
+   "startMageMeteorCall",
+   "startMageBlizzardVortex",
+   "startMageShatterLance",
+   "startKnightHolySmite",
+   "startKnightSeismicTremor",
+   "startKnightStormDash",
+   "startKnightBloodCleave",
+   "startRangerVenomRain",
+   "startRangerPiercingNova",
+   "startRangerShadowReap",
+   "startRangerFrostFangs",
+   "startKnightSlash",
+   "startKnightBladeCombo",
+   "startKnightDashStrike",
+   "startKnightGroundPound",
+   "startMageBolt",
+   "startMageFireball",
+   "startMageFrostNova",
+   "startMageLightningCall",
+   "startPaladinStrike",
+   "startPaladinBlessedHammers",
+   "startPaladinConsecration",
+   "startPaladinHeavensWrath",
+   "startPaladinCathedralJudgment",
+   "startPaladinArchangelDescent",
+   "resolveTargetedPoint",
+   "startNecroSkullBolt",
+   "startNecroOrbitSkulls",
+   "startNecroSoulHarvest",
+   "startClericRadiantBolt",
+   "startClericSolarPiercer"
+  ]
+ },
+ {
+  "start": 486,
+  "end": 497,
+  "range": [
+   14458,
+   14781
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "getWorldBounds"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 12,
+  "deps": {
+   "WORLD_BOUNDS": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "clampPosSafe",
+   "startMageLightningCall"
+  ]
+ },
+ {
+  "start": 499,
+  "end": 509,
+  "range": [
+   14783,
+   15240
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "clampPosSafe"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 11,
+  "deps": {
+   "getWorldBounds": {
+    "r": 1,
+    "w": 0
+   },
+   "clamp": {
+    "r": 2,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "advanceAlongWorld",
+   "startPlayerAction",
+   "startRangerStarfall",
+   "startMageMeteorCall",
+   "startMageBlizzardVortex",
+   "startKnightHolySmite",
+   "startRangerVenomRain",
+   "spawnConsecrationZone",
+   "startPaladinHeavensWrath",
+   "startPaladinCathedralJudgment",
+   "startPaladinArchangelDescent",
+   "resolveTargetedPoint",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 511,
+  "end": 522,
+  "range": [
+   15242,
+   15768
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnWorldFx"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 12,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "triggerChainArc",
+   "spawnScorchedPool",
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "triggerPaladinParryBonus",
+   "startPlayerAction",
+   "startRangerStarfall",
+   "startMageMeteorCall",
+   "startMageLightningCall",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 524,
+  "end": 549,
+  "range": [
+   15770,
+   16754
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "resolveFloatingTextColor"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 26,
+  "deps": {
+   "PAL": {
+    "r": 8,
+    "w": 0
+   },
+   "VOID_PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "PLAGUE_PAL": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "spawnFloatingText"
+  ]
+ },
+ {
+  "start": 551,
+  "end": 599,
+  "range": [
+   16756,
+   18267
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnFloatingText"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 49,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "resolveFloatingTextColor": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "applyDamageToMonster",
+   "reflectProjectile",
+   "triggerPaladinParryBonus",
+   "startPlayerAction",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 601,
+  "end": 606,
+  "range": [
+   18269,
+   18503
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "makeProjectileAngle"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 6,
+  "deps": {
+   "Z_SCALE": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "triggerChainArc",
+   "reflectProjectile",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 608,
+  "end": 675,
+  "range": [
+   18505,
+   20460
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "getPlayerAimVector"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 68,
+  "deps": {
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "findBestAimPoint",
+   "startRangerDaggerFlurry",
+   "startMageShatterLance",
+   "startKnightHolySmite",
+   "startKnightSeismicTremor",
+   "startKnightStormDash",
+   "startKnightBloodCleave",
+   "startRangerShadowReap",
+   "startRangerFrostFangs",
+   "startKnightSlash",
+   "startKnightBladeCombo",
+   "startKnightDashStrike",
+   "startKnightGroundPound",
+   "startMageFrostNova",
+   "startNecroOrbitSkulls",
+   "startNecroSoulHarvest",
+   "startClericSolarPiercer"
+  ]
+ },
+ {
+  "start": 677,
+  "end": 716,
+  "range": [
+   20462,
+   21610
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "findBestAimPoint"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 40,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startRangerQuickShot",
+   "startRangerArrowVolley",
+   "startRangerStarfall",
+   "startMageFireTornado",
+   "startMageMeteorCall",
+   "startMageBlizzardVortex",
+   "startRangerVenomRain",
+   "startRangerPiercingNova",
+   "startMageBolt",
+   "startMageFireball",
+   "startMageLightningCall",
+   "startPaladinStrike",
+   "startPaladinBlessedHammers",
+   "startPaladinConsecration",
+   "startPaladinHeavensWrath",
+   "startPaladinCathedralJudgment",
+   "startPaladinArchangelDescent",
+   "resolveTargetedPoint",
+   "startNecroSkullBolt",
+   "startClericRadiantBolt"
+  ]
+ },
+ {
+  "start": 718,
+  "end": 732,
+  "range": [
+   21612,
+   22079
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "getActorDescForMonster"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "buildActorFromPose": {
+    "r": 1,
+    "w": 0
+   },
+   "STAND": {
+    "r": 1,
+    "w": 0
+   },
+   "buildBoxActor": {
+    "r": 4,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "applyStatusToMonster",
+   "applyDamageToMonster"
+  ]
+ },
+ {
+  "start": 734,
+  "end": 746,
+  "range": [
+   22081,
+   22546
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "addTimedPlayerFx"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 13,
+  "deps": {
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "spawnParryRadiantBurst"
+  ]
+ },
+ {
+  "start": 748,
+  "end": 751,
+  "range": [
+   22548,
+   22745
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnParryRadiantBurst"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 4,
+  "deps": {
+   "buildActorFromPose": {
+    "r": 1,
+    "w": 0
+   },
+   "addTimedPlayerFx": {
+    "r": 1,
+    "w": 0
+   },
+   "blessingMod": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "tryParryProjectiles",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 753,
+  "end": 760,
+  "range": [
+   22747,
+   22866
+  ],
+  "kind": "const",
+  "names": [
+   "SILENT_STATUS_FX"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 8,
+  "deps": {},
+  "usedBy": [
+   "applyStatusToMonster"
+  ]
+ },
+ {
+  "start": 762,
+  "end": 767,
+  "range": [
+   22868,
+   23056
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "setMonsterStatusSkin"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 6,
+  "deps": {},
+  "usedBy": [
+   "applyStatusToMonster"
+  ]
+ },
+ {
+  "start": 772,
+  "end": 863,
+  "range": [
+   23138,
+   26840
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "applyStatusToMonster"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 92,
+  "deps": {
+   "setMonsterStatusSkin": {
+    "r": 7,
+    "w": 0
+   },
+   "SILENT_STATUS_FX": {
+    "r": 6,
+    "w": 0
+   },
+   "getActorDescForMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "freezeMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "applyDamageToMonster",
+   "startPlayerAction",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 865,
+  "end": 882,
+  "range": [
+   26842,
+   27592
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "setPlayerSprint"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 18,
+  "deps": {
+   "buildActorFromPose": {
+    "r": 1,
+    "w": 0
+   },
+   "STAND": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "hasteMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 884,
+  "end": 974,
+  "range": [
+   27594,
+   29977
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "createPlayerCompanion"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 91,
+  "deps": {
+   "createFx": {
+    "r": 6,
+    "w": 0
+   },
+   "wispMod": {
+    "r": 2,
+    "w": 0
+   },
+   "seed": {
+    "r": 6,
+    "w": 0
+   },
+   "birdMod": {
+    "r": 3,
+    "w": 0
+   },
+   "batMod": {
+    "r": 1,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 976,
+  "end": 1104,
+  "range": [
+   29979,
+   33735
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "updatePlayerCompanion"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 129,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 3,
+    "w": 0
+   },
+   "VOID_PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 6,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 1106,
+  "end": 1123,
+  "range": [
+   33737,
+   34243
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "clearMonsterStatus"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 18,
+  "deps": {},
+  "usedBy": [
+   "applyDamageToMonster",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 1125,
+  "end": 1174,
+  "range": [
+   34245,
+   35734
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "triggerChainArc"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 50,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "makeProjectileAngle": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "chainLightningMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "applyDamageToMonster",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 1176,
+  "end": 1227,
+  "range": [
+   35736,
+   37281
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnScorchedPool"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 52,
+  "deps": {
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "fireRingMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   },
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 1229,
+  "end": 1271,
+  "range": [
+   37283,
+   38969
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "hitDestructiblesInBox"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 43,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "spawnScorchedPool",
+   "hitMonstersInBox",
+   "reflectProjectile",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile"
+  ]
+ },
+ {
+  "start": 1276,
+  "end": 1577,
+  "range": [
+   39075,
+   49230
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "applyDamageToMonster"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 302,
+  "deps": {
+   "PAL": {
+    "r": 11,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 8,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 7,
+    "w": 0
+   },
+   "getCombatWorld": {
+    "r": 2,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 5,
+    "w": 0
+   },
+   "critHitMod": {
+    "r": 1,
+    "w": 0
+   },
+   "hitSparkMod": {
+    "r": 1,
+    "w": 0
+   },
+   "getActorDescForMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "hitFlashMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "clearMonsterStatus": {
+    "r": 3,
+    "w": 0
+   },
+   "smallExplosionMod": {
+    "r": 2,
+    "w": 0
+   },
+   "iceShatterMod": {
+    "r": 1,
+    "w": 0
+   },
+   "triggerChainArc": {
+    "r": 2,
+    "w": 0
+   },
+   "applyStatusToMonster": {
+    "r": 2,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerCompanion",
+   "triggerChainArc",
+   "spawnScorchedPool",
+   "hitMonstersInBox",
+   "reflectProjectile",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 1582,
+  "end": 1625,
+  "range": [
+   49331,
+   50633
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "hitMonstersInBox"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 44,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "reflectProjectile",
+   "triggerPaladinParryBonus",
+   "tryParryProjectiles",
+   "startMageLightningCall",
+   "spawnConsecrationZone",
+   "spawnBlessedHammers",
+   "updatePlayerAction",
+   "spawnMageProjectile",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 1627,
+  "end": 1631,
+  "range": [
+   50635,
+   50819
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "advanceAlongWorld"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 5,
+  "deps": {
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 1636,
+  "end": 1742,
+  "range": [
+   50913,
+   53983
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "reflectProjectile"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 107,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "makeProjectileAngle": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "plasmaShotMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 6,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 2,
+    "w": 0
+   },
+   "ricochetMod": {
+    "r": 1,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "smallExplosionMod": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 2,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "tryParryProjectiles",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 1744,
+  "end": 1775,
+  "range": [
+   53985,
+   55086
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "triggerPaladinParryBonus"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 32,
+  "deps": {
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "hitSparkMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   },
+   "buildActorFromPose": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "healMod": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "tryParryProjectiles",
+   "resolvePlayerDefense"
+  ]
+ },
+ {
+  "start": 1777,
+  "end": 1824,
+  "range": [
+   55088,
+   56677
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "tryParryProjectiles"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 48,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "reflectProjectile": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "parryMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnParryRadiantBurst": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   },
+   "triggerPaladinParryBonus": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 1828,
+  "end": 2121,
+  "range": [
+   56716,
+   70291
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPlayerAction"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 294,
+  "deps": {
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "cleanPose": {
+    "r": 1,
+    "w": 0
+   },
+   "DEFENSE_POSES": {
+    "r": 4,
+    "w": 0
+   },
+   "buildActorFromPose": {
+    "r": 2,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 3,
+    "w": 0
+   },
+   "blinkOutMod": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "applyStatusToMonster": {
+    "r": 2,
+    "w": 0
+   },
+   "poofMod": {
+    "r": 2,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 3,
+    "w": 0
+   },
+   "hitSparkMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   },
+   "poseAt": {
+    "r": 1,
+    "w": 0
+   },
+   "blinkInMod": {
+    "r": 2,
+    "w": 0
+   },
+   "createFx": {
+    "r": 5,
+    "w": 0
+   },
+   "tryParryProjectiles": {
+    "r": 3,
+    "w": 0
+   },
+   "divineShieldMod": {
+    "r": 2,
+    "w": 0
+   },
+   "seed": {
+    "r": 4,
+    "w": 0
+   },
+   "forceFieldMod": {
+    "r": 1,
+    "w": 0
+   },
+   "stopPlayerDefense": {
+    "r": 1,
+    "w": 0
+   },
+   "setPlayerSprint": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightSlash": {
+    "r": 1,
+    "w": 0
+   },
+   "startPaladinStrike": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerQuickShot": {
+    "r": 1,
+    "w": 0
+   },
+   "startNecroSkullBolt": {
+    "r": 1,
+    "w": 0
+   },
+   "startClericRadiantBolt": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageBolt": {
+    "r": 1,
+    "w": 0
+   },
+   "getActiveMasteryForSkill": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightStormDash": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightBloodCleave": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightHolySmite": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightSeismicTremor": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightBladeCombo": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightDashStrike": {
+    "r": 1,
+    "w": 0
+   },
+   "startKnightGroundPound": {
+    "r": 1,
+    "w": 0
+   },
+   "startPaladinBlessedHammers": {
+    "r": 3,
+    "w": 0
+   },
+   "startPaladinCathedralJudgment": {
+    "r": 1,
+    "w": 0
+   },
+   "startPaladinArchangelDescent": {
+    "r": 1,
+    "w": 0
+   },
+   "startPaladinConsecration": {
+    "r": 1,
+    "w": 0
+   },
+   "startPaladinHeavensWrath": {
+    "r": 1,
+    "w": 0
+   },
+   "startNecroHexSigil": {
+    "r": 2,
+    "w": 0
+   },
+   "startNecroOrbitSkulls": {
+    "r": 1,
+    "w": 0
+   },
+   "startNecroVoidBlackHole": {
+    "r": 1,
+    "w": 0
+   },
+   "startNecroSoulHarvest": {
+    "r": 2,
+    "w": 0
+   },
+   "startNecroPlagueMiasma": {
+    "r": 1,
+    "w": 0
+   },
+   "startClericSolarPiercer": {
+    "r": 3,
+    "w": 0
+   },
+   "startClericChoirResurrection": {
+    "r": 1,
+    "w": 0
+   },
+   "startClericHaloStorm": {
+    "r": 1,
+    "w": 0
+   },
+   "startClericSanctuaryWell": {
+    "r": 1,
+    "w": 0
+   },
+   "startClericJudgementOfDawn": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerShadowReap": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerFrostFangs": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerVenomRain": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerPiercingNova": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerDaggerFlurry": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerArrowVolley": {
+    "r": 1,
+    "w": 0
+   },
+   "startRangerStarfall": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageFireTornado": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageMeteorCall": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageBlizzardVortex": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageShatterLance": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageFireball": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageFrostNova": {
+    "r": 1,
+    "w": 0
+   },
+   "startMageLightningCall": {
+    "r": 1,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 2123,
+  "end": 2134,
+  "range": [
+   70293,
+   70693
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "stopPlayerDefense"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 12,
+  "deps": {},
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2138,
+  "end": 2152,
+  "range": [
+   70728,
+   71056
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerQuickShot"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2154,
+  "end": 2173,
+  "range": [
+   71058,
+   71545
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerDaggerFlurry"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 20,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2175,
+  "end": 2192,
+  "range": [
+   71547,
+   71989
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerArrowVolley"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 18,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2194,
+  "end": 2237,
+  "range": [
+   71991,
+   73424
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerStarfall"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 44,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "starFallMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2241,
+  "end": 2255,
+  "range": [
+   73466,
+   73845
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageFireTornado"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2257,
+  "end": 2286,
+  "range": [
+   73847,
+   74926
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageMeteorCall"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 30,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "meteorMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2288,
+  "end": 2315,
+  "range": [
+   74928,
+   75882
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageBlizzardVortex"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 28,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2317,
+  "end": 2331,
+  "range": [
+   75884,
+   76267
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageShatterLance"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2333,
+  "end": 2351,
+  "range": [
+   76269,
+   76813
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightHolySmite"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 19,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2353,
+  "end": 2371,
+  "range": [
+   76815,
+   77325
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightSeismicTremor"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 19,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2373,
+  "end": 2396,
+  "range": [
+   77327,
+   77929
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightStormDash"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 24,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2398,
+  "end": 2420,
+  "range": [
+   77931,
+   78515
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightBloodCleave"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 23,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2422,
+  "end": 2448,
+  "range": [
+   78517,
+   79453
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerVenomRain"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 27,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2450,
+  "end": 2464,
+  "range": [
+   79455,
+   79833
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerPiercingNova"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2466,
+  "end": 2484,
+  "range": [
+   79835,
+   80303
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerShadowReap"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 19,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2486,
+  "end": 2504,
+  "range": [
+   80305,
+   80767
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startRangerFrostFangs"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 19,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2508,
+  "end": 2527,
+  "range": [
+   80802,
+   81283
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightSlash"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 20,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2529,
+  "end": 2548,
+  "range": [
+   81285,
+   81810
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightBladeCombo"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 20,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2550,
+  "end": 2572,
+  "range": [
+   81812,
+   82401
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightDashStrike"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 23,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2574,
+  "end": 2589,
+  "range": [
+   82403,
+   82845
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startKnightGroundPound"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2593,
+  "end": 2607,
+  "range": [
+   82878,
+   83247
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageBolt"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2609,
+  "end": 2633,
+  "range": [
+   83249,
+   83850
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageFireball"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 25,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "spellChargeMod": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2635,
+  "end": 2650,
+  "range": [
+   83852,
+   84275
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageFrostNova"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2652,
+  "end": 2726,
+  "range": [
+   84277,
+   86655
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startMageLightningCall"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 75,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "getWorldBounds": {
+    "r": 1,
+    "w": 0
+   },
+   "clamp": {
+    "r": 2,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 1,
+    "w": 0
+   },
+   "lightningStrikeMod": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 2,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2730,
+  "end": 2794,
+  "range": [
+   86691,
+   88685
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnConsecrationZone"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 65,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "consecrationMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 2,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 2796,
+  "end": 2927,
+  "range": [
+   88687,
+   93100
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnBlessedHammers"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 132,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "blessedHammerMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "clamp": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 3,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 2929,
+  "end": 2967,
+  "range": [
+   93102,
+   94065
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinStrike"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 39,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 2,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2969,
+  "end": 2985,
+  "range": [
+   94067,
+   94508
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinBlessedHammers"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 17,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 2987,
+  "end": 3001,
+  "range": [
+   94510,
+   94912
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinConsecration"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3003,
+  "end": 3030,
+  "range": [
+   94914,
+   95866
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinHeavensWrath"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 28,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3032,
+  "end": 3061,
+  "range": [
+   95868,
+   96864
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinCathedralJudgment"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 30,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3063,
+  "end": 3093,
+  "range": [
+   96866,
+   97925
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startPaladinArchangelDescent"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 31,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3097,
+  "end": 3112,
+  "range": [
+   97965,
+   98775
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "resolveTargetedPoint"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startNecroHexSigil",
+   "startNecroPlagueMiasma",
+   "startNecroVoidBlackHole",
+   "startClericSanctuaryWell",
+   "startClericJudgementOfDawn",
+   "startClericChoirResurrection",
+   "startClericHaloStorm"
+  ]
+ },
+ {
+  "start": 3114,
+  "end": 3129,
+  "range": [
+   98777,
+   99174
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroSkullBolt"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3131,
+  "end": 3147,
+  "range": [
+   99176,
+   99646
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroHexSigil"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 17,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3149,
+  "end": 3163,
+  "range": [
+   99648,
+   100038
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroOrbitSkulls"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3165,
+  "end": 3180,
+  "range": [
+   100040,
+   100455
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroPlagueMiasma"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3182,
+  "end": 3201,
+  "range": [
+   100457,
+   100994
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroSoulHarvest"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 20,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3203,
+  "end": 3218,
+  "range": [
+   100996,
+   101414
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startNecroVoidBlackHole"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3222,
+  "end": 3237,
+  "range": [
+   101449,
+   101851
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericRadiantBolt"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "findBestAimPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3239,
+  "end": 3260,
+  "range": [
+   101853,
+   102460
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericSolarPiercer"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 22,
+  "deps": {
+   "getPlayerAimVector": {
+    "r": 1,
+    "w": 0
+   },
+   "syncPlayerYawFromAim": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3262,
+  "end": 3277,
+  "range": [
+   102462,
+   102888
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericSanctuaryWell"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3279,
+  "end": 3294,
+  "range": [
+   102890,
+   103312
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericJudgementOfDawn"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3296,
+  "end": 3311,
+  "range": [
+   103314,
+   103750
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericChoirResurrection"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 16,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3313,
+  "end": 3330,
+  "range": [
+   103752,
+   104223
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "startClericHaloStorm"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 18,
+  "deps": {
+   "resolveTargetedPoint": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 3332,
+  "end": 3346,
+  "range": [
+   104225,
+   104601
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "cleanPose"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 15,
+  "deps": {
+   "snapYaw": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction",
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 3348,
+  "end": 3355,
+  "range": [
+   104603,
+   105027
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "resolveActionAngle"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 8,
+  "deps": {
+   "snapYaw": {
+    "r": 4,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 3360,
+  "end": 5845,
+  "range": [
+   105120,
+   182597
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "updatePlayerAction"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 2486,
+  "deps": {
+   "cleanPose": {
+    "r": 47,
+    "w": 0
+   },
+   "poseAt": {
+    "r": 45,
+    "w": 0
+   },
+   "swordSlashMod": {
+    "r": 6,
+    "w": 0
+   },
+   "resolveActionAngle": {
+    "r": 12,
+    "w": 0
+   },
+   "createFx": {
+    "r": 20,
+    "w": 0
+   },
+   "seed": {
+    "r": 23,
+    "w": 0
+   },
+   "advanceAlongWorld": {
+    "r": 9,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 36,
+    "w": 0
+   },
+   "swordComboMod": {
+    "r": 1,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 33,
+    "w": 0
+   },
+   "doubleSlashMod": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 15,
+    "w": 0
+   },
+   "heavyCleaveMod": {
+    "r": 2,
+    "w": 0
+   },
+   "PAL": {
+    "r": 48,
+    "w": 0
+   },
+   "spawnScorchedPool": {
+    "r": 3,
+    "w": 0
+   },
+   "dashStrikeMod": {
+    "r": 5,
+    "w": 0
+   },
+   "clamp": {
+    "r": 7,
+    "w": 0
+   },
+   "snapYaw": {
+    "r": 2,
+    "w": 0
+   },
+   "groundPoundMod": {
+    "r": 2,
+    "w": 0
+   },
+   "groundSlamMod": {
+    "r": 1,
+    "w": 0
+   },
+   "fireballThrowMod": {
+    "r": 4,
+    "w": 0
+   },
+   "spawnMageProjectile": {
+    "r": 8,
+    "w": 0
+   },
+   "plasmaShotMod": {
+    "r": 2,
+    "w": 0
+   },
+   "fireballMod": {
+    "r": 1,
+    "w": 0
+   },
+   "frostNovaMod": {
+    "r": 8,
+    "w": 0
+   },
+   "lightningCallMod": {
+    "r": 1,
+    "w": 0
+   },
+   "arrowShotMod": {
+    "r": 7,
+    "w": 0
+   },
+   "arrowMod": {
+    "r": 3,
+    "w": 0
+   },
+   "daggerFlurryMod": {
+    "r": 4,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 4,
+    "w": 0
+   },
+   "clawSwipeMod": {
+    "r": 1,
+    "w": 0
+   },
+   "getCombatWorld": {
+    "r": 10,
+    "w": 0
+   },
+   "fireTornadoMod": {
+    "r": 1,
+    "w": 0
+   },
+   "clampPosSafe": {
+    "r": 4,
+    "w": 0
+   },
+   "meteorCallMod": {
+    "r": 1,
+    "w": 0
+   },
+   "blizzardVortexMod": {
+    "r": 1,
+    "w": 0
+   },
+   "iceLanceMod": {
+    "r": 1,
+    "w": 0
+   },
+   "holySmiteMod": {
+    "r": 8,
+    "w": 0
+   },
+   "smiteMod": {
+    "r": 4,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 12,
+    "w": 0
+   },
+   "earthSpikeMod": {
+    "r": 1,
+    "w": 0
+   },
+   "thunderclapMod": {
+    "r": 1,
+    "w": 0
+   },
+   "buildBoxActor": {
+    "r": 1,
+    "w": 0
+   },
+   "triggerChainArc": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 4,
+    "w": 0
+   },
+   "poisonCloudMod": {
+    "r": 1,
+    "w": 0
+   },
+   "scytheReapMod": {
+    "r": 4,
+    "w": 0
+   },
+   "buildActorFromPose": {
+    "r": 3,
+    "w": 0
+   },
+   "celestialCleaveMod": {
+    "r": 4,
+    "w": 0
+   },
+   "spawnBlessedHammers": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnConsecrationZone": {
+    "r": 2,
+    "w": 0
+   },
+   "holyPillarMod": {
+    "r": 1,
+    "w": 0
+   },
+   "skullBoltMod": {
+    "r": 2,
+    "w": 0
+   },
+   "VOID_PAL": {
+    "r": 4,
+    "w": 0
+   },
+   "hexSigilMod": {
+    "r": 1,
+    "w": 0
+   },
+   "darkExplosionMod": {
+    "r": 2,
+    "w": 0
+   },
+   "PLAGUE_PAL": {
+    "r": 5,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 3,
+    "w": 0
+   },
+   "applyStatusToMonster": {
+    "r": 2,
+    "w": 0
+   },
+   "plagueMiasmaMod": {
+    "r": 1,
+    "w": 0
+   },
+   "clearMonsterStatus": {
+    "r": 3,
+    "w": 0
+   },
+   "blackHoleMod": {
+    "r": 1,
+    "w": 0
+   },
+   "holyArrowMod": {
+    "r": 2,
+    "w": 0
+   },
+   "consecrationMod": {
+    "r": 1,
+    "w": 0
+   },
+   "resurrectionMod": {
+    "r": 1,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 5847,
+  "end": 6024,
+  "range": [
+   182599,
+   188241
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "spawnMageProjectile"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 178,
+  "deps": {
+   "getCombatWorld": {
+    "r": 1,
+    "w": 0
+   },
+   "makeProjectileAngle": {
+    "r": 1,
+    "w": 0
+   },
+   "getZScale": {
+    "r": 1,
+    "w": 0
+   },
+   "createFx": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnWorldFx": {
+    "r": 2,
+    "w": 0
+   },
+   "smallExplosionMod": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "PAL": {
+    "r": 3,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 2,
+    "w": 0
+   },
+   "spawnScorchedPool": {
+    "r": 1,
+    "w": 0
+   },
+   "hitDestructiblesInBox": {
+    "r": 1,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 2,
+    "w": 0
+   },
+   "applyStatusToMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "PLAGUE_PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 1,
+    "w": 0
+   },
+   "hitSparkMod": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "updatePlayerAction"
+  ]
+ },
+ {
+  "start": 6030,
+  "end": 6254,
+  "range": [
+   188411,
+   195760
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "resolvePlayerDefense"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 225,
+  "deps": {
+   "spawnWorldFx": {
+    "r": 4,
+    "w": 0
+   },
+   "hitSparkMod": {
+    "r": 4,
+    "w": 0
+   },
+   "PAL": {
+    "r": 13,
+    "w": 0
+   },
+   "emitSfx": {
+    "r": 7,
+    "w": 0
+   },
+   "spawnFloatingText": {
+    "r": 6,
+    "w": 0
+   },
+   "createFx": {
+    "r": 2,
+    "w": 0
+   },
+   "parryMod": {
+    "r": 1,
+    "w": 0
+   },
+   "seed": {
+    "r": 2,
+    "w": 0
+   },
+   "spawnParryRadiantBurst": {
+    "r": 1,
+    "w": 0
+   },
+   "reflectProjectile": {
+    "r": 2,
+    "w": 0
+   },
+   "applyDamageToMonster": {
+    "r": 1,
+    "w": 0
+   },
+   "triggerPaladinParryBonus": {
+    "r": 1,
+    "w": 0
+   },
+   "hitMonstersInBox": {
+    "r": 2,
+    "w": 0
+   },
+   "VOID_PAL": {
+    "r": 1,
+    "w": 0
+   },
+   "applyStatusToMonster": {
+    "r": 2,
+    "w": 0
+   },
+   "shieldBlockMod": {
+    "r": 1,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "resolveIncomingProjectileOnPlayer"
+  ]
+ },
+ {
+  "start": 6259,
+  "end": 6278,
+  "range": [
+   195860,
+   196657
+  ],
+  "kind": "FunctionDeclaration",
+  "names": [
+   "resolveIncomingProjectileOnPlayer"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 20,
+  "deps": {
+   "resolvePlayerDefense": {
+    "r": 1,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 6280,
+  "end": 6354,
+  "range": [
+   196659,
+   197622
+  ],
+  "kind": "const",
+  "names": [
+   "DEFENSE_POSES"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 75,
+  "deps": {
+   "READY": {
+    "r": 3,
+    "w": 0
+   }
+  },
+  "usedBy": [
+   "startPlayerAction"
+  ]
+ },
+ {
+  "start": 6356,
+  "end": 6356,
+  "range": [
+   197624,
+   197677
+  ],
+  "kind": "const",
+  "names": [
+   "HURT_POSE_TRACK"
+  ],
+  "exported": true,
+  "async": false,
+  "lines": 1,
+  "deps": {
+   "hitFlashMod": {
+    "r": 1,
+    "w": 0
+   }
+  }
+ },
+ {
+  "start": 6357,
+  "end": 6357,
+  "range": [
+   197678,
+   197702
+  ],
+  "kind": "export-list",
+  "names": [
+   "STAND",
+   "READY"
+  ],
+  "exported": false,
+  "async": false,
+  "lines": 1,
+  "deps": {},
+  "usedBy": [
+   "DEFENSE_POSES",
+   "getActorDescForMonster",
+   "setPlayerSprint"
+  ]
+ }
+]

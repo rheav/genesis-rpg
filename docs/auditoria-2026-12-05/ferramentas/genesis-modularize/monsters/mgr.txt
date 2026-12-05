@@ -1,0 +1,10 @@
+1101-2671	1571	const	manager = { monsters: [], projectiles: [], destructibles: [], pickups:
+	state-read: 
+	state-WRITE: 
+	calls-inner: 
+	module: imp:clampPosSafe createPickupEntry imp:rollLootItem makeSkull makeSkeleton makeArcher makeSummoner makeSlime makeGhost makeCultist applyEliteAffix applyTormentScaling imp:createFx imp:poofMod imp:PAL mSeed imp:spawnWorldFx imp:portalMod imp:darkExplosionMod imp:emitSfx makeMimic makeDummy makeBoss chooseClearSpawn imp:hitSparkMod imp:barrelExplosionMod imp:applyDamageToMonster getBiomeForWave nextDestructibleId imp:getZScale imp:spawnFloatingText imp:grantPlayerXp imp:advanceQuests imp:addFarmMaterial imp:FARM_MATERIALS imp:giveItemToPlayer imp:RARITY_META imp:collectBurstMod imp:getWorldBounds imp:resolveIncomingProjectileOnPlayer imp:smallExplosionMod imp:buildActorFromPose computeEnemyIdlePose imp:cursedMod updateMonsterStatuses imp:VOID_PAL imp:chestOpenMod resolveMonsterMaterialDrop imp:acidSplashMod updateMonsterAI imp:snapYaw imp:STAND imp:poseAt imp:HURT_POSE_TRACK computeEnemyWalkPose imp:BIOMES
+2673-2673	1	ReturnStatement	ReturnStatement
+	state-read: manager
+	state-WRITE: 
+	calls-inner: 
+	module: 

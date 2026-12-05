@@ -1,0 +1,265 @@
+=== TOP-LEVEL ===
+1-16	0	import createFrame,clearFrame,composite,posed,skeleton,FONTS,textWidth,STAND,SKINS,DUMMY_PAL,hex,mix,clamp,rand from ../../vendor/pixelfx/src/core/index.js	-> 
+17-17	0	import FRAME_W,FRAME_H,Z_SCALE,MIN_FRAME_W,MAX_FRAME_W from ./camera.js	-> 
+18-18	0	import getSprite,getTile,blitBuffer from ./assets.js	-> 
+19-19	0	import ORGANIC_HERO_IDS,renderOrganicHero from ./organicSprites.js	-> 
+21-21	1	const BAYER	-> 
+23-39	17	const STEEL_HEX	-> 
+41-44	4	const SYMBOL_UINT32	-> DUMMY_PAL, STEEL_HEX, hex
+46-46	1	const SHADOW_RGB	-> hex
+47-47	1	const GHOST_DEFAULT	-> hex
+49-163	115	const GEAR	-> hex
+165-170	6	const ELEMENT_AURA	-> hex
+172-177	6	const RARITY_COLORS	-> hex
+179-210	32	const NPC_PALETTES	-> 
+212-215	4	const NPC_BADGE_GLYPHS	-> 
+217-251	35	const PIL_THEMES	-> hex
+253-267	15	const DESTR	-> hex
+269-269	1	const HP_INK	-> hex
+270-270	1	const HP_BG	-> hex
+271-271	1	const HP_FILL	-> hex
+272-272	1	const HP_HI	-> hex
+274-274	1	const POSTURE_FILL	-> hex
+275-275	1	const POSTURE_HI	-> hex
+276-276	1	const STAGGER_FILL	-> hex
+277-277	1	const STAGGER_HI	-> hex
+279-279	1	const ENRAGE_RIM	-> hex
+281-281	1	const TEL_FILL_RGB	-> hex
+282-282	1	const TEL_HOT_RGB	-> hex
+283-283	1	const TEL_EDGE	-> hex
+284-284	1	const TEL_BRIGHT	-> hex
+286-286	1	const AIM_DEFAULT	-> hex
+287-287	1	const AIM_CORE	-> hex
+289-289	1	const INTERACT_RING_DEFAULT	-> hex
+290-290	1	const INTERACT_RING_CORE	-> hex
+291-291	1	const KEYCAP_INK	-> hex
+292-292	1	const KEYCAP_FACE	-> hex
+293-293	1	const KEYCAP_HI	-> hex
+294-294	1	const KEYCAP_SHADE	-> hex
+295-295	1	const KEYCAP_GLYPH	-> hex
+296-296	1	const WORLD_VOID_COL	-> hex
+298-314	17	const AUTO_ANIM_FPS	-> 
+316-336	21	const FLAT_GROUND_SPRITES	-> 
+338-361	24	const NO_SHADOW_SPRITES	-> 
+363-370	8	const KEY_GLYPHS	-> 
+372-372	1	const PAL_CACHE	-> 
+373-373	1	const PILLAR_CACHE	-> 
+374-374	1	const DESTR_CACHE	-> 
+376-380	5	function toUint32Color	-> hex
+382-412	31	function normalizePaletteMap	-> PAL_CACHE, SYMBOL_UINT32, hex, toUint32Color
+414-437	24	function resolveSkin	-> SKINS, clamp, hex, toUint32Color
+439-443	5	function tintColor	-> mix
+445-452	8	function putPixel	-> BAYER, tintColor
+454-463	10	function addLightPixel	-> 
+465-481	17	function addGlow	-> addLightPixel
+483-503	21	function commitGearPixels	-> GEAR, putPixel
+505-510	6	function setGear	-> 
+512-512	1	const YAW_STEPS	-> 
+513-513	1	const YAW_STEP	-> YAW_STEPS
+515-520	6	function normalizeSnappedYaw	-> YAW_STEP
+522-529	8	function resolveAim3D	-> 
+531-548	18	function computeWeaponDir	-> clamp
+550-559	10	function resolveVisualOverrides	-> ELEMENT_AURA, toUint32Color
+561-563	3	function tintGearCol	-> mix
+565-590	26	function drawBackCloak	-> setGear
+592-610	19	function drawQuiver	-> GEAR, setGear
+612-620	9	function drawPauldron	-> setGear
+622-663	42	function drawRecurveBow	-> GEAR, addGlow, setGear, tintGearCol
+665-704	40	function drawPaladinHalo	-> GEAR, addGlow, addLightPixel, putPixel, tintGearCol
+706-720	15	function drawBoneRibPauldron	-> GEAR, setGear, tintGearCol
+722-741	20	function drawPhylacterySkull	-> GEAR, addGlow, setGear, tintGearCol
+743-774	32	function drawClericHalo	-> GEAR, addGlow, addLightPixel, putPixel, tintGearCol
+776-816	41	function drawHolyGreatbow	-> GEAR, addGlow, setGear, tintGearCol
+818-833	16	function drawSacredChaliceOrTome	-> GEAR, addGlow, setGear, tintGearCol
+835-985	151	function drawBackAttachments	-> GEAR, commitGearPixels, drawBackCloak, drawBoneRibPauldron, drawBuckler, drawClericHalo, drawHandWeapon, drawHolyGreatbow, drawKiteShield, drawPaladinHalo, drawPauldron, drawPhylacterySkull, drawQuiver, drawRecurveBow, drawSacredChaliceOrTome, drawWarlockSleeve, setGear, tintGearCol
+987-1009	23	function drawWarlockSleeve	-> GEAR, setGear, tintGearCol
+1011-1173	163	function drawWarlockRobeAndGear	-> GEAR, addGlow, clamp, drawBackCloak, drawWarlockSleeve, setGear, tintGearCol
+1175-1257	83	function drawRangerGear	-> GEAR, addGlow, drawBackCloak, drawQuiver, drawRecurveBow, setGear, tintGearCol
+1259-1334	76	function drawNpcFrontGear	-> GEAR, drawBackCloak, drawPauldron, setGear
+1336-1425	90	function drawPaladinFrontGear	-> GEAR, addGlow, drawBackCloak, drawKiteShield, drawPauldron, setGear, tintGearCol
+1427-1543	117	function drawNecroFrontGear	-> GEAR, addGlow, drawBackCloak, drawBoneRibPauldron, drawPhylacterySkull, setGear, tintGearCol
+1545-1645	101	function drawClericFrontGear	-> GEAR, addGlow, drawBackCloak, drawHolyGreatbow, drawPauldron, drawSacredChaliceOrTome, setGear, tintGearCol
+1647-1782	136	function drawFrontAttachments	-> GEAR, addGlow, commitGearPixels, drawBackCloak, drawBuckler, drawClericFrontGear, drawHandWeapon, drawKiteShield, drawNecroFrontGear, drawNpcFrontGear, drawPaladinFrontGear, drawPauldron, drawRangerGear, drawWarlockRobeAndGear, putPixel, setGear, tintGearCol
+1784-1806	23	function drawKiteShield	-> GEAR, setGear, tintGearCol
+1808-1817	10	function drawBuckler	-> GEAR, setGear
+1819-2157	339	function drawHandWeapon	-> GEAR, addGlow, computeWeaponDir, setGear, tintGearCol
+2159-2269	111	export function blitPosed	-> BAYER, ENRAGE_RIM, GHOST_DEFAULT, ORGANIC_HERO_IDS, addGlow, addLightPixel, clamp, drawBackAttachments, drawFrontAttachments, mix, normalizePaletteMap, normalizeSnappedYaw, posed, putPixel, renderOrganicHero, resolveAim3D, resolveSkin, resolveVisualOverrides, skeleton, tintColor, toUint32Color
+2271-2298	28	function drawGroundShadow	-> SHADOW_RGB
+2300-2325	26	function drawPillarShadow	-> SHADOW_RGB, drawGroundShadow
+2327-2426	100	function buildPillarSprite	-> PIL_THEMES, rand
+2428-2447	20	function drawPillar	-> PILLAR_CACHE, buildPillarSprite
+2449-2541	93	function buildDestructibleSprite	-> DESTR
+2543-2574	32	function drawDestructible	-> DESTR, DESTR_CACHE, HP_FILL, HP_HI, addGlow, buildDestructibleSprite, drawTinyBar, resolveSkin, tintColor
+2576-2598	23	function drawTinyBar	-> HP_BG, HP_INK, clamp
+2600-2600	1	const LAVA_GLOW_RGB	-> hex
+2601-2601	1	const SLIME_GLOW_RGB	-> hex
+2602-2602	1	const MINE_GLOW_RGB	-> hex
+2603-2603	1	const CHEST_GLOW_RGB	-> hex
+2604-2604	1	const KEYCAP_GLOW_RGB	-> hex
+2605-2605	1	const BUTTON_BLUE_RGB	-> hex
+2606-2606	1	const BUTTON_RED_RGB	-> hex
+2607-2607	1	const EVENT_RIFT_COL	-> hex
+2608-2608	1	const EVENT_RIFT_HI	-> hex
+2609-2609	1	const EVENT_AMBUSH_COL	-> hex
+2610-2610	1	const EVENT_AMBUSH_HI	-> hex
+2611-2611	1	const CORE_COL	-> hex
+2612-2612	1	const CORE_MID	-> hex
+2613-2613	1	const CORE_HI	-> hex
+2615-2631	17	function drawMonsterBars	-> HP_FILL, HP_HI, POSTURE_FILL, POSTURE_HI, STAGGER_FILL, STAGGER_HI, clamp, drawTinyBar
+2633-2647	15	function blendTelegraphPixel	-> addLightPixel
+2649-2661	13	function resolveTelegraphAngle	-> 
+2663-2682	20	function paintTelegraphCell	-> TEL_HOT_RGB, addLightPixel, blendTelegraphPixel, putPixel
+2684-2805	122	function drawTelegraph	-> TEL_BRIGHT, TEL_EDGE, TEL_FILL_RGB, Z_SCALE, clamp, paintTelegraphCell, resolveTelegraphAngle, toUint32Color
+2807-2851	45	function drawAimCursor	-> AIM_CORE, AIM_DEFAULT, Z_SCALE, addGlow, addLightPixel, blendTelegraphPixel, putPixel, toUint32Color
+2853-2900	48	function blitTransitionFrame	-> 
+2902-2917	16	function resolveDoorSpriteId	-> 
+2919-2947	29	function resolveSpriteFrame	-> AUTO_ANIM_FPS
+2949-2951	3	function isGroundOverlayProp	-> FLAT_GROUND_SPRITES
+2953-3003	51	function drawSpriteEntity	-> BUTTON_BLUE_RGB, BUTTON_RED_RGB, CHEST_GLOW_RGB, LAVA_GLOW_RGB, MINE_GLOW_RGB, SLIME_GLOW_RGB, addGlow, blitBuffer, clamp, getSprite, resolveDoorSpriteId, resolveSpriteFrame, toUint32Color
+3005-3081	77	function drawEntityShadow	-> NO_SHADOW_SPRITES, blitBuffer, drawGroundShadow, getSprite
+3083-3119	37	function drawGroundRing	-> INTERACT_RING_CORE, INTERACT_RING_DEFAULT, Z_SCALE, addGlow, addLightPixel, blendTelegraphPixel, putPixel, toUint32Color
+3121-3178	58	function drawKeyPrompt	-> KEYCAP_FACE, KEYCAP_GLOW_RGB, KEYCAP_GLYPH, KEYCAP_HI, KEYCAP_INK, KEYCAP_SHADE, KEY_GLYPHS, addGlow, clamp, putPixel
+3180-3256	77	function drawNpcBadge	-> BUTTON_BLUE_RGB, GEAR, KEYCAP_INK, LAVA_GLOW_RGB, NPC_BADGE_GLYPHS, addGlow, clamp, putPixel
+3258-3296	39	function drawEventBeaconGround	-> EVENT_AMBUSH_COL, EVENT_AMBUSH_HI, EVENT_RIFT_COL, EVENT_RIFT_HI, Z_SCALE, addGlow, addLightPixel, blendTelegraphPixel, putPixel
+3298-3318	21	function drawEventBeaconColumn	-> EVENT_AMBUSH_COL, EVENT_AMBUSH_HI, EVENT_RIFT_COL, EVENT_RIFT_HI, addGlow, addLightPixel, putPixel
+3320-3355	36	function drawSpecialPickup	-> CORE_COL, CORE_HI, CORE_MID, GEAR, KEYCAP_INK, RARITY_COLORS, addGlow, addLightPixel, putPixel
+3357-3382	26	const WEATHER_COL	-> hex
+3384-3392	9	function resolveNightFactor	-> clamp
+3394-3397	4	function resolveTwilightFactor	-> clamp
+3399-3433	35	function applyAmbientTint	-> clamp
+3435-3545	111	function drawWeatherOverlay	-> MINE_GLOW_RGB, SLIME_GLOW_RGB, WEATHER_COL, addGlow, putPixel, rand
+3547-3594	48	function drawPoisonPoolGround	-> SLIME_GLOW_RGB, WEATHER_COL, Z_SCALE, addGlow, blendTelegraphPixel, drawFxEntry, putPixel
+3596-3626	31	function drawSprintTrail	-> BUTTON_BLUE_RGB, WEATHER_COL, Z_SCALE, addGlow, addLightPixel, putPixel
+3628-3751	124	function drawCompanion	-> CHEST_GLOW_RGB, CORE_COL, CORE_HI, GEAR, WEATHER_COL, addGlow, commitGearPixels, putPixel, setGear
+3753-3761	9	function drawStashOverlay	-> GEAR, MINE_GLOW_RGB, addGlow, putPixel
+3763-3795	33	function drawBossRushShrine	-> EVENT_RIFT_COL, KEYCAP_INK, MINE_GLOW_RGB, WEATHER_COL, addGlow, putPixel
+3797-3837	41	function drawTileGridToSlice	-> WORLD_VOID_COL, blitBuffer, clamp, getTile
+3839-3865	27	function copyBgSlice	-> clamp
+3867-3867	1	const TEXT_OUTLINE_DEFAULT	-> hex
+3868-3868	1	const TEXT_DEFAULT_WHITE	-> hex
+3869-3869	1	const TEXT_DEFAULT_GOLD	-> hex
+3870-3876	7	const TEXT_OUTLINE_OFFSETS	-> 
+3878-3956	79	function drawCompactFloatingText	-> AIM_CORE, FONTS, TEXT_DEFAULT_GOLD, TEXT_DEFAULT_WHITE, TEXT_OUTLINE_DEFAULT, TEXT_OUTLINE_OFFSETS, clamp, mix, putPixel, textWidth, toUint32Color
+3958-3958	1	const ROT_SIZE	-> 
+3959-3959	1	const ROT_HALF	-> 
+3960-3960	1	let rotFramePool	-> 
+3962-3965	4	function getRotFrame	-> ROT_SIZE, clearFrame, createFrame, rotFramePool | WRITES: rotFramePool
+3967-4093	127	function drawFxEntry	-> ROT_HALF, ROT_SIZE, getRotFrame
+4095-4104	10	function drawFxGroup	-> drawFxEntry
+4106-4127	22	function shouldDrawMonsterBar	-> 
+4129-4129	1	let minimapTerrainCanvas	-> 
+4131-4142	12	function isMainMinimapNpc	-> 
+4150-4403	254	export function drawMinimap	-> clamp, isMainMinimapNpc, minimapTerrainCanvas | WRITES: minimapTerrainCanvas
+4405-5221	817	export function createRenderer	-> ENRAGE_RIM, FRAME_H, FRAME_W, HP_FILL, HP_HI, MAX_FRAME_W, MIN_FRAME_W, NPC_PALETTES, ORGANIC_HERO_IDS, STAND, WORLD_VOID_COL, addGlow, applyAmbientTint, blitPosed, blitTransitionFrame, clamp, clearFrame, composite, copyBgSlice, createFrame, drawAimCursor, drawBossRushShrine, drawCompactFloatingText, drawCompanion, drawDestructible, drawEntityShadow, drawEventBeaconColumn, drawEventBeaconGround, drawFxEntry, drawFxGroup, drawGroundRing, drawGroundShadow, drawKeyPrompt, drawMinimap, drawMonsterBars, drawNpcBadge, drawPillar, drawPillarShadow, drawPoisonPoolGround, drawSpecialPickup, drawSprintTrail, drawSpriteEntity, drawStashOverlay, drawTelegraph, drawTileGridToSlice, drawTinyBar, drawWeatherOverlay, isGroundOverlayProp, resolveNightFactor, resolveTwilightFactor, shouldDrawMonsterBar
+
+=== createRenderer INNER (params: canvas) ===
+  4406-4406	1	let latestMinimapGuide
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4407-4407	1	let curFrameW
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: FRAME_W
+  4408-4408	1	let curFrameH
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: FRAME_H
+  4409-4409	1	stmt <ExpressionStatement>
+      closureVars R: canvas, curFrameW
+      closureVars W: 
+      closureVars mutated(member): canvas
+      calls inner fns: 
+      module syms: 
+  4410-4410	1	stmt <ExpressionStatement>
+      closureVars R: canvas, curFrameH
+      closureVars W: 
+      closureVars mutated(member): canvas
+      calls inner fns: 
+      module syms: 
+  4411-4411	1	const ctx
+      closureVars R: canvas
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4412-4412	1	stmt <IfStatement>
+      closureVars R: ctx
+      closureVars W: 
+      closureVars mutated(member): ctx
+      calls inner fns: 
+      module syms: 
+  4414-4414	1	let frame
+      closureVars R: curFrameH, curFrameW
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: createFrame
+  4415-4415	1	let bgSlice
+      closureVars R: curFrameH, curFrameW
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4416-4416	1	let imageData
+      closureVars R: ctx, curFrameH, curFrameW
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4417-4417	1	let transFrame
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4418-4418	1	const drawList
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4419-4419	1	const renderedRefs
+      closureVars R: 
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4421-4423	3	function inFrustum
+      closureVars R: curFrameH, curFrameW
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: 
+      module syms: 
+  4425-4442	18	function resize
+      closureVars R: canvas, ctx, curFrameH, curFrameW
+      closureVars W: bgSlice, curFrameW, frame, imageData
+      closureVars mutated(member): canvas, ctx
+      calls inner fns: 
+      module syms: FRAME_H, FRAME_W, MAX_FRAME_W, MIN_FRAME_W, createFrame
+  4444-4459	16	function renderGroundArray
+      closureVars R: frame
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: inFrustum
+      module syms: drawFxEntry, drawSpriteEntity
+  4461-5205	745	function render
+      closureVars R: bgSlice, ctx, curFrameH, curFrameW, drawList, frame, imageData, renderedRefs, transFrame
+      closureVars W: latestMinimapGuide, transFrame
+      closureVars mutated(member): drawList, frame, transFrame
+      calls inner fns: inFrustum, renderGroundArray
+      module syms: ENRAGE_RIM, HP_FILL, HP_HI, NPC_PALETTES, ORGANIC_HERO_IDS, STAND, WORLD_VOID_COL, addGlow, applyAmbientTint, blitPosed, blitTransitionFrame, clamp, clearFrame, composite, copyBgSlice, createFrame, drawAimCursor, drawBossRushShrine, drawCompactFloatingText, drawCompanion, drawDestructible, drawEntityShadow, drawEventBeaconColumn, drawEventBeaconGround, drawFxEntry, drawFxGroup, drawGroundRing, drawGroundShadow, drawKeyPrompt, drawMinimap, drawMonsterBars, drawNpcBadge, drawPillar, drawPillarShadow, drawPoisonPoolGround, drawSpecialPickup, drawSprintTrail, drawSpriteEntity, drawStashOverlay, drawTelegraph, drawTileGridToSlice, drawTinyBar, drawWeatherOverlay, isGroundOverlayProp, resolveNightFactor, resolveTwilightFactor, shouldDrawMonsterBar
+  5207-5220	14	stmt <ReturnStatement>
+      closureVars R: curFrameH, curFrameW, latestMinimapGuide
+      closureVars W: 
+      closureVars mutated(member): 
+      calls inner fns: render, resize
+      module syms: drawMinimap
+
+RETURN 5207-5220 return { get frameW() { return curFrameW; }, get frameH() { return curFrameH; }, resize, render, drawMinimap(targetCanvas, minimapData, drawOpts = {}) { const guide = drawOpts?.minimapGuide !== undefined ? drawOpts.minimapGuide : latestMinimapGuide; drawMinimap(targetCanvas, minimapData, { ...drawOpts, minimapGuide: guide }); }, };

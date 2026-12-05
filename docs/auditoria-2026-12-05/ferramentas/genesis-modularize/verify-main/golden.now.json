@@ -1,0 +1,8500 @@
+[
+ {
+  "label": "init",
+  "activeId": "overworld",
+  "torment": [
+   0,
+   0
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 0,
+   "unlockedTorment": 0,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 0,
+    "wz": 0
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Ashen Outpost",
+   "regionId": "ashen_outpost",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 0,
+    "wz": 0,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": false
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": false
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": false
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": false
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": false
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": false
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "heat_shimmer",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 0,
+   "unlockedTorment": 0,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": null,
+  "zone": "Ashen Outpost",
+  "fx": [],
+  "log": []
+ },
+ {
+  "label": "reset",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 560,
+    "wz": 1560
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Bastion Haven",
+   "regionId": "bastion_haven",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 560,
+    "wz": 1560,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": false
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": false
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": false
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": false
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": false
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": false
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": null,
+  "zone": "Bastion Haven",
+  "fx": [],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ]
+  ]
+ },
+ {
+  "label": "after40s",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 560,
+    "wz": 1560
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Bastion Haven",
+   "regionId": "bastion_haven",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 560,
+    "wz": 1560,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": false
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": false
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": false
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": false
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": false
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": false
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.832595714594046,
+     "face": -1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [
+    {
+     "id": "evt_emerald_rift_1",
+     "kind": "unstable_rift",
+     "title": "Unstable Arcane Rift",
+     "desc": "Seal the arcane breach in Emerald Crossing!",
+     "regionId": "emerald_crossing",
+     "wx": 1856,
+     "wz": 1504,
+     "radius": 44,
+     "timeLeft": 71.0166666666669,
+     "maxTime": 75,
+     "spawned": false,
+     "completed": false
+    }
+   ],
+   "activeEvent": {
+    "id": "evt_emerald_rift_1",
+    "spotId": "evt_emerald_rift",
+    "kind": "unstable_rift",
+    "title": "Unstable Arcane Rift",
+    "desc": "Seal the arcane breach in Emerald Crossing!",
+    "regionId": "emerald_crossing",
+    "wx": 1856,
+    "wz": 1504,
+    "radius": 44,
+    "triggerRadius": 195,
+    "timeLeft": 71.0166666666669,
+    "maxTime": 75,
+    "spawned": false,
+    "completed": false,
+    "chestId": null,
+    "_sawMonsters": false
+   },
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": null,
+  "zone": "Bastion Haven",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "event"
+   ],
+   [
+    "banner",
+    "WORLD EVENT: UNSTABLE ARCANE RIFT"
+   ]
+  ]
+ },
+ {
+  "label": "atEvent",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 1856,
+    "wz": 1504
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Emerald Crossing",
+   "regionId": "emerald_crossing",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 1856,
+    "wz": 1504,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": false
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": false
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": false
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": false
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": false
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": false
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [
+    {
+     "id": "evt_emerald_rift_1",
+     "kind": "unstable_rift",
+     "title": "Unstable Arcane Rift",
+     "desc": "Seal the arcane breach in Emerald Crossing!",
+     "regionId": "emerald_crossing",
+     "wx": 1856,
+     "wz": 1504,
+     "radius": 44,
+     "timeLeft": 70.85000000000024,
+     "maxTime": 75,
+     "spawned": true,
+     "completed": false
+    }
+   ],
+   "activeEvent": {
+    "id": "evt_emerald_rift_1",
+    "spotId": "evt_emerald_rift",
+    "kind": "unstable_rift",
+    "title": "Unstable Arcane Rift",
+    "desc": "Seal the arcane breach in Emerald Crossing!",
+    "regionId": "emerald_crossing",
+    "wx": 1856,
+    "wz": 1504,
+    "radius": 44,
+    "triggerRadius": 195,
+    "timeLeft": 70.85000000000024,
+    "maxTime": 75,
+    "spawned": true,
+    "completed": false,
+    "chestId": null,
+    "_sawMonsters": false
+   },
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "fireflies_night",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": null,
+  "zone": "Emerald Crossing",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ]
+  ],
+  "log": [
+   [
+    "evtSpawn",
+    "evt_emerald_rift_1"
+   ],
+   [
+    "sfx",
+    "bossIntro"
+   ],
+   [
+    "banner",
+    "UNSTABLE ARCANE RIFT ENGAGED!"
+   ]
+  ]
+ },
+ {
+  "label": "eventDone",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 1856,
+    "wz": 1504
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Emerald Crossing",
+   "regionId": "emerald_crossing",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 1856,
+    "wz": 1504,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": false
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": false
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": false
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": false
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": false
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": false
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "fireflies_night",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": null,
+  "zone": "Emerald Crossing",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "quest"
+   ],
+   [
+    "banner",
+    "UNSTABLE ARCANE RIFT CLEARED!"
+   ]
+  ]
+ },
+ {
+  "label": "campfires",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [],
+   "dungeonStates": {},
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 3360,
+    "wz": 1632
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Toxic Mire",
+   "regionId": "toxic_mire",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 3360,
+    "wz": 1632,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "poison_fog",
+   "poisonPools": [
+    {
+     "id": "mire_pool_1",
+     "wx": 3152,
+     "wz": 1792,
+     "radius": 56,
+     "damage": 7
+    },
+    {
+     "id": "mire_pool_2",
+     "wx": 3536,
+     "wz": 1760,
+     "radius": 56,
+     "damage": 7
+    },
+    {
+     "id": "mire_pool_3",
+     "wx": 3200,
+     "wz": 2064,
+     "radius": 56,
+     "damage": 8
+    },
+    {
+     "id": "mire_pool_4",
+     "wx": 3488,
+     "wz": 2240,
+     "radius": 56,
+     "damage": 8
+    }
+   ],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": {
+   "kind": "campfire",
+   "label": "[E] Rest at Mire Sanctuary Hearth",
+   "shortLabel": "Rest at Mire Sanctuary Hearth",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 3360,
+   "wz": 1632,
+   "dist": 0
+  },
+  "zone": "Toxic Mire",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT BASTION HAVEN HEARTH"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: EMERALD CROSSROADS CAMP"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT EMERALD CROSSROADS CAMP"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: ASHEN PLATEAU CAMP"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT ASHEN PLATEAU CAMP"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: FROSTWATCH WATCHFIRE"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT FROSTWATCH WATCHFIRE"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: CITADEL GATE HEARTH"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT CITADEL GATE HEARTH"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: DUNE OASIS HEARTH"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT DUNE OASIS HEARTH"
+   ],
+   [
+    "sfx",
+    "powerup"
+   ],
+   [
+    "banner",
+    "CHECKPOINT UNLOCKED: MIRE SANCTUARY HEARTH"
+   ],
+   [
+    "sfx",
+    "campfire"
+   ],
+   [
+    "sfx",
+    "heal"
+   ],
+   [
+    "banner",
+    "RESTED AT MIRE SANCTUARY HEARTH"
+   ]
+  ]
+ },
+ {
+  "label": "in:crypt_courtyard",
+  "activeId": "crypt_courtyard",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "crypt_courtyard",
+   "clearedDungeons": [],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": false,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": false
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 240,
+    "wz": 752
+   }
+  },
+  "mm": {
+   "sceneId": "crypt_courtyard",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Cripta do Pátio",
+   "regionId": "crypt_courtyard",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 240,
+    "wz": 752,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": false
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "crypt_courtyard_btn_blue_1",
+     "color": "blue",
+     "wx": 1264,
+     "wz": 496,
+     "pressed": false
+    },
+    {
+     "id": "crypt_courtyard_btn_red_2",
+     "color": "red",
+     "wx": 176,
+     "wz": 592,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "crypt_courtyard_secret_chest",
+     "kind": "treasure",
+     "secret": true,
+     "wx": 144,
+     "wz": 118
+    },
+    {
+     "id": "crypt_courtyard_chest_1",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 464,
+     "wz": 182
+    },
+    {
+     "id": "crypt_courtyard_chest_2",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 176,
+     "wz": 502
+    },
+    {
+     "id": "crypt_courtyard_mimic_3",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 1232,
+     "wz": 726
+    }
+   ],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 1264,
+     "wz": 598,
+     "pulled": false
+    }
+   ],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [],
+   "clearedDungeons": [],
+   "clearedCount": 0,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Cripta do Pátio",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    1440,
+    896,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "crypt_courtyard"
+   ],
+   [
+    "banner",
+    "CRIPTA DO PÁTIO"
+   ]
+  ]
+ },
+ {
+  "label": "cleared:crypt_courtyard",
+  "activeId": "crypt_courtyard",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "crypt_courtyard",
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 1264,
+    "wz": 598
+   }
+  },
+  "mm": {
+   "sceneId": "crypt_courtyard",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Cripta do Pátio",
+   "regionId": "crypt_courtyard",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 1264,
+    "wz": 598,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "crypt_courtyard_btn_blue_1",
+     "color": "blue",
+     "wx": 1264,
+     "wz": 496,
+     "pressed": false
+    },
+    {
+     "id": "crypt_courtyard_btn_red_2",
+     "color": "red",
+     "wx": 176,
+     "wz": 592,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 1264,
+     "wz": 598,
+     "pulled": true
+    }
+   ],
+   "portal": {
+    "wx": 784,
+    "wz": 112,
+    "active": true
+   },
+   "exitPortal": {
+    "wx": 784,
+    "wz": 112
+   },
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "clearedCount": 1,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Cripta do Pátio",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    134,
+    122,
+    68
+   ],
+   [
+    "pickup",
+    "coin",
+    154,
+    122,
+    68
+   ],
+   [
+    "pickup",
+    "xp",
+    144,
+    126,
+    150
+   ],
+   [
+    "pickup",
+    "heart",
+    130,
+    128,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    158,
+    128,
+    28
+   ],
+   [
+    "gear",
+    144,
+    132,
+    "epic"
+   ],
+   [
+    "chestOpened",
+    "crypt_courtyard_secret_chest"
+   ],
+   [
+    "banner",
+    "SECRET VAULT TREASURE FOUND (+135G)!"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    454,
+    186,
+    33
+   ],
+   [
+    "pickup",
+    "coin",
+    474,
+    186,
+    33
+   ],
+   [
+    "pickup",
+    "xp",
+    464,
+    190,
+    75
+   ],
+   [
+    "pickup",
+    "heart",
+    450,
+    192,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    478,
+    192,
+    28
+   ],
+   [
+    "chestOpened",
+    "crypt_courtyard_chest_1"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+65G)!"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    166,
+    506,
+    33
+   ],
+   [
+    "pickup",
+    "coin",
+    186,
+    506,
+    33
+   ],
+   [
+    "pickup",
+    "xp",
+    176,
+    510,
+    75
+   ],
+   [
+    "pickup",
+    "heart",
+    162,
+    512,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    190,
+    512,
+    28
+   ],
+   [
+    "chestOpened",
+    "crypt_courtyard_chest_2"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+65G)!"
+   ],
+   [
+    "sfx",
+    "bossIntro"
+   ],
+   [
+    "banner",
+    "IT IS A MIMIC!"
+   ],
+   [
+    "mimic",
+    "crypt_courtyard_mimic_3"
+   ],
+   [
+    "sfx",
+    "lever"
+   ],
+   [
+    "sfx",
+    "doorOpen"
+   ],
+   [
+    "banner",
+    "BOSS GATE UNLOCKED!"
+   ],
+   [
+    "sfx",
+    "portal"
+   ],
+   [
+    "banner",
+    "CRIPTA DO PÁTIO CLEARED — EXIT OPEN!"
+   ]
+  ]
+ },
+ {
+  "label": "out:crypt_courtyard",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 420,
+    "wz": 488
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Ashen Outpost",
+   "regionId": "ashen_outpost",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 420,
+    "wz": 488,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "heat_shimmer",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "clearedCount": 1,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": {
+   "kind": "dungeon",
+   "label": "[E] Enter Cripta do Pátio",
+   "shortLabel": "Enter Cripta do Pátio",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 420,
+   "wz": 440,
+   "dist": 48
+  },
+  "zone": "Ashen Outpost",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ],
+   [
+    "banner",
+    "ASHEN OUTPOST"
+   ]
+  ]
+ },
+ {
+  "label": "in:frozen_catacombs",
+  "activeId": "frozen_catacombs",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "frozen_catacombs",
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": false,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": false
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 720,
+    "wz": 752
+   }
+  },
+  "mm": {
+   "sceneId": "frozen_catacombs",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Catacumbas Congeladas",
+   "regionId": "frozen_catacombs",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 720,
+    "wz": 752,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": false
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "frozen_catacombs_btn_red_1",
+     "color": "red",
+     "wx": 240,
+     "wz": 656,
+     "pressed": false
+    },
+    {
+     "id": "frozen_catacombs_btn_blue_2",
+     "color": "blue",
+     "wx": 1008,
+     "wz": 752,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "frozen_catacombs_secret_chest",
+     "kind": "treasure",
+     "secret": true,
+     "wx": 1264,
+     "wz": 118
+    },
+    {
+     "id": "frozen_catacombs_chest_1",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1040,
+     "wz": 182
+    },
+    {
+     "id": "frozen_catacombs_mimic_2",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 176,
+     "wz": 726
+    },
+    {
+     "id": "frozen_catacombs_chest_3",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1264,
+     "wz": 726
+    }
+   ],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 176,
+     "wz": 534,
+     "pulled": false
+    }
+   ],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard"
+   ],
+   "clearedCount": 1,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Catacumbas Congeladas",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    1440,
+    896,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "frozen_catacombs"
+   ],
+   [
+    "banner",
+    "CATACUMBAS CONGELADAS"
+   ]
+  ]
+ },
+ {
+  "label": "cleared:frozen_catacombs",
+  "activeId": "frozen_catacombs",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "frozen_catacombs",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 176,
+    "wz": 534
+   }
+  },
+  "mm": {
+   "sceneId": "frozen_catacombs",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Catacumbas Congeladas",
+   "regionId": "frozen_catacombs",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 176,
+    "wz": 534,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "frozen_catacombs_btn_red_1",
+     "color": "red",
+     "wx": 240,
+     "wz": 656,
+     "pressed": false
+    },
+    {
+     "id": "frozen_catacombs_btn_blue_2",
+     "color": "blue",
+     "wx": 1008,
+     "wz": 752,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 176,
+     "wz": 534,
+     "pulled": true
+    }
+   ],
+   "portal": {
+    "wx": 624,
+    "wz": 112,
+    "active": true
+   },
+   "exitPortal": {
+    "wx": 624,
+    "wz": 112
+   },
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedCount": 2,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Catacumbas Congeladas",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    1254,
+    122,
+    91
+   ],
+   [
+    "pickup",
+    "coin",
+    1274,
+    122,
+    91
+   ],
+   [
+    "pickup",
+    "xp",
+    1264,
+    126,
+    203
+   ],
+   [
+    "pickup",
+    "heart",
+    1250,
+    128,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    1278,
+    128,
+    28
+   ],
+   [
+    "gear",
+    1264,
+    132,
+    "epic"
+   ],
+   [
+    "chestOpened",
+    "frozen_catacombs_secret_chest"
+   ],
+   [
+    "banner",
+    "SECRET VAULT TREASURE FOUND (+182G)!"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    1030,
+    186,
+    44
+   ],
+   [
+    "pickup",
+    "coin",
+    1050,
+    186,
+    44
+   ],
+   [
+    "pickup",
+    "xp",
+    1040,
+    190,
+    101
+   ],
+   [
+    "pickup",
+    "heart",
+    1026,
+    192,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    1054,
+    192,
+    28
+   ],
+   [
+    "chestOpened",
+    "frozen_catacombs_chest_1"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+88G)!"
+   ],
+   [
+    "sfx",
+    "bossIntro"
+   ],
+   [
+    "banner",
+    "IT IS A MIMIC!"
+   ],
+   [
+    "mimic",
+    "frozen_catacombs_mimic_2"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    1254,
+    730,
+    44
+   ],
+   [
+    "pickup",
+    "coin",
+    1274,
+    730,
+    44
+   ],
+   [
+    "pickup",
+    "xp",
+    1264,
+    734,
+    101
+   ],
+   [
+    "pickup",
+    "heart",
+    1250,
+    736,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    1278,
+    736,
+    28
+   ],
+   [
+    "chestOpened",
+    "frozen_catacombs_chest_3"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+88G)!"
+   ],
+   [
+    "sfx",
+    "lever"
+   ],
+   [
+    "sfx",
+    "doorOpen"
+   ],
+   [
+    "banner",
+    "BOSS GATE UNLOCKED!"
+   ],
+   [
+    "sfx",
+    "portal"
+   ],
+   [
+    "banner",
+    "CATACUMBAS CONGELADAS CLEARED — EXIT OPEN!"
+   ]
+  ]
+ },
+ {
+  "label": "out:frozen_catacombs",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 2580,
+    "wz": 448
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Frostwatch Ridge",
+   "regionId": "frostwatch_ridge",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 2580,
+    "wz": 448,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "blizzard",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedCount": 2,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": {
+   "kind": "dungeon",
+   "label": "[E] Enter Catacumbas Congeladas",
+   "shortLabel": "Enter Catacumbas Congeladas",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 2580,
+   "wz": 400,
+   "dist": 48
+  },
+  "zone": "Frostwatch Ridge",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ],
+   [
+    "banner",
+    "FROSTWATCH RIDGE"
+   ]
+  ]
+ },
+ {
+  "label": "in:storm_sanctum",
+  "activeId": "storm_sanctum",
+  "torment": [
+   1,
+   1
+  ],
+  "world": {
+   "activeId": "storm_sanctum",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": false,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": false
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 272,
+    "wz": 752
+   }
+  },
+  "mm": {
+   "sceneId": "storm_sanctum",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Santuário da Tempestade",
+   "regionId": "storm_sanctum",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 272,
+    "wz": 752,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": false
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "storm_sanctum_btn_blue_1",
+     "color": "blue",
+     "wx": 1168,
+     "wz": 592,
+     "pressed": false
+    },
+    {
+     "id": "storm_sanctum_btn_red_2",
+     "color": "red",
+     "wx": 464,
+     "wz": 784,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "storm_sanctum_secret_chest",
+     "kind": "treasure",
+     "secret": true,
+     "wx": 144,
+     "wz": 118
+    },
+    {
+     "id": "storm_sanctum_chest_1",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 432,
+     "wz": 182
+    },
+    {
+     "id": "storm_sanctum_mimic_2",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 784,
+     "wz": 502
+    },
+    {
+     "id": "storm_sanctum_chest_3",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1264,
+     "wz": 726
+    }
+   ],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 176,
+     "wz": 502,
+     "pulled": false
+    }
+   ],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 1,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs"
+   ],
+   "clearedCount": 2,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Santuário da Tempestade",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    1440,
+    896,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "storm_sanctum"
+   ],
+   [
+    "banner",
+    "SANTUÁRIO DA TEMPESTADE"
+   ]
+  ]
+ },
+ {
+  "label": "cleared:storm_sanctum",
+  "activeId": "storm_sanctum",
+  "torment": [
+   1,
+   3
+  ],
+  "world": {
+   "activeId": "storm_sanctum",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 176,
+    "wz": 502
+   }
+  },
+  "mm": {
+   "sceneId": "storm_sanctum",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Santuário da Tempestade",
+   "regionId": "storm_sanctum",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 176,
+    "wz": 502,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "storm_sanctum_btn_blue_1",
+     "color": "blue",
+     "wx": 1168,
+     "wz": 592,
+     "pressed": false
+    },
+    {
+     "id": "storm_sanctum_btn_red_2",
+     "color": "red",
+     "wx": 464,
+     "wz": 784,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 176,
+     "wz": 502,
+     "pulled": true
+    }
+   ],
+   "portal": {
+    "wx": 816,
+    "wz": 112,
+    "active": true
+   },
+   "exitPortal": {
+    "wx": 816,
+    "wz": 112
+   },
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 1,
+   "unlockedTorment": 3,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Santuário da Tempestade",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    134,
+    122,
+    118
+   ],
+   [
+    "pickup",
+    "coin",
+    154,
+    122,
+    118
+   ],
+   [
+    "pickup",
+    "xp",
+    144,
+    126,
+    263
+   ],
+   [
+    "pickup",
+    "heart",
+    130,
+    128,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    158,
+    128,
+    28
+   ],
+   [
+    "gear",
+    144,
+    132,
+    "epic"
+   ],
+   [
+    "chestOpened",
+    "storm_sanctum_secret_chest"
+   ],
+   [
+    "banner",
+    "SECRET VAULT TREASURE FOUND (+236G)!"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    422,
+    186,
+    57
+   ],
+   [
+    "pickup",
+    "coin",
+    442,
+    186,
+    57
+   ],
+   [
+    "pickup",
+    "xp",
+    432,
+    190,
+    131
+   ],
+   [
+    "pickup",
+    "heart",
+    418,
+    192,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    446,
+    192,
+    28
+   ],
+   [
+    "chestOpened",
+    "storm_sanctum_chest_1"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+114G)!"
+   ],
+   [
+    "sfx",
+    "bossIntro"
+   ],
+   [
+    "banner",
+    "IT IS A MIMIC!"
+   ],
+   [
+    "mimic",
+    "storm_sanctum_mimic_2"
+   ],
+   [
+    "sfx",
+    "chestOpen"
+   ],
+   [
+    "sfx",
+    "coin"
+   ],
+   [
+    "pickup",
+    "coin",
+    1254,
+    730,
+    57
+   ],
+   [
+    "pickup",
+    "coin",
+    1274,
+    730,
+    57
+   ],
+   [
+    "pickup",
+    "xp",
+    1264,
+    734,
+    131
+   ],
+   [
+    "pickup",
+    "heart",
+    1250,
+    736,
+    28
+   ],
+   [
+    "pickup",
+    "mana",
+    1278,
+    736,
+    28
+   ],
+   [
+    "chestOpened",
+    "storm_sanctum_chest_3"
+   ],
+   [
+    "banner",
+    "TREASURE FOUND (+114G)!"
+   ],
+   [
+    "sfx",
+    "lever"
+   ],
+   [
+    "sfx",
+    "doorOpen"
+   ],
+   [
+    "banner",
+    "BOSS GATE UNLOCKED!"
+   ],
+   [
+    "sfx",
+    "portal"
+   ],
+   [
+    "banner",
+    "SANTUÁRIO DA TEMPESTADE CLEARED — EXIT OPEN!"
+   ],
+   [
+    "tormentUnlocked",
+    3
+   ],
+   [
+    "banner",
+    "TORMENT TIERS I-III & BOSS RUSH UNLOCKED!"
+   ]
+  ]
+ },
+ {
+  "label": "out:storm_sanctum",
+  "activeId": "overworld",
+  "torment": [
+   1,
+   3
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 1,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 1536,
+    "wz": 433
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Storm Citadel",
+   "regionId": "storm_citadel",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 1536,
+    "wz": 433,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "rain_storm",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 1,
+   "unlockedTorment": 3,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": {
+   "kind": "dungeon",
+   "label": "[E] Enter Santuário da Tempestade",
+   "shortLabel": "Enter Santuário da Tempestade",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 1536,
+   "wz": 385,
+   "dist": 48
+  },
+  "zone": "Storm Citadel",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ],
+   [
+    "banner",
+    "STORM CITADEL"
+   ]
+  ]
+ },
+ {
+  "label": "bossRush",
+  "activeId": "boss_rush",
+  "torment": [
+   2,
+   3
+  ],
+  "world": {
+   "activeId": "boss_rush",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 560,
+    "wz": 592
+   }
+  },
+  "mm": {
+   "sceneId": "boss_rush",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Storm Coliseum — Boss Rush",
+   "regionId": "boss_rush",
+   "worldWidth": 1120,
+   "worldHeight": 768,
+   "cols": 35,
+   "rows": 24,
+   "player": {
+    "wx": 560,
+    "wz": 592,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "rain_storm",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "isBossRush": true,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Storm Coliseum — Boss Rush",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    1120,
+    768,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "boss_rush"
+   ],
+   [
+    "banner",
+    "STORM COLISEUM — BOSS RUSH!"
+   ]
+  ]
+ },
+ {
+  "label": "fastTravel",
+  "activeId": "overworld",
+  "torment": [
+   2,
+   3
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   },
+   "playerPos": {
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Bastion Haven",
+   "regionId": "bastion_haven",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 470,
+    "wz": 1572,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bastion",
+    "name": "Bastion Haven Hearth",
+    "wx": 470,
+    "wz": 1572
+   }
+  },
+  "near": {
+   "kind": "campfire",
+   "label": "[E] Rest at Bastion Haven Hearth",
+   "shortLabel": "Rest at Bastion Haven Hearth",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 470,
+   "wz": 1530,
+   "dist": 42
+  },
+  "zone": "Bastion Haven",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ],
+   [
+    "sfx",
+    "blink"
+   ],
+   [
+    "banner",
+    "FAST TRAVEL: BASTION HAVEN HEARTH"
+   ]
+  ]
+ },
+ {
+  "label": "restored",
+  "activeId": "overworld",
+  "torment": [
+   2,
+   3
+  ],
+  "world": {
+   "activeId": "overworld",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 1536,
+    "wz": 433
+   }
+  },
+  "mm": {
+   "sceneId": "overworld",
+   "isOverworld": true,
+   "inDungeon": false,
+   "zoneName": "Storm Citadel",
+   "regionId": "storm_citadel",
+   "worldWidth": 3840,
+   "worldHeight": 2560,
+   "cols": 120,
+   "rows": 80,
+   "player": {
+    "wx": 1536,
+    "wz": 433,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [
+    {
+     "id": "npc_blacksmith",
+     "role": "blacksmith",
+     "name": "Ferreiro Garin",
+     "title": "Master Forger",
+     "wx": 416,
+     "wz": 1418,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "anvil"
+    },
+    {
+     "id": "npc_alchemist",
+     "role": "alchemist",
+     "name": "Alquimista Lyra",
+     "title": "Potion Brewer",
+     "wx": 724,
+     "wz": 1418,
+     "yaw": 2.0943951023931953,
+     "face": -1,
+     "questIcon": "potion"
+    },
+    {
+     "id": "npc_commander",
+     "role": "commander",
+     "name": "Comandante Vane",
+     "title": "Bastion Guard",
+     "wx": 576,
+     "wz": 1456,
+     "yaw": 1.0471975511965976,
+     "face": 1,
+     "questIcon": "quest"
+    }
+   ],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [
+    {
+     "id": "chest_ec_grove",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1860,
+     "wz": 1245
+    },
+    {
+     "id": "chest_ec_island",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2420,
+     "wz": 1960
+    },
+    {
+     "id": "chest_ao_mine",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 880,
+     "wz": 440
+    },
+    {
+     "id": "chest_ao_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 320,
+     "wz": 320
+    },
+    {
+     "id": "chest_fr_vault",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 2770,
+     "wz": 330
+    },
+    {
+     "id": "chest_fr_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 2150,
+     "wz": 480
+    },
+    {
+     "id": "chest_sc_west",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1345,
+     "wz": 295
+    },
+    {
+     "id": "chest_sc_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 1725,
+     "wz": 295
+    },
+    {
+     "id": "chest_sd_mesa",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3408,
+     "wz": 320
+    },
+    {
+     "id": "chest_sd_east",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3616,
+     "wz": 1024
+    },
+    {
+     "id": "chest_tm_bog",
+     "kind": "treasure",
+     "secret": false,
+     "wx": 3584,
+     "wz": 2224
+    },
+    {
+     "id": "chest_tm_mimic",
+     "kind": "mimic",
+     "secret": false,
+     "wx": 3104,
+     "wz": 1520
+    }
+   ],
+   "levers": [],
+   "portal": null,
+   "exitPortal": null,
+   "weather": "rain_storm",
+   "poisonPools": [],
+   "stash": {
+    "id": "bh_stash",
+    "wx": 472,
+    "wz": 1452
+   },
+   "bossShrine": {
+    "id": "sc_boss_rush",
+    "wx": 1592,
+    "wz": 448
+   },
+   "stashes": [
+    {
+     "id": "bh_stash",
+     "wx": 472,
+     "wz": 1452
+    }
+   ],
+   "bossShrines": [
+    {
+     "id": "sc_boss_rush",
+     "wx": 1592,
+     "wz": 448
+    }
+   ],
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": {
+   "kind": "dungeon",
+   "label": "[E] Enter Santuário da Tempestade",
+   "shortLabel": "Enter Santuário da Tempestade",
+   "promptKey": "E",
+   "interactRadius": 24,
+   "wx": 1536,
+   "wz": 385,
+   "dist": 48
+  },
+  "zone": "Storm Citadel",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    3840,
+    2560,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "overworld"
+   ],
+   [
+    "snap",
+    1536,
+    433
+   ]
+  ]
+ },
+ {
+  "label": "restoredInDungeon",
+  "activeId": "crypt_courtyard",
+  "torment": [
+   2,
+   3
+  ],
+  "world": {
+   "activeId": "crypt_courtyard",
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "unlockedCampfires": [
+    "cf_bastion",
+    "cf_emerald",
+    "cf_ashen",
+    "cf_frostwatch",
+    "cf_storm",
+    "cf_desert",
+    "cf_bog"
+   ],
+   "openedChests": [
+    "crypt_courtyard_secret_chest",
+    "crypt_courtyard_chest_1",
+    "crypt_courtyard_chest_2",
+    "crypt_courtyard_mimic_3",
+    "frozen_catacombs_secret_chest",
+    "frozen_catacombs_chest_1",
+    "frozen_catacombs_mimic_2",
+    "frozen_catacombs_chest_3",
+    "storm_sanctum_secret_chest",
+    "storm_sanctum_chest_1",
+    "storm_sanctum_mimic_2",
+    "storm_sanctum_chest_3"
+   ],
+   "dungeonStates": {
+    "crypt_courtyard": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "frozen_catacombs": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    },
+    "storm_sanctum": {
+     "gateUnlocked": true,
+     "puzzleSolved": false,
+     "spikesDisabled": false,
+     "pressedButtons": [],
+     "exitActive": true
+    }
+   },
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "bossRushCleared": false,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   },
+   "playerPos": {
+    "wx": 1426,
+    "wz": 433
+   }
+  },
+  "mm": {
+   "sceneId": "crypt_courtyard",
+   "isOverworld": false,
+   "inDungeon": true,
+   "zoneName": "Cripta do Pátio",
+   "regionId": "crypt_courtyard",
+   "worldWidth": 1440,
+   "worldHeight": 896,
+   "cols": 45,
+   "rows": 28,
+   "player": {
+    "wx": 1426,
+    "wz": 433,
+    "hp": 100,
+    "maxHp": 100
+   },
+   "monsters": [],
+   "campfires": [
+    {
+     "id": "cf_bastion",
+     "name": "Bastion Haven Hearth",
+     "regionId": "bastion_haven",
+     "wx": 470,
+     "wz": 1530,
+     "unlocked": true
+    },
+    {
+     "id": "cf_emerald",
+     "name": "Emerald Crossroads Camp",
+     "regionId": "emerald_crossing",
+     "wx": 1980,
+     "wz": 1445,
+     "unlocked": true
+    },
+    {
+     "id": "cf_ashen",
+     "name": "Ashen Plateau Camp",
+     "regionId": "ashen_outpost",
+     "wx": 652,
+     "wz": 955,
+     "unlocked": true
+    },
+    {
+     "id": "cf_frostwatch",
+     "name": "Frostwatch Watchfire",
+     "regionId": "frostwatch_ridge",
+     "wx": 2505,
+     "wz": 880,
+     "unlocked": true
+    },
+    {
+     "id": "cf_storm",
+     "name": "Citadel Gate Hearth",
+     "regionId": "storm_citadel",
+     "wx": 1440,
+     "wz": 750,
+     "unlocked": true
+    },
+    {
+     "id": "cf_desert",
+     "name": "Dune Oasis Hearth",
+     "regionId": "scorched_dunes",
+     "wx": 3360,
+     "wz": 768,
+     "unlocked": true
+    },
+    {
+     "id": "cf_bog",
+     "name": "Mire Sanctuary Hearth",
+     "regionId": "toxic_mire",
+     "wx": 3360,
+     "wz": 1632,
+     "unlocked": true
+    }
+   ],
+   "dungeons": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "dungeonEntrances": [
+    {
+     "id": "crypt_courtyard",
+     "dungeonId": "crypt_courtyard",
+     "name": "Cripta do Pátio",
+     "biomeLabel": "Ashen Outpost",
+     "bossName": "Obsidian Warden",
+     "wx": 420,
+     "wz": 440,
+     "cleared": true
+    },
+    {
+     "id": "frozen_catacombs",
+     "dungeonId": "frozen_catacombs",
+     "name": "Catacumbas Congeladas",
+     "biomeLabel": "Frostwatch Ridge",
+     "bossName": "Glacial Arch-Lich",
+     "wx": 2580,
+     "wz": 400,
+     "cleared": true
+    },
+    {
+     "id": "storm_sanctum",
+     "dungeonId": "storm_sanctum",
+     "name": "Santuário da Tempestade",
+     "biomeLabel": "Storm Citadel",
+     "bossName": "Tempest Overlord",
+     "wx": 1536,
+     "wz": 385,
+     "cleared": true
+    }
+   ],
+   "npcs": [],
+   "events": [],
+   "activeEvent": null,
+   "buttons": [
+    {
+     "id": "crypt_courtyard_btn_blue_1",
+     "color": "blue",
+     "wx": 1264,
+     "wz": 496,
+     "pressed": false
+    },
+    {
+     "id": "crypt_courtyard_btn_red_2",
+     "color": "red",
+     "wx": 176,
+     "wz": 592,
+     "pressed": false
+    }
+   ],
+   "secretUnlocked": false,
+   "spikesDisabled": false,
+   "chests": [],
+   "levers": [
+    {
+     "id": "boss_lever",
+     "wx": 1264,
+     "wz": 598,
+     "pulled": true
+    }
+   ],
+   "portal": {
+    "wx": 784,
+    "wz": 112,
+    "active": true
+   },
+   "exitPortal": {
+    "wx": 784,
+    "wz": 112
+   },
+   "weather": "clear",
+   "poisonPools": [],
+   "stash": null,
+   "bossShrine": null,
+   "stashes": [],
+   "bossShrines": [],
+   "tormentLevel": 2,
+   "unlockedTorment": 3,
+   "isBossRush": false,
+   "bossRushCleared": false,
+   "dungeonsCleared": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedDungeons": [
+    "crypt_courtyard",
+    "frozen_catacombs",
+    "storm_sanctum"
+   ],
+   "clearedCount": 3,
+   "totalDungeons": 3,
+   "lastCampfire": {
+    "id": "cf_bog",
+    "name": "Mire Sanctuary Hearth",
+    "wx": 3360,
+    "wz": 1674
+   }
+  },
+  "near": null,
+  "zone": "Cripta do Pátio",
+  "fx": [
+   [
+    917,
+    1856,
+    1504
+   ],
+   [
+    934,
+    1856,
+    1504
+   ],
+   [
+    951,
+    470,
+    1530
+   ],
+   [
+    968,
+    1980,
+    1445
+   ],
+   [
+    985,
+    652,
+    955
+   ],
+   [
+    1002,
+    2505,
+    880
+   ],
+   [
+    1019,
+    1440,
+    750
+   ],
+   [
+    1036,
+    3360,
+    768
+   ],
+   [
+    1053,
+    3360,
+    1632
+   ],
+   [
+    1070,
+    144,
+    118
+   ],
+   [
+    1087,
+    464,
+    182
+   ],
+   [
+    1104,
+    176,
+    502
+   ],
+   [
+    1121,
+    1232,
+    726
+   ],
+   [
+    1138,
+    1264,
+    118
+   ],
+   [
+    1155,
+    1040,
+    182
+   ],
+   [
+    1172,
+    176,
+    726
+   ],
+   [
+    1189,
+    1264,
+    726
+   ],
+   [
+    1206,
+    144,
+    118
+   ],
+   [
+    1223,
+    432,
+    182
+   ],
+   [
+    1240,
+    784,
+    502
+   ],
+   [
+    1257,
+    1264,
+    726
+   ]
+  ],
+  "log": [
+   [
+    "ws",
+    1440,
+    896,
+    1,
+    0
+   ],
+   [
+    "sync",
+    "crypt_courtyard"
+   ],
+   [
+    "snap",
+    1426,
+    433
+   ]
+  ]
+ }
+]

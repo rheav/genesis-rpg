@@ -1,0 +1,121 @@
+XP curve (level -> need, cumulative to reach l+1)
+1:100/100  2:169/269  3:246/515  4:331/846  5:424/1270  6:525/1795  7:634/2429  8:751/3180  9:876/4056  10:1009/5065  11:1150/6215  12:1299/7514  13:1456/8970  14:1621/10591  15:1794/12385  16:1975/14360  17:2164/16524  18:2361/18885  19:2566/21451  20:2779/24230  21:3000/27230  22:3229/30459  23:3466/33925  24:3711/37636  25:3964/41600  26:4225/45825  27:4494/50319  28:4771/55090  29:5056/60146  30:5349/65495
+HP formulas {"skeleton":{"b":485,"s":80},"cultist":{"b":380,"s":62},"archer":{"b":330,"s":52},"summoner":{"b":450,"s":72},"slime":{"b":335,"s":56},"ghost":{"b":325,"s":52},"skull":{"b":275,"s":48}}
+XP base [ '15', '14', '10' ] coin base [ '14', '10' ]
+
+Rarity distribution (knight):
+T0 normal: C52.0% R30.1% E13.9% L4.0% | rare+: C0.0% R58.8% E31.4% L9.8% | epic+: C0.0% R0.0% E78.1% L21.9%
+T1 normal: C38.9% R22.4% E14.9% L23.9% | rare+: C0.0% R40.7% E29.7% L29.6% | epic+: C0.0% R0.0% E59.7% L40.3%
+T2 normal: C28.9% R16.8% E14.6% L39.8% | rare+: C0.0% R28.9% E27.0% L44.1% | epic+: C0.0% R0.0% E44.0% L56.0%
+T3 normal: C21.7% R12.5% E13.3% L52.6% | rare+: C0.0% R20.7% E23.3% L56.0% | epic+: C0.0% R0.0% E30.7% L69.3%
+mystery box (rare+, torment ignored): C0.0% R58.8% E31.4% L9.8% avg sell 62.1
+
+Zone loop model (DPS 32 x powerMult, travel 25s, loop = max(respawn, kill+travel))
+┌─────────┬──────┬───┬────┬──────┬────────┬──────┬─────┬──────┬────────┬──────┬───────┬─────────┬────────────────────┬──────────┬────────────┐
+│ (index) │ z    │ t │ pm │ mobs │ elites │ hp   │ xp  │ coin │ gearEV │ loop │ xpMin │ goldMin │ goldMinInclSalvage │ coresMin │ legPerHour │
+├─────────┼──────┼───┼────┼──────┼────────┼──────┼─────┼──────┼────────┼──────┼───────┼─────────┼────────────────────┼──────────┼────────────┤
+│ 0       │ 'ec' │ 0 │ 1  │ 6    │ 1      │ 2990 │ 100 │ 87   │ 96     │ 118  │ 51    │ 44      │ 93                 │ 0.51     │ 4.1        │
+│ 1       │ 'ec' │ 0 │ 2  │ 6    │ 1      │ 2990 │ 100 │ 87   │ 96     │ 72   │ 84    │ 73      │ 153                │ 0.84     │ 6.7        │
+│ 2       │ 'ec' │ 0 │ 4  │ 6    │ 1      │ 2990 │ 100 │ 87   │ 96     │ 48   │ 124   │ 108     │ 227                │ 1.24     │ 10         │
+│ 3       │ 'ao' │ 0 │ 1  │ 5    │ 1      │ 3567 │ 107 │ 103  │ 89     │ 136  │ 47    │ 45      │ 85                 │ 0.44     │ 3.4        │
+│ 4       │ 'ao' │ 0 │ 2  │ 5    │ 1      │ 3567 │ 107 │ 103  │ 89     │ 81   │ 80    │ 77      │ 143                │ 0.74     │ 5.7        │
+│ 5       │ 'ao' │ 0 │ 4  │ 5    │ 1      │ 3567 │ 107 │ 103  │ 89     │ 53   │ 121   │ 117     │ 218                │ 1.13     │ 8.7        │
+│ 6       │ 'fr' │ 0 │ 1  │ 5    │ 1      │ 4578 │ 123 │ 119  │ 89     │ 168  │ 44    │ 42      │ 74                 │ 0.36     │ 2.7        │
+│ 7       │ 'fr' │ 0 │ 2  │ 5    │ 1      │ 4578 │ 123 │ 119  │ 89     │ 97   │ 76    │ 74      │ 129                │ 0.62     │ 4.7        │
+│ 8       │ 'fr' │ 0 │ 4  │ 5    │ 1      │ 4578 │ 123 │ 119  │ 89     │ 61   │ 121   │ 118     │ 206                │ 0.99     │ 7.5        │
+│ 9       │ 'sc' │ 0 │ 1  │ 4    │ 3      │ 7249 │ 186 │ 178  │ 193    │ 252  │ 44    │ 42      │ 88                 │ 0.72     │ 4.3        │
+│ 10      │ 'sc' │ 0 │ 2  │ 4    │ 3      │ 7249 │ 186 │ 178  │ 193    │ 138  │ 81    │ 77      │ 161                │ 1.3      │ 7.9        │
+│ 11      │ 'sc' │ 0 │ 4  │ 4    │ 3      │ 7249 │ 186 │ 178  │ 193    │ 82   │ 137   │ 131     │ 273                │ 2.2      │ 13.3       │
+│ 12      │ 'sd' │ 0 │ 1  │ 4    │ 2      │ 5319 │ 143 │ 137  │ 138    │ 191  │ 45    │ 43      │ 86                 │ 0.63     │ 4          │
+│ 13      │ 'sd' │ 0 │ 2  │ 4    │ 2      │ 5319 │ 143 │ 137  │ 138    │ 108  │ 79    │ 76      │ 152                │ 1.11     │ 7          │
+│ 14      │ 'sd' │ 0 │ 4  │ 4    │ 2      │ 5319 │ 143 │ 137  │ 138    │ 67   │ 129   │ 124     │ 248                │ 1.8      │ 11.4       │
+│ 15      │ 'tm' │ 0 │ 1  │ 4    │ 3      │ 6522 │ 163 │ 159  │ 193    │ 229  │ 43    │ 42      │ 92                 │ 0.79     │ 4.8        │
+│ 16      │ 'tm' │ 0 │ 2  │ 4    │ 3      │ 6522 │ 163 │ 159  │ 193    │ 127  │ 77    │ 75      │ 166                │ 1.42     │ 8.6        │
+│ 17      │ 'tm' │ 0 │ 4  │ 4    │ 3      │ 6522 │ 163 │ 159  │ 193    │ 76   │ 129   │ 126     │ 278                │ 2.37     │ 14.3       │
+└─────────┴──────┴───┴────┴──────┴────────┴──────┴─────┴──────┴────────┴──────┴───────┴─────────┴────────────────────┴──────────┴────────────┘
+┌─────────┬──────┬───┬────┬──────┬────────┬───────┬─────┬──────┬────────┬──────┬───────┬─────────┬────────────────────┬──────────┬────────────┐
+│ (index) │ z    │ t │ pm │ mobs │ elites │ hp    │ xp  │ coin │ gearEV │ loop │ xpMin │ goldMin │ goldMinInclSalvage │ coresMin │ legPerHour │
+├─────────┼──────┼───┼────┼──────┼────────┼───────┼─────┼──────┼────────┼──────┼───────┼─────────┼────────────────────┼──────────┼────────────┤
+│ 0       │ 'ec' │ 3 │ 1  │ 6    │ 1      │ 7027  │ 189 │ 165  │ 294    │ 245  │ 46    │ 40      │ 113                │ 0.25     │ 22.2       │
+│ 1       │ 'ec' │ 3 │ 2  │ 6    │ 1      │ 7027  │ 189 │ 165  │ 294    │ 135  │ 84    │ 73      │ 204                │ 0.45     │ 40.2       │
+│ 2       │ 'ec' │ 3 │ 4  │ 6    │ 1      │ 7027  │ 189 │ 165  │ 294    │ 80   │ 142   │ 124     │ 344                │ 0.75     │ 67.8       │
+│ 3       │ 'ao' │ 3 │ 1  │ 5    │ 1      │ 8383  │ 202 │ 193  │ 257    │ 287  │ 42    │ 40      │ 94                 │ 0.21     │ 16.5       │
+│ 4       │ 'ao' │ 3 │ 2  │ 5    │ 1      │ 8383  │ 202 │ 193  │ 257    │ 156  │ 78    │ 74      │ 173                │ 0.38     │ 30.4       │
+│ 5       │ 'ao' │ 3 │ 4  │ 5    │ 1      │ 8383  │ 202 │ 193  │ 257    │ 90   │ 134   │ 128     │ 299                │ 0.66     │ 52.4       │
+│ 6       │ 'fr' │ 3 │ 1  │ 5    │ 1      │ 10759 │ 232 │ 222  │ 257    │ 361  │ 39    │ 37      │ 80                 │ 0.17     │ 13.1       │
+│ 7       │ 'fr' │ 3 │ 2  │ 5    │ 1      │ 10759 │ 232 │ 222  │ 257    │ 193  │ 72    │ 69      │ 149                │ 0.31     │ 24.5       │
+│ 8       │ 'fr' │ 3 │ 4  │ 5    │ 1      │ 10759 │ 232 │ 222  │ 257    │ 109  │ 128   │ 122     │ 264                │ 0.55     │ 43.5       │
+│ 9       │ 'sc' │ 3 │ 1  │ 4    │ 3      │ 17036 │ 353 │ 337  │ 375    │ 557  │ 38    │ 36      │ 77                 │ 0.32     │ 12.1       │
+│ 10      │ 'sc' │ 3 │ 2  │ 4    │ 3      │ 17036 │ 353 │ 337  │ 375    │ 291  │ 73    │ 69      │ 147                │ 0.62     │ 23.1       │
+│ 11      │ 'sc' │ 3 │ 4  │ 4    │ 3      │ 17036 │ 353 │ 337  │ 375    │ 158  │ 134   │ 128     │ 270                │ 1.14     │ 42.5       │
+│ 12      │ 'sd' │ 3 │ 1  │ 4    │ 2      │ 12500 │ 271 │ 260  │ 298    │ 416  │ 39    │ 38      │ 81                 │ 0.29     │ 13         │
+│ 13      │ 'sd' │ 3 │ 2  │ 4    │ 2      │ 12500 │ 271 │ 260  │ 298    │ 220  │ 74    │ 71      │ 152                │ 0.54     │ 24.5       │
+│ 14      │ 'sd' │ 3 │ 4  │ 4    │ 2      │ 12500 │ 271 │ 260  │ 298    │ 123  │ 133   │ 127     │ 273                │ 0.98     │ 44         │
+│ 15      │ 'tm' │ 3 │ 1  │ 4    │ 3      │ 15327 │ 311 │ 303  │ 375    │ 504  │ 37    │ 36      │ 81                 │ 0.36     │ 13.3       │
+│ 16      │ 'tm' │ 3 │ 2  │ 4    │ 3      │ 15327 │ 311 │ 303  │ 375    │ 264  │ 71    │ 69      │ 154                │ 0.68     │ 25.4       │
+│ 17      │ 'tm' │ 3 │ 4  │ 4    │ 3      │ 15327 │ 311 │ 303  │ 375    │ 145  │ 129   │ 126     │ 281                │ 1.24     │ 46.5       │
+└─────────┴──────┴───┴────┴──────┴────────┴───────┴─────┴──────┴────────┴──────┴───────┴─────────┴────────────────────┴──────────┴────────────┘
+
+R-key elite farm (ec_4c Grove Warlock, T0): hp 951 xp 39 coin 28 gearEV 62.1
+ power x1: loop 33.7s -> 1.8 rare+ items/min, 1.8 cores/min, 160 g/min, legendaries/h 10.5
+ power x2: loop 18.9s -> 3.2 rare+ items/min, 3.2 cores/min, 286 g/min, legendaries/h 18.8
+ power x4: loop 11.4s -> 5.2 rare+ items/min, 5.2 cores/min, 472 g/min, legendaries/h 31.0
+
+Minutes to reach level (zone by level band, powerMult 1 at L1 -> ~2 at L12 via gear)
+L1->2: 2.0m (cum 2m, 51 xp/min @ec)
+L2->3: 1.5m (cum 3m, 54 xp/min @ec)
+L3->4: 4.3m (cum 8m, 58 xp/min @ec)
+L4->5: 5.4m (cum 13m, 61 xp/min @ec)
+L5->6: 7.1m (cum 20m, 60 xp/min @ao)
+L6->7: 6.0m (cum 26m, 63 xp/min @ao)
+L7->8: 9.6m (cum 36m, 66 xp/min @ao)
+L8->9: 7.7m (cum 43m, 69 xp/min @ao)
+L9->10: 12.8m (cum 56m, 68 xp/min @fr)
+L10->11: 14.2m (cum 71m, 71 xp/min @fr)
+L11->12: 15.6m (cum 86m, 74 xp/min @fr)
+L12->13: 17.1m (cum 103m, 76 xp/min @fr)
+L13->14: 13.4m (cum 117m, 82 xp/min @sd)
+L14->15: 19.2m (cum 136m, 84 xp/min @sd)
+L15->16: 20.6m (cum 156m, 87 xp/min @sd)
+L16->17: 22.6m (cum 179m, 88 xp/min @tm)
+L17->18: 24.0m (cum 203m, 90 xp/min @tm)
+L18->19: 25.5m (cum 229m, 93 xp/min @tm)
+L19->20: 25.6m (cum 254m, 100 xp/min @sc)
+L20->21: 27.0m (cum 281m, 103 xp/min @sc)
+L21->22: 28.5m (cum 310m, 105 xp/min @sc)
+L22->23: 29.9m (cum 340m, 108 xp/min @sc)
+L23->24: 31.4m (cum 371m, 110 xp/min @sc)
+L24->25: 32.8m (cum 404m, 113 xp/min @sc)
+L25->26: 34.3m (cum 438m, 115 xp/min @sc)
+L26->27: 35.9m (cum 474m, 118 xp/min @sc)
+L27->28: 37.4m (cum 511m, 120 xp/min @sc)
+L28->29: 38.9m (cum 550m, 123 xp/min @sc)
+L29->30: 40.5m (cum 591m, 125 xp/min @sc)
+
+Blacksmith per-rank cost: 50,95,140,185,230,275,320,365,410,455 total per track 2525 all 3 tracks 7575
+Blacksmith material totals {"temper":{"bone_shard":6,"ember_dust":15},"fortify":{"slime_gel":6,"frost_essence":15},"celerity":{"slime_gel":6,"bone_shard":15}}
+
+Gear stat budget by rarity (avg over templates):
+common n=10 dmg 1.053 hp 6.8 crit 0.010 cd 0.990 mit 0.016 ls 0.000
+rare n=15 dmg 1.102 hp 9.5 crit 0.029 cd 0.984 mit 0.017 ls 0.007
+epic n=15 dmg 1.168 hp 11.5 crit 0.040 cd 0.939 mit 0.025 ls 0.015
+legendary n=11 dmg 1.256 hp 19.8 crit 0.090 cd 0.908 mit 0.033 ls 0.036
+knight usable 22 / 51 legendaries usable 4 / 11 sunfire_claymore,seraph_diadem,sovereign_halo,astral_heartstone | BiS dmg 2.306 hp 140 mit 0.24 cd 0.704 | +BS10 dmg 5.073 hp 340 mit 0.64 cd 0.45
+mage usable 22 / 51 legendaries usable 4 / 11 astral_scepter,seraph_diadem,sovereign_halo,astral_heartstone | BiS dmg 2.289 hp 105 mit 0.24 cd 0.591 | +BS10 dmg 5.035 hp 305 mit 0.64 cd 0.45
+ranger usable 23 / 51 legendaries usable 4 / 11 nightshade_bow,seraph_diadem,sovereign_halo,astral_heartstone | BiS dmg 2.272 hp 105 mit 0.24 cd 0.619 | +BS10 dmg 4.998 hp 305 mit 0.64 cd 0.45
+paladin usable 25 / 51 legendaries usable 4 / 11 dawnbreaker_warmaul,seraph_diadem,sovereign_halo,astral_heartstone | BiS dmg 2.289 hp 145 mit 0.3 cd 0.704 | +BS10 dmg 5.035 hp 345 mit 0.65 cd 0.45
+necromancer usable 27 / 51 legendaries usable 5 / 11 seraph_diadem,sovereign_halo,astral_heartstone,necro_reaper_greatscythe,necro_withered_covenant | BiS dmg 2.152 hp 105 mit 0.24 cd 0.619 | +BS10 dmg 4.735 hp 305 mit 0.64 cd 0.45
+cleric usable 27 / 51 legendaries usable 5 / 11 seraph_diadem,sovereign_halo,astral_heartstone,cleric_dawnbreaker_rod,cleric_penitence_halo | BiS dmg 2.211 hp 83 mit 0.14 cd 0.658 | +BS10 dmg 4.865 hp 283 mit 0.54 cd 0.45
+items advertising SOUL/GRACE, bonus kept? necro_ossuary_staff:false necro_vile_phylactery:false cleric_solaris_censer:false cleric_dawnbreaker_rod:false cleric_chalice_grace:false
+
+Dungeon chest epic (no heroId) usable by knight: 33.1%
+knight total stack cap 25 | P(hero card in first draft) 57.9% | first draft with <3 live cards ~ pick # 23.4 | dead cards picked in 40 drafts 15.0
+mage total stack cap 25 | P(hero card in first draft) 57.7% | first draft with <3 live cards ~ pick # 23.4 | dead cards picked in 40 drafts 15.0
+ranger total stack cap 25 | P(hero card in first draft) 58.1% | first draft with <3 live cards ~ pick # 23.4 | dead cards picked in 40 drafts 15.0
+paladin total stack cap 25 | P(hero card in first draft) 57.7% | first draft with <3 live cards ~ pick # 23.4 | dead cards picked in 40 drafts 15.0
+necromancer total stack cap 27 | P(hero card in first draft) 80.2% | first draft with <3 live cards ~ pick # 25.4 | dead cards picked in 40 drafts 13.1
+cleric total stack cap 27 | P(hero card in first draft) 81.1% | first draft with <3 live cards ~ pick # 25.4 | dead cards picked in 40 drafts 13.1
+
+ossuary-synergy -> mods.cooldownMult = NaN | player.cooldownMult = 1
+cleric holy_bow stance: mods.dmgMult 1.08 but player.dmgMult 1
+crit value: +12% crit at x1.35 = 4.2% DPS

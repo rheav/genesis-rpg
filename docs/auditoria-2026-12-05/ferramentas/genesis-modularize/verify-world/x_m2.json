@@ -1,0 +1,69 @@
+{
+ "ow": {
+  "alias": "207e4ccbb37f",
+  "sharedBetweenCalls": [
+   ".dungeonEntrances.[].palette",
+   ".regions",
+   ".regions.[]"
+  ],
+  "aliasAfterUpdate": "e7a1f0fe3a87"
+ },
+ "dg": {
+  "crypt_courtyard": {
+   "alias": "19bc3c6f29a4",
+   "sharedBetweenCalls": [],
+   "pressFirstButton": false,
+   "afterPuzzleAlias": "7c67e6f9bfd4",
+   "afterPuzzleCollision": "6a7ef80a18bb",
+   "flags": {
+    "gate": true,
+    "puzzle": true,
+    "spikesOff": true,
+    "boss": true,
+    "portal": true
+   }
+  },
+  "frozen_catacombs": {
+   "alias": "839cd0748d4b",
+   "sharedBetweenCalls": [],
+   "pressFirstButton": false,
+   "afterPuzzleAlias": "5cfb716dacc3",
+   "afterPuzzleCollision": "9806e7aa27a9",
+   "flags": {
+    "gate": true,
+    "puzzle": true,
+    "spikesOff": true,
+    "boss": true,
+    "portal": true
+   }
+  },
+  "storm_sanctum": {
+   "alias": "58a985b20b03",
+   "sharedBetweenCalls": [],
+   "pressFirstButton": false,
+   "afterPuzzleAlias": "5896e752a4bc",
+   "afterPuzzleCollision": "a6cd7aa5ad22",
+   "flags": {
+    "gate": true,
+    "puzzle": true,
+    "spikesOff": true,
+    "boss": true,
+    "portal": true
+   }
+  },
+  "boss_rush": {
+   "alias": "aa00b2750893",
+   "sharedBetweenCalls": [],
+   "pressFirstButton": null,
+   "afterPuzzleAlias": "e9cb547d5fcb",
+   "afterPuzzleCollision": "9ab9a8726623",
+   "flags": {
+    "gate": true,
+    "puzzle": true,
+    "spikesOff": true,
+    "boss": true,
+    "portal": true
+   }
+  }
+ }
+}

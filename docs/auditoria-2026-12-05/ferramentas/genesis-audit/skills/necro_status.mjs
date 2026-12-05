@@ -1,0 +1,13 @@
+import { he, setRandom, makeTarget, makeWorld, stepWorld, makeInput } from './harness.mjs';
+const DT = 1 / 60;
+setRandom('nocrit');
+const player = he.createPlayer('necromancer', 500, 220);
+const targets = [makeTarget(560, 220), makeTarget(585, 232), makeTarget(585, 208)];
+const world = makeWorld(player, targets);
+const input = makeInput(570, 220);
+const acc = { dot: 0 };
+player.triggerAction('3', world.ctx, input);
+for (let t = 0; t < 1.2; t += DT) stepWorld(world, player, input, DT, acc);
+player.triggerAction('4', world.ctx, input);
+for (let t = 0; t < 1.5; t += DT) stepWorld(world, player, input, DT, acc);
+targets.forEach((m, i) => console.log('alvo', i, Object.keys(m.statusesMap).join(',')));

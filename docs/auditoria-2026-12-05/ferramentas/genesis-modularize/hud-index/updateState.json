@@ -1,0 +1,2296 @@
+{
+ "top": [
+  {
+   "names": [
+    "ORGANIC_MODEL_IDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1-1",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "VALID_VISUAL_STYLES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "2-2",
+   "n": 1,
+   "moduleRefs": [
+    "ORGANIC_MODEL_IDS"
+   ]
+  },
+  {
+   "names": [
+    "DEFAULT_MODEL_META"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "4-29",
+   "n": 26,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_CLASS_MODEL_DESCRIPTIONS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "31-62",
+   "n": 32,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeVisualStyleId"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "64-67",
+   "n": 4,
+   "moduleRefs": [
+    "VALID_VISUAL_STYLES"
+   ]
+  },
+  {
+   "names": [
+    "HERO_PORTRAITS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "69-189",
+   "n": 121,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "NPC_PORTRAITS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "191-232",
+   "n": 42,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_HEROES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "234-567",
+   "n": 334,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "SLOT_KEYS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "569-569",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_MOUSE_BINDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "571-577",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "MOUSE_BUTTON_ROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "579-585",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "VALID_BIND_VALUES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "587-587",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "FALLBACK_GAMEPAD_BINDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "589-602",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "FALLBACK_GAMEPAD_BUTTON_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "604-621",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_CHIP_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "623-640",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_ACTION_ROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "642-655",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_ACTION_KEY_SET"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "657-657",
+   "n": 1,
+   "moduleRefs": [
+    "XBOX_ACTION_ROWS"
+   ]
+  },
+  {
+   "names": [
+    "FALLBACK_FARM_MATERIALS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "659-664",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "COMPASS_ARROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "666-666",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "computeQuestCompassArrow"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "668-681",
+   "n": 14,
+   "moduleRefs": [
+    "COMPASS_ARROWS"
+   ]
+  },
+  {
+   "names": [
+    "resolveFarmMaterialsList"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "683-703",
+   "n": 21,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS"
+   ]
+  },
+  {
+   "names": [
+    "extractOfferMaterialCosts"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "705-734",
+   "n": 30,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "checkOfferMaterialsAffordable"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "736-745",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderMaterialsPillsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "747-756",
+   "n": 10,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "formatOfferMaterialCostHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "758-770",
+   "n": 13,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "normalizeMouseBinds"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "772-785",
+   "n": 14,
+   "moduleRefs": [
+    "DEFAULT_MOUSE_BINDS",
+    "MOUSE_BUTTON_ROWS",
+    "VALID_BIND_VALUES"
+   ]
+  },
+  {
+   "names": [
+    "escapeHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "787-794",
+   "n": 8,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "clamp"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "796-798",
+   "n": 3,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "formatHpInt"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "800-804",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "formatDuration"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "806-815",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "shortResourceTag"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "817-826",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeStatsList"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "828-853",
+   "n": 26,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "structuredCloneSafe"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "855-857",
+   "n": 3,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeHeroMeta"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "859-960",
+   "n": 102,
+   "moduleRefs": [
+    "structuredCloneSafe",
+    "DEFAULT_HEROES",
+    "normalizeStatsList"
+   ]
+  },
+  {
+   "names": [
+    "normalizeHeroesCollection"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "962-979",
+   "n": 18,
+   "moduleRefs": [
+    "normalizeHeroMeta",
+    "DEFAULT_HEROES"
+   ]
+  },
+  {
+   "names": [
+    "buildFiveSlots"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "981-992",
+   "n": 12,
+   "moduleRefs": [
+    "DEFAULT_HEROES"
+   ]
+  },
+  {
+   "names": [
+    "renderHeroCardMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "994-1094",
+   "n": 101,
+   "moduleRefs": [
+    "HERO_PORTRAITS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "resolveModelListAndDescriptions"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1096-1151",
+   "n": 56,
+   "moduleRefs": [
+    "ORGANIC_MODEL_IDS",
+    "DEFAULT_CLASS_MODEL_DESCRIPTIONS",
+    "DEFAULT_MODEL_META"
+   ]
+  },
+  {
+   "names": [
+    "renderModelCardsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1153-1184",
+   "n": 32,
+   "moduleRefs": [
+    "resolveModelListAndDescriptions",
+    "HERO_PORTRAITS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "drawOrganicPreviewOnCanvas"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1186-1199",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderUpgradeCardsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1201-1230",
+   "n": 30,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderStatusTagsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1232-1239",
+   "n": 8,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "normalizeClearedCount"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1241-1245",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "parseInteractPrompt"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1247-1266",
+   "n": 20,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderMapRegionsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1268-1301",
+   "n": 34,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderFastTravelHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1303-1333",
+   "n": 31,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "EQUIP_SLOTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1335-1340",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "SALVAGE_DEFAULTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1342-1347",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "STAT_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1349-1376",
+   "n": 28,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "PERCENT_STAT_KEYS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1378-1391",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_BLACKSMITH_OFFERS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1393-1397",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_ALCHEMIST_OFFERS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1399-1403",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeItemRarity"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1405-1411",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeItemSlot"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1413-1419",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveAuraSlug"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1421-1429",
+   "n": 9,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderAuraBadgeHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1431-1436",
+   "n": 6,
+   "moduleRefs": [
+    "resolveAuraSlug",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "extractItemStatsMap"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1438-1467",
+   "n": 30,
+   "moduleRefs": [
+    "STAT_LABELS"
+   ]
+  },
+  {
+   "names": [
+    "formatStatValue"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1469-1477",
+   "n": 9,
+   "moduleRefs": [
+    "PERCENT_STAT_KEYS"
+   ]
+  },
+  {
+   "names": [
+    "formatItemStatsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1479-1513",
+   "n": 35,
+   "moduleRefs": [
+    "extractItemStatsMap",
+    "escapeHtml",
+    "STAT_LABELS",
+    "formatStatValue"
+   ]
+  },
+  {
+   "names": [
+    "resolveSalvageGold"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1515-1519",
+   "n": 5,
+   "moduleRefs": [
+    "SALVAGE_DEFAULTS",
+    "normalizeItemRarity"
+   ]
+  },
+  {
+   "names": [
+    "renderInvStatsBarHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1521-1555",
+   "n": 35,
+   "moduleRefs": [
+    "escapeHtml",
+    "EQUIP_SLOTS"
+   ]
+  },
+  {
+   "names": [
+    "renderEquippedSlotsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1557-1584",
+   "n": 28,
+   "moduleRefs": [
+    "EQUIP_SLOTS",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderBackpackGridHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1586-1617",
+   "n": 32,
+   "moduleRefs": [
+    "normalizeItemSlot",
+    "normalizeItemRarity",
+    "resolveSalvageGold",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "formatQuestReward"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1619-1636",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveNpcRole"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1638-1644",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "ENCHANT_ELEMENTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1646-1651",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "NEXT_FUSE_RARITY"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1653-1657",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "TORMENT_NAMES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1659-1659",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveDayPhaseFromSnapshot"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1661-1672",
+   "n": 12,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "collectEnchantCandidates"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1674-1716",
+   "n": 43,
+   "moduleRefs": [
+    "EQUIP_SLOTS",
+    "normalizeItemSlot"
+   ]
+  },
+  {
+   "names": [
+    "collectFuseBackpack"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1718-1723",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderBlacksmithPanelHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1725-1925",
+   "n": 201,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "ENCHANT_ELEMENTS",
+    "NEXT_FUSE_RARITY",
+    "normalizeItemSlot",
+    "DEFAULT_BLACKSMITH_OFFERS",
+    "extractOfferMaterialCosts",
+    "checkOfferMaterialsAffordable",
+    "formatOfferMaterialCostHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderStashGridHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1927-1958",
+   "n": 32,
+   "moduleRefs": [
+    "normalizeItemSlot",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderNpcContentHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1960-2048",
+   "n": 89,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "renderBlacksmithPanelHtml",
+    "DEFAULT_ALCHEMIST_OFFERS",
+    "extractOfferMaterialCosts",
+    "checkOfferMaterialsAffordable",
+    "formatOfferMaterialCostHtml",
+    "escapeHtml",
+    "formatQuestReward"
+   ]
+  },
+  {
+   "names": [
+    "createHUD"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": true,
+   "lines": "2050-5540",
+   "n": 3491,
+   "moduleRefs": [
+    "SLOT_KEYS",
+    "normalizeHeroMeta",
+    "DEFAULT_HEROES",
+    "buildFiveSlots",
+    "DEFAULT_MOUSE_BINDS",
+    "FALLBACK_GAMEPAD_BINDS",
+    "VALID_VISUAL_STYLES",
+    "normalizeVisualStyleId",
+    "HERO_PORTRAITS",
+    "drawOrganicPreviewOnCanvas",
+    "resolveModelListAndDescriptions",
+    "renderModelCardsMarkup",
+    "shortResourceTag",
+    "MOUSE_BUTTON_ROWS",
+    "XBOX_ACTION_ROWS",
+    "FALLBACK_GAMEPAD_BUTTON_LABELS",
+    "XBOX_CHIP_LABELS",
+    "escapeHtml",
+    "XBOX_ACTION_KEY_SET",
+    "normalizeMouseBinds",
+    "clamp",
+    "normalizeClearedCount",
+    "TORMENT_NAMES",
+    "renderMapRegionsHtml",
+    "renderFastTravelHtml",
+    "renderInvStatsBarHtml",
+    "resolveFarmMaterialsList",
+    "renderMaterialsPillsHtml",
+    "renderEquippedSlotsHtml",
+    "renderBackpackGridHtml",
+    "resolveNpcRole",
+    "NPC_PORTRAITS",
+    "DEFAULT_BLACKSMITH_OFFERS",
+    "collectEnchantCandidates",
+    "collectFuseBackpack",
+    "NEXT_FUSE_RARITY",
+    "normalizeItemRarity",
+    "DEFAULT_ALCHEMIST_OFFERS",
+    "renderNpcContentHtml",
+    "renderStashGridHtml",
+    "formatDuration",
+    "normalizeHeroesCollection",
+    "renderHeroCardMarkup",
+    "renderUpgradeCardsMarkup",
+    "formatHpInt",
+    "computeQuestCompassArrow",
+    "formatQuestReward",
+    "parseInteractPrompt",
+    "renderStatusTagsHtml",
+    "resolveDayPhaseFromSnapshot",
+    "VALID_BIND_VALUES"
+   ]
+  }
+ ],
+ "inner": [
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4140-4140",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (!snapshot || typeof snapshot !== 'object') return;"
+  },
+  {
+   "names": [
+    "incomingHeroId"
+   ],
+   "kind": "const",
+   "lines": "4142-4142",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const incomingHeroId = snapshot.heroId ? String(snapshot.heroId).toLowerCase() : cache.her"
+  },
+  {
+   "names": [
+    "incomingStyle"
+   ],
+   "kind": "const",
+   "lines": "4143-4145",
+   "n": 3,
+   "reads": [
+    "incomingHeroId",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeVisualStyleId"
+   ],
+   "head": "const incomingStyle = snapshot.visualStyle"
+  },
+  {
+   "names": [
+    "incomingStance"
+   ],
+   "kind": "const",
+   "lines": "4146-4146",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const incomingStance = snapshot.weaponStance != null ? String(snapshot.weaponStance).toLow"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4147-4173",
+   "n": 27,
+   "reads": [
+    "incomingHeroId",
+    "incomingStance",
+    "incomingStyle",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeHeroMeta"
+   ],
+   "head": "if (incomingHeroId && incomingHeroId !== cache.heroId) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4175-4182",
+   "n": 8,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.biomeId && dom.hudOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4184-4186",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.heroName && dom.heroName && dom.heroName.textContent !== snapshot.heroName) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4188-4192",
+   "n": 5,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.heroLevel) {"
+  },
+  {
+   "names": [
+    "maxHp"
+   ],
+   "kind": "const",
+   "lines": "4194-4194",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const maxHp = Math.max(1, Number(snapshot.maxHp) || activeHeroMeta.maxHp || 1);"
+  },
+  {
+   "names": [
+    "hp"
+   ],
+   "kind": "const",
+   "lines": "4195-4195",
+   "n": 1,
+   "reads": [
+    "maxHp",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "const hp = clamp(Number(snapshot.hp) || 0, 0, maxHp);"
+  },
+  {
+   "names": [
+    "hpPct"
+   ],
+   "kind": "const",
+   "lines": "4196-4196",
+   "n": 1,
+   "reads": [
+    "hp",
+    "maxHp"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const hpPct = (hp / maxHp) * 100;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4197-4197",
+   "n": 1,
+   "reads": [
+    "hpPct"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.hpFill) dom.hpFill.style.width = `${hpPct.toFixed(1)}%`;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4198-4198",
+   "n": 1,
+   "reads": [
+    "hp",
+    "maxHp"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "formatHpInt"
+   ],
+   "head": "if (dom.hpText) dom.hpText.textContent = `${formatHpInt(hp)} / ${Math.round(maxHp)}`;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4199-4199",
+   "n": 1,
+   "reads": [
+    "hp",
+    "maxHp"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.hpRow) dom.hpRow.classList.toggle('is-low-hp', hp > 0 && hp / maxHp <= 0.25);"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4200-4203",
+   "n": 4,
+   "reads": [
+    "hp",
+    "maxHp"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "formatHpInt"
+   ],
+   "head": "if (dom.hpTrack) {"
+  },
+  {
+   "names": [
+    "resourceLabel"
+   ],
+   "kind": "const",
+   "lines": "4205-4207",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const resourceLabel = snapshot.resourceLabel"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4208-4211",
+   "n": 4,
+   "reads": [
+    "resourceLabel"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (resourceLabel !== cache.resourceLabel) {"
+  },
+  {
+   "names": [
+    "maxRes"
+   ],
+   "kind": "const",
+   "lines": "4213-4213",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const maxRes = Math.max(1, Number(snapshot.maxResource) || activeHeroMeta.maxResource || 1"
+  },
+  {
+   "names": [
+    "res"
+   ],
+   "kind": "const",
+   "lines": "4214-4214",
+   "n": 1,
+   "reads": [
+    "maxRes",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "const res = clamp(Number(snapshot.resource) || 0, 0, maxRes);"
+  },
+  {
+   "names": [
+    "resPct"
+   ],
+   "kind": "const",
+   "lines": "4215-4215",
+   "n": 1,
+   "reads": [
+    "maxRes",
+    "res"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const resPct = (res / maxRes) * 100;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4216-4216",
+   "n": 1,
+   "reads": [
+    "resPct"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.resourceFill) dom.resourceFill.style.width = `${resPct.toFixed(1)}%`;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4217-4217",
+   "n": 1,
+   "reads": [
+    "maxRes",
+    "res"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.resourceText) dom.resourceText.textContent = `${Math.round(res)} / ${Math.round(ma"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4218-4221",
+   "n": 4,
+   "reads": [
+    "maxRes",
+    "res"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.resourceTrack) {"
+  },
+  {
+   "names": [
+    "xpToNext"
+   ],
+   "kind": "const",
+   "lines": "4223-4223",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const xpToNext = Math.max(1, Number(snapshot.xpToNext ?? snapshot.maxXp) || 80);"
+  },
+  {
+   "names": [
+    "xp"
+   ],
+   "kind": "const",
+   "lines": "4224-4224",
+   "n": 1,
+   "reads": [
+    "snapshot",
+    "xpToNext"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "const xp = clamp(Number(snapshot.xp) || 0, 0, xpToNext);"
+  },
+  {
+   "names": [
+    "xpPct"
+   ],
+   "kind": "const",
+   "lines": "4225-4225",
+   "n": 1,
+   "reads": [
+    "xp",
+    "xpToNext"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const xpPct = (xp / xpToNext) * 100;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4226-4226",
+   "n": 1,
+   "reads": [
+    "xpPct"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.xpFill) dom.xpFill.style.width = `${xpPct.toFixed(1)}%`;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4227-4227",
+   "n": 1,
+   "reads": [
+    "xp",
+    "xpToNext"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.xpText) dom.xpText.textContent = `${Math.floor(xp)} / ${Math.round(xpToNext)}`;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4228-4231",
+   "n": 4,
+   "reads": [
+    "xp",
+    "xpToNext"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.xpTrack) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4233-4236",
+   "n": 4,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.goldValue) {"
+  },
+  {
+   "names": [
+    "rawCores"
+   ],
+   "kind": "const",
+   "lines": "4238-4238",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const rawCores = snapshot.crystalCores ?? snapshot.cores;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4239-4244",
+   "n": 6,
+   "reads": [
+    "rawCores"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.coresPill && dom.coresValue && rawCores !== undefined) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4246-4260",
+   "n": 15,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.upgradesPill && dom.upgradesCount) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4262-4266",
+   "n": 5,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.materials && typeof snapshot.materials === 'object') {"
+  },
+  {
+   "names": [
+    "qGuide"
+   ],
+   "kind": "const",
+   "lines": "4268-4268",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const qGuide = snapshot.questGuide ?? snapshot.minimapGuide ?? null;"
+  },
+  {
+   "names": [
+    "rawQuest"
+   ],
+   "kind": "const",
+   "lines": "4269-4269",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const rawQuest = snapshot.quest ?? snapshot.quests?.active ?? null;"
+  },
+  {
+   "names": [
+    "px"
+   ],
+   "kind": "const",
+   "lines": "4270-4275",
+   "n": 6,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const px = Number("
+  },
+  {
+   "names": [
+    "pz"
+   ],
+   "kind": "const",
+   "lines": "4276-4281",
+   "n": 6,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const pz = Number("
+  },
+  {
+   "names": [
+    "guideWx"
+   ],
+   "kind": "const",
+   "lines": "4282-4282",
+   "n": 1,
+   "reads": [
+    "qGuide",
+    "rawQuest"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const guideWx = Number(rawQuest?.guideWx ?? qGuide?.wx ?? qGuide?.guideWx);"
+  },
+  {
+   "names": [
+    "guideWz"
+   ],
+   "kind": "const",
+   "lines": "4283-4283",
+   "n": 1,
+   "reads": [
+    "qGuide",
+    "rawQuest"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const guideWz = Number(rawQuest?.guideWz ?? qGuide?.wz ?? qGuide?.guideWz);"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4284-4292",
+   "n": 9,
+   "reads": [
+    "guideWx",
+    "guideWz",
+    "qGuide",
+    "rawQuest"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (Number.isFinite(guideWx) && Number.isFinite(guideWz)) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4294-4348",
+   "n": 55,
+   "reads": [
+    "guideWx",
+    "guideWz",
+    "px",
+    "pz",
+    "qGuide",
+    "rawQuest"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "computeQuestCompassArrow",
+    "formatQuestReward"
+   ],
+   "head": "if (dom.questTracker) {"
+  },
+  {
+   "names": [
+    "isDefending"
+   ],
+   "kind": "const",
+   "lines": "4350-4350",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const isDefending = Boolean(snapshot.isDefending);"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4351-4368",
+   "n": 18,
+   "reads": [
+    "isDefending",
+    "resourceLabel"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.defenseBadge) {"
+  },
+  {
+   "names": [
+    "zi"
+   ],
+   "kind": "const",
+   "lines": "4370-4370",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const zi = snapshot.zoneInfo && typeof snapshot.zoneInfo === 'object' ? snapshot.zoneInfo "
+  },
+  {
+   "names": [
+    "isBossRush"
+   ],
+   "kind": "const",
+   "lines": "4371-4371",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const isBossRush = Boolean(snapshot.bossRushActive);"
+  },
+  {
+   "names": [
+    "inOverworld"
+   ],
+   "kind": "const",
+   "lines": "4372-4375",
+   "n": 4,
+   "reads": [
+    "isBossRush",
+    "snapshot",
+    "zi"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const inOverworld ="
+  },
+  {
+   "names": [
+    "zoneTitle"
+   ],
+   "kind": "const",
+   "lines": "4377-4377",
+   "n": 1,
+   "reads": [
+    "snapshot",
+    "zi"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const zoneTitle = String(zi?.zoneName || snapshot.zoneName || snapshot.biomeName || 'Basti"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4378-4380",
+   "n": 3,
+   "reads": [
+    "inOverworld"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.zoneBannerPill) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4381-4383",
+   "n": 3,
+   "reads": [
+    "inOverworld"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.dungeonHudMetrics) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4385-4439",
+   "n": 55,
+   "reads": [
+    "inOverworld",
+    "isBossRush",
+    "snapshot",
+    "zi",
+    "zoneTitle"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "formatDuration"
+   ],
+   "head": "if (inOverworld) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4440-4442",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.killsValue && snapshot.kills != null) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4444-4449",
+   "n": 6,
+   "reads": [
+    "snapshot",
+    "zi"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.zoneName) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4451-4458",
+   "n": 8,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeClearedCount"
+   ],
+   "head": "if (dom.dungeonsProgress) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4460-4462",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.minimapWrap && snapshot.minimapData) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4464-4479",
+   "n": 16,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "parseInteractPrompt"
+   ],
+   "head": "if (dom.interactPrompt) {"
+  },
+  {
+   "names": [
+    "combo"
+   ],
+   "kind": "const",
+   "lines": "4481-4481",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const combo = Math.max(0, Math.round(Number(snapshot.combo) || 0));"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4482-4501",
+   "n": 20,
+   "reads": [
+    "combo"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.comboBadge) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "4502-4502",
+   "n": 1,
+   "reads": [
+    "combo"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "cache.combo = combo;"
+  },
+  {
+   "names": [
+    "boss"
+   ],
+   "kind": "const",
+   "lines": "4504-4504",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const boss = snapshot.boss;"
+  },
+  {
+   "names": [
+    "hasBoss"
+   ],
+   "kind": "const",
+   "lines": "4505-4505",
+   "n": 1,
+   "reads": [
+    "boss"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const hasBoss = Boolean(boss && Number(boss.maxHp) > 0);"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4506-4563",
+   "n": 58,
+   "reads": [
+    "boss",
+    "hasBoss"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp",
+    "formatHpInt",
+    "renderStatusTagsHtml"
+   ],
+   "head": "if (dom.bossHud) {"
+  },
+  {
+   "names": [
+    "target"
+   ],
+   "kind": "const",
+   "lines": "4565-4565",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const target = snapshot.targetEnemy;"
+  },
+  {
+   "names": [
+    "isSameBossTarget"
+   ],
+   "kind": "const",
+   "lines": "4566-4571",
+   "n": 6,
+   "reads": [
+    "boss",
+    "hasBoss",
+    "target"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const isSameBossTarget ="
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4573-4618",
+   "n": 46,
+   "reads": [
+    "isSameBossTarget",
+    "target"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp",
+    "formatHpInt",
+    "renderStatusTagsHtml"
+   ],
+   "head": "if (dom.targetPanel) {"
+  },
+  {
+   "names": [
+    "shortRes"
+   ],
+   "kind": "const",
+   "lines": "4620-4620",
+   "n": 1,
+   "reads": [
+    "resourceLabel"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "shortResourceTag"
+   ],
+   "head": "const shortRes = shortResourceTag(resourceLabel);"
+  },
+  {
+   "names": [
+    "resolvedSlots"
+   ],
+   "kind": "const",
+   "lines": "4621-4621",
+   "n": 1,
+   "reads": [
+    "isDefending",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const resolvedSlots = resolveActionSlots(snapshot.skills, isDefending);"
+  },
+  {
+   "names": [],
+   "kind": "ForStatement",
+   "lines": "4622-4663",
+   "n": 42,
+   "reads": [
+    "resolvedSlots",
+    "shortRes"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "for (let i = 0; i < actionSlots.length; i++) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4665-4673",
+   "n": 9,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnMute && snapshot.muted !== undefined) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4675-4677",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.fullscreen !== undefined) {"
+  },
+  {
+   "names": [
+    "potObj"
+   ],
+   "kind": "const",
+   "lines": "4679-4679",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const potObj = snapshot.potions && typeof snapshot.potions === 'object' ? snapshot.potions"
+  },
+  {
+   "names": [
+    "rawHpPots"
+   ],
+   "kind": "const",
+   "lines": "4680-4680",
+   "n": 1,
+   "reads": [
+    "potObj",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const rawHpPots = potObj?.hp ?? potObj?.hpPotions ?? snapshot.hpPotions ?? snapshot.hpPoti"
+  },
+  {
+   "names": [
+    "rawMpPots"
+   ],
+   "kind": "const",
+   "lines": "4681-4681",
+   "n": 1,
+   "reads": [
+    "potObj",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const rawMpPots = potObj?.mp ?? potObj?.elixir ?? potObj?.mpPotions ?? snapshot.mpPotions "
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4682-4688",
+   "n": 7,
+   "reads": [
+    "rawHpPots"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (rawHpPots !== undefined && dom.btnPotionHp && dom.potionHpCount) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4689-4695",
+   "n": 7,
+   "reads": [
+    "rawMpPots"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (rawMpPots !== undefined && dom.btnPotionMp && dom.potionMpCount) {"
+  },
+  {
+   "names": [
+    "invChanged"
+   ],
+   "kind": "let",
+   "lines": "4697-4697",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let invChanged = false;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4698-4703",
+   "n": 6,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [
+    "invChanged"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.inventory && typeof snapshot.inventory === 'object') {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4704-4706",
+   "n": 3,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.stashOverlay?.classList.contains('is-open') && snapshot.stashModal) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4707-4717",
+   "n": 11,
+   "reads": [
+    "invChanged",
+    "rawCores",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.npcOverlay?.classList.contains('is-open')) {"
+  },
+  {
+   "names": [
+    "dayPhase"
+   ],
+   "kind": "const",
+   "lines": "4719-4719",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "resolveDayPhaseFromSnapshot"
+   ],
+   "head": "const dayPhase = resolveDayPhaseFromSnapshot(snapshot);"
+  },
+  {
+   "names": [
+    "tormentVal"
+   ],
+   "kind": "const",
+   "lines": "4720-4721",
+   "n": 2,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "const tormentVal ="
+  },
+  {
+   "names": [
+    "bossRushSec"
+   ],
+   "kind": "const",
+   "lines": "4722-4722",
+   "n": 1,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const bossRushSec = snapshot.bossRushTimeSec ?? snapshot.bossRushElapsedSec;"
+  },
+  {
+   "names": [
+    "bossRushActive"
+   ],
+   "kind": "const",
+   "lines": "4723-4723",
+   "n": 1,
+   "reads": [
+    "bossRushSec",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const bossRushActive = Boolean(snapshot.bossRushActive || bossRushSec != null);"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4725-4732",
+   "n": 8,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.tormentLevel != null || snapshot.unlockedTorment != null || snapshot.bossRush"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4734-4747",
+   "n": 14,
+   "reads": [
+    "dayPhase"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.dayPhasePill) {"
+  },
+  {
+   "names": [
+    "showTormentPill"
+   ],
+   "kind": "const",
+   "lines": "4749-4749",
+   "n": 1,
+   "reads": [
+    "tormentVal"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const showTormentPill = tormentVal != null && tormentVal > 0;"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4750-4756",
+   "n": 7,
+   "reads": [
+    "showTormentPill",
+    "tormentVal"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "TORMENT_NAMES"
+   ],
+   "head": "if (dom.tormentPill) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4758-4765",
+   "n": 8,
+   "reads": [
+    "bossRushActive",
+    "bossRushSec",
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "formatDuration"
+   ],
+   "head": "if (dom.bossRushPill) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4767-4770",
+   "n": 4,
+   "reads": [
+    "bossRushActive",
+    "dayPhase",
+    "showTormentPill"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.hudEnvPills) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4772-4785",
+   "n": 14,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (snapshot.gamepadConnected !== undefined) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4787-4799",
+   "n": 13,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnSprint && snapshot.sprinting !== undefined) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "4801-4804",
+   "n": 4,
+   "reads": [
+    "snapshot"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "syncStanceButton("
+  }
+ ],
+ "writtenBy": {
+  "invChanged": [
+   "if (snapshot.inventory && typeof snapsho"
+  ]
+ },
+ "mutatedBy": {},
+ "factoryLines": "4139-4805"
+}

@@ -1,0 +1,247 @@
+top 75 inner 171
+T 1-1 const ORGANIC_MODEL_IDS
+T 2-2 const VALID_VISUAL_STYLES
+T 4-29 const DEFAULT_MODEL_META
+T 31-62 const DEFAULT_CLASS_MODEL_DESCRIPTIONS
+T 64-67 FunctionDeclaration normalizeVisualStyleId
+T 69-189 const HERO_PORTRAITS
+T 191-232 const NPC_PORTRAITS
+T 234-567 const DEFAULT_HEROES
+T 569-569 const SLOT_KEYS
+T 571-577 const DEFAULT_MOUSE_BINDS
+T 579-585 const MOUSE_BUTTON_ROWS
+T 587-587 const VALID_BIND_VALUES
+T 589-602 const FALLBACK_GAMEPAD_BINDS
+T 604-621 const FALLBACK_GAMEPAD_BUTTON_LABELS
+T 623-640 const XBOX_CHIP_LABELS
+T 642-655 const XBOX_ACTION_ROWS
+T 657-657 const XBOX_ACTION_KEY_SET
+T 659-664 const FALLBACK_FARM_MATERIALS
+T 666-666 const COMPASS_ARROWS
+T 668-681 FunctionDeclaration computeQuestCompassArrow
+T 683-703 FunctionDeclaration resolveFarmMaterialsList
+T 705-734 FunctionDeclaration extractOfferMaterialCosts
+T 736-745 FunctionDeclaration checkOfferMaterialsAffordable
+T 747-756 FunctionDeclaration renderMaterialsPillsHtml
+T 758-770 FunctionDeclaration formatOfferMaterialCostHtml
+T 772-785 FunctionDeclaration normalizeMouseBinds
+T 787-794 FunctionDeclaration escapeHtml
+T 796-798 FunctionDeclaration clamp
+T 800-804 FunctionDeclaration formatHpInt
+T 806-815 FunctionDeclaration formatDuration
+T 817-826 FunctionDeclaration shortResourceTag
+T 828-853 FunctionDeclaration normalizeStatsList
+T 855-857 FunctionDeclaration structuredCloneSafe
+T 859-960 FunctionDeclaration normalizeHeroMeta
+T 962-979 FunctionDeclaration normalizeHeroesCollection
+T 981-992 FunctionDeclaration buildFiveSlots
+T 994-1094 FunctionDeclaration renderHeroCardMarkup
+T 1096-1151 FunctionDeclaration resolveModelListAndDescriptions
+T 1153-1184 FunctionDeclaration renderModelCardsMarkup
+T 1186-1199 FunctionDeclaration drawOrganicPreviewOnCanvas
+T 1201-1230 FunctionDeclaration renderUpgradeCardsMarkup
+T 1232-1239 FunctionDeclaration renderStatusTagsHtml
+T 1241-1245 FunctionDeclaration normalizeClearedCount
+T 1247-1266 FunctionDeclaration parseInteractPrompt
+T 1268-1301 FunctionDeclaration renderMapRegionsHtml
+T 1303-1333 FunctionDeclaration renderFastTravelHtml
+T 1335-1340 const EQUIP_SLOTS
+T 1342-1347 const SALVAGE_DEFAULTS
+T 1349-1376 const STAT_LABELS
+T 1378-1391 const PERCENT_STAT_KEYS
+T 1393-1397 const DEFAULT_BLACKSMITH_OFFERS
+T 1399-1403 const DEFAULT_ALCHEMIST_OFFERS
+T 1405-1411 FunctionDeclaration normalizeItemRarity
+T 1413-1419 FunctionDeclaration normalizeItemSlot
+T 1421-1429 FunctionDeclaration resolveAuraSlug
+T 1431-1436 FunctionDeclaration renderAuraBadgeHtml
+T 1438-1467 FunctionDeclaration extractItemStatsMap
+T 1469-1477 FunctionDeclaration formatStatValue
+T 1479-1513 FunctionDeclaration formatItemStatsHtml
+T 1515-1519 FunctionDeclaration resolveSalvageGold
+T 1521-1555 FunctionDeclaration renderInvStatsBarHtml
+T 1557-1584 FunctionDeclaration renderEquippedSlotsHtml
+T 1586-1617 FunctionDeclaration renderBackpackGridHtml
+T 1619-1636 FunctionDeclaration formatQuestReward
+T 1638-1644 FunctionDeclaration resolveNpcRole
+T 1646-1651 const ENCHANT_ELEMENTS
+T 1653-1657 const NEXT_FUSE_RARITY
+T 1659-1659 const TORMENT_NAMES
+T 1661-1672 FunctionDeclaration resolveDayPhaseFromSnapshot
+T 1674-1716 FunctionDeclaration collectEnchantCandidates
+T 1718-1723 FunctionDeclaration collectFuseBackpack
+T 1725-1925 FunctionDeclaration renderBlacksmithPanelHtml
+T 1927-1958 FunctionDeclaration renderStashGridHtml
+T 1960-2048 FunctionDeclaration renderNpcContentHtml
+T 2050-5540 FunctionDeclaration createHUD
+I 2051-2051 const cleanups
+I 2052-2056 const listen
+I 2058-2238 const dom
+I 2240-2251 const actionSlots
+I 2253-2253 let activeHeroMeta
+I 2254-2254 let activeSlotsMeta
+I 2255-2255 let selectedHeroId
+I 2256-2256 let selectedVisualStyle
+I 2257-2257 let activeVisualStyle
+I 2258-2258 let visualStyleByHero
+I 2259-2259 let cachedHeroesMeta
+I 2260-2260 let externalOrganicMod
+I 2261-2261 let externalHeroesMod
+I 2262-2262 let externalStorageMod
+I 2263-2263 let externalInventoryMod
+I 2264-2264 let externalRendererMod
+I 2265-2265 let externalModulesLoading
+I 2266-2266 let latestMaterials
+I 2267-2267 let latestMinimapGuide
+I 2268-2268 let lastMinimapData
+I 2269-2269 let selectPreviewTimer
+I 2270-2270 let selectPreviewClock
+I 2271-2271 let lastSavedRun
+I 2272-2272 let activeUpgradeCards
+I 2273-2273 let activeMapCampfires
+I 2274-2274 let lastInvState
+I 2275-2275 let activeBagItems
+I 2276-2276 let lastNpcState
+I 2277-2277 let activeNpcRole
+I 2278-2278 let activeNpcOffers
+I 2279-2279 let activeNpcQuest
+I 2280-2280 let activeBlacksmithTab
+I 2281-2281 let bsSelectedTargetKey
+I 2282-2282 let bsSelectedElement
+I 2283-2283 let bsSelectedFuseIndices
+I 2284-2284 let activeEnchantCandidates
+I 2285-2285 let activeFuseBag
+I 2286-2286 let lastStashState
+I 2287-2287 let activeStashBag
+I 2288-2288 let activeStashVault
+I 2289-2289 let currentTormentLevel
+I 2290-2290 let currentUnlockedTorment
+I 2291-2291 let currentBossRushUnlocked
+I 2292-2292 let currentMouseBinds
+I 2293-2293 let activeControlsTab
+I 2294-2294 let currentGamepadBinds
+I 2295-2295 let currentGamepadStatus
+I 2296-2296 let capturingXboxAction
+I 2297-2297 let lastXboxCaptureFeedback
+I 2298-2298 let bannerTimer
+I 2299-2299 let comboPopTimer
+I 2300-2300 let terrainOffscreen
+I 2302-2318 const cache
+I 2320-2322 function getSelectedHeroId
+I 2324-2326 function getSelectedVisualStyle
+I 2328-2344 function resolveVisualStyleForHero
+I 2346-2375 function renderHeroPortrait
+I 2377-2395 function renderSelectModelCanvases
+I 2397-2402 function stopSelectPreviewLoop
+I 2404-2417 function startSelectPreviewLoop
+I 2419-2514 function ensureExternalUiModules
+I 2516-2529 function applySelectModalTheme
+I 2531-2543 function updateSelectSummaryBar
+I 2545-2556 function applyVisualStyleHighlight
+I 2558-2583 function renderVisualStepSection
+I 2585-2594 function applySelectHighlight
+I 2596-2607 function selectHeroStep1
+I 2609-2624 function setSelectedVisualStyle
+I 2626-2639 function selectVisualStyleFromUI
+I 2641-2704 function syncStanceButton
+I 2706-2773 function applyHeroTheme
+I 2775-2788 function applyMouseBadgesToActionBar
+I 2790-2810 function normalizeGamepadBindsLocal
+I 2812-2821 function formatXboxButtonText
+I 2823-2842 function renderGamepadStatusUI
+I 2844-2855 function setGamepadStatus
+I 2857-2913 function renderXboxCaptureSection
+I 2915-2941 function renderXboxBindRows
+I 2943-2973 function assignXboxButton
+I 2975-2980 function setGamepadBinds
+I 2982-2988 function isGamepadCapturing
+I 2990-2993 function applyCapturedGamepadButton
+I 2995-3030 function setControlsTab
+I 3032-3063 function renderMouseBindRows
+I 3065-3071 function setMouseBinds
+I 3073-3089 function openMenu
+I 3091-3101 function closeMenu
+I 3103-3105 function isMenuOpen
+I 3107-3127 function openMouseConfig
+I 3129-3140 function closeMouseConfig
+I 3142-3380 function renderMapCanvas
+I 3382-3384 function getMinimapCanvas
+I 3386-3388 function getWorldMapCanvas
+I 3390-3404 function drawMinimap
+I 3406-3441 function syncTormentAndBossRushUi
+I 3443-3488 function openWorldMap
+I 3490-3499 function closeWorldMap
+I 3501-3507 function computeCollectionSig
+I 3509-3552 function renderInventoryContents
+I 3554-3568 function openInventory
+I 3570-3579 function closeInventory
+I 3581-3680 function renderNpcModalContents
+I 3682-3702 function openNpcModal
+I 3704-3717 function closeNpcModal
+I 3719-3772 function renderStashContents
+I 3774-3788 function openStashModal
+I 3790-3799 function closeStashModal
+I 3801-3810 function setFullscreenState
+I 3812-3824 function formatSavedRunSummary
+I 3826-3920 function showTitle
+I 3922-3927 function hideTitle
+I 3929-3939 function confirmHeroSelection
+I 3941-4000 function showSelect
+I 4002-4008 function hideSelect
+I 4010-4046 function showUpgrades
+I 4048-4058 function hideUpgrades
+I 4060-4065 function pickUpgradeByIndex
+I 4067-4073 function setHeroMeta
+I 4075-4137 function resolveActionSlots
+I 4139-4805 function updateState
+I 4807-4833 function showBanner
+I 4836-4840 ExpressionStatement: listen(dom.btnPlay, 'click', () => { dom.btnPlay.blur(); hideT
+I 4842-4848 IfStatement: if (dom.btnContinue) { listen(dom.btnContinue, 'click', () => { 
+I 4850-4874 IfStatement: if (dom.selectCards) { listen(dom.selectCards, 'click', (e) => { 
+I 4876-4902 IfStatement: if (dom.selectModelCards) { listen(dom.selectModelCards, 'click', 
+I 4904-4907 ExpressionStatement: listen(dom.btnEnterArena, 'click', () => { dom.btnEnterArena.blur(
+I 4909-4925 IfStatement: if (dom.upgradeDock) { const swallowPointer = (e) => { e.sto
+I 4927-5002 IfStatement: if (typeof window !== 'undefined' && window.addEventListener) { li
+I 5004-5009 IfStatement: if (dom.tabControlsMouse) { listen(dom.tabControlsMouse, 'click', 
+I 5011-5016 IfStatement: if (dom.tabControlsXbox) { listen(dom.tabControlsXbox, 'click', ()
+I 5018-5029 IfStatement: if (dom.xboxBindRows) { listen(dom.xboxBindRows, 'click', (e) => {
+I 5031-5039 IfStatement: if (dom.xboxButtonChips) { listen(dom.xboxButtonChips, 'click', (e
+I 5041-5047 IfStatement: if (dom.btnXboxCancelCapture) { listen(dom.btnXboxCancelCapture, '
+I 5049-5060 IfStatement: if (dom.mouseBindRows) { listen(dom.mouseBindRows, 'change', (e) =
+I 5062-5065 ExpressionStatement: listen(dom.btnMouse, 'click', () => { dom.btnMouse.blur(); ope
+I 5067-5081 ExpressionStatement: listen(dom.btnMouseReset, 'click', () => { dom.btnMouseReset.blur(
+I 5083-5086 ExpressionStatement: listen(dom.btnMouseDone, 'click', () => { dom.btnMouseDone.blur();
+I 5088-5094 IfStatement: if (dom.mouseOverlay) { listen(dom.mouseOverlay, 'click', (e) => {
+I 5096-5108 IfStatement: if (dom.mapFastTravelList) { listen(dom.mapFastTravelList, 'click'
+I 5110-5113 ExpressionStatement: listen(dom.btnMap, 'click', () => { dom.btnMap.blur(); callbac
+I 5115-5127 IfStatement: if (dom.btnInventory) { listen(dom.btnInventory, 'click', () => { 
+I 5129-5134 IfStatement: if (dom.btnInventoryClose) { listen(dom.btnInventoryClose, 'click'
+I 5136-5148 IfStatement: if (dom.inventoryOverlay) { const swallowInvPointer = (e) => { 
+I 5150-5170 IfStatement: if (dom.invBackpackGrid) { listen(dom.invBackpackGrid, 'click', (e
+I 5172-5177 IfStatement: if (dom.btnNpcClose) { listen(dom.btnNpcClose, 'click', () => { 
+I 5179-5191 IfStatement: if (dom.npcOverlay) { const swallowNpcPointer = (e) => { e.s
+I 5193-5301 IfStatement: if (dom.npcContent) { listen(dom.npcContent, 'click', (e) => { 
+I 5303-5308 IfStatement: if (dom.btnStashClose) { listen(dom.btnStashClose, 'click', () => 
+I 5310-5338 IfStatement: if (dom.stashOverlay) { const swallowStashPointer = (e) => { 
+I 5340-5350 ForOfStatement: for (const selectorEl of [dom.titleTormentSelector, dom.mapTormentSele
+I 5352-5359 IfStatement: if (dom.btnBossRush) { listen(dom.btnBossRush, 'click', () => { 
+I 5361-5368 IfStatement: if (dom.btnMapBossRush) { listen(dom.btnMapBossRush, 'click', () =
+I 5370-5376 IfStatement: if (dom.btnSprint) { listen(dom.btnSprint, 'click', (e) => { 
+I 5378-5384 IfStatement: if (dom.btnStance) { listen(dom.btnStance, 'click', (e) => { 
+I 5386-5392 IfStatement: if (dom.btnPotionHp) { listen(dom.btnPotionHp, 'click', (e) => { 
+I 5394-5400 IfStatement: if (dom.btnPotionMp) { listen(dom.btnPotionMp, 'click', (e) => { 
+I 5402-5404 ExpressionStatement: listen(dom.minimapWrap, 'click', () => { callbacks.onToggleMap?.()
+I 5406-5409 ExpressionStatement: listen(dom.interactPrompt, 'click', () => { dom.interactPrompt.blu
+I 5411-5414 ExpressionStatement: listen(dom.btnMapClose, 'click', () => { dom.btnMapClose.blur(); 
+I 5416-5422 IfStatement: if (dom.mapOverlay) { listen(dom.mapOverlay, 'click', (e) => { 
+I 5424-5434 IfStatement: if (dom.actionBar) { listen(dom.actionBar, 'click', (e) => { 
+I 5436-5445 IfStatement: if (dom.btnMenu) { listen(dom.btnMenu, 'click', () => { dom.
+I 5447-5452 IfStatement: if (dom.btnMenuClose) { listen(dom.btnMenuClose, 'click', () => { 
+I 5454-5466 IfStatement: if (dom.menuOverlay) { const swallowMenuPointer = (e) => { e
+I 5468-5471 ExpressionStatement: listen(dom.btnFullscreen, 'click', () => { dom.btnFullscreen.blur(
+I 5473-5476 ExpressionStatement: listen(dom.btnMute, 'click', () => { dom.btnMute.blur(); callb
+I 5478-5482 ExpressionStatement: listen(dom.btnRespawn, 'click', () => { dom.btnRespawn.blur(); 
+I 5484-5489 ExpressionStatement: listen(dom.btnSwitchHero, 'click', () => { dom.btnSwitchHero.blur(
+I 5491-5491 ExpressionStatement: applyMouseBadgesToActionBar();
+I 5493-5501 function destroy
+I 5503-5539 ReturnStatement: return { showTitle, hideTitle, showSelect, hideSelect,

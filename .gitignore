@@ -1,0 +1,5 @@
+dist/
+node_modules/
+.DS_Store
+# audit screenshots (14 MB); the reports and scripts stay in git
+docs/**/ferramentas/**/*.png

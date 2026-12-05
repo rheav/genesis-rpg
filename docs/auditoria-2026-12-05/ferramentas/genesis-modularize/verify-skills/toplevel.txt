@@ -1,0 +1,101 @@
+83-99	const	STEEL_HEX
+101-101	let	nextSeed
+102-102	const	seed
+107-107	export const	VOID_PAL
+108-108	export const	PLAGUE_PAL
+110-121	export FunctionDeclaration	createPaletteMap
+123-359	export const	PALETTE_MAPS
+365-396	export FunctionDeclaration	buildActorFromPose
+401-429	export FunctionDeclaration	buildBoxActor
+431-443	export FunctionDeclaration	getCombatWorld
+445-447	export FunctionDeclaration	emitSfx
+449-451	export FunctionDeclaration	getZScale
+453-453	export const	YAW_STEPS
+454-454	export const	YAW_STEP
+456-462	export FunctionDeclaration	normalizeYaw
+464-468	export FunctionDeclaration	snapYaw
+470-476	export FunctionDeclaration	turnTowardYaw
+478-484	FunctionDeclaration	syncPlayerYawFromAim
+486-497	export FunctionDeclaration	getWorldBounds
+499-509	export FunctionDeclaration	clampPosSafe
+511-522	export FunctionDeclaration	spawnWorldFx
+524-549	FunctionDeclaration	resolveFloatingTextColor
+551-599	export FunctionDeclaration	spawnFloatingText
+601-606	FunctionDeclaration	makeProjectileAngle
+608-675	export FunctionDeclaration	getPlayerAimVector
+677-716	FunctionDeclaration	findBestAimPoint
+718-732	FunctionDeclaration	getActorDescForMonster
+734-746	FunctionDeclaration	addTimedPlayerFx
+748-751	FunctionDeclaration	spawnParryRadiantBurst
+753-760	const	SILENT_STATUS_FX
+762-767	FunctionDeclaration	setMonsterStatusSkin
+772-863	export FunctionDeclaration	applyStatusToMonster
+865-882	export FunctionDeclaration	setPlayerSprint
+884-974	export FunctionDeclaration	createPlayerCompanion
+976-1104	export FunctionDeclaration	updatePlayerCompanion
+1106-1123	export FunctionDeclaration	clearMonsterStatus
+1125-1174	export FunctionDeclaration	triggerChainArc
+1176-1227	export FunctionDeclaration	spawnScorchedPool
+1229-1271	export FunctionDeclaration	hitDestructiblesInBox
+1276-1577	export FunctionDeclaration	applyDamageToMonster
+1582-1625	FunctionDeclaration	hitMonstersInBox
+1627-1631	FunctionDeclaration	advanceAlongWorld
+1636-1742	export FunctionDeclaration	reflectProjectile
+1744-1775	FunctionDeclaration	triggerPaladinParryBonus
+1777-1824	export FunctionDeclaration	tryParryProjectiles
+1828-2121	export FunctionDeclaration	startPlayerAction
+2123-2134	export FunctionDeclaration	stopPlayerDefense
+2138-2152	FunctionDeclaration	startRangerQuickShot
+2154-2173	FunctionDeclaration	startRangerDaggerFlurry
+2175-2192	FunctionDeclaration	startRangerArrowVolley
+2194-2237	FunctionDeclaration	startRangerStarfall
+2241-2255	FunctionDeclaration	startMageFireTornado
+2257-2286	FunctionDeclaration	startMageMeteorCall
+2288-2315	FunctionDeclaration	startMageBlizzardVortex
+2317-2331	FunctionDeclaration	startMageShatterLance
+2333-2351	FunctionDeclaration	startKnightHolySmite
+2353-2371	FunctionDeclaration	startKnightSeismicTremor
+2373-2396	FunctionDeclaration	startKnightStormDash
+2398-2420	FunctionDeclaration	startKnightBloodCleave
+2422-2448	FunctionDeclaration	startRangerVenomRain
+2450-2464	FunctionDeclaration	startRangerPiercingNova
+2466-2484	FunctionDeclaration	startRangerShadowReap
+2486-2504	FunctionDeclaration	startRangerFrostFangs
+2508-2527	FunctionDeclaration	startKnightSlash
+2529-2548	FunctionDeclaration	startKnightBladeCombo
+2550-2572	FunctionDeclaration	startKnightDashStrike
+2574-2589	FunctionDeclaration	startKnightGroundPound
+2593-2607	FunctionDeclaration	startMageBolt
+2609-2633	FunctionDeclaration	startMageFireball
+2635-2650	FunctionDeclaration	startMageFrostNova
+2652-2726	FunctionDeclaration	startMageLightningCall
+2730-2794	FunctionDeclaration	spawnConsecrationZone
+2796-2927	FunctionDeclaration	spawnBlessedHammers
+2929-2967	FunctionDeclaration	startPaladinStrike
+2969-2985	FunctionDeclaration	startPaladinBlessedHammers
+2987-3001	FunctionDeclaration	startPaladinConsecration
+3003-3030	FunctionDeclaration	startPaladinHeavensWrath
+3032-3061	FunctionDeclaration	startPaladinCathedralJudgment
+3063-3093	FunctionDeclaration	startPaladinArchangelDescent
+3097-3112	FunctionDeclaration	resolveTargetedPoint
+3114-3129	FunctionDeclaration	startNecroSkullBolt
+3131-3147	FunctionDeclaration	startNecroHexSigil
+3149-3163	FunctionDeclaration	startNecroOrbitSkulls
+3165-3180	FunctionDeclaration	startNecroPlagueMiasma
+3182-3201	FunctionDeclaration	startNecroSoulHarvest
+3203-3218	FunctionDeclaration	startNecroVoidBlackHole
+3222-3237	FunctionDeclaration	startClericRadiantBolt
+3239-3260	FunctionDeclaration	startClericSolarPiercer
+3262-3277	FunctionDeclaration	startClericSanctuaryWell
+3279-3294	FunctionDeclaration	startClericJudgementOfDawn
+3296-3311	FunctionDeclaration	startClericChoirResurrection
+3313-3330	FunctionDeclaration	startClericHaloStorm
+3332-3346	FunctionDeclaration	cleanPose
+3348-3355	FunctionDeclaration	resolveActionAngle
+3360-5845	export FunctionDeclaration	updatePlayerAction
+5847-6024	FunctionDeclaration	spawnMageProjectile
+6030-6254	export FunctionDeclaration	resolvePlayerDefense
+6259-6278	export FunctionDeclaration	resolveIncomingProjectileOnPlayer
+6280-6354	export const	DEFENSE_POSES
+6356-6356	export const	HURT_POSE_TRACK
+6357-6357	export ExportNamedDeclaration	export{STAND,READY}

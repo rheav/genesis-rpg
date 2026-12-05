@@ -1,0 +1,90 @@
+# /Users/rheavictor/Code/apps/genesis-rpg/src/world/overworld.js  (2205 linhas, 41 stmts top-level)
+
+## Top-level
+1-1	import ../../vendor/pixelfx/src/core/index.js
+2-2	import ../../vendor/pixelfx/src/fx/fire/campfire.js
+3-3	import ../../vendor/pixelfx/src/fx/fire/brazier.js
+4-4	import ../../vendor/pixelfx/src/fx/ice/ice-crystal.js
+5-5	import ../../vendor/pixelfx/src/fx/lightning/tesla-coil.js
+6-6	import ../../vendor/pixelfx/src/fx/arcane/portal.js
+7-7	import ../../vendor/pixelfx/src/fx/nature/poison-cloud.js
+8-8	import ../engine/assets.js
+10-10	(1)	export const OVERWORLD_COLS	| deps local: - | imports: -
+11-11	(1)	export const OVERWORLD_ROWS	| deps local: - | imports: -
+12-12	(1)	export const TILE_SIZE	| deps local: - | imports: -
+13-13	(1)	export const OVERWORLD_WIDTH	| deps local: OVERWORLD_COLS,TILE_SIZE | imports: -
+14-14	(1)	export const OVERWORLD_HEIGHT	| deps local: OVERWORLD_ROWS,TILE_SIZE | imports: -
+17-17	(1)	const T_WATER	| deps local: - | imports: -
+18-18	(1)	const T_GRASS	| deps local: - | imports: -
+19-19	(1)	const T_SAND	| deps local: - | imports: -
+20-20	(1)	const T_CLIFF_TOP	| deps local: - | imports: -
+21-21	(1)	const T_CLIFF_WALL	| deps local: - | imports: -
+24-24	(1)	const SOLID_NONE	| deps local: - | imports: -
+25-25	(1)	const SOLID_WATER	| deps local: - | imports: -
+26-26	(1)	const SOLID_WALL	| deps local: - | imports: -
+28-134	(107)	export const OVERWORLD_REGIONS	| deps local: - | imports: -
+136-136	(1)	export const DEFAULT_CAMP_AGGRO_RADIUS	| deps local: - | imports: -
+137-137	(1)	export const DEFAULT_CAMP_LEASH_RADIUS	| deps local: - | imports: -
+138-138	(1)	export const DEFAULT_CAMP_RESPAWN_SEC	| deps local: - | imports: -
+140-142	(3)	Function u32Color	| deps local: - | imports: hex
+144-163	(20)	const FALLBACK_COLORS	| deps local: u32Color | imports: -
+165-180	(16)	const MINIMAP_PAL	| deps local: u32Color | imports: -
+182-203	(22)	Function pickAutoTileName	| deps local: - | imports: -
+205-213	(9)	Function resolveRegionIdAt	| deps local: OVERWORLD_REGIONS | imports: -
+215-419	(205)	Function buildTerrainLayout	| deps local: OVERWORLD_COLS,OVERWORLD_ROWS,SOLID_WATER,T_GRASS,T_WATER,T_SAND,T_CLIFF_TOP,T_CLIFF_WALL,SOLID_NONE,SOLID_WALL | imports: -
+421-700	(280)	Function buildWaterAndBridgeOverlays	| deps local: OVERWORLD_COLS,OVERWORLD_ROWS,T_WATER,TILE_SIZE | imports: -
+702-724	(23)	Function createPropSpec	| deps local: - | imports: -
+726-1588	(863)	Function buildOverworldContent	| deps local: createPropSpec | imports: createFx,campfireMod,brazierMod,iceCrystalMod,teslaCoilMod,PAL,portalMod,poisonCloudMod,STAND
+1590-1698	(109)	Function buildTileGridAndMinimap	| deps local: OVERWORLD_COLS,OVERWORLD_ROWS,T_WATER,T_SAND,T_CLIFF_TOP,T_CLIFF_WALL,TILE_SIZE,resolveRegionIdAt,T_GRASS,pickAutoTileName,MINIMAP_PAL | imports: -
+1700-1707	(8)	Function applyRegionTintToRect	| deps local: OVERWORLD_WIDTH | imports: mix
+1709-1827	(119)	Function bakeOverworldBuffer	| deps local: OVERWORLD_WIDTH,OVERWORLD_HEIGHT,OVERWORLD_ROWS,OVERWORLD_COLS,TILE_SIZE,T_WATER,applyRegionTintToRect,FALLBACK_COLORS | imports: isAssetsLoaded,getTile,getSprite,hex,blitBuffer,rand
+1829-1881	(53)	Function drawShorelineFoamToSlice	| deps local: TILE_SIZE,OVERWORLD_COLS,OVERWORLD_ROWS | imports: isAssetsLoaded,getSprite
+1883-1892	(10)	Function resolveCirclePush	| deps local: - | imports: -
+1894-1918	(25)	Function resolveRectPush	| deps local: - | imports: clamp
+1924-2204	(281)	export Function createOverworld	| deps local: buildTerrainLayout,buildWaterAndBridgeOverlays,buildOverworldContent,buildTileGridAndMinimap,OVERWORLD_WIDTH,OVERWORLD_HEIGHT,bakeOverworldBuffer,TILE_SIZE,OVERWORLD_COLS,OVERWORLD_ROWS,SOLID_NONE,resolveRectPush,resolveCirclePush,SOLID_WALL,FALLBACK_COLORS,drawShorelineFoamToSlice,resolveRegionIdAt,OVERWORLD_REGIONS,DEFAULT_CAMP_AGGRO_RADIUS,DEFAULT_CAMP_LEASH_RADIUS,DEFAULT_CAMP_RESPAWN_SEC | imports: isAssetsLoaded,clamp
+
+## Código que roda no import (chamadas em inicializadores top-level)
+144-163	FALLBACK_COLORS: u32Color
+165-180	MINIMAP_PAL: u32Color
+
+## Factory createOverworld 1924-2204 (281 linhas); params: 
+### Estado de closure (let/const/var no corpo)
+1925-1925	const terrain,bridgeMask,rampMask,solidGrid = buildTerrainLayout()
+1926-1926	const waterDecor,groundOverlays,foamTiles = buildWaterAndBridgeOverlays(terrain, bridgeMask)
+1927-1927	const content = buildOverworldContent()
+1928-1928	const tileGrid,minimapColors = buildTileGridAndMinimap(terrain, bridgeMask, solidGrid)
+1930-1930	let bgBuffer = null
+1931-1931	let bgBakedWithAssets = false
+1932-1932	let clock = 0
+### Funções internas e outros statements
+1934-1943	(10)	function ensureBgBuffer
+	  state R: bgBuffer,bgBakedWithAssets,tileGrid,terrain
+	  state W(reassign): bgBuffer,bgBakedWithAssets  MUT: -
+	  calls inner/params: ensureBgBuffer
+1945-2008	(64)	function clampPos
+	  state R: solidGrid,content
+	  state W(reassign): -  MUT: -
+	  calls inner/params: clampPos
+2010-2034	(25)	function isWalkBlocked
+	  state R: solidGrid,content
+	  state W(reassign): -  MUT: -
+	  calls inner/params: isWalkBlocked
+2036-2061	(26)	function isWallBlocked
+	  state R: solidGrid,content
+	  state W(reassign): -  MUT: -
+	  calls inner/params: isWallBlocked
+2063-2089	(27)	function fillBackground
+	  state R: clock,terrain,foamTiles
+	  state W(reassign): -  MUT: -
+	  calls inner/params: fillBackground,ensureBgBuffer
+2091-2138	(48)	function update
+	  state R: clock,waterDecor,content
+	  state W(reassign): clock  MUT: -
+	  calls inner/params: update
+2140-2143	(4)	function getRegionAt
+	  state R: -
+	  state W(reassign): -  MUT: -
+	  calls inner/params: getRegionAt
+2145-2203	(59)	ReturnStatement
+	  uses: terrain,bridgeMask,rampMask,solidGrid,tileGrid,waterDecor,groundOverlays,foamTiles,content,minimapColors,ensureBgBuffer,fillBackground,update,clampPos,isWalkBlocked,isWallBlocked,getRegionAt
+### Nomes top-level usados pela factory: buildTerrainLayout, buildWaterAndBridgeOverlays, buildOverworldContent, buildTileGridAndMinimap, isAssetsLoaded, OVERWORLD_WIDTH, OVERWORLD_HEIGHT, bakeOverworldBuffer, clamp, TILE_SIZE, OVERWORLD_COLS, OVERWORLD_ROWS, SOLID_NONE, resolveRectPush, resolveCirclePush, SOLID_WALL, FALLBACK_COLORS, drawShorelineFoamToSlice, resolveRegionIdAt, OVERWORLD_REGIONS, DEFAULT_CAMP_AGGRO_RADIUS, DEFAULT_CAMP_LEASH_RADIUS, DEFAULT_CAMP_RESPAWN_SEC

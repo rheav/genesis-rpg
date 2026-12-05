@@ -1,0 +1,199 @@
+## hud-env-pills + minimap-wrap  (1)
+   1014[hud-top-right.css] .minimap-wrap  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=display,gap
+## env-pill + hud-banner  (1)
+   1117[hud-top-right.css] .hud-banner  <->  3633[hud-targets.css] .env-pill  spec=0,1,0 props=padding,background,border-top/border,border-bottom/border
+## env-pill + hud-banner-text  (1)
+   1132[hud-top-right.css] .hud-banner-text  <->  3633[hud-targets.css] .env-pill  spec=0,1,0 props=font-size,font-weight,letter-spacing,color
+## hud-env-pills + interact-prompt  (1)
+   1156[hud-action-bar.css] .interact-prompt  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=gap
+## hud-env-pills + interact-key  (1)
+   1183[hud-action-bar.css] .interact-key  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=display,place-items/align-items
+## hud-env-pills + potion-bar  (1)
+   1209[hud-action-bar.css] .potion-bar  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=align-items
+## hud-env-pills + menu-overlay  (1)
+   1560[modals.css] .menu-overlay  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=display,place-items/align-items
+## hud-env-pills + menu-modal  (2)
+   1589[modals.css] .menu-modal  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=display,gap
+   3298[pause-menu.css] .menu-modal  <->  3625[hud-targets.css] .hud-env-pills  spec=0,1,0 props=gap
+## gamepad-status-pill + upgrade-dock  (1)
+   2762[binds.css] .gamepad-status-pill.is-connected  <->  3762[upgrade-dock.css] .upgrade-dock.is-mastery  spec=0,2,0 props=background,border-color,box-shadow
+## upgrade-dock + xbox-capture-box  (1)
+   2871[binds.css] .xbox-capture-box.is-capturing  <->  3762[upgrade-dock.css] .upgrade-dock.is-mastery  spec=0,2,0 props=border-color,background,box-shadow
+## map-status-tag + upgrade-card  (2)
+   3186[map.css] .map-status-tag.is-cleared  <->  3780[upgrade-dock.css] .upgrade-card.is-mastery  spec=0,2,0 props=border-color,background
+   3192[map.css] .map-status-tag.is-locked  <->  3780[upgrade-dock.css] .upgrade-card.is-mastery  spec=0,2,0 props=border-color
+## map-status-tag + tag-mastery + upgrade-tag  (2)
+   3186[map.css] .map-status-tag.is-cleared  <->  3794[upgrade-dock.css] .upgrade-tag.tag-mastery  spec=0,2,0 props=border-color,background,color
+   3192[map.css] .map-status-tag.is-locked  <->  3794[upgrade-dock.css] .upgrade-tag.tag-mastery  spec=0,2,0 props=border-color,color
+## inventory-modal + map-torment-bar  (1)
+   3218[inventory.css] .inventory-modal  <->  3712[boss-rush-torment.css] .map-torment-bar  spec=0,1,0 props=padding
+## inventory-modal + torment-selector  (1)
+   3218[inventory.css] .inventory-modal  <->  3730[boss-rush-torment.css] .torment-selector  spec=0,1,0 props=gap
+## inventory-modal + torment-btn  (1)
+   3218[inventory.css] .inventory-modal  <->  3737[boss-rush-torment.css] .torment-btn  spec=0,1,0 props=padding
+## inventory-modal + map-boss-rush-btn  (1)
+   3218[inventory.css] .inventory-modal  <->  3754[boss-rush-torment.css] .map-boss-rush-btn  spec=0,1,0 props=padding
+## inv-stats-bar + map-torment-bar  (1)
+   3224[inventory.css] .inv-stats-bar  <->  3712[boss-rush-torment.css] .map-torment-bar  spec=0,1,0 props=gap
+## inv-stats-bar + torment-selector  (1)
+   3224[inventory.css] .inv-stats-bar  <->  3730[boss-rush-torment.css] .torment-selector  spec=0,1,0 props=display,gap
+## inv-materials-bar + torment-selector  (1)
+   3231[inventory.css] .inv-materials-bar  <->  3730[boss-rush-torment.css] .torment-selector  spec=0,1,0 props=display,gap
+## inv-materials-bar + torment-btn  (1)
+   3239[inventory.css] .inv-materials-bar  <->  3737[boss-rush-torment.css] .torment-btn  spec=0,1,0 props=padding
+## inv-body + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3376[inventory.css] .inv-body  spec=0,1,0 props=display,align-items,gap
+## inv-equipped-col + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3383[inventory.css] .inv-equipped-col  spec=0,1,0 props=gap
+## inv-backpack-col + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3383[inventory.css] .inv-backpack-col  spec=0,1,0 props=gap
+## inv-backpack-head + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3393[inventory.css] .inv-backpack-head  spec=0,1,0 props=align-items
+## inv-equipped-slots + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3405[inventory.css] .inv-equipped-slots  spec=0,1,0 props=gap
+## inv-backpack-grid + npc-currency-wrap  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3492[inventory.css] .inv-backpack-grid  spec=0,1,0 props=display,gap
+## npc-currency-wrap + stash-modal  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## npc-currency-wrap + stash-body  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,align-items,gap
+## npc-currency-wrap + stash-col  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap
+## npc-currency-wrap + stash-grid  (1)
+   3275[npc.css] .npc-currency-wrap  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,gap
+## menu-modal + stash-modal  (1)
+   3298[pause-menu.css] .menu-modal  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=width,gap,padding
+## menu-modal + stash-body  (1)
+   3298[pause-menu.css] .menu-modal  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=gap
+## menu-modal + stash-col  (1)
+   3298[pause-menu.css] .menu-modal  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap,padding
+## menu-modal + stash-grid  (1)
+   3298[pause-menu.css] .menu-modal  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=gap,padding/padding-right
+## inv-backpack-head + menu-actions-grid  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3393[inventory.css] .inv-backpack-head  spec=0,1,0 props=display
+## menu-actions-grid + stash-modal  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## menu-actions-grid + stash-body  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=grid-template-columns,gap
+## menu-actions-grid + stash-col  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=display,gap
+## menu-actions-grid + stash-grid  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=gap
+## menu-actions-grid + stash-vault-grid  (1)
+   3308[pause-menu.css] .menu-actions-grid  <->  3967[inventory.css] .stash-vault-grid  spec=0,1,0 props=grid-template-columns
+## inv-bag-count + menu-action-btn  (1)
+   3314[pause-menu.css] .menu-action-btn  <->  3399[inventory.css] .inv-bag-count  spec=0,1,0 props=font-size
+## menu-action-btn + stash-modal  (1)
+   3314[pause-menu.css] .menu-action-btn  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=padding
+## menu-action-btn + stash-col  (1)
+   3314[pause-menu.css] .menu-action-btn  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=padding
+## menu-action-btn + stash-grid  (1)
+   3314[pause-menu.css] .menu-action-btn  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=padding/padding-right
+## menu-controls-legend + stash-body  (1)
+   3325[pause-menu.css] .menu-controls-legend  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,gap
+## menu-controls-legend + stash-col  (1)
+   3325[pause-menu.css] .menu-controls-legend  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap,padding,border
+## menu-controls-legend + stash-grid  (1)
+   3325[pause-menu.css] .menu-controls-legend  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,padding/padding-right
+## inv-bag-count + menu-legend-title  (1)
+   3334[pause-menu.css] .menu-legend-title  <->  3399[inventory.css] .inv-bag-count  spec=0,1,0 props=font-size,font-weight,color
+## inv-backpack-head + menu-legend-grid  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3393[inventory.css] .inv-backpack-head  spec=0,1,0 props=display
+## inv-bag-count + menu-legend-grid  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3399[inventory.css] .inv-bag-count  spec=0,1,0 props=font-size
+## menu-legend-grid + stash-body  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=grid-template-columns,gap
+## menu-legend-grid + stash-col  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=display,gap
+## menu-legend-grid + stash-grid  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=gap
+## menu-legend-grid + stash-vault-grid  (1)
+   3341[pause-menu.css] .menu-legend-grid  <->  3967[inventory.css] .stash-vault-grid  spec=0,1,0 props=grid-template-columns
+## inv-body + torment-selector  (1)
+   3376[inventory.css] .inv-body  <->  3730[boss-rush-torment.css] .torment-selector  spec=0,1,0 props=display,gap,align-items
+## inv-equipped-col + torment-btn  (1)
+   3383[inventory.css] .inv-equipped-col  <->  3737[boss-rush-torment.css] .torment-btn  spec=0,1,0 props=padding
+## inv-backpack-col + torment-btn  (1)
+   3383[inventory.css] .inv-backpack-col  <->  3737[boss-rush-torment.css] .torment-btn  spec=0,1,0 props=padding
+## npc-modal + stash-modal  (1)
+   3514[npc.css] .npc-modal  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=width
+## npc-modal + stash-body  (1)
+   3514[npc.css] .npc-modal  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=gap
+## npc-modal + stash-col  (1)
+   3514[npc.css] .npc-modal  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap
+## npc-modal + stash-grid  (1)
+   3514[npc.css] .npc-modal  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=gap
+## npc-header + stash-modal  (1)
+   3519[npc.css] .npc-header  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## npc-header + stash-body  (1)
+   3519[npc.css] .npc-header  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,align-items
+## npc-header + stash-col  (1)
+   3519[npc.css] .npc-header  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap
+## npc-header + stash-grid  (1)
+   3519[npc.css] .npc-header  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,gap
+## npc-identity + stash-body  (1)
+   3526[npc.css] .npc-identity  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,align-items,gap
+## npc-identity + stash-col  (1)
+   3526[npc.css] .npc-identity  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap
+## npc-identity + stash-grid  (1)
+   3526[npc.css] .npc-identity  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,gap
+## npc-portrait + stash-modal  (1)
+   3532[npc.css] .npc-portrait  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=width
+## npc-portrait + stash-col  (1)
+   3532[npc.css] .npc-portrait  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=border,background
+## npc-currency + stash-modal  (1)
+   3546[npc.css] .npc-currency  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## npc-currency + stash-body  (1)
+   3546[npc.css] .npc-currency  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,align-items,gap
+## npc-currency + stash-grid  (1)
+   3546[npc.css] .npc-currency  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,gap
+## npc-content + stash-modal  (1)
+   3552[npc.css] .npc-content  <->  3936[inventory.css] .stash-modal  spec=0,1,0 props=gap
+## npc-content + stash-body  (1)
+   3552[npc.css] .npc-content  <->  3942[inventory.css] .stash-body  spec=0,1,0 props=display,gap
+## npc-content + stash-col  (1)
+   3552[npc.css] .npc-content  <->  3949[inventory.css] .stash-col  spec=0,1,0 props=gap
+## npc-content + stash-grid  (1)
+   3552[npc.css] .npc-content  <->  3958[inventory.css] .stash-grid  spec=0,1,0 props=display,gap
+## npc-row + stash-card  (1)
+   3558[npc.css] .npc-row  <->  3971[inventory.css] .stash-card  spec=0,1,0 props=gap,padding,background,border,border/border-radius
+## npc-row + stash-card-empty  (1)
+   3558[npc.css] .npc-row  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display,align-items/place-items,background,border
+## npc-row + stash-btn  (1)
+   3558[npc.css] .npc-row  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=padding
+## npc-row-info + stash-card  (1)
+   3568[npc.css] .npc-row-info  <->  3971[inventory.css] .stash-card  spec=0,1,0 props=gap
+## npc-row-info + stash-card-empty  (1)
+   3568[npc.css] .npc-row-info  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display
+## npc-row-title + stash-card-empty  (1)
+   3575[npc.css] .npc-row-title  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=font-size,color
+## npc-row-title + stash-btn  (1)
+   3575[npc.css] .npc-row-title  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=font-size
+## npc-row-desc + stash-card-empty  (1)
+   3581[npc.css] .npc-row-desc  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=font-size,color
+## npc-row-desc + stash-btn  (1)
+   3581[npc.css] .npc-row-desc  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=font-size
+## npc-row-meta + stash-card-empty  (1)
+   3586[npc.css] .npc-row-meta  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=font-size,color
+## npc-row-meta + stash-btn  (1)
+   3586[npc.css] .npc-row-meta  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=font-size
+## npc-action-btn + stash-card  (1)
+   3592[npc.css] .npc-action-btn  <->  3971[inventory.css] .stash-card  spec=0,1,0 props=padding
+## npc-action-btn + stash-card-empty  (1)
+   3592[npc.css] .npc-action-btn  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=font-size
+## npc-action-btn + stash-btn  (2)
+   3592[npc.css] .npc-action-btn  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=padding,font-size
+   3598[npc.css] .npc-action-btn:disabled  <->  3997[inventory.css] .stash-btn:disabled  spec=0,2,0 props=opacity
+## npc-quest-card + stash-card-empty  (1)
+   3603[npc.css] .npc-quest-card  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display,background,border
+## npc-quest-card + stash-btn  (1)
+   3603[npc.css] .npc-quest-card  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=padding
+## npc-quest-foot + stash-card-empty  (1)
+   3612[npc.css] .npc-quest-foot  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display,align-items/place-items,border-top/border
+## npc-tab-panel + stash-card  (1)
+   3835[npc.css] .npc-tab-panel  <->  3971[inventory.css] .stash-card  spec=0,1,0 props=gap,padding-right/padding
+## npc-tab-panel + stash-card-empty  (1)
+   3835[npc.css] .npc-tab-panel  <->  3981[inventory.css] .stash-card-empty  spec=0,1,0 props=display
+## npc-tab-panel + stash-btn  (1)
+   3835[npc.css] .npc-tab-panel  <->  3991[inventory.css] .stash-btn  spec=0,1,0 props=padding-right/padding
+groups 1082 kept 97

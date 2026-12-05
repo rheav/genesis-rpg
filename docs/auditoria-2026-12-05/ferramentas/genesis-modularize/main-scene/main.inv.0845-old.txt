@@ -1,0 +1,525 @@
+# /Users/rheavictor/Code/apps/genesis-rpg/src/main.js
+## Top-level
+1-1	import ./ui/hud.js
+2-2	import ./engine/assets.js
+3-3	import ./engine/camera.js
+4-4	import ./engine/renderer.js
+5-5	import ./game/heroes.js
+6-6	import ./game/monsters.js
+7-7	import ./game/input.js
+8-8	import ./game/gamepad.js
+9-9	import ./game/audio.js
+10-10	import ./game/upgrades.js
+11-25	import ./game/storage.js
+26-40	import ./game/inventory.js
+41-41	import ./world/sceneManager.js
+42-42	import ../vendor/pixelfx/src/core/index.js
+43-43	import ../vendor/pixelfx/src/fx/transitions/diamond-wipe.js
+44-44	import ../vendor/pixelfx/src/fx/transitions/burn-away.js
+46-52	const IDLE_INPUT
+54-1735	function boot
+1737-1741	IfStatement
+
+## boot body statements (54-1735)
+55-55	const canvas = getElementById(…)
+56-56	IfStatement
+57-57	const stageEl
+59-63	TryStatement
+65-65	const sceneManager = createSceneManager(…)
+66-66	const initialScene
+67-67	ExpressionStatement
+69-74	const camera = createCamera(…)
+75-75	const renderer = createRenderer(…)
+76-79	const audio = createAudio(…)
+81-81	let mouseBinds = loadMouseBinds(…)
+82-82	let gamepadBinds = loadGamepadBinds(…)
+83-83	const gamepad = createGamepadController(…)
+84-84	const input = createInput(…)
+85-85	const monsterManager = createMonsterManager(…)
+87-87	let heroVisualStyles = loadHeroVisualStyles(…)
+88-92	let player = createPlayer(…)
+94-94	let mode
+95-95	let modeBeforeMouse
+96-96	let modeBeforeMap
+97-97	let modeBeforeInventory
+98-98	let modeBeforeNpc
+99-99	let modeBeforeStash
+100-100	let activeNpc
+101-101	let hasEnteredArena
+102-102	let dayTime
+103-103	let hitstopTimer
+104-104	let reviveTimer
+105-105	let rafId
+106-106	let lastTime = now(…)
+108-108	let records = loadRecords(…)
+109-109	let accountStash = loadAccountStash(…)
+110-110	let runTimeSec
+111-111	let maxRunCombo
+112-112	let persistedRunKills
+113-113	let persistedRunGold
+114-114	let lastPersistedLevel
+115-115	let timePersistAcc
+117-117	let activeDraft
+118-118	const pendingDrafts
+119-119	let transitionState
+120-120	const overlayFx
+121-121	const pendingCombatActions
+123-130	function syncViewportSize
+132-144	function toggleFullscreen
+146-152	function resolveDayPhase
+154-174	function buildCampaignSnapshot
+176-180	function saveCurrentCampaign
+182-189	function resolveDesiredMusicTheme
+191-196	function syncAudioState
+198-239	function persistRunStats
+241-260	function startSceneTransition
+262-278	function buildDraftHeaderOpts
+280-309	function openUpgradeDraft
+311-442	const combatCtx = {object}
+444-460	function respawnCurrentZone
+462-474	function openHeroSelect
+476-492	function closeHeroSelect
+494-529	function toggleWorldMap
+531-542	function buildInventoryModalState
+544-604	function buildNpcModalState
+606-641	function toggleInventory
+643-654	function openNpcDialog
+656-668	function closeNpcDialog
+670-679	function buildStashModalState
+681-691	function openStashDialog
+693-704	function closeStashDialog
+706-712	function toggleSprint
+714-723	function toggleWeaponStance
+725-740	function triggerQuickPotion
+742-746	const STANCE_CONFIG_BY_HERO = {object}
+748-753	function resolveHeroStance
+755-844	function enterWithHero
+846-909	function continueSavedRun
+911-1216	const hud = createHUD(…)
+1219-1219	let resizeObserver
+1220-1223	IfStatement
+1224-1224	const onResize
+1225-1228	const onFullscreenChange
+1229-1231	const onGamepadChange
+1232-1232	ExpressionStatement addEventListener
+1233-1233	ExpressionStatement addEventListener
+1234-1234	ExpressionStatement addEventListener
+1235-1235	ExpressionStatement addEventListener
+1238-1238	const unlockOnce
+1239-1239	ExpressionStatement addEventListener
+1240-1240	ExpressionStatement addEventListener
+1243-1243	ExpressionStatement syncViewportSize
+1244-1244	const initialSave = loadCampaignRun(…)
+1245-1249	const bootUnlockedTorment = max(…)
+1250-1253	const bootTormentLevel = min(…)
+1254-1257	ExpressionStatement reset
+1258-1258	ExpressionStatement snap
+1259-1259	ExpressionStatement setHeroMeta
+1260-1260	ExpressionStatement
+1261-1261	ExpressionStatement setMouseBinds
+1262-1262	ExpressionStatement setGamepadBinds
+1263-1263	ExpressionStatement setGamepadStatus
+1264-1264	ExpressionStatement setFullscreenState
+1265-1274	ExpressionStatement showTitle
+1276-1308	function separateCircle
+1310-1354	function separatePlayerFromWorld
+1356-1421	function processSystemAndQueueActions
+1423-1431	function flushCombatActions
+1433-1503	function updateHud
+1505-1550	function renderCurrentFrame
+1552-1552	let wasGamepadCapturing
+1554-1710	function tick
+1713-1713	ExpressionStatement updateHud
+1714-1714	ExpressionStatement renderCurrentFrame
+1715-1715	ExpressionStatement
+1717-1734	ExpressionStatement addEventListener
+
+## Inner units: closure vars (R=read W=reassign M=mutate) [module-level refs]
+77-77	audio(cb).getPanCenter
+	R: camera
+	W: -	M: -
+	module: -
+78-78	audio(cb).halfSpan
+	R: camera
+	W: -	M: -
+	module: -
+123-130	fn syncViewportSize
+	R: camera, player, renderer, stageEl
+	W: -	M: -
+	module: -
+132-144	fn toggleFullscreen
+	R: audio, stageEl
+	W: -	M: -
+	module: -
+146-152	fn resolveDayPhase
+	R: 
+	W: -	M: -
+	module: -
+154-174	fn buildCampaignSnapshot
+	R: hasEnteredArena, player, runTimeSec, sceneManager
+	W: -	M: -
+	module: -
+176-180	fn saveCurrentCampaign
+	R: buildCampaignSnapshot
+	W: -	M: -
+	module: saveCampaignRun
+182-189	fn resolveDesiredMusicTheme
+	R: monsterManager, sceneManager
+	W: -	M: -
+	module: -
+191-196	fn syncAudioState
+	R: audio, hasEnteredArena, mode, resolveDesiredMusicTheme, transitionState
+	W: -	M: -
+	module: -
+198-239	fn persistRunStats
+	R: hasEnteredArena, lastPersistedLevel, maxRunCombo, monsterManager, persistedRunGold, persistedRunKills, player, records, runTimeSec, saveCurrentCampaign, sceneManager
+	W: lastPersistedLevel, maxRunCombo, persistedRunGold, persistedRunKills, records	M: -
+	module: saveRunProgress
+241-260	fn startSceneTransition
+	R: input, pendingCombatActions, transitionState
+	W: transitionState	M: pendingCombatActions.length=
+	module: burnAwayMod, createFx, diamondWipeMod
+262-278	fn buildDraftHeaderOpts
+	R: player
+	W: -	M: -
+	module: -
+280-309	fn openUpgradeDraft
+	R: activeDraft, audio, buildDraftHeaderOpts, hud, pendingDrafts, player
+	W: activeDraft	M: pendingDrafts.push()
+	module: -
+313-315	combatCtx.get scene
+	R: sceneManager
+	W: -	M: -
+	module: -
+316-318	combatCtx.get arena
+	R: sceneManager
+	W: -	M: -
+	module: -
+329-339	combatCtx.addHitstop
+	R: hitstopTimer, input
+	W: hitstopTimer	M: -
+	module: -
+340-342	combatCtx.addShake
+	R: camera
+	W: -	M: -
+	module: -
+343-345	combatCtx.rumble
+	R: input
+	W: -	M: -
+	module: -
+346-349	combatCtx.playSfx
+	R: audio, sceneManager
+	W: -	M: -
+	module: -
+350-352	combatCtx.showBanner
+	R: hud
+	W: -	M: -
+	module: -
+353-371	combatCtx.requestEnterDungeon
+	R: audio, combatCtx, player, startSceneTransition
+	W: -	M: -
+	module: PAL
+372-379	combatCtx.requestEnterBossRush
+	R: audio, player, startSceneTransition
+	W: -	M: -
+	module: PAL
+380-387	combatCtx.requestExitDungeon
+	R: audio, player, startSceneTransition
+	W: -	M: -
+	module: PAL
+388-392	combatCtx.onMasteryDraft
+	R: input, openUpgradeDraft, persistRunStats
+	W: -	M: -
+	module: -
+393-396	combatCtx.onLevelUpDraft
+	R: openUpgradeDraft, persistRunStats
+	W: -	M: -
+	module: -
+397-405	combatCtx.onDungeonCleared
+	R: hud, input, openUpgradeDraft, persistRunStats, player, sceneManager
+	W: -	M: -
+	module: -
+406-416	combatCtx.onBossRushCleared
+	R: input, openUpgradeDraft, persistRunStats, player, sceneManager
+	W: records	M: -
+	module: saveRunProgress
+417-420	combatCtx.onWaveCleared
+	R: openUpgradeDraft, persistRunStats, player
+	W: -	M: -
+	module: -
+421-423	combatCtx.onChestOpened
+	R: persistRunStats
+	W: -	M: -
+	module: -
+424-426	combatCtx.onDynamicEventCompleted
+	R: persistRunStats
+	W: -	M: -
+	module: -
+427-429	combatCtx.onTormentUnlocked
+	R: persistRunStats
+	W: -	M: -
+	module: -
+430-432	combatCtx.onTalkNpc
+	R: openNpcDialog
+	W: -	M: -
+	module: -
+433-435	combatCtx.openNpcModal
+	R: openNpcDialog
+	W: -	M: -
+	module: -
+436-438	combatCtx.openStashModal
+	R: openStashDialog
+	W: -	M: -
+	module: -
+439-441	combatCtx.onOpenStash
+	R: openStashDialog
+	W: -	M: -
+	module: -
+444-460	fn respawnCurrentZone
+	R: audio, combatCtx, hud, mode, monsterManager, player, sceneManager, transitionState
+	W: -	M: -
+	module: -
+462-474	fn openHeroSelect
+	R: hasEnteredArena, heroVisualStyles, hud, input, pendingCombatActions, player, syncAudioState
+	W: heroVisualStyles, mode	M: pendingCombatActions.length=
+	module: HEROES, loadHeroVisualStyles
+476-492	fn closeHeroSelect
+	R: hasEnteredArena, hud, input, pendingCombatActions, player, syncAudioState, updateHud
+	W: mode	M: pendingCombatActions.length=
+	module: HEROES, loadCampaignRun, loadRecords
+494-529	fn toggleWorldMap
+	R: audio, hasEnteredArena, hud, input, mode, modeBeforeMap, monsterManager, pendingCombatActions, player, sceneManager, syncAudioState, transitionState
+	W: mode, modeBeforeMap	M: pendingCombatActions.length=
+	module: -
+531-542	fn buildInventoryModalState
+	R: player
+	W: -	M: -
+	module: -
+544-604	fn buildNpcModalState
+	R: activeNpc, buildInventoryModalState, player
+	W: -	M: -
+	module: ALCHEMIST_OFFERS, BLACKSMITH_OFFERS, getBlacksmithCost
+606-641	fn toggleInventory
+	R: audio, buildInventoryModalState, hasEnteredArena, hud, input, mode, modeBeforeInventory, pendingCombatActions, syncAudioState, transitionState
+	W: mode, modeBeforeInventory	M: pendingCombatActions.length=
+	module: -
+643-654	fn openNpcDialog
+	R: audio, buildNpcModalState, hasEnteredArena, hud, input, mode, pendingCombatActions, player, syncAudioState, transitionState
+	W: activeNpc, mode, modeBeforeNpc	M: pendingCombatActions.length=
+	module: -
+656-668	fn closeNpcDialog
+	R: hasEnteredArena, hud, input, modeBeforeNpc, pendingCombatActions, syncAudioState
+	W: activeNpc, mode	M: pendingCombatActions.length=
+	module: -
+670-679	fn buildStashModalState
+	R: accountStash, player
+	W: -	M: -
+	module: MAX_STASH_SIZE
+681-691	fn openStashDialog
+	R: audio, buildStashModalState, hasEnteredArena, hud, input, mode, pendingCombatActions, player, syncAudioState, transitionState
+	W: mode, modeBeforeStash	M: pendingCombatActions.length=
+	module: -
+693-704	fn closeStashDialog
+	R: hasEnteredArena, hud, input, modeBeforeStash, pendingCombatActions, syncAudioState
+	W: mode	M: pendingCombatActions.length=
+	module: -
+706-712	fn toggleSprint
+	R: audio, combatCtx, mode, player, transitionState, updateHud
+	W: -	M: -
+	module: -
+714-723	fn toggleWeaponStance
+	R: audio, combatCtx, input, mode, persistRunStats, player, transitionState, updateHud
+	W: -	M: -
+	module: -
+725-740	fn triggerQuickPotion
+	R: audio, combatCtx, hud, mode, persistRunStats, player, transitionState
+	W: -	M: -
+	module: -
+748-753	fn resolveHeroStance
+	R: STANCE_CONFIG_BY_HERO
+	W: -	M: -
+	module: -
+755-844	fn enterWithHero
+	R: audio, camera, combatCtx, hasEnteredArena, heroVisualStyles, hud, input, pendingCombatActions, pendingDrafts, persistRunStats, player, records, resolveHeroStance, sceneManager, syncAudioState, updateHud
+	W: activeDraft, activeNpc, hasEnteredArena, heroVisualStyles, hitstopTimer, lastPersistedLevel, maxRunCombo, mode, persistedRunGold, persistedRunKills, player, reviveTimer, runTimeSec	M: combatCtx.player=, pendingCombatActions.length=, pendingDrafts.length=, player.(deep)=, player.hp=, player.resource=, player.weaponStance=
+	module: HEROES, clearCampaignRun, createPlayer, getHeroVisualStyle, giveItemToPlayer, saveHeroVisualStyle
+846-909	fn continueSavedRun
+	R: audio, camera, combatCtx, heroVisualStyles, hud, input, monsterManager, openHeroSelect, pendingCombatActions, pendingDrafts, persistedRunKills, player, resolveHeroStance, sceneManager, syncAudioState, syncViewportSize, updateHud
+	W: activeDraft, activeNpc, hasEnteredArena, heroVisualStyles, hitstopTimer, lastPersistedLevel, maxRunCombo, mode, persistedRunGold, persistedRunKills, player, reviveTimer, runTimeSec	M: combatCtx.player=, monsterManager.kills=, pendingCombatActions.length=, pendingDrafts.length=, player.weaponStance=
+	module: HEROES, createPlayer, getHeroVisualStyle, loadCampaignRun, saveHeroVisualStyle
+912-916	hud(cb).onStartGame
+	R: audio, openHeroSelect
+	W: -	M: -
+	module: -
+917-919	hud(cb).onContinueRun
+	R: continueSavedRun
+	W: -	M: -
+	module: -
+920-932	hud(cb).onSelectVisualStyle
+	R: audio, hasEnteredArena, heroVisualStyles, hud, player, saveCurrentCampaign, updateHud
+	W: heroVisualStyles	M: -
+	module: HEROES, saveHeroVisualStyle
+933-935	hud(cb).onSelectHero
+	R: enterWithHero, hud
+	W: -	M: -
+	module: -
+936-966	hud(cb).onPickUpgrade
+	R: activeDraft, audio, combatCtx, hud, input, openUpgradeDraft, pendingDrafts, persistRunStats, player
+	W: activeDraft	M: pendingDrafts.shift()
+	module: -
+967-971	hud(cb).onInteract
+	R: audio, combatCtx, mode, player, sceneManager, transitionState
+	W: -	M: -
+	module: -
+972-974	hud(cb).onToggleMap
+	R: toggleWorldMap
+	W: -	M: -
+	module: -
+975-989	hud(cb).onFastTravel
+	R: audio, input, pendingCombatActions, player, startSceneTransition, syncAudioState
+	W: mode	M: pendingCombatActions.length=
+	module: PAL
+990-992	hud(cb).onUsePotion
+	R: triggerQuickPotion
+	W: -	M: -
+	module: -
+993-995	hud(cb).onToggleInventory
+	R: toggleInventory
+	W: -	M: -
+	module: -
+996-1006	hud(cb).onEquipItem
+	R: audio, buildInventoryModalState, combatCtx, persistRunStats, player, updateHud
+	W: -	M: -
+	module: -
+1007-1016	hud(cb).onSalvageItem
+	R: audio, buildInventoryModalState, combatCtx, hud, persistRunStats, player, updateHud
+	W: -	M: -
+	module: -
+1017-1019	hud(cb).onCloseNpc
+	R: closeNpcDialog
+	W: -	M: -
+	module: -
+1020-1031	hud(cb).onBlacksmithUpgrade
+	R: activeNpc, audio, buildNpcModalState, combatCtx, hud, persistRunStats, player, updateHud
+	W: -	M: -
+	module: applyBlacksmithUpgrade
+1032-1045	hud(cb).onBlacksmithEnchant
+	R: activeNpc, audio, buildNpcModalState, combatCtx, hud, input, persistRunStats, player, updateHud
+	W: -	M: -
+	module: enchantItem
+1046-1060	hud(cb).onBlacksmithFuse
+	R: activeNpc, audio, buildNpcModalState, combatCtx, hud, input, persistRunStats, player, updateHud
+	W: -	M: -
+	module: fuseBackpackItems
+1061-1072	hud(cb).onStashStore
+	R: accountStash, audio, buildStashModalState, combatCtx, persistRunStats, player, updateHud
+	W: accountStash	M: -
+	module: saveAccountStash, stashStoreItem
+1073-1084	hud(cb).onStashTake
+	R: accountStash, audio, buildStashModalState, combatCtx, persistRunStats, player, updateHud
+	W: accountStash	M: -
+	module: saveAccountStash, stashTakeItem
+1085-1087	hud(cb).onCloseStash
+	R: closeStashDialog
+	W: -	M: -
+	module: -
+1088-1102	hud(cb).onSetTorment
+	R: audio, combatCtx, hasEnteredArena, hud, records, saveCurrentCampaign, sceneManager, updateHud
+	W: records	M: -
+	module: saveRunProgress
+1103-1121	hud(cb).onStartBossRush
+	R: audio, combatCtx, continueSavedRun, enterWithHero, hasEnteredArena, hud, syncAudioState
+	W: mode	M: -
+	module: loadCampaignRun
+1122-1124	hud(cb).onToggleSprint
+	R: toggleSprint
+	W: -	M: -
+	module: -
+1125-1127	hud(cb).onToggleStance
+	R: toggleWeaponStance
+	W: -	M: -
+	module: -
+1128-1139	hud(cb).onAlchemistBuy
+	R: activeNpc, audio, buildNpcModalState, combatCtx, hud, persistRunStats, player, updateHud
+	W: -	M: -
+	module: buyAlchemistOffer
+1140-1157	hud(cb).onQuestAction
+	R: activeNpc, audio, buildNpcModalState, combatCtx, persistRunStats, player, updateHud
+	W: -	M: -
+	module: acceptQuest, claimQuest
+1158-1162	hud(cb).onTriggerAction
+	R: audio, input, mode, transitionState
+	W: -	M: -
+	module: -
+1163-1165	hud(cb).onRespawnWave
+	R: respawnCurrentZone
+	W: -	M: -
+	module: -
+1166-1172	hud(cb).onToggleMute
+	R: audio
+	W: -	M: -
+	module: -
+1173-1175	hud(cb).onToggleFullscreen
+	R: toggleFullscreen
+	W: -	M: -
+	module: -
+1176-1180	hud(cb).onOpenSelect
+	R: audio, openHeroSelect
+	W: -	M: -
+	module: -
+1181-1187	hud(cb).onUpdateMouseBinds
+	R: audio, hud, input, mouseBinds
+	W: mouseBinds	M: -
+	module: saveMouseBinds
+1188-1194	hud(cb).onChangeGamepadBinds
+	R: audio, gamepad, gamepadBinds, hud
+	W: gamepadBinds	M: -
+	module: saveGamepadBinds
+1195-1215	hud(cb).onOpenMouseConfig
+	R: audio, gamepad, hasEnteredArena, hud, input, mode, modeBeforeMouse, pendingCombatActions, syncAudioState
+	W: mode, modeBeforeMouse	M: pendingCombatActions.length=
+	module: -
+1224-1224	fn onResize
+	R: syncViewportSize
+	W: -	M: -
+	module: -
+1225-1228	fn onFullscreenChange
+	R: hud, syncViewportSize
+	W: -	M: -
+	module: -
+1229-1231	fn onGamepadChange
+	R: gamepad, hud
+	W: -	M: -
+	module: -
+1238-1238	fn unlockOnce
+	R: audio
+	W: -	M: -
+	module: -
+1276-1308	fn separateCircle
+	R: 
+	W: -	M: -
+	module: -
+1310-1354	fn separatePlayerFromWorld
+	R: camera, monsterManager, player, sceneManager, separateCircle
+	W: -	M: player.wx=, player.wz=
+	module: -
+1356-1421	fn processSystemAndQueueActions
+	R: audio, closeHeroSelect, combatCtx, input, mode, openHeroSelect, pendingCombatActions, player, respawnCurrentZone, sceneManager, toggleFullscreen, toggleInventory, toggleSprint, toggleWeaponStance, toggleWorldMap, transitionState, triggerQuickPotion
+	W: -	M: pendingCombatActions.push()
+	module: -
+1423-1431	fn flushCombatActions
+	R: combatCtx, input, mode, pendingCombatActions, player, transitionState
+	W: -	M: pendingCombatActions.shift()
+	module: -
+1433-1503	fn updateHud
+	R: audio, buildStashModalState, dayTime, hud, input, mode, monsterManager, player, records, resolveDayPhase, runTimeSec, sceneManager, transitionState
+	W: -	M: -
+	module: -
+1505-1550	fn renderCurrentFrame
+	R: camera, dayTime, mode, monsterManager, overlayFx, player, renderer, sceneManager, transitionState
+	W: -	M: -
+	module: -
+1554-1710	fn tick
+	R: audio, camera, combatCtx, dayTime, flushCombatActions, gamepad, hasEnteredArena, hitstopTimer, hud, input, lastTime, mode, monsterManager, overlayFx, pendingCombatActions, persistRunStats, player, processSystemAndQueueActions, records, renderCurrentFrame, resolveDesiredMusicTheme, reviveTimer, runTimeSec, saveCurrentCampaign, sceneManager, separatePlayerFromWorld, syncAudioState, tick, timePersistAcc, transitionState, updateHud, wasGamepadCapturing
+	W: dayTime, hitstopTimer, lastTime, rafId, reviveTimer, runTimeSec, timePersistAcc, transitionState, wasGamepadCapturing	M: overlayFx.splice(), pendingCombatActions.length=, player.wx=, player.wz=, transitionState.swapped=
+	module: IDLE_INPUT

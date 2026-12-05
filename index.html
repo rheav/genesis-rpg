@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genesis ARPG — 2.5D Pixel Action RPG</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport-root">
+      <div id="viewport-stage" class="viewport-stage">
+        <canvas id="game-canvas" width="800" height="450"></canvas>
+
+        <div id="hud-overlay" class="hud-overlay hero-knight biome-courtyard" aria-label="Game HUD">
+          <div class="hud-top-row">
+            <section id="hud-top-left" class="hud-left-col" aria-label="Hero status and quests">
+              <div id="hero-panel" class="hud-panel hud-hero">
+                <div id="hero-portrait" class="hero-portrait" aria-hidden="true">
+                  <div id="hero-portrait-fallback" class="hero-portrait-fallback">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#131622" />
+                      <rect x="6" y="1" width="4" height="2" fill="#c93b3b" />
+                      <rect x="5" y="3" width="6" height="1" fill="#e6b84c" />
+                      <rect x="4" y="4" width="8" height="6" fill="#9ea8ba" />
+                      <rect x="5" y="4" width="6" height="1" fill="#d7e0ee" />
+                      <rect x="5" y="6" width="6" height="2" fill="#181b26" />
+                      <rect x="6" y="6" width="1" height="1" fill="#f6d365" />
+                      <rect x="9" y="6" width="1" height="1" fill="#f6d365" />
+                      <rect x="5" y="9" width="6" height="1" fill="#6f7889" />
+                      <rect x="3" y="10" width="10" height="5" fill="#5e687a" />
+                      <rect x="4" y="10" width="8" height="2" fill="#8994a8" />
+                      <rect x="6" y="10" width="4" height="5" fill="#c99b3b" />
+                      <rect x="7" y="11" width="2" height="3" fill="#f3d27a" />
+                    </svg>
+                  </div>
+                  <canvas id="hero-portrait-canvas" class="hero-portrait-canvas is-hidden" width="64" height="64"></canvas>
+                </div>
+
+                <div class="hero-vitals">
+                  <div class="hero-header">
+                    <div class="hero-identity">
+                      <span id="hero-name" class="hero-name">Knight</span>
+                      <span id="hero-level" class="hero-level">LVL 1</span>
+                    </div>
+                    <span id="defense-badge" class="defense-badge is-idle" aria-hidden="true">SHIELD GUARD</span>
+                  </div>
+
+                  <div class="vital-row vital-hp">
+                    <span class="vital-label">HP</span>
+                    <div class="bar-track" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="140" aria-valuenow="140">
+                      <div id="hp-fill" class="bar-fill bar-fill-hp" style="width: 100%"></div>
+                    </div>
+                    <span id="hp-text" class="vital-num">140 / 140</span>
+                  </div>
+
+                  <div class="vital-row vital-resource">
+                    <span id="resource-label" class="vital-label">STAMINA</span>
+                    <div class="bar-track" role="progressbar" aria-label="Resource" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                      <div id="resource-fill" class="bar-fill bar-fill-resource" style="width: 100%"></div>
+                    </div>
+                    <span id="resource-text" class="vital-num">100 / 100</span>
+                  </div>
+
+                  <div class="hero-meta-row">
+                    <div class="xp-wrap" title="Experience progress">
+                      <span class="xp-label">XP</span>
+                      <div class="xp-track" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0">
+                        <div id="xp-fill" class="xp-fill" style="width: 0%"></div>
+                      </div>
+                      <span id="xp-text" class="xp-num">0 / 80</span>
+                    </div>
+                    <div class="hero-economy">
+                      <span class="gold-pill" title="Gold collected">
+                        <span class="coin-dot" aria-hidden="true"></span>
+                        <span id="gold-value">0</span>
+                      </span>
+                      <span id="cores-pill" class="cores-pill is-hidden" title="Crystal Cores">
+                        ◆ <span id="cores-value">0</span>
+                      </span>
+                      <span id="upgrades-pill" class="upgrades-pill is-hidden" title="Active upgrades">
+                        ✦ <span id="upgrades-count">0</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <aside id="quest-tracker" class="hud-panel quest-tracker is-hidden" aria-label="Active quest" aria-hidden="true">
+                <div class="quest-tracker-header">
+                  <span class="quest-tag">QUEST</span>
+                  <span id="quest-progress" class="quest-progress">0/6</span>
+                </div>
+                <div id="quest-title" class="quest-title">Clear the Outskirts</div>
+                <div id="quest-reward" class="quest-reward">Reward: 100g · 120 XP</div>
+              </aside>
+            </section>
+
+            <section id="hud-top-center" class="hud-top-center" aria-label="Wave and target status">
+              <div class="hud-panel hud-wave-bar">
+                <span id="biome-wrap" class="stat-pill biome-pill is-hidden">
+                  <strong id="biome-value">Pátio Gótico</strong>
+                  <span class="stat-sep" aria-hidden="true">·</span>
+                </span>
+                <span class="stat-pill"><span class="stat-k">WAVE</span> <strong id="wave-value">1</strong></span>
+                <span class="stat-sep" aria-hidden="true">·</span>
+                <span class="stat-pill"><span class="stat-k">KILLS</span> <strong id="kills-value">0</strong></span>
+                <span id="alive-wrap" class="stat-pill is-hidden">
+                  <span class="stat-sep" aria-hidden="true">·</span>
+                  <span class="stat-k">FOES</span> <strong id="alive-value">0</strong>
+                </span>
+                <span id="time-wrap" class="stat-pill is-hidden">
+                  <span class="stat-sep" aria-hidden="true">·</span>
+                  <strong id="run-time-value">00:00</strong>
+                </span>
+                <span id="combo-badge" class="combo-badge is-hidden">x0 COMBO</span>
+              </div>
+
+              <div id="hud-env-pills" class="hud-env-pills is-hidden" aria-label="World time and difficulty status">
+                <span id="day-phase-pill" class="env-pill phase-day is-hidden">DAY</span>
+                <span id="torment-pill" class="env-pill env-torment is-hidden">TORMENT I</span>
+                <span id="boss-rush-pill" class="env-pill env-boss-rush is-hidden">BOSS RUSH 00:00</span>
+              </div>
+
+              <div id="boss-hud" class="hud-panel boss-hud is-hidden" aria-hidden="true">
+                <div class="boss-header">
+                  <div class="boss-title-wrap">
+                    <span class="boss-name-row">
+                      <span class="boss-crown" aria-hidden="true">♛</span>
+                      <span id="boss-name" class="boss-name">Obsidian Warden</span>
+                    </span>
+                    <span id="boss-title" class="boss-subtitle is-hidden"></span>
+                  </div>
+                  <div class="boss-flags">
+                    <span id="boss-enraged-badge" class="boss-flag flag-enraged is-hidden">ENRAGED</span>
+                    <span id="boss-staggered-badge" class="boss-flag flag-staggered is-hidden">STAGGERED</span>
+                    <span id="boss-hp-text" class="target-hp-text">0 / 0</span>
+                  </div>
+                </div>
+                <div class="bar-track boss-hp-track">
+                  <div id="boss-hp-fill" class="bar-fill bar-fill-boss" style="width: 100%"></div>
+                </div>
+                <div id="boss-posture-wrap" class="boss-posture-wrap is-hidden">
+                  <div class="bar-track boss-posture-track">
+                    <div id="boss-posture-fill" class="bar-fill bar-fill-posture" style="width: 0%"></div>
+                  </div>
+                  <span id="boss-posture-text" class="boss-posture-text">0 / 100</span>
+                </div>
+                <div id="boss-statuses" class="target-statuses"></div>
+              </div>
+
+              <div id="target-panel" class="hud-panel target-panel is-hidden" aria-hidden="true">
+                <div class="target-header">
+                  <div class="target-title-wrap">
+                    <span id="target-name" class="target-name">Enemy</span>
+                    <span id="target-kind" class="target-kind is-hidden"></span>
+                  </div>
+                  <span id="target-hp-text" class="target-hp-text">0 / 0</span>
+                </div>
+                <div class="bar-track target-bar-track">
+                  <div id="target-hp-fill" class="bar-fill bar-fill-target" style="width: 100%"></div>
+                </div>
+                <div id="target-posture-wrap" class="target-posture-wrap is-hidden">
+                  <div class="bar-track target-posture-track">
+                    <div id="target-posture-fill" class="bar-fill bar-fill-posture" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div id="target-statuses" class="target-statuses"></div>
+              </div>
+
+              <div id="hud-banner" class="hud-banner is-hidden" role="status" aria-live="polite" aria-hidden="true">
+                <span id="hud-banner-text" class="hud-banner-text"></span>
+              </div>
+            </section>
+
+            <section id="hud-top-right" class="hud-top-right" aria-label="Controls and arena actions">
+              <div class="controls-top-row">
+                <span id="gamepad-pill" class="gamepad-pill is-hidden" title="Xbox Controller Connected">XBOX PAD</span>
+                <div class="hud-panel controls-legend">
+                  WASD/Arrows Move · Mouse Aim · 1-5 Skills
+                </div>
+              </div>
+              <div class="hud-actions controls-actions">
+                <button id="btn-inventory" type="button" class="hud-btn" aria-haspopup="dialog" title="Equipment & Backpack (I)">
+                  GEAR [I]
+                </button>
+                <button id="btn-map" type="button" class="hud-btn" aria-haspopup="dialog" title="World Map & Fast Travel (M)">
+                  MAP [M]
+                </button>
+                <button id="btn-mouse" type="button" class="hud-btn" aria-haspopup="dialog" title="Configure Mouse & Xbox Controller Controls">
+                  MOUSE &amp; XBOX
+                </button>
+                <button id="btn-fullscreen" type="button" class="hud-btn" aria-pressed="false" title="Toggle Fullscreen (F)">
+                  FULLSCREEN [F]
+                </button>
+                <button id="btn-mute" type="button" class="hud-btn" aria-pressed="false" title="Toggle Audio">
+                  SFX ON
+                </button>
+                <button id="btn-respawn" type="button" class="hud-btn" title="Respawn Wave (R)">
+                  Respawn Wave
+                </button>
+                <button id="btn-switch-hero" type="button" class="hud-btn hud-btn-accent" title="Switch Hero (Tab)">
+                  Switch Hero
+                </button>
+              </div>
+
+              <div id="minimap-wrap" class="hud-panel minimap-wrap" title="Click or press [M] to open World Map">
+                <div class="minimap-header">
+                  <span id="zone-name" class="minimap-zone">Bastion Haven</span>
+                  <span id="dungeons-progress" class="minimap-dungeons">DUNGEONS 0/3</span>
+                </div>
+                <canvas id="minimap-canvas" width="160" height="120"></canvas>
+              </div>
+
+              <aside
+                id="upgrade-dock"
+                class="hud-panel upgrade-dock is-hidden"
+                aria-label="Available upgrades"
+                aria-hidden="true"
+              >
+                <div class="upgrade-dock-header">
+                  <span id="upgrade-eyebrow" class="upgrade-dock-eyebrow">BLESSING OF THE ARENA</span>
+                  <span id="upgrade-queue-badge" class="upgrade-queue-badge is-hidden">+0 QUEUED</span>
+                </div>
+                <div id="upgrade-cards" class="upgrade-cards" role="listbox" aria-label="Upgrade choices"></div>
+              </aside>
+            </section>
+          </div>
+
+          <div class="hud-bottom-row">
+            <button id="interact-prompt" type="button" class="hud-panel interact-prompt is-hidden" aria-hidden="true">
+              <span id="interact-key" class="interact-key">E</span>
+              <span id="interact-text" class="interact-text">Interact</span>
+            </button>
+
+            <div class="bottom-bars-row">
+              <div id="potion-bar" class="hud-panel potion-bar" aria-label="Quick potions">
+                <button id="btn-potion-hp" type="button" class="potion-slot potion-hp" data-potion="hp" title="Drink Health Potion (Q)">
+                  <span class="potion-top">
+                    <span class="slot-key">Q</span>
+                    <span id="potion-hp-count" class="potion-count">x2</span>
+                  </span>
+                  <span class="potion-label">
+                    <span class="potion-vial vial-hp" aria-hidden="true"></span>
+                    <span>HP Pot</span>
+                  </span>
+                </button>
+                <button id="btn-potion-mp" type="button" class="potion-slot potion-mp" data-potion="mp" title="Drink Focus/Mana Elixir (C)">
+                  <span class="potion-top">
+                    <span class="slot-key">C</span>
+                    <span id="potion-mp-count" class="potion-count">x2</span>
+                  </span>
+                  <span class="potion-label">
+                    <span class="potion-vial vial-mp" aria-hidden="true"></span>
+                    <span>Elixir</span>
+                  </span>
+                </button>
+                <button id="btn-sprint" type="button" class="potion-slot sprint-slot" aria-pressed="false" title="Toggle Out-of-Combat Sprint (+25% SPD · V / Shift)">
+                  <span class="potion-top">
+                    <span class="slot-key">V</span>
+                    <span id="sprint-state-text" class="sprint-state-text">OFF</span>
+                  </span>
+                  <span class="potion-label">
+                    <span class="sprint-icon" aria-hidden="true">»</span>
+                    <span>Sprint</span>
+                  </span>
+                </button>
+                <button id="btn-stance" type="button" class="potion-slot stance-slot is-hammer is-hidden" aria-hidden="true" aria-pressed="false" title="Swap Weapon Stance (X)">
+                  <span class="potion-top">
+                    <span id="stance-mode-tag" class="stance-mode-tag">STANCE</span>
+                    <span class="slot-key">[X]</span>
+                  </span>
+                  <span class="potion-label">
+                    <span id="stance-label" class="stance-label">2H HAMMER</span>
+                  </span>
+                </button>
+              </div>
+
+              <nav id="action-bar" class="hud-panel action-bar" aria-label="Combat action bar">
+              <button type="button" class="action-slot is-ready" data-action-slot="0" data-action-key="1" title="Sword Slash">
+                <span class="slot-cd-fill" style="--cd-pct: 0%"></span>
+                <span class="slot-top">
+                  <span class="slot-top-left">
+                    <span class="slot-key">1</span>
+                    <span class="slot-mouse-badge">LMB</span>
+                  </span>
+                  <span class="slot-cost"></span>
+                </span>
+                <span class="slot-name">Sword Slash</span>
+                <span class="slot-cd-text"></span>
+              </button>
+
+              <button type="button" class="action-slot is-ready" data-action-slot="1" data-action-key="2" title="Aegis Guard / Parry">
+                <span class="slot-cd-fill" style="--cd-pct: 0%"></span>
+                <span class="slot-top">
+                  <span class="slot-top-left">
+                    <span class="slot-key">2</span>
+                    <span class="slot-mouse-badge">RMB</span>
+                  </span>
+                  <span class="slot-cost"></span>
+                </span>
+                <span class="slot-name">Aegis Guard</span>
+                <span class="slot-cd-text"></span>
+              </button>
+
+              <button type="button" class="action-slot is-ready" data-action-slot="2" data-action-key="3" title="Blade Combo">
+                <span class="slot-cd-fill" style="--cd-pct: 0%"></span>
+                <span class="slot-top">
+                  <span class="slot-top-left">
+                    <span class="slot-key">3</span>
+                    <span class="slot-mouse-badge">MMB</span>
+                  </span>
+                  <span class="slot-cost">20 STM</span>
+                </span>
+                <span class="slot-name">Blade Combo</span>
+                <span class="slot-cd-text"></span>
+              </button>
+
+              <button type="button" class="action-slot is-ready" data-action-slot="3" data-action-key="4" title="Dash Strike">
+                <span class="slot-cd-fill" style="--cd-pct: 0%"></span>
+                <span class="slot-top">
+                  <span class="slot-top-left">
+                    <span class="slot-key">4</span>
+                    <span class="slot-mouse-badge">M4</span>
+                  </span>
+                  <span class="slot-cost">25 STM</span>
+                </span>
+                <span class="slot-name">Dash Strike</span>
+                <span class="slot-cd-text"></span>
+              </button>
+
+              <button type="button" class="action-slot is-ready" data-action-slot="4" data-action-key="5" title="Ground Pound">
+                <span class="slot-cd-fill" style="--cd-pct: 0%"></span>
+                <span class="slot-top">
+                  <span class="slot-top-left">
+                    <span class="slot-key">5</span>
+                    <span class="slot-mouse-badge">M5</span>
+                  </span>
+                  <span class="slot-cost">35 STM</span>
+                </span>
+                <span class="slot-name">Ground Pound</span>
+                <span class="slot-cd-text"></span>
+              </button>
+            </nav>
+            </div>
+          </div>
+        </div>
+
+        <section
+          id="title-overlay"
+          class="title-overlay is-open"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="title-heading"
+          aria-hidden="false"
+        >
+          <div class="title-modal">
+            <header class="title-header">
+              <div class="title-crest" aria-hidden="true">
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                  <rect width="16" height="16" fill="#0f121e" />
+                  <rect x="7" y="1" width="2" height="9" fill="#d7e0ee" />
+                  <rect x="4" y="9" width="8" height="2" fill="#e2be6e" />
+                  <rect x="7" y="11" width="2" height="3" fill="#7c5638" />
+                  <rect x="6" y="14" width="4" height="1" fill="#e2be6e" />
+                  <rect x="2" y="4" width="2" height="2" fill="#63d8ff" />
+                  <rect x="12" y="4" width="2" height="2" fill="#ff793b" />
+                </svg>
+              </div>
+              <p class="select-eyebrow">2.5D PIXEL ACTION RPG // PIXELFX + PLINKFX</p>
+              <h1 id="title-heading" class="title-heading">GENESIS ARENA</h1>
+              <p class="title-subtitle">
+                Carve through cursed gothic halls, shatter enemy posture, forge elemental combos, and conquer the Guardians.
+              </p>
+            </header>
+
+            <div class="title-cta-row">
+              <button id="btn-continue" type="button" class="enter-arena-btn title-continue-btn is-hidden">
+                CONTINUE RUN
+              </button>
+              <button id="btn-play" type="button" class="enter-arena-btn title-play-btn">NEW RUN</button>
+              <button id="btn-boss-rush" type="button" class="enter-arena-btn title-boss-rush-btn" title="Clear all 3 Dungeons to unlock Boss Rush">
+                BOSS RUSH
+              </button>
+            </div>
+            <div id="continue-summary" class="continue-summary is-hidden" aria-live="polite"></div>
+
+            <div class="torment-bar-wrap" aria-label="Torment difficulty tier">
+              <span class="torment-bar-label">DIFFICULTY</span>
+              <div id="title-torment-selector" class="torment-selector" role="group" aria-label="Torment tiers">
+                <button type="button" class="hud-btn torment-btn is-active" data-torment-tier="0">NORMAL</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="1" disabled>TORMENT I</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="2" disabled>TORMENT II</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="3" disabled>TORMENT III</button>
+              </div>
+            </div>
+
+            <section id="records-panel" class="records-panel" aria-label="Hall of Records">
+              <div class="records-header">
+                <span class="records-title">HALL OF RECORDS</span>
+                <span id="rec-runs-played" class="records-runs">RUNS: 0</span>
+              </div>
+              <div class="records-grid">
+                <div class="record-cell">
+                  <span class="record-k">BEST WAVE</span>
+                  <strong id="rec-best-wave" class="record-v">0</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">MAX COMBO</span>
+                  <strong id="rec-max-combo" class="record-v">0</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">TOTAL KILLS</span>
+                  <strong id="rec-total-kills" class="record-v">0</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">BEST RUN TIME</span>
+                  <strong id="rec-best-time" class="record-v">--:--</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">TOTAL GOLD</span>
+                  <strong id="rec-total-gold" class="record-v">0</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">DUNGEONS</span>
+                  <strong id="rec-dungeons-cleared" class="record-v">0/3</strong>
+                </div>
+                <div class="record-cell">
+                  <span class="record-k">BOSS RUSH</span>
+                  <strong id="rec-boss-rush" class="record-v">--:--</strong>
+                </div>
+              </div>
+            </section>
+
+            <footer class="title-footer">
+              <span>WASD/Arrows Move · Mouse Aim · 1-5 Skills · E Interact · M Map · F Fullscreen · Tab Switch Hero</span>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="select-overlay"
+          class="select-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="select-title"
+          aria-hidden="true"
+        >
+          <div id="select-modal" class="select-modal hero-theme-knight">
+            <header class="select-header">
+              <div class="select-title-bar">
+                <div class="select-heading-copy">
+                  <p class="select-eyebrow">GENESIS ARENA // 2.5D PIXEL ACTION RPG</p>
+                  <h1 id="select-title" class="select-title">Choose Your Champion</h1>
+                </div>
+                <div class="select-step-pills" aria-label="Selection steps">
+                  <span id="step-pill-1" class="step-pill is-active">1 · Classe</span>
+                  <span class="step-pill-arrow" aria-hidden="true">→</span>
+                  <span id="step-pill-2" class="step-pill is-ready">2 · Visual da Classe</span>
+                </div>
+              </div>
+            </header>
+
+            <section id="select-class-step" class="select-step-section" aria-labelledby="select-step-1-heading">
+              <div class="select-step-bar">
+                <h2 id="select-step-1-heading" class="select-step-heading">Passo 1 · Escolha a Classe</h2>
+                <span class="select-step-note">6 Classes · Clique para selecionar e pré-visualizar modelos</span>
+              </div>
+              <div id="select-cards" class="select-cards" role="listbox" aria-label="Hero Classes">
+              <article
+                class="hero-card hero-card-knight is-selected"
+                data-hero-id="knight"
+                role="option"
+                tabindex="0"
+                aria-selected="true"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#131622" />
+                      <rect x="6" y="1" width="4" height="2" fill="#c93b3b" />
+                      <rect x="5" y="3" width="6" height="1" fill="#e6b84c" />
+                      <rect x="4" y="4" width="8" height="6" fill="#9ea8ba" />
+                      <rect x="5" y="4" width="6" height="1" fill="#d7e0ee" />
+                      <rect x="5" y="6" width="6" height="2" fill="#181b26" />
+                      <rect x="6" y="6" width="1" height="1" fill="#f6d365" />
+                      <rect x="9" y="6" width="1" height="1" fill="#f6d365" />
+                      <rect x="5" y="9" width="6" height="1" fill="#6f7889" />
+                      <rect x="3" y="10" width="10" height="5" fill="#5e687a" />
+                      <rect x="4" y="10" width="8" height="2" fill="#8994a8" />
+                      <rect x="6" y="10" width="4" height="5" fill="#c99b3b" />
+                      <rect x="7" y="11" width="2" height="3" fill="#f3d27a" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Knight</h2>
+                      <span class="hero-card-tag tag-stamina">STAMINA</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Ironclad frontline duelist who cleaves through swarms, parries lethal blows, and shatters stone.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">140</strong></div>
+                  <div class="mini-stat"><span class="mini-k">STAMINA</span><strong class="mini-v">100</strong></div>
+                  <div class="mini-stat"><span class="mini-k">ARMOR</span><strong class="mini-v">Heavy</strong></div>
+                  <div class="mini-stat"><span class="mini-k">RANGE</span><strong class="mini-v">Melee</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Sword Slash</span>
+                      <span class="kit-desc">Crisp broadsword arc with knockback</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Aegis Guard / Parry</span>
+                      <span class="kit-desc">Blocks frontal damage; timed block parries</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Blade Combo</span>
+                    <span class="skill-row-desc">Rapid 3-hit flurry finishing in a heavy cleave</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Dash Strike</span>
+                    <span class="skill-row-desc">Lunges forward through foes with a piercing thrust</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Ground Pound</span>
+                    <span class="skill-row-desc">Seismic slam that damages and stuns nearby monsters</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-card hero-card-mage"
+                data-hero-id="mage"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#14091f" />
+                      <rect x="5" y="1" width="6" height="2" fill="#3e1b63" />
+                      <rect x="4" y="2" width="8" height="2" fill="#6a2e9e" />
+                      <rect x="5" y="2" width="5" height="1" fill="#9248cc" />
+                      <rect x="3" y="4" width="9" height="5" fill="#6a2e9e" />
+                      <rect x="3" y="4" width="1" height="5" fill="#3e1b63" />
+                      <rect x="11" y="4" width="1" height="5" fill="#3e1b63" />
+                      <rect x="5" y="4" width="6" height="3" fill="#0d0617" />
+                      <rect x="6" y="5" width="1" height="1" fill="#5ce1ff" />
+                      <rect x="9" y="5" width="1" height="1" fill="#d6fbff" />
+                      <rect x="5" y="7" width="6" height="2" fill="#e6ecf7" />
+                      <rect x="6" y="9" width="4" height="2" fill="#bac6dc" />
+                      <rect x="7" y="11" width="2" height="1" fill="#e6ecf7" />
+                      <rect x="3" y="9" width="3" height="6" fill="#6a2e9e" />
+                      <rect x="10" y="9" width="2" height="6" fill="#6a2e9e" />
+                      <rect x="4" y="12" width="8" height="3" fill="#3e1b63" />
+                      <rect x="4" y="11" width="8" height="1" fill="#7c5638" />
+                      <rect x="7" y="11" width="2" height="1" fill="#cfd8e6" />
+                      <rect x="13" y="5" width="1" height="10" fill="#5b3b24" />
+                      <rect x="14" y="4" width="1" height="4" fill="#3e2717" />
+                      <rect x="12" y="1" width="3" height="3" fill="#1e82d8" />
+                      <rect x="13" y="0" width="1" height="4" fill="#6be5ff" />
+                      <rect x="12" y="2" width="2" height="1" fill="#e0fbff" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Mage <span class="hero-card-sub">Warlock</span></h2>
+                      <span class="hero-card-tag tag-mana">MANA</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Purple-cloaked Warlock wielding a crystal staff, weaving scorching fire, freezing novas, and sky lightning.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">100</strong></div>
+                  <div class="mini-stat"><span class="mini-k">MANA</span><strong class="mini-v">120</strong></div>
+                  <div class="mini-stat"><span class="mini-k">ARMOR</span><strong class="mini-v">Light</strong></div>
+                  <div class="mini-stat"><span class="mini-k">RANGE</span><strong class="mini-v">Ranged</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Arcane Bolt</span>
+                      <span class="kit-desc">Fast bolt of pure mana along your facing</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Arcane Ward / Blink</span>
+                      <span class="kit-desc">Projects a mana barrier and phases clear</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Fireball</span>
+                    <span class="skill-row-desc">Explosive orb that ignites foes with BURNING</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Frost Nova</span>
+                    <span class="skill-row-desc">Cryo ring around you that applies FROZEN</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Lightning Call</span>
+                    <span class="skill-row-desc">Summons thunderbolts that burst and STUN targets</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-card hero-card-ranger"
+                data-hero-id="ranger"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#0d1912" />
+                      <rect x="5" y="1" width="6" height="2" fill="#1d4a34" />
+                      <rect x="4" y="2" width="8" height="2" fill="#2f7852" />
+                      <rect x="5" y="2" width="5" height="1" fill="#4aa873" />
+                      <rect x="3" y="4" width="9" height="5" fill="#2f7852" />
+                      <rect x="5" y="5" width="6" height="3" fill="#0c110e" />
+                      <rect x="6" y="6" width="1" height="1" fill="#8fffb4" />
+                      <rect x="9" y="6" width="1" height="1" fill="#8fffb4" />
+                      <rect x="11" y="4" width="2" height="5" fill="#6f4729" />
+                      <rect x="12" y="2" width="1" height="2" fill="#d9e3f0" />
+                      <rect x="3" y="9" width="9" height="6" fill="#1d4a34" />
+                      <rect x="5" y="9" width="5" height="6" fill="#2f7852" />
+                      <rect x="4" y="11" width="7" height="1" fill="#7c5638" />
+                      <rect x="13" y="3" width="1" height="10" fill="#9e6d43" />
+                      <rect x="14" y="4" width="1" height="8" fill="#dfe8f2" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Ranger <span class="hero-card-sub sub-ranger">Shadow Stalker</span></h2>
+                      <span class="hero-card-tag tag-focus">FOCUS</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Agile hooded marksman pairing lethal recurve volleys with shadow daggers and evasive dashes.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">115</strong></div>
+                  <div class="mini-stat"><span class="mini-k">FOCUS</span><strong class="mini-v">110</strong></div>
+                  <div class="mini-stat"><span class="mini-k">SPEED</span><strong class="mini-v">Fast</strong></div>
+                  <div class="mini-stat"><span class="mini-k">RANGE</span><strong class="mini-v">Hybrid</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Quick Shot</span>
+                      <span class="kit-desc">360° recurve arrow that restores +6 Focus on hit</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Shadow Evasion</span>
+                      <span class="kit-desc">Hold to evade 65%; tap while moving to shadow dash</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Dagger Flurry</span>
+                    <span class="skill-row-desc">Twin blade slashes applying BLEEDING DoT</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Arrow Volley</span>
+                    <span class="skill-row-desc">3-arrow piercing fan + close claw strike</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Starfall Barrage</span>
+                    <span class="skill-row-desc">Arcane starfall and multi-arrow sky barrage</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-card hero-card-paladin"
+                data-hero-id="paladin"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#12101d" />
+                      <rect x="4" y="0" width="8" height="1" fill="#ffe885" />
+                      <rect x="3" y="1" width="2" height="2" fill="#f5b83b" />
+                      <rect x="11" y="1" width="2" height="2" fill="#f5b83b" />
+                      <rect x="5" y="2" width="6" height="1" fill="#f0c24b" />
+                      <rect x="4" y="3" width="8" height="6" fill="#dce4f2" />
+                      <rect x="5" y="3" width="6" height="1" fill="#ffffff" />
+                      <rect x="5" y="5" width="6" height="2" fill="#181926" />
+                      <rect x="6" y="5" width="1" height="1" fill="#8cf0ff" />
+                      <rect x="9" y="5" width="1" height="1" fill="#8cf0ff" />
+                      <rect x="2" y="9" width="3" height="6" fill="#9e2434" />
+                      <rect x="11" y="9" width="2" height="6" fill="#9e2434" />
+                      <rect x="4" y="9" width="8" height="6" fill="#aab5cc" />
+                      <rect x="7" y="9" width="2" height="6" fill="#ffd666" />
+                      <rect x="5" y="11" width="6" height="1" fill="#ffd666" />
+                      <rect x="13" y="4" width="2" height="11" fill="#7c5638" />
+                      <rect x="12" y="2" width="4" height="3" fill="#e6ecf7" />
+                      <rect x="13" y="3" width="2" height="1" fill="#7cf2ff" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Paladin <span class="hero-card-sub sub-paladin">Celestial Templar</span></h2>
+                      <span class="hero-card-tag tag-faith">FAITH</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Crusader of Dawn swapping 2H Celestial Hammer &amp; Sword+Shield [X]; deals +35% Undead Bane damage.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">145</strong></div>
+                  <div class="mini-stat"><span class="mini-k">FAITH</span><strong class="mini-v">120</strong></div>
+                  <div class="mini-stat"><span class="mini-k">ARMOR</span><strong class="mini-v">Heavy</strong></div>
+                  <div class="mini-stat"><span class="mini-k">BANE</span><strong class="mini-v">+35% Undead</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Divine Strike</span>
+                      <span class="kit-desc">2H Hammer smash or Sunblade slash (+8 Faith; [X] swap stance)</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Sacred Aegis</span>
+                      <span class="kit-desc">80% Gold-Cross barrier; timed parry heals +12 HP &amp; smites</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Blessed Hammers</span>
+                    <span class="skill-row-desc">3 spiraling celestial hammers orbiting outward</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Consecration</span>
+                    <span class="skill-row-desc">Holy aura zone pulsing damage and +6 HP/s heal</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Heaven's Wrath</span>
+                    <span class="skill-row-desc">Calls sky judgment down (1.6x vs Undead)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-card hero-card-necromancer"
+                data-hero-id="necromancer"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#090612" />
+                      <rect x="3" y="0" width="2" height="3" fill="#d4d0c8" />
+                      <rect x="11" y="0" width="2" height="3" fill="#d4d0c8" />
+                      <rect x="5" y="1" width="6" height="2" fill="#3a2552" />
+                      <rect x="4" y="3" width="8" height="6" fill="#4a3560" />
+                      <rect x="5" y="2" width="6" height="2" fill="#d4d0c8" />
+                      <rect x="5" y="4" width="6" height="4" fill="#0d0818" />
+                      <rect x="6" y="5" width="1" height="1" fill="#6ae696" />
+                      <rect x="9" y="5" width="1" height="1" fill="#6ae696" />
+                      <rect x="6" y="7" width="4" height="1" fill="#b8b0c4" />
+                      <rect x="3" y="9" width="10" height="6" fill="#2b1942" />
+                      <rect x="5" y="9" width="6" height="5" fill="#4a3560" />
+                      <rect x="6" y="10" width="4" height="2" fill="#d4d0c8" />
+                      <rect x="7" y="11" width="2" height="1" fill="#090612" />
+                      <rect x="13" y="2" width="1" height="12" fill="#6d627d" />
+                      <rect x="10" y="1" width="4" height="2" fill="#6ae696" />
+                      <rect x="1" y="11" width="2" height="2" fill="#b678ff" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Necromancer <span class="hero-card-sub sub-necromancer">Blightcaster</span></h2>
+                      <span class="hero-card-tag tag-soul">SOUL</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Horned shadow mage stacking Blight, Poison &amp; Curses (-30% spd, +35% DoT) before reaping Souls.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">108</strong></div>
+                  <div class="mini-stat"><span class="mini-k">SOUL</span><strong class="mini-v">120</strong></div>
+                  <div class="mini-stat"><span class="mini-k">ARMOR</span><strong class="mini-v">Shroud</strong></div>
+                  <div class="mini-stat"><span class="mini-k">STYLE</span><strong class="mini-v">DoT / Curse</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Skull Bolt</span>
+                      <span class="kit-desc">Spectral skull curse ray (+6 Soul; Blighted + Cursed; [X] swap stance)</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Soul Ward / Step</span>
+                      <span class="kit-desc">65% bone ward cursing attackers, or tap+move spectral blink</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Hex Sigil</span>
+                    <span class="skill-row-desc">-30% spd, +35% DoT dmg &amp; Contagion on death</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Plague Miasma</span>
+                    <span class="skill-row-desc">Blight pool + bone hands slowing &amp; stacking Poison</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Soul Harvest</span>
+                    <span class="skill-row-desc">360° scythe reap detonating DoTs &amp; draining HP</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-card hero-card-cleric"
+                data-hero-id="cleric"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <div class="hero-card-top">
+                  <div class="hero-card-portrait" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="pixel-svg">
+                      <rect width="16" height="16" fill="#0f1222" />
+                      <rect x="4" y="0" width="8" height="1" fill="#fff2b8" />
+                      <rect x="3" y="1" width="2" height="2" fill="#ffe07d" />
+                      <rect x="11" y="1" width="2" height="2" fill="#ffe07d" />
+                      <rect x="5" y="1" width="6" height="3" fill="#e6b84c" />
+                      <rect x="6" y="2" width="4" height="2" fill="#fff5e0" />
+                      <rect x="5" y="4" width="6" height="4" fill="#d9c6b0" />
+                      <rect x="6" y="5" width="1" height="1" fill="#63e2ff" />
+                      <rect x="9" y="5" width="1" height="1" fill="#63e2ff" />
+                      <rect x="3" y="8" width="10" height="7" fill="#f2ead8" />
+                      <rect x="5" y="8" width="2" height="7" fill="#2b75c9" />
+                      <rect x="9" y="8" width="2" height="7" fill="#2b75c9" />
+                      <rect x="7" y="9" width="2" height="6" fill="#e6b84c" />
+                      <rect x="13" y="4" width="2" height="8" fill="#63e2ff" />
+                      <rect x="14" y="3" width="1" height="10" fill="#ffe07d" />
+                      <rect x="1" y="10" width="2" height="3" fill="#ffe07d" />
+                    </svg>
+                  </div>
+                  <div class="hero-card-heading">
+                    <div class="hero-card-title-row">
+                      <h2 class="hero-card-name">Cleric <span class="hero-card-sub sub-cleric">Luminary Oracle</span></h2>
+                      <span class="hero-card-tag tag-grace">GRACE</span>
+                    </div>
+                    <p class="hero-card-fantasy">
+                      Radiant Sanctifier channeling a piercing Hard-Light Bow &amp; Sanctuary Well; +35% Undead Bane.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="hero-card-stats">
+                  <div class="mini-stat"><span class="mini-k">HP</span><strong class="mini-v">122</strong></div>
+                  <div class="mini-stat"><span class="mini-k">GRACE</span><strong class="mini-v">130</strong></div>
+                  <div class="mini-stat"><span class="mini-k">ARMOR</span><strong class="mini-v">Vestments</strong></div>
+                  <div class="mini-stat"><span class="mini-k">BANE</span><strong class="mini-v">+35% Undead</strong></div>
+                </div>
+
+                <div class="hero-card-kit">
+                  <div class="kit-summary-row">
+                    <span class="kit-key">1</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Attack · Radiant Bolt</span>
+                      <span class="kit-desc">Holy star bolt (+6 Grace; stacks Searing; [X] swap stance)</span>
+                    </div>
+                  </div>
+                  <div class="kit-summary-row">
+                    <span class="kit-key">2</span>
+                    <div class="kit-info">
+                      <span class="kit-label">Defense · Seraphic Ward / Glide</span>
+                      <span class="kit-desc">75% Holy barrier &amp; reflect, or Angelic Glide +10 HP (12 GRC)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-card-skills">
+                  <div class="skill-row">
+                    <span class="kit-key">3</span>
+                    <span class="skill-row-name">Solar Piercer</span>
+                    <span class="skill-row-desc">Hard-Light Bow piercing ALL lined foes (+35% Undead)</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">4</span>
+                    <span class="skill-row-name">Sanctuary Well</span>
+                    <span class="skill-row-desc">5s sanctuary healing +8 HP/s while burning foes</span>
+                  </div>
+                  <div class="skill-row">
+                    <span class="kit-key">5</span>
+                    <span class="skill-row-name">Judgement of Dawn</span>
+                    <span class="skill-row-desc">Solar pillar (1.6x Undead) staggering foes + +18 HP</span>
+                  </div>
+                </div>
+              </article>
+              </div>
+            </section>
+
+            <section id="select-visual-step" class="select-visual-step" aria-labelledby="select-step-2-heading">
+              <div class="select-step-bar select-step-bar-visual">
+                <h2 id="select-step-2-heading" class="select-step-heading">
+                  Passo 2 · Visual da Classe (<span id="select-visual-hero-name">Knight</span>)
+                </h2>
+                <span id="select-visual-note" class="select-step-note">
+                  Clique no modelo para escolher · Duplo-clique para iniciar
+                </span>
+              </div>
+
+              <div id="select-model-cards" class="select-model-cards" role="listbox" aria-label="Visual Models">
+                <article
+                  class="model-card model-card-hd_tactics is-selected"
+                  data-visual-style="hd_tactics"
+                  role="option"
+                  tabindex="0"
+                  aria-selected="true"
+                >
+                  <div class="model-card-stage" aria-hidden="true">
+                    <div class="model-card-fallback"></div>
+                    <canvas class="model-preview-canvas is-hidden" width="64" height="64" data-model-canvas="hd_tactics"></canvas>
+                  </div>
+                  <div class="model-card-body">
+                    <div class="model-card-title-row">
+                      <span class="model-card-title">Modelo 1 · Orgânico HD</span>
+                      <span class="model-card-badge is-default">Padrão</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Armadura articulada, elmo emplumado e manto natural com proporção heroica clássica.
+                    </p>
+                    <span class="model-card-meta">56×56 · 1:1.68</span>
+                  </div>
+                </article>
+
+                <article
+                  class="model-card model-card-snes_compact"
+                  data-visual-style="snes_compact"
+                  role="option"
+                  tabindex="0"
+                  aria-selected="false"
+                >
+                  <div class="model-card-stage" aria-hidden="true">
+                    <div class="model-card-fallback"></div>
+                    <canvas class="model-preview-canvas is-hidden" width="64" height="64" data-model-canvas="snes_compact"></canvas>
+                  </div>
+                  <div class="model-card-body">
+                    <div class="model-card-title-row">
+                      <span class="model-card-title">Modelo 2 · 16-bit Compacto</span>
+                      <span class="model-card-badge">16-bit</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Cavaleiro 16-bit compacto com elmo de viseira e ombreiras marcantes.
+                    </p>
+                    <span class="model-card-meta">48×48 · 1:1.48</span>
+                  </div>
+                </article>
+
+                <article
+                  class="model-card model-card-tiny_sturdy"
+                  data-visual-style="tiny_sturdy"
+                  role="option"
+                  tabindex="0"
+                  aria-selected="false"
+                >
+                  <div class="model-card-stage" aria-hidden="true">
+                    <div class="model-card-fallback"></div>
+                    <canvas class="model-preview-canvas is-hidden" width="64" height="64" data-model-canvas="tiny_sturdy"></canvas>
+                  </div>
+                  <div class="model-card-body">
+                    <div class="model-card-title-row">
+                      <span class="model-card-title">Modelo 3 · Robusto Tiny Swords</span>
+                      <span class="model-card-badge">Tiny Swords</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Guerreiro robusto com escudo largo e silhueta encorpada estilo Tiny Swords.
+                    </p>
+                    <span class="model-card-meta">52×48 · 1:1.38</span>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <footer class="select-footer">
+              <div class="select-summary-wrap">
+                <span id="select-choice-pill" class="select-choice-pill">Knight · Modelo 1 · Orgânico HD</span>
+                <span class="select-hint">Clique em Classe -&gt; Visual · Duplo-clique no modelo ou Confirmar &amp; Jogar</span>
+              </div>
+              <button id="btn-enter-arena" type="button" class="enter-arena-btn">Confirmar &amp; Jogar</button>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="mouse-overlay"
+          class="mouse-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mouse-title"
+          aria-hidden="true"
+        >
+          <div id="mouse-modal" class="mouse-modal">
+            <header class="select-header controls-header">
+              <div class="controls-title-row">
+                <div class="select-heading-copy">
+                  <p class="select-eyebrow">INPUT CONFIGURATION</p>
+                  <h1 id="mouse-title" class="select-title">Controls · Mouse &amp; Xbox</h1>
+                </div>
+                <div class="controls-tabs" role="tablist" aria-label="Control Device Tabs">
+                  <button
+                    id="tab-controls-mouse"
+                    type="button"
+                    class="controls-tab is-active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="controls-panel-mouse"
+                    data-controls-tab="mouse"
+                  >
+                    Mouse
+                  </button>
+                  <button
+                    id="tab-controls-xbox"
+                    type="button"
+                    class="controls-tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="controls-panel-xbox"
+                    data-controls-tab="xbox"
+                  >
+                    Controle Xbox
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <div id="controls-panel-mouse" class="controls-panel" role="tabpanel" aria-labelledby="tab-controls-mouse">
+              <div id="mouse-bind-rows" class="mouse-bind-rows"></div>
+            </div>
+
+            <div
+              id="controls-panel-xbox"
+              class="controls-panel controls-panel-xbox is-hidden"
+              role="tabpanel"
+              aria-labelledby="tab-controls-xbox"
+            >
+              <div class="xbox-status-bar">
+                <span id="gamepad-status-pill" class="gamepad-status-pill">
+                  Nenhum controle detectado — conecte e aperte um botão
+                </span>
+                <span class="xbox-stick-hint">
+                  Analógico Esq: Mover · Analógico Dir: Mirar 360°
+                </span>
+              </div>
+
+              <div id="xbox-bind-rows" class="xbox-bind-rows" role="list" aria-label="Xbox Controller Actions"></div>
+
+              <div id="xbox-capture-box" class="xbox-capture-box">
+                <div class="xbox-capture-header">
+                  <span id="xbox-capture-prompt" class="xbox-capture-prompt">
+                    Clique em uma ação acima para remapear no controle Xbox ou selecionar um botão.
+                  </span>
+                  <button
+                    id="btn-xbox-cancel-capture"
+                    type="button"
+                    class="hud-btn xbox-cancel-btn is-hidden"
+                  >
+                    Cancelar [Esc]
+                  </button>
+                </div>
+                <div
+                  id="xbox-button-chips"
+                  class="xbox-button-chips is-hidden"
+                  role="group"
+                  aria-label="Xbox Controller Buttons"
+                ></div>
+              </div>
+            </div>
+
+            <footer class="mouse-footer">
+              <button id="btn-mouse-reset" type="button" class="hud-btn">Reset Defaults</button>
+              <span id="controls-footer-hint" class="mouse-hint">Escape or Done saves and returns to arena</span>
+              <button id="btn-mouse-done" type="button" class="enter-arena-btn mouse-done-btn">Done</button>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="map-overlay"
+          class="map-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="map-title"
+          aria-hidden="true"
+        >
+          <div class="map-modal">
+            <header class="map-header">
+              <div>
+                <p class="select-eyebrow">ATLAS OF GENESIS // OPEN WORLD &amp; DUNGEONS</p>
+                <h1 id="map-title" class="select-title map-title">World Map &amp; Fast Travel</h1>
+              </div>
+              <div class="map-header-badges">
+                <span id="map-zone-badge" class="map-pill">OVERWORLD · BASTION HAVEN</span>
+                <span id="map-dungeon-progress" class="map-pill map-pill-accent">DUNGEONS 0/3</span>
+                <button id="btn-map-boss-rush" type="button" class="hud-btn map-boss-rush-btn" title="Enter 3-Boss Gauntlet">
+                  BOSS RUSH
+                </button>
+              </div>
+            </header>
+
+            <div class="map-torment-bar">
+              <span class="torment-bar-label">TORMENT TIER</span>
+              <div id="map-torment-selector" class="torment-selector" role="group" aria-label="World map torment tier">
+                <button type="button" class="hud-btn torment-btn is-active" data-torment-tier="0">NORMAL</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="1" disabled>TORMENT I</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="2" disabled>TORMENT II</button>
+                <button type="button" class="hud-btn torment-btn" data-torment-tier="3" disabled>TORMENT III</button>
+              </div>
+            </div>
+
+            <div class="map-body">
+              <div class="map-canvas-col">
+                <div class="map-canvas-frame">
+                  <canvas id="worldmap-canvas" width="480" height="360"></canvas>
+                </div>
+                <div class="map-legend">
+                  <span class="legend-item"><span class="legend-dot dot-player"></span>Hero</span>
+                  <span class="legend-item"><span class="legend-dot dot-campfire"></span>Campfire</span>
+                  <span class="legend-item"><span class="legend-dot dot-dungeon"></span>Dungeon</span>
+                  <span class="legend-item"><span class="legend-dot dot-cleared"></span>Cleared</span>
+                  <span class="legend-item"><span class="legend-dot dot-boss"></span>Boss / Foe</span>
+                </div>
+              </div>
+
+              <div class="map-side-col">
+                <section class="map-section">
+                  <h2 class="map-section-title">REGIONS &amp; DUNGEONS</h2>
+                  <div id="map-regions-list" class="map-list"></div>
+                </section>
+
+                <section class="map-section">
+                  <h2 class="map-section-title">CAMPFIRE FAST TRAVEL</h2>
+                  <div id="map-fast-travel-list" class="map-list"></div>
+                </section>
+              </div>
+            </div>
+
+            <footer class="map-footer">
+              <span class="mouse-hint">Click an unlocked Campfire to Fast Travel · Press [M] or [Escape] to return</span>
+              <button id="btn-map-close" type="button" class="enter-arena-btn mouse-done-btn">Done</button>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="inventory-overlay"
+          class="inventory-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="inv-title"
+          aria-hidden="true"
+        >
+          <div class="inventory-modal">
+            <header class="map-header">
+              <div>
+                <p class="select-eyebrow">HERO ARSENAL // EQUIPMENT &amp; BACKPACK</p>
+                <h1 id="inv-title" class="select-title map-title">Gear &amp; Inventory</h1>
+              </div>
+              <div id="inv-stats-bar" class="inv-stats-bar"></div>
+            </header>
+
+            <div class="inv-body">
+              <section class="inv-equipped-col" aria-label="Equipped gear">
+                <h2 class="map-section-title">EQUIPPED SLOTS (4)</h2>
+                <div id="inv-equipped-slots" class="inv-equipped-slots"></div>
+              </section>
+
+              <section class="inv-backpack-col" aria-label="Backpack">
+                <div class="inv-backpack-head">
+                  <h2 class="map-section-title">BACKPACK (16 SLOTS)</h2>
+                  <span id="inv-bag-count" class="inv-bag-count">0 / 16</span>
+                </div>
+                <div id="inv-backpack-grid" class="inv-backpack-grid"></div>
+              </section>
+            </div>
+
+            <footer class="map-footer">
+              <span class="mouse-hint">Equip gear for stats &amp; elemental weapon auras · Salvage spares for Gold · [I] or [Escape] to close</span>
+              <button id="btn-inventory-close" type="button" class="enter-arena-btn mouse-done-btn">Done</button>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="npc-overlay"
+          class="npc-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="npc-name"
+          aria-hidden="true"
+        >
+          <div class="npc-modal">
+            <header class="npc-header">
+              <div class="npc-identity">
+                <div id="npc-portrait" class="npc-portrait" aria-hidden="true"></div>
+                <div>
+                  <p id="npc-role-tag" class="select-eyebrow">BASTION HAVEN</p>
+                  <h1 id="npc-name" class="select-title map-title">Ferreiro Garin</h1>
+                  <p id="npc-subtitle" class="npc-subtitle">Master Forger</p>
+                </div>
+              </div>
+              <div class="npc-currency">
+                <span class="gold-pill"><span class="coin-dot" aria-hidden="true"></span><span id="npc-gold-value">0</span></span>
+                <span class="cores-pill">◆ <span id="npc-cores-value">0</span></span>
+              </div>
+            </header>
+
+            <div id="npc-content" class="npc-content"></div>
+
+            <footer class="map-footer">
+              <span class="mouse-hint">Press [Escape] or Leave to return to Bastion Haven</span>
+              <button id="btn-npc-close" type="button" class="enter-arena-btn mouse-done-btn">Leave</button>
+            </footer>
+          </div>
+        </section>
+
+        <section
+          id="stash-overlay"
+          class="stash-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="stash-title"
+          aria-hidden="true"
+        >
+          <div class="stash-modal">
+            <header class="map-header">
+              <div>
+                <p class="select-eyebrow">BASTION VAULT // ACCOUNT-WIDE STORAGE</p>
+                <h1 id="stash-title" class="select-title map-title">Shared Account Stash</h1>
+              </div>
+              <div class="npc-currency">
+                <span class="gold-pill"><span class="coin-dot" aria-hidden="true"></span><span id="stash-gold-value">0</span></span>
+                <span class="cores-pill">◆ <span id="stash-cores-value">0</span></span>
+              </div>
+            </header>
+
+            <div class="stash-body">
+              <section class="stash-col" aria-label="Hero backpack">
+                <div class="inv-backpack-head">
+                  <h2 class="map-section-title">BACKPACK (16 SLOTS)</h2>
+                  <span id="stash-bag-count" class="inv-bag-count">0 / 16</span>
+                </div>
+                <div id="stash-bag-grid" class="stash-grid"></div>
+              </section>
+
+              <section class="stash-col" aria-label="Account stash">
+                <div class="inv-backpack-head">
+                  <h2 class="map-section-title">ACCOUNT STASH (24 SLOTS)</h2>
+                  <span id="stash-vault-count" class="inv-bag-count">0 / 24</span>
+                </div>
+                <div id="stash-vault-grid" class="stash-grid stash-vault-grid"></div>
+              </section>
+            </div>
+
+            <footer class="map-footer">
+              <span class="mouse-hint">Items in the Account Stash are shared across Knight, Warlock &amp; Ranger · [Escape] to close</span>
+              <button id="btn-stash-close" type="button" class="enter-arena-btn mouse-done-btn">Done</button>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

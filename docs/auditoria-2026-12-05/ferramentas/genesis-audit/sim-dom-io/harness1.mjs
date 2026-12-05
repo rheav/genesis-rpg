@@ -1,0 +1,12 @@
+globalThis.localStorage = { _d:{}, getItem(k){return this._d[k]??null}, setItem(k,v){this._d[k]=String(v)}, removeItem(k){delete this._d[k]} };
+const root = '/Users/rheavictor/Code/apps/genesis-rpg';
+const { createSceneManager } = await import(root + '/src/world/sceneManager.js');
+const { createCamera } = await import(root + '/src/engine/camera.js');
+const { createPlayer } = await import(root + '/src/game/heroes.js');
+const { createMonsterManager } = await import(root + '/src/game/monsters.js');
+const sm = createSceneManager();
+const ow = sm.overworld;
+console.log('overworld keys', Object.keys(ow).slice(0,60).join(','));
+console.log('colliders?', ow.colliders?.length, 'pillarColliders', ow.pillarColliders?.length, 'campfires', ow.campfires?.length, 'npcs', ow.npcs?.length, 'chests', ow.chests?.length, 'dungeonEntrances', ow.dungeonEntrances?.length, 'campSpawns', ow.campSpawns?.length, 'props', ow.props?.length);
+const cam = createCamera(ow.worldWidth, 800, ow.worldHeight, 450);
+console.log('cam zScale', cam.zScale);

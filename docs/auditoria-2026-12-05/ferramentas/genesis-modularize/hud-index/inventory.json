@@ -1,0 +1,4265 @@
+{
+ "top": [
+  {
+   "names": [
+    "ORGANIC_MODEL_IDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1-1",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "VALID_VISUAL_STYLES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "2-2",
+   "n": 1,
+   "moduleRefs": [
+    "ORGANIC_MODEL_IDS"
+   ]
+  },
+  {
+   "names": [
+    "DEFAULT_MODEL_META"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "4-29",
+   "n": 26,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_CLASS_MODEL_DESCRIPTIONS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "31-62",
+   "n": 32,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeVisualStyleId"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "64-67",
+   "n": 4,
+   "moduleRefs": [
+    "VALID_VISUAL_STYLES"
+   ]
+  },
+  {
+   "names": [
+    "HERO_PORTRAITS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "69-189",
+   "n": 121,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "NPC_PORTRAITS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "191-232",
+   "n": 42,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_HEROES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "234-567",
+   "n": 334,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "SLOT_KEYS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "569-569",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_MOUSE_BINDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "571-577",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "MOUSE_BUTTON_ROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "579-585",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "VALID_BIND_VALUES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "587-587",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "FALLBACK_GAMEPAD_BINDS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "589-602",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "FALLBACK_GAMEPAD_BUTTON_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "604-621",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_CHIP_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "623-640",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_ACTION_ROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "642-655",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "XBOX_ACTION_KEY_SET"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "657-657",
+   "n": 1,
+   "moduleRefs": [
+    "XBOX_ACTION_ROWS"
+   ]
+  },
+  {
+   "names": [
+    "FALLBACK_FARM_MATERIALS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "659-664",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "COMPASS_ARROWS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "666-666",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "computeQuestCompassArrow"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "668-681",
+   "n": 14,
+   "moduleRefs": [
+    "COMPASS_ARROWS"
+   ]
+  },
+  {
+   "names": [
+    "resolveFarmMaterialsList"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "683-703",
+   "n": 21,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS"
+   ]
+  },
+  {
+   "names": [
+    "extractOfferMaterialCosts"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "705-734",
+   "n": 30,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "checkOfferMaterialsAffordable"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "736-745",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderMaterialsPillsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "747-756",
+   "n": 10,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "formatOfferMaterialCostHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "758-770",
+   "n": 13,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "normalizeMouseBinds"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "772-785",
+   "n": 14,
+   "moduleRefs": [
+    "DEFAULT_MOUSE_BINDS",
+    "MOUSE_BUTTON_ROWS",
+    "VALID_BIND_VALUES"
+   ]
+  },
+  {
+   "names": [
+    "escapeHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "787-794",
+   "n": 8,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "clamp"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "796-798",
+   "n": 3,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "formatHpInt"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "800-804",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "formatDuration"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "806-815",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "shortResourceTag"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "817-826",
+   "n": 10,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeStatsList"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "828-853",
+   "n": 26,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "structuredCloneSafe"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "855-857",
+   "n": 3,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeHeroMeta"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "859-960",
+   "n": 102,
+   "moduleRefs": [
+    "structuredCloneSafe",
+    "DEFAULT_HEROES",
+    "normalizeStatsList"
+   ]
+  },
+  {
+   "names": [
+    "normalizeHeroesCollection"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "962-979",
+   "n": 18,
+   "moduleRefs": [
+    "normalizeHeroMeta",
+    "DEFAULT_HEROES"
+   ]
+  },
+  {
+   "names": [
+    "buildFiveSlots"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "981-992",
+   "n": 12,
+   "moduleRefs": [
+    "DEFAULT_HEROES"
+   ]
+  },
+  {
+   "names": [
+    "renderHeroCardMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "994-1094",
+   "n": 101,
+   "moduleRefs": [
+    "HERO_PORTRAITS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "resolveModelListAndDescriptions"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1096-1151",
+   "n": 56,
+   "moduleRefs": [
+    "ORGANIC_MODEL_IDS",
+    "DEFAULT_CLASS_MODEL_DESCRIPTIONS",
+    "DEFAULT_MODEL_META"
+   ]
+  },
+  {
+   "names": [
+    "renderModelCardsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1153-1184",
+   "n": 32,
+   "moduleRefs": [
+    "resolveModelListAndDescriptions",
+    "HERO_PORTRAITS",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "drawOrganicPreviewOnCanvas"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1186-1199",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderUpgradeCardsMarkup"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1201-1230",
+   "n": 30,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderStatusTagsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1232-1239",
+   "n": 8,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "normalizeClearedCount"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1241-1245",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "parseInteractPrompt"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1247-1266",
+   "n": 20,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderMapRegionsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1268-1301",
+   "n": 34,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderFastTravelHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1303-1333",
+   "n": 31,
+   "moduleRefs": [
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "EQUIP_SLOTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1335-1340",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "SALVAGE_DEFAULTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1342-1347",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "STAT_LABELS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1349-1376",
+   "n": 28,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "PERCENT_STAT_KEYS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1378-1391",
+   "n": 14,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_BLACKSMITH_OFFERS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1393-1397",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "DEFAULT_ALCHEMIST_OFFERS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1399-1403",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeItemRarity"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1405-1411",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "normalizeItemSlot"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1413-1419",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveAuraSlug"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1421-1429",
+   "n": 9,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderAuraBadgeHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1431-1436",
+   "n": 6,
+   "moduleRefs": [
+    "resolveAuraSlug",
+    "escapeHtml"
+   ]
+  },
+  {
+   "names": [
+    "extractItemStatsMap"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1438-1467",
+   "n": 30,
+   "moduleRefs": [
+    "STAT_LABELS"
+   ]
+  },
+  {
+   "names": [
+    "formatStatValue"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1469-1477",
+   "n": 9,
+   "moduleRefs": [
+    "PERCENT_STAT_KEYS"
+   ]
+  },
+  {
+   "names": [
+    "formatItemStatsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1479-1513",
+   "n": 35,
+   "moduleRefs": [
+    "extractItemStatsMap",
+    "escapeHtml",
+    "STAT_LABELS",
+    "formatStatValue"
+   ]
+  },
+  {
+   "names": [
+    "resolveSalvageGold"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1515-1519",
+   "n": 5,
+   "moduleRefs": [
+    "SALVAGE_DEFAULTS",
+    "normalizeItemRarity"
+   ]
+  },
+  {
+   "names": [
+    "renderInvStatsBarHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1521-1555",
+   "n": 35,
+   "moduleRefs": [
+    "escapeHtml",
+    "EQUIP_SLOTS"
+   ]
+  },
+  {
+   "names": [
+    "renderEquippedSlotsHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1557-1584",
+   "n": 28,
+   "moduleRefs": [
+    "EQUIP_SLOTS",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderBackpackGridHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1586-1617",
+   "n": 32,
+   "moduleRefs": [
+    "normalizeItemSlot",
+    "normalizeItemRarity",
+    "resolveSalvageGold",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "formatQuestReward"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1619-1636",
+   "n": 18,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveNpcRole"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1638-1644",
+   "n": 7,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "ENCHANT_ELEMENTS"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1646-1651",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "NEXT_FUSE_RARITY"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1653-1657",
+   "n": 5,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "TORMENT_NAMES"
+   ],
+   "kind": "const",
+   "exported": false,
+   "lines": "1659-1659",
+   "n": 1,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "resolveDayPhaseFromSnapshot"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1661-1672",
+   "n": 12,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "collectEnchantCandidates"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1674-1716",
+   "n": 43,
+   "moduleRefs": [
+    "EQUIP_SLOTS",
+    "normalizeItemSlot"
+   ]
+  },
+  {
+   "names": [
+    "collectFuseBackpack"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1718-1723",
+   "n": 6,
+   "moduleRefs": []
+  },
+  {
+   "names": [
+    "renderBlacksmithPanelHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1725-1925",
+   "n": 201,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "ENCHANT_ELEMENTS",
+    "NEXT_FUSE_RARITY",
+    "normalizeItemSlot",
+    "DEFAULT_BLACKSMITH_OFFERS",
+    "extractOfferMaterialCosts",
+    "checkOfferMaterialsAffordable",
+    "formatOfferMaterialCostHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderStashGridHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1927-1958",
+   "n": 32,
+   "moduleRefs": [
+    "normalizeItemSlot",
+    "normalizeItemRarity",
+    "escapeHtml",
+    "renderAuraBadgeHtml",
+    "formatItemStatsHtml"
+   ]
+  },
+  {
+   "names": [
+    "renderNpcContentHtml"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": false,
+   "lines": "1960-2048",
+   "n": 89,
+   "moduleRefs": [
+    "FALLBACK_FARM_MATERIALS",
+    "renderBlacksmithPanelHtml",
+    "DEFAULT_ALCHEMIST_OFFERS",
+    "extractOfferMaterialCosts",
+    "checkOfferMaterialsAffordable",
+    "formatOfferMaterialCostHtml",
+    "escapeHtml",
+    "formatQuestReward"
+   ]
+  },
+  {
+   "names": [
+    "createHUD"
+   ],
+   "kind": "FunctionDeclaration",
+   "exported": true,
+   "lines": "2050-5540",
+   "n": 3491,
+   "moduleRefs": [
+    "SLOT_KEYS",
+    "normalizeHeroMeta",
+    "DEFAULT_HEROES",
+    "buildFiveSlots",
+    "DEFAULT_MOUSE_BINDS",
+    "FALLBACK_GAMEPAD_BINDS",
+    "VALID_VISUAL_STYLES",
+    "normalizeVisualStyleId",
+    "HERO_PORTRAITS",
+    "drawOrganicPreviewOnCanvas",
+    "resolveModelListAndDescriptions",
+    "renderModelCardsMarkup",
+    "shortResourceTag",
+    "MOUSE_BUTTON_ROWS",
+    "XBOX_ACTION_ROWS",
+    "FALLBACK_GAMEPAD_BUTTON_LABELS",
+    "XBOX_CHIP_LABELS",
+    "escapeHtml",
+    "XBOX_ACTION_KEY_SET",
+    "normalizeMouseBinds",
+    "clamp",
+    "normalizeClearedCount",
+    "TORMENT_NAMES",
+    "renderMapRegionsHtml",
+    "renderFastTravelHtml",
+    "renderInvStatsBarHtml",
+    "resolveFarmMaterialsList",
+    "renderMaterialsPillsHtml",
+    "renderEquippedSlotsHtml",
+    "renderBackpackGridHtml",
+    "resolveNpcRole",
+    "NPC_PORTRAITS",
+    "DEFAULT_BLACKSMITH_OFFERS",
+    "collectEnchantCandidates",
+    "collectFuseBackpack",
+    "NEXT_FUSE_RARITY",
+    "normalizeItemRarity",
+    "DEFAULT_ALCHEMIST_OFFERS",
+    "renderNpcContentHtml",
+    "renderStashGridHtml",
+    "formatDuration",
+    "normalizeHeroesCollection",
+    "renderHeroCardMarkup",
+    "renderUpgradeCardsMarkup",
+    "formatHpInt",
+    "computeQuestCompassArrow",
+    "formatQuestReward",
+    "parseInteractPrompt",
+    "renderStatusTagsHtml",
+    "resolveDayPhaseFromSnapshot",
+    "VALID_BIND_VALUES"
+   ]
+  }
+ ],
+ "inner": [
+  {
+   "names": [
+    "cleanups"
+   ],
+   "kind": "const",
+   "lines": "2051-2051",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const cleanups = [];"
+  },
+  {
+   "names": [
+    "listen"
+   ],
+   "kind": "const fn",
+   "lines": "2052-2056",
+   "n": 5,
+   "reads": [
+    "cleanups"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const listen = (el, type, fn, opts) => {"
+  },
+  {
+   "names": [
+    "dom"
+   ],
+   "kind": "const",
+   "lines": "2058-2238",
+   "n": 181,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const dom = {"
+  },
+  {
+   "names": [
+    "actionSlots"
+   ],
+   "kind": "const",
+   "lines": "2240-2251",
+   "n": 12,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "SLOT_KEYS"
+   ],
+   "head": "const actionSlots = dom.actionBar"
+  },
+  {
+   "names": [
+    "activeHeroMeta"
+   ],
+   "kind": "let",
+   "lines": "2253-2253",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "DEFAULT_HEROES",
+    "normalizeHeroMeta"
+   ],
+   "head": "let activeHeroMeta = normalizeHeroMeta(DEFAULT_HEROES.knight, 'knight');"
+  },
+  {
+   "names": [
+    "activeSlotsMeta"
+   ],
+   "kind": "let",
+   "lines": "2254-2254",
+   "n": 1,
+   "reads": [
+    "activeHeroMeta"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "buildFiveSlots"
+   ],
+   "head": "let activeSlotsMeta = buildFiveSlots(activeHeroMeta);"
+  },
+  {
+   "names": [
+    "selectedHeroId"
+   ],
+   "kind": "let",
+   "lines": "2255-2255",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let selectedHeroId = 'knight';"
+  },
+  {
+   "names": [
+    "selectedVisualStyle"
+   ],
+   "kind": "let",
+   "lines": "2256-2256",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let selectedVisualStyle = 'hd_tactics';"
+  },
+  {
+   "names": [
+    "activeVisualStyle"
+   ],
+   "kind": "let",
+   "lines": "2257-2257",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeVisualStyle = 'hd_tactics';"
+  },
+  {
+   "names": [
+    "visualStyleByHero"
+   ],
+   "kind": "let",
+   "lines": "2258-2258",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let visualStyleByHero = {};"
+  },
+  {
+   "names": [
+    "cachedHeroesMeta"
+   ],
+   "kind": "let",
+   "lines": "2259-2259",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let cachedHeroesMeta = null;"
+  },
+  {
+   "names": [
+    "externalOrganicMod"
+   ],
+   "kind": "let",
+   "lines": "2260-2260",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalOrganicMod = null;"
+  },
+  {
+   "names": [
+    "externalHeroesMod"
+   ],
+   "kind": "let",
+   "lines": "2261-2261",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalHeroesMod = null;"
+  },
+  {
+   "names": [
+    "externalStorageMod"
+   ],
+   "kind": "let",
+   "lines": "2262-2262",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalStorageMod = null;"
+  },
+  {
+   "names": [
+    "externalInventoryMod"
+   ],
+   "kind": "let",
+   "lines": "2263-2263",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalInventoryMod = null;"
+  },
+  {
+   "names": [
+    "externalRendererMod"
+   ],
+   "kind": "let",
+   "lines": "2264-2264",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalRendererMod = null;"
+  },
+  {
+   "names": [
+    "externalModulesLoading"
+   ],
+   "kind": "let",
+   "lines": "2265-2265",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let externalModulesLoading = null;"
+  },
+  {
+   "names": [
+    "latestMaterials"
+   ],
+   "kind": "let",
+   "lines": "2266-2266",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let latestMaterials = { slime_gel: 0, bone_shard: 0, frost_essence: 0, ember_dust: 0 };"
+  },
+  {
+   "names": [
+    "latestMinimapGuide"
+   ],
+   "kind": "let",
+   "lines": "2267-2267",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let latestMinimapGuide = null;"
+  },
+  {
+   "names": [
+    "lastMinimapData"
+   ],
+   "kind": "let",
+   "lines": "2268-2268",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastMinimapData = null;"
+  },
+  {
+   "names": [
+    "selectPreviewTimer"
+   ],
+   "kind": "let",
+   "lines": "2269-2269",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let selectPreviewTimer = null;"
+  },
+  {
+   "names": [
+    "selectPreviewClock"
+   ],
+   "kind": "let",
+   "lines": "2270-2270",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let selectPreviewClock = 0;"
+  },
+  {
+   "names": [
+    "lastSavedRun"
+   ],
+   "kind": "let",
+   "lines": "2271-2271",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastSavedRun = null;"
+  },
+  {
+   "names": [
+    "activeUpgradeCards"
+   ],
+   "kind": "let",
+   "lines": "2272-2272",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeUpgradeCards = [];"
+  },
+  {
+   "names": [
+    "activeMapCampfires"
+   ],
+   "kind": "let",
+   "lines": "2273-2273",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeMapCampfires = [];"
+  },
+  {
+   "names": [
+    "lastInvState"
+   ],
+   "kind": "let",
+   "lines": "2274-2274",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastInvState = null;"
+  },
+  {
+   "names": [
+    "activeBagItems"
+   ],
+   "kind": "let",
+   "lines": "2275-2275",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeBagItems = [];"
+  },
+  {
+   "names": [
+    "lastNpcState"
+   ],
+   "kind": "let",
+   "lines": "2276-2276",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastNpcState = null;"
+  },
+  {
+   "names": [
+    "activeNpcRole"
+   ],
+   "kind": "let",
+   "lines": "2277-2277",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeNpcRole = 'commander';"
+  },
+  {
+   "names": [
+    "activeNpcOffers"
+   ],
+   "kind": "let",
+   "lines": "2278-2278",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeNpcOffers = [];"
+  },
+  {
+   "names": [
+    "activeNpcQuest"
+   ],
+   "kind": "let",
+   "lines": "2279-2279",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeNpcQuest = null;"
+  },
+  {
+   "names": [
+    "activeBlacksmithTab"
+   ],
+   "kind": "let",
+   "lines": "2280-2280",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeBlacksmithTab = 'forge';"
+  },
+  {
+   "names": [
+    "bsSelectedTargetKey"
+   ],
+   "kind": "let",
+   "lines": "2281-2281",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let bsSelectedTargetKey = '';"
+  },
+  {
+   "names": [
+    "bsSelectedElement"
+   ],
+   "kind": "let",
+   "lines": "2282-2282",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let bsSelectedElement = 'fire';"
+  },
+  {
+   "names": [
+    "bsSelectedFuseIndices"
+   ],
+   "kind": "let",
+   "lines": "2283-2283",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let bsSelectedFuseIndices = [];"
+  },
+  {
+   "names": [
+    "activeEnchantCandidates"
+   ],
+   "kind": "let",
+   "lines": "2284-2284",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeEnchantCandidates = [];"
+  },
+  {
+   "names": [
+    "activeFuseBag"
+   ],
+   "kind": "let",
+   "lines": "2285-2285",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeFuseBag = [];"
+  },
+  {
+   "names": [
+    "lastStashState"
+   ],
+   "kind": "let",
+   "lines": "2286-2286",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastStashState = null;"
+  },
+  {
+   "names": [
+    "activeStashBag"
+   ],
+   "kind": "let",
+   "lines": "2287-2287",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeStashBag = [];"
+  },
+  {
+   "names": [
+    "activeStashVault"
+   ],
+   "kind": "let",
+   "lines": "2288-2288",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeStashVault = [];"
+  },
+  {
+   "names": [
+    "currentTormentLevel"
+   ],
+   "kind": "let",
+   "lines": "2289-2289",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let currentTormentLevel = 0;"
+  },
+  {
+   "names": [
+    "currentUnlockedTorment"
+   ],
+   "kind": "let",
+   "lines": "2290-2290",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let currentUnlockedTorment = 0;"
+  },
+  {
+   "names": [
+    "currentBossRushUnlocked"
+   ],
+   "kind": "let",
+   "lines": "2291-2291",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let currentBossRushUnlocked = false;"
+  },
+  {
+   "names": [
+    "currentMouseBinds"
+   ],
+   "kind": "let",
+   "lines": "2292-2292",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "DEFAULT_MOUSE_BINDS"
+   ],
+   "head": "let currentMouseBinds = { ...DEFAULT_MOUSE_BINDS };"
+  },
+  {
+   "names": [
+    "activeControlsTab"
+   ],
+   "kind": "let",
+   "lines": "2293-2293",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let activeControlsTab = 'mouse';"
+  },
+  {
+   "names": [
+    "currentGamepadBinds"
+   ],
+   "kind": "let",
+   "lines": "2294-2294",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "FALLBACK_GAMEPAD_BINDS"
+   ],
+   "head": "let currentGamepadBinds = { ...FALLBACK_GAMEPAD_BINDS };"
+  },
+  {
+   "names": [
+    "currentGamepadStatus"
+   ],
+   "kind": "let",
+   "lines": "2295-2295",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let currentGamepadStatus = { connected: false, name: '' };"
+  },
+  {
+   "names": [
+    "capturingXboxAction"
+   ],
+   "kind": "let",
+   "lines": "2296-2296",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let capturingXboxAction = null;"
+  },
+  {
+   "names": [
+    "lastXboxCaptureFeedback"
+   ],
+   "kind": "let",
+   "lines": "2297-2297",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let lastXboxCaptureFeedback = '';"
+  },
+  {
+   "names": [
+    "bannerTimer"
+   ],
+   "kind": "let",
+   "lines": "2298-2298",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let bannerTimer = null;"
+  },
+  {
+   "names": [
+    "comboPopTimer"
+   ],
+   "kind": "let",
+   "lines": "2299-2299",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let comboPopTimer = null;"
+  },
+  {
+   "names": [
+    "terrainOffscreen"
+   ],
+   "kind": "let",
+   "lines": "2300-2300",
+   "n": 1,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "let terrainOffscreen = null;"
+  },
+  {
+   "names": [
+    "cache"
+   ],
+   "kind": "const",
+   "lines": "2302-2318",
+   "n": 17,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "const cache = {"
+  },
+  {
+   "names": [
+    "getSelectedHeroId"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2320-2322",
+   "n": 3,
+   "reads": [
+    "selectedHeroId"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function getSelectedHeroId() {"
+  },
+  {
+   "names": [
+    "getSelectedVisualStyle"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2324-2326",
+   "n": 3,
+   "reads": [
+    "selectedVisualStyle"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function getSelectedVisualStyle() {"
+  },
+  {
+   "names": [
+    "resolveVisualStyleForHero"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2328-2344",
+   "n": 17,
+   "reads": [
+    "externalHeroesMod",
+    "selectedHeroId",
+    "visualStyleByHero"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "VALID_VISUAL_STYLES",
+    "normalizeVisualStyleId"
+   ],
+   "head": "function resolveVisualStyleForHero(heroId, explicitStyle) {"
+  },
+  {
+   "names": [
+    "renderHeroPortrait"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2346-2375",
+   "n": 30,
+   "reads": [
+    "cache",
+    "dom",
+    "externalOrganicMod",
+    "resolveVisualStyleForHero"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "cache",
+    "dom"
+   ],
+   "moduleRefs": [
+    "HERO_PORTRAITS",
+    "drawOrganicPreviewOnCanvas"
+   ],
+   "head": "function renderHeroPortrait(heroId, visualStyle, opts = {}) {"
+  },
+  {
+   "names": [
+    "renderSelectModelCanvases"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2377-2395",
+   "n": 19,
+   "reads": [
+    "dom",
+    "externalOrganicMod",
+    "selectPreviewClock",
+    "selectedHeroId"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "DEFAULT_HEROES",
+    "drawOrganicPreviewOnCanvas"
+   ],
+   "head": "function renderSelectModelCanvases(clockSec = selectPreviewClock) {"
+  },
+  {
+   "names": [
+    "stopSelectPreviewLoop"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2397-2402",
+   "n": 6,
+   "reads": [
+    "selectPreviewTimer"
+   ],
+   "writes": [
+    "selectPreviewTimer"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function stopSelectPreviewLoop() {"
+  },
+  {
+   "names": [
+    "startSelectPreviewLoop"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2404-2417",
+   "n": 14,
+   "reads": [
+    "dom",
+    "externalOrganicMod",
+    "renderSelectModelCanvases",
+    "selectPreviewClock",
+    "stopSelectPreviewLoop"
+   ],
+   "writes": [
+    "selectPreviewClock",
+    "selectPreviewTimer"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function startSelectPreviewLoop() {"
+  },
+  {
+   "names": [
+    "ensureExternalUiModules"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2419-2514",
+   "n": 96,
+   "reads": [
+    "activeControlsTab",
+    "activeVisualStyle",
+    "cache",
+    "currentGamepadBinds",
+    "dom",
+    "drawMinimap",
+    "externalHeroesMod",
+    "externalInventoryMod",
+    "externalModulesLoading",
+    "externalOrganicMod",
+    "externalRendererMod",
+    "externalStorageMod",
+    "lastInvState",
+    "lastMinimapData",
+    "lastNpcState",
+    "latestMinimapGuide",
+    "normalizeGamepadBindsLocal",
+    "renderHeroPortrait",
+    "renderInventoryContents",
+    "renderNpcModalContents",
+    "renderVisualStepSection",
+    "renderXboxBindRows",
+    "resolveVisualStyleForHero",
+    "selectedHeroId",
+    "selectedVisualStyle",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "activeVisualStyle",
+    "currentGamepadBinds",
+    "externalHeroesMod",
+    "externalInventoryMod",
+    "externalModulesLoading",
+    "externalOrganicMod",
+    "externalRendererMod",
+    "externalStorageMod",
+    "selectedVisualStyle"
+   ],
+   "memberMutates": [
+    "cache"
+   ],
+   "moduleRefs": [],
+   "head": "function ensureExternalUiModules() {"
+  },
+  {
+   "names": [
+    "applySelectModalTheme"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2516-2529",
+   "n": 14,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "DEFAULT_HEROES"
+   ],
+   "head": "function applySelectModalTheme(heroId) {"
+  },
+  {
+   "names": [
+    "updateSelectSummaryBar"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2531-2543",
+   "n": 13,
+   "reads": [
+    "dom",
+    "externalHeroesMod",
+    "externalOrganicMod"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "DEFAULT_HEROES",
+    "normalizeVisualStyleId",
+    "resolveModelListAndDescriptions"
+   ],
+   "head": "function updateSelectSummaryBar(heroId, styleId) {"
+  },
+  {
+   "names": [
+    "applyVisualStyleHighlight"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2545-2556",
+   "n": 12,
+   "reads": [
+    "dom"
+   ],
+   "writes": [
+    "selectedVisualStyle"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeVisualStyleId"
+   ],
+   "head": "function applyVisualStyleHighlight(styleId) {"
+  },
+  {
+   "names": [
+    "renderVisualStepSection"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2558-2583",
+   "n": 26,
+   "reads": [
+    "applySelectModalTheme",
+    "dom",
+    "externalHeroesMod",
+    "externalOrganicMod",
+    "renderSelectModelCanvases",
+    "resolveVisualStyleForHero",
+    "selectPreviewClock",
+    "selectedHeroId",
+    "updateSelectSummaryBar"
+   ],
+   "writes": [
+    "selectedVisualStyle"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "renderModelCardsMarkup"
+   ],
+   "head": "function renderVisualStepSection(heroId, styleId, opts = {}) {"
+  },
+  {
+   "names": [
+    "applySelectHighlight"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2585-2594",
+   "n": 10,
+   "reads": [
+    "dom"
+   ],
+   "writes": [
+    "selectedHeroId"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function applySelectHighlight(heroId) {"
+  },
+  {
+   "names": [
+    "selectHeroStep1"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2596-2607",
+   "n": 12,
+   "reads": [
+    "applySelectHighlight",
+    "dom",
+    "ensureExternalUiModules",
+    "renderVisualStepSection",
+    "resolveVisualStyleForHero",
+    "selectedHeroId"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function selectHeroStep1(heroId, opts = {}) {"
+  },
+  {
+   "names": [
+    "setSelectedVisualStyle"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2609-2624",
+   "n": 16,
+   "reads": [
+    "applyVisualStyleHighlight",
+    "cache",
+    "renderHeroPortrait",
+    "selectedHeroId",
+    "updateSelectSummaryBar",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "activeVisualStyle"
+   ],
+   "memberMutates": [
+    "cache",
+    "visualStyleByHero"
+   ],
+   "moduleRefs": [
+    "normalizeVisualStyleId"
+   ],
+   "head": "function setSelectedVisualStyle(styleId, heroId) {"
+  },
+  {
+   "names": [
+    "selectVisualStyleFromUI"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2626-2639",
+   "n": 14,
+   "reads": [
+    "callbacks",
+    "dom",
+    "selectedHeroId",
+    "setSelectedVisualStyle"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function selectVisualStyleFromUI(styleId) {"
+  },
+  {
+   "names": [
+    "syncStanceButton"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2641-2704",
+   "n": 64,
+   "reads": [
+    "cache",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [],
+   "head": "function syncStanceButton(heroId, rawStance) {"
+  },
+  {
+   "names": [
+    "applyHeroTheme"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2706-2773",
+   "n": 68,
+   "reads": [
+    "actionSlots",
+    "activeSlotsMeta",
+    "applyMouseBadgesToActionBar",
+    "cache",
+    "dom",
+    "ensureExternalUiModules",
+    "renderHeroPortrait",
+    "renderMouseBindRows",
+    "resolveVisualStyleForHero",
+    "syncStanceButton"
+   ],
+   "writes": [
+    "activeHeroMeta",
+    "activeSlotsMeta",
+    "activeVisualStyle",
+    "selectedHeroId"
+   ],
+   "memberMutates": [
+    "cache",
+    "dom"
+   ],
+   "moduleRefs": [
+    "buildFiveSlots",
+    "shortResourceTag"
+   ],
+   "head": "function applyHeroTheme(meta) {"
+  },
+  {
+   "names": [
+    "applyMouseBadgesToActionBar"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2775-2788",
+   "n": 14,
+   "reads": [
+    "actionSlots",
+    "activeSlotsMeta",
+    "currentMouseBinds"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "MOUSE_BUTTON_ROWS",
+    "SLOT_KEYS"
+   ],
+   "head": "function applyMouseBadgesToActionBar() {"
+  },
+  {
+   "names": [
+    "normalizeGamepadBindsLocal"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2790-2810",
+   "n": 21,
+   "reads": [
+    "externalStorageMod"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "FALLBACK_GAMEPAD_BINDS",
+    "XBOX_ACTION_ROWS"
+   ],
+   "head": "function normalizeGamepadBindsLocal(raw) {"
+  },
+  {
+   "names": [
+    "formatXboxButtonText"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2812-2821",
+   "n": 10,
+   "reads": [
+    "externalStorageMod"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "FALLBACK_GAMEPAD_BUTTON_LABELS"
+   ],
+   "head": "function formatXboxButtonText(btnIndex) {"
+  },
+  {
+   "names": [
+    "renderGamepadStatusUI"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2823-2842",
+   "n": 20,
+   "reads": [
+    "currentGamepadStatus",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [],
+   "head": "function renderGamepadStatusUI() {"
+  },
+  {
+   "names": [
+    "setGamepadStatus"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2844-2855",
+   "n": 12,
+   "reads": [
+    "currentGamepadStatus",
+    "renderGamepadStatusUI"
+   ],
+   "writes": [
+    "currentGamepadStatus"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function setGamepadStatus(status) {"
+  },
+  {
+   "names": [
+    "renderXboxCaptureSection"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2857-2913",
+   "n": 57,
+   "reads": [
+    "capturingXboxAction",
+    "currentGamepadBinds",
+    "dom",
+    "formatXboxButtonText",
+    "lastXboxCaptureFeedback"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "XBOX_ACTION_ROWS",
+    "XBOX_CHIP_LABELS",
+    "escapeHtml"
+   ],
+   "head": "function renderXboxCaptureSection() {"
+  },
+  {
+   "names": [
+    "renderXboxBindRows"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2915-2941",
+   "n": 27,
+   "reads": [
+    "capturingXboxAction",
+    "currentGamepadBinds",
+    "dom",
+    "formatXboxButtonText",
+    "renderGamepadStatusUI",
+    "renderXboxCaptureSection"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "XBOX_ACTION_ROWS",
+    "escapeHtml"
+   ],
+   "head": "function renderXboxBindRows() {"
+  },
+  {
+   "names": [
+    "assignXboxButton"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2943-2973",
+   "n": 31,
+   "reads": [
+    "callbacks",
+    "currentGamepadBinds",
+    "formatXboxButtonText",
+    "normalizeGamepadBindsLocal",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "capturingXboxAction",
+    "currentGamepadBinds",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "XBOX_ACTION_KEY_SET",
+    "XBOX_ACTION_ROWS"
+   ],
+   "head": "function assignXboxButton(actionKey, rawBtnIndex) {"
+  },
+  {
+   "names": [
+    "setGamepadBinds"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2975-2980",
+   "n": 6,
+   "reads": [
+    "activeControlsTab",
+    "dom",
+    "normalizeGamepadBindsLocal",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "currentGamepadBinds"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function setGamepadBinds(binds) {"
+  },
+  {
+   "names": [
+    "isGamepadCapturing"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2982-2988",
+   "n": 7,
+   "reads": [
+    "activeControlsTab",
+    "capturingXboxAction",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function isGamepadCapturing() {"
+  },
+  {
+   "names": [
+    "applyCapturedGamepadButton"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2990-2993",
+   "n": 4,
+   "reads": [
+    "assignXboxButton",
+    "capturingXboxAction",
+    "isGamepadCapturing"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function applyCapturedGamepadButton(buttonIndex) {"
+  },
+  {
+   "names": [
+    "setControlsTab"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "2995-3030",
+   "n": 36,
+   "reads": [
+    "dom",
+    "renderMouseBindRows",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "activeControlsTab",
+    "capturingXboxAction",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [],
+   "head": "function setControlsTab(tabId) {"
+  },
+  {
+   "names": [
+    "renderMouseBindRows"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3032-3063",
+   "n": 32,
+   "reads": [
+    "activeSlotsMeta",
+    "currentMouseBinds",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "MOUSE_BUTTON_ROWS",
+    "escapeHtml"
+   ],
+   "head": "function renderMouseBindRows() {"
+  },
+  {
+   "names": [
+    "setMouseBinds"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3065-3071",
+   "n": 7,
+   "reads": [
+    "applyMouseBadgesToActionBar",
+    "dom",
+    "renderMouseBindRows"
+   ],
+   "writes": [
+    "currentMouseBinds"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeMouseBinds"
+   ],
+   "head": "function setMouseBinds(binds) {"
+  },
+  {
+   "names": [
+    "openMenu"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3073-3089",
+   "n": 17,
+   "reads": [
+    "callbacks",
+    "closeInventory",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "hideSelect",
+    "hideTitle"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function openMenu(notify = true) {"
+  },
+  {
+   "names": [
+    "closeMenu"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3091-3101",
+   "n": 11,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeMenu(notify = true) {"
+  },
+  {
+   "names": [
+    "isMenuOpen"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3103-3105",
+   "n": 3,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function isMenuOpen() {"
+  },
+  {
+   "names": [
+    "openMouseConfig"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3107-3127",
+   "n": 21,
+   "reads": [
+    "activeControlsTab",
+    "callbacks",
+    "closeInventory",
+    "closeMenu",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "ensureExternalUiModules",
+    "hideSelect",
+    "hideTitle",
+    "setControlsTab"
+   ],
+   "writes": [
+    "capturingXboxAction",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function openMouseConfig(initialTab) {"
+  },
+  {
+   "names": [
+    "closeMouseConfig"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3129-3140",
+   "n": 12,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [
+    "capturingXboxAction",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeMouseConfig() {"
+  },
+  {
+   "names": [
+    "renderMapCanvas"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3142-3380",
+   "n": 239,
+   "reads": [
+    "terrainOffscreen"
+   ],
+   "writes": [
+    "terrainOffscreen"
+   ],
+   "memberMutates": [
+    "terrainOffscreen"
+   ],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "function renderMapCanvas(canvas, data, isWorldMap = false) {"
+  },
+  {
+   "names": [
+    "getMinimapCanvas"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3382-3384",
+   "n": 3,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function getMinimapCanvas() {"
+  },
+  {
+   "names": [
+    "getWorldMapCanvas"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3386-3388",
+   "n": 3,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function getWorldMapCanvas() {"
+  },
+  {
+   "names": [
+    "drawMinimap"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3390-3404",
+   "n": 15,
+   "reads": [
+    "dom",
+    "ensureExternalUiModules",
+    "externalRendererMod",
+    "latestMinimapGuide",
+    "renderMapCanvas"
+   ],
+   "writes": [
+    "lastMinimapData"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function drawMinimap(minimapData, opts = null) {"
+  },
+  {
+   "names": [
+    "syncTormentAndBossRushUi"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3406-3441",
+   "n": 36,
+   "reads": [
+    "currentBossRushUnlocked",
+    "currentTormentLevel",
+    "currentUnlockedTorment",
+    "dom"
+   ],
+   "writes": [
+    "currentBossRushUnlocked",
+    "currentTormentLevel",
+    "currentUnlockedTorment"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "TORMENT_NAMES",
+    "clamp",
+    "normalizeClearedCount"
+   ],
+   "head": "function syncTormentAndBossRushUi(info = {}) {"
+  },
+  {
+   "names": [
+    "openWorldMap"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3443-3488",
+   "n": 46,
+   "reads": [
+    "activeMapCampfires",
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "dom",
+    "hideSelect",
+    "hideTitle",
+    "renderMapCanvas",
+    "syncTormentAndBossRushUi"
+   ],
+   "writes": [
+    "activeMapCampfires"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "normalizeClearedCount",
+    "renderFastTravelHtml",
+    "renderMapRegionsHtml"
+   ],
+   "head": "function openWorldMap(mapState) {"
+  },
+  {
+   "names": [
+    "closeWorldMap"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3490-3499",
+   "n": 10,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeWorldMap(notify = false) {"
+  },
+  {
+   "names": [
+    "computeCollectionSig"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3501-3507",
+   "n": 7,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function computeCollectionSig(state) {"
+  },
+  {
+   "names": [
+    "renderInventoryContents"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3509-3552",
+   "n": 44,
+   "reads": [
+    "activeBagItems",
+    "cache",
+    "computeCollectionSig",
+    "dom",
+    "externalInventoryMod",
+    "latestMaterials"
+   ],
+   "writes": [
+    "activeBagItems",
+    "lastInvState",
+    "latestMaterials"
+   ],
+   "memberMutates": [
+    "cache",
+    "dom"
+   ],
+   "moduleRefs": [
+    "renderBackpackGridHtml",
+    "renderEquippedSlotsHtml",
+    "renderInvStatsBarHtml",
+    "renderMaterialsPillsHtml",
+    "resolveFarmMaterialsList"
+   ],
+   "head": "function renderInventoryContents(invState, force = true) {"
+  },
+  {
+   "names": [
+    "openInventory"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3554-3568",
+   "n": 15,
+   "reads": [
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "hideSelect",
+    "hideTitle",
+    "lastInvState",
+    "renderInventoryContents"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function openInventory(invState) {"
+  },
+  {
+   "names": [
+    "closeInventory"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3570-3579",
+   "n": 10,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeInventory(notify = false) {"
+  },
+  {
+   "names": [
+    "renderNpcModalContents"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3581-3680",
+   "n": 100,
+   "reads": [
+    "activeBlacksmithTab",
+    "activeEnchantCandidates",
+    "activeFuseBag",
+    "bsSelectedElement",
+    "bsSelectedFuseIndices",
+    "bsSelectedTargetKey",
+    "dom",
+    "externalInventoryMod",
+    "lastInvState",
+    "latestMaterials"
+   ],
+   "writes": [
+    "activeEnchantCandidates",
+    "activeFuseBag",
+    "activeNpcOffers",
+    "activeNpcQuest",
+    "activeNpcRole",
+    "bsSelectedFuseIndices",
+    "bsSelectedTargetKey",
+    "lastNpcState",
+    "latestMaterials"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "DEFAULT_ALCHEMIST_OFFERS",
+    "DEFAULT_BLACKSMITH_OFFERS",
+    "NEXT_FUSE_RARITY",
+    "NPC_PORTRAITS",
+    "collectEnchantCandidates",
+    "collectFuseBackpack",
+    "normalizeItemRarity",
+    "renderMaterialsPillsHtml",
+    "renderNpcContentHtml",
+    "resolveFarmMaterialsList",
+    "resolveNpcRole"
+   ],
+   "head": "function renderNpcModalContents(npcState) {"
+  },
+  {
+   "names": [
+    "openNpcModal"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3682-3702",
+   "n": 21,
+   "reads": [
+    "activeNpcRole",
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "hideSelect",
+    "hideTitle",
+    "lastNpcState",
+    "renderNpcModalContents"
+   ],
+   "writes": [
+    "activeBlacksmithTab",
+    "bsSelectedFuseIndices"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "resolveNpcRole"
+   ],
+   "head": "function openNpcModal(npcState) {"
+  },
+  {
+   "names": [
+    "closeNpcModal"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3704-3717",
+   "n": 14,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [
+    "activeBlacksmithTab",
+    "bsSelectedFuseIndices"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeNpcModal(notify = false) {"
+  },
+  {
+   "names": [
+    "renderStashContents"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3719-3772",
+   "n": 54,
+   "reads": [
+    "activeStashBag",
+    "activeStashVault",
+    "cache",
+    "computeCollectionSig",
+    "dom",
+    "lastInvState"
+   ],
+   "writes": [
+    "activeStashBag",
+    "activeStashVault",
+    "lastStashState"
+   ],
+   "memberMutates": [
+    "cache",
+    "dom"
+   ],
+   "moduleRefs": [
+    "renderStashGridHtml"
+   ],
+   "head": "function renderStashContents(stashState, force = true) {"
+  },
+  {
+   "names": [
+    "openStashModal"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3774-3788",
+   "n": 15,
+   "reads": [
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeWorldMap",
+    "dom",
+    "hideSelect",
+    "hideTitle",
+    "lastStashState",
+    "renderStashContents"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function openStashModal(stashState) {"
+  },
+  {
+   "names": [
+    "closeStashModal"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3790-3799",
+   "n": 10,
+   "reads": [
+    "callbacks",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function closeStashModal(notify = false) {"
+  },
+  {
+   "names": [
+    "setFullscreenState"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3801-3810",
+   "n": 10,
+   "reads": [
+    "cache",
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [
+    "cache",
+    "dom"
+   ],
+   "moduleRefs": [],
+   "head": "function setFullscreenState(isFs) {"
+  },
+  {
+   "names": [
+    "formatSavedRunSummary"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3812-3824",
+   "n": 13,
+   "reads": [],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "normalizeClearedCount"
+   ],
+   "head": "function formatSavedRunSummary(savedRun) {"
+  },
+  {
+   "names": [
+    "showTitle"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3826-3920",
+   "n": 95,
+   "reads": [
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "formatSavedRunSummary",
+    "hideSelect",
+    "hideUpgrades",
+    "lastSavedRun",
+    "syncTormentAndBossRushUi"
+   ],
+   "writes": [
+    "cachedHeroesMeta",
+    "lastSavedRun"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "formatDuration",
+    "normalizeClearedCount"
+   ],
+   "head": "function showTitle(records, heroesMeta, savedRun) {"
+  },
+  {
+   "names": [
+    "hideTitle"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3922-3927",
+   "n": 6,
+   "reads": [
+    "dom"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function hideTitle() {"
+  },
+  {
+   "names": [
+    "confirmHeroSelection"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3929-3939",
+   "n": 11,
+   "reads": [
+    "applySelectHighlight",
+    "applyVisualStyleHighlight",
+    "callbacks",
+    "hideSelect",
+    "resolveVisualStyleForHero",
+    "selectedHeroId",
+    "selectedVisualStyle",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "selectedHeroId",
+    "selectedVisualStyle"
+   ],
+   "memberMutates": [
+    "visualStyleByHero"
+   ],
+   "moduleRefs": [],
+   "head": "function confirmHeroSelection(heroId, styleId) {"
+  },
+  {
+   "names": [
+    "showSelect"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "3941-4000",
+   "n": 60,
+   "reads": [
+    "applySelectHighlight",
+    "cache",
+    "cachedHeroesMeta",
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "ensureExternalUiModules",
+    "hideTitle",
+    "selectHeroStep1",
+    "selectedHeroId",
+    "startSelectPreviewLoop",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "cachedHeroesMeta",
+    "selectedHeroId"
+   ],
+   "memberMutates": [
+    "dom",
+    "visualStyleByHero"
+   ],
+   "moduleRefs": [
+    "VALID_VISUAL_STYLES",
+    "normalizeHeroesCollection",
+    "normalizeVisualStyleId",
+    "renderHeroCardMarkup"
+   ],
+   "head": "function showSelect(heroesMeta, opts = {}) {"
+  },
+  {
+   "names": [
+    "hideSelect"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4002-4008",
+   "n": 7,
+   "reads": [
+    "dom",
+    "stopSelectPreviewLoop"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function hideSelect() {"
+  },
+  {
+   "names": [
+    "showUpgrades"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4010-4046",
+   "n": 37,
+   "reads": [
+    "activeUpgradeCards",
+    "dom"
+   ],
+   "writes": [
+    "activeUpgradeCards"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [
+    "renderUpgradeCardsMarkup"
+   ],
+   "head": "function showUpgrades(cards, levelOrOpts) {"
+  },
+  {
+   "names": [
+    "hideUpgrades"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4048-4058",
+   "n": 11,
+   "reads": [
+    "dom"
+   ],
+   "writes": [
+    "activeUpgradeCards"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function hideUpgrades() {"
+  },
+  {
+   "names": [
+    "pickUpgradeByIndex"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4060-4065",
+   "n": 6,
+   "reads": [
+    "activeUpgradeCards",
+    "callbacks",
+    "hideUpgrades"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function pickUpgradeByIndex(idx) {"
+  },
+  {
+   "names": [
+    "setHeroMeta"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4067-4073",
+   "n": 7,
+   "reads": [
+    "applyHeroTheme",
+    "cache",
+    "resolveVisualStyleForHero",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "selectedHeroId"
+   ],
+   "memberMutates": [
+    "visualStyleByHero"
+   ],
+   "moduleRefs": [
+    "normalizeHeroMeta"
+   ],
+   "head": "function setHeroMeta(heroMeta) {"
+  },
+  {
+   "names": [
+    "resolveActionSlots"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4075-4137",
+   "n": 63,
+   "reads": [
+    "activeSlotsMeta"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function resolveActionSlots(skills, isDefending) {"
+  },
+  {
+   "names": [
+    "updateState"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4139-4805",
+   "n": 667,
+   "reads": [
+    "actionSlots",
+    "activeHeroMeta",
+    "activeNpcRole",
+    "applyHeroTheme",
+    "cache",
+    "comboPopTimer",
+    "currentGamepadStatus",
+    "dom",
+    "drawMinimap",
+    "externalOrganicMod",
+    "lastNpcState",
+    "latestMaterials",
+    "latestMinimapGuide",
+    "renderGamepadStatusUI",
+    "renderHeroPortrait",
+    "renderInventoryContents",
+    "renderNpcModalContents",
+    "renderStashContents",
+    "resolveActionSlots",
+    "resolveVisualStyleForHero",
+    "setFullscreenState",
+    "syncStanceButton",
+    "syncTormentAndBossRushUi",
+    "visualStyleByHero"
+   ],
+   "writes": [
+    "activeVisualStyle",
+    "comboPopTimer",
+    "currentGamepadStatus",
+    "lastInvState",
+    "latestMaterials",
+    "latestMinimapGuide"
+   ],
+   "memberMutates": [
+    "cache",
+    "dom",
+    "visualStyleByHero"
+   ],
+   "moduleRefs": [
+    "TORMENT_NAMES",
+    "clamp",
+    "computeQuestCompassArrow",
+    "formatDuration",
+    "formatHpInt",
+    "formatQuestReward",
+    "normalizeClearedCount",
+    "normalizeHeroMeta",
+    "normalizeVisualStyleId",
+    "parseInteractPrompt",
+    "renderStatusTagsHtml",
+    "resolveDayPhaseFromSnapshot",
+    "shortResourceTag"
+   ],
+   "head": "function updateState(snapshot) {"
+  },
+  {
+   "names": [
+    "showBanner"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "4807-4833",
+   "n": 27,
+   "reads": [
+    "bannerTimer",
+    "dom"
+   ],
+   "writes": [
+    "bannerTimer"
+   ],
+   "memberMutates": [
+    "dom"
+   ],
+   "moduleRefs": [],
+   "head": "function showBanner(text, durationMs = 2200) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "4836-4840",
+   "n": 5,
+   "reads": [
+    "callbacks",
+    "dom",
+    "hideTitle",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnPlay, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4842-4848",
+   "n": 7,
+   "reads": [
+    "callbacks",
+    "dom",
+    "hideTitle",
+    "lastSavedRun",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnContinue) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4850-4874",
+   "n": 25,
+   "reads": [
+    "dom",
+    "listen",
+    "selectHeroStep1"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.selectCards) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4876-4902",
+   "n": 27,
+   "reads": [
+    "confirmHeroSelection",
+    "dom",
+    "listen",
+    "selectVisualStyleFromUI",
+    "selectedHeroId"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.selectModelCards) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "4904-4907",
+   "n": 4,
+   "reads": [
+    "confirmHeroSelection",
+    "dom",
+    "listen",
+    "selectedHeroId",
+    "selectedVisualStyle"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnEnterArena, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4909-4925",
+   "n": 17,
+   "reads": [
+    "dom",
+    "listen",
+    "pickUpgradeByIndex"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.upgradeDock) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "4927-5002",
+   "n": 76,
+   "reads": [
+    "activeControlsTab",
+    "callbacks",
+    "capturingXboxAction",
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "dom",
+    "hideTitle",
+    "listen",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "capturingXboxAction"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (typeof window !== 'undefined' && window.addEventListener) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5004-5009",
+   "n": 6,
+   "reads": [
+    "dom",
+    "listen",
+    "setControlsTab"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.tabControlsMouse) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5011-5016",
+   "n": 6,
+   "reads": [
+    "dom",
+    "listen",
+    "setControlsTab"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.tabControlsXbox) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5018-5029",
+   "n": 12,
+   "reads": [
+    "capturingXboxAction",
+    "dom",
+    "listen",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "capturingXboxAction",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "XBOX_ACTION_KEY_SET"
+   ],
+   "head": "if (dom.xboxBindRows) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5031-5039",
+   "n": 9,
+   "reads": [
+    "assignXboxButton",
+    "capturingXboxAction",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.xboxButtonChips) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5041-5047",
+   "n": 7,
+   "reads": [
+    "dom",
+    "listen",
+    "renderXboxBindRows"
+   ],
+   "writes": [
+    "capturingXboxAction"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnXboxCancelCapture) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5049-5060",
+   "n": 12,
+   "reads": [
+    "applyMouseBadgesToActionBar",
+    "callbacks",
+    "currentMouseBinds",
+    "dom",
+    "listen"
+   ],
+   "writes": [
+    "currentMouseBinds"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "VALID_BIND_VALUES"
+   ],
+   "head": "if (dom.mouseBindRows) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5062-5065",
+   "n": 4,
+   "reads": [
+    "dom",
+    "listen",
+    "openMouseConfig"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnMouse, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5067-5081",
+   "n": 15,
+   "reads": [
+    "activeControlsTab",
+    "callbacks",
+    "currentGamepadBinds",
+    "currentMouseBinds",
+    "dom",
+    "externalStorageMod",
+    "listen",
+    "normalizeGamepadBindsLocal",
+    "renderMouseBindRows",
+    "renderXboxBindRows",
+    "setMouseBinds"
+   ],
+   "writes": [
+    "capturingXboxAction",
+    "currentGamepadBinds",
+    "lastXboxCaptureFeedback"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "DEFAULT_MOUSE_BINDS",
+    "FALLBACK_GAMEPAD_BINDS"
+   ],
+   "head": "listen(dom.btnMouseReset, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5083-5086",
+   "n": 4,
+   "reads": [
+    "closeMouseConfig",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnMouseDone, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5088-5094",
+   "n": 7,
+   "reads": [
+    "closeMouseConfig",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.mouseOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5096-5108",
+   "n": 13,
+   "reads": [
+    "activeMapCampfires",
+    "callbacks",
+    "closeWorldMap",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.mapFastTravelList) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5110-5113",
+   "n": 4,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnMap, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5115-5127",
+   "n": 13,
+   "reads": [
+    "callbacks",
+    "closeInventory",
+    "dom",
+    "lastInvState",
+    "listen",
+    "openInventory"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnInventory) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5129-5134",
+   "n": 6,
+   "reads": [
+    "closeInventory",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnInventoryClose) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5136-5148",
+   "n": 13,
+   "reads": [
+    "closeInventory",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.inventoryOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5150-5170",
+   "n": 21,
+   "reads": [
+    "activeBagItems",
+    "callbacks",
+    "dom",
+    "listen",
+    "openInventory"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.invBackpackGrid) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5172-5177",
+   "n": 6,
+   "reads": [
+    "closeNpcModal",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnNpcClose) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5179-5191",
+   "n": 13,
+   "reads": [
+    "closeNpcModal",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.npcOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5193-5301",
+   "n": 109,
+   "reads": [
+    "activeEnchantCandidates",
+    "activeFuseBag",
+    "activeNpcOffers",
+    "activeNpcQuest",
+    "bsSelectedElement",
+    "bsSelectedFuseIndices",
+    "bsSelectedTargetKey",
+    "callbacks",
+    "dom",
+    "lastNpcState",
+    "listen",
+    "openNpcModal",
+    "renderNpcModalContents"
+   ],
+   "writes": [
+    "activeBlacksmithTab",
+    "bsSelectedElement",
+    "bsSelectedFuseIndices",
+    "bsSelectedTargetKey"
+   ],
+   "memberMutates": [],
+   "moduleRefs": [
+    "NEXT_FUSE_RARITY",
+    "normalizeItemRarity"
+   ],
+   "head": "if (dom.npcContent) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5303-5308",
+   "n": 6,
+   "reads": [
+    "closeStashModal",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnStashClose) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5310-5338",
+   "n": 29,
+   "reads": [
+    "activeStashBag",
+    "activeStashVault",
+    "callbacks",
+    "closeStashModal",
+    "dom",
+    "listen",
+    "openStashModal"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.stashOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "ForOfStatement",
+   "lines": "5340-5350",
+   "n": 11,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen",
+    "syncTormentAndBossRushUi"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [
+    "clamp"
+   ],
+   "head": "for (const selectorEl of [dom.titleTormentSelector, dom.mapTormentSelector]) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5352-5359",
+   "n": 8,
+   "reads": [
+    "callbacks",
+    "dom",
+    "hideTitle",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnBossRush) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5361-5368",
+   "n": 8,
+   "reads": [
+    "callbacks",
+    "closeWorldMap",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnMapBossRush) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5370-5376",
+   "n": 7,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnSprint) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5378-5384",
+   "n": 7,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnStance) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5386-5392",
+   "n": 7,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnPotionHp) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5394-5400",
+   "n": 7,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnPotionMp) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5402-5404",
+   "n": 3,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.minimapWrap, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5406-5409",
+   "n": 4,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.interactPrompt, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5411-5414",
+   "n": 4,
+   "reads": [
+    "closeWorldMap",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnMapClose, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5416-5422",
+   "n": 7,
+   "reads": [
+    "closeWorldMap",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.mapOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5424-5434",
+   "n": 11,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.actionBar) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5436-5445",
+   "n": 10,
+   "reads": [
+    "closeMenu",
+    "dom",
+    "isMenuOpen",
+    "listen",
+    "openMenu"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnMenu) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5447-5452",
+   "n": 6,
+   "reads": [
+    "closeMenu",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.btnMenuClose) {"
+  },
+  {
+   "names": [],
+   "kind": "IfStatement",
+   "lines": "5454-5466",
+   "n": 13,
+   "reads": [
+    "closeMenu",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "if (dom.menuOverlay) {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5468-5471",
+   "n": 4,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnFullscreen, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5473-5476",
+   "n": 4,
+   "reads": [
+    "callbacks",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnMute, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5478-5482",
+   "n": 5,
+   "reads": [
+    "callbacks",
+    "closeMenu",
+    "dom",
+    "listen"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnRespawn, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5484-5489",
+   "n": 6,
+   "reads": [
+    "callbacks",
+    "closeMenu",
+    "dom",
+    "listen",
+    "showSelect"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "listen(dom.btnSwitchHero, 'click', () => {"
+  },
+  {
+   "names": [],
+   "kind": "ExpressionStatement",
+   "lines": "5491-5491",
+   "n": 1,
+   "reads": [
+    "applyMouseBadgesToActionBar"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "applyMouseBadgesToActionBar();"
+  },
+  {
+   "names": [
+    "destroy"
+   ],
+   "kind": "FunctionDeclaration",
+   "lines": "5493-5501",
+   "n": 9,
+   "reads": [
+    "bannerTimer",
+    "cleanups",
+    "comboPopTimer",
+    "stopSelectPreviewLoop"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "function destroy() {"
+  },
+  {
+   "names": [],
+   "kind": "ReturnStatement",
+   "lines": "5503-5539",
+   "n": 37,
+   "reads": [
+    "applyCapturedGamepadButton",
+    "closeInventory",
+    "closeMenu",
+    "closeMouseConfig",
+    "closeNpcModal",
+    "closeStashModal",
+    "closeWorldMap",
+    "destroy",
+    "drawMinimap",
+    "getMinimapCanvas",
+    "getSelectedHeroId",
+    "getSelectedVisualStyle",
+    "getWorldMapCanvas",
+    "hideSelect",
+    "hideTitle",
+    "hideUpgrades",
+    "isGamepadCapturing",
+    "isMenuOpen",
+    "openInventory",
+    "openMenu",
+    "openMouseConfig",
+    "openNpcModal",
+    "openStashModal",
+    "openWorldMap",
+    "setFullscreenState",
+    "setGamepadBinds",
+    "setGamepadStatus",
+    "setHeroMeta",
+    "setMouseBinds",
+    "setSelectedVisualStyle",
+    "showBanner",
+    "showSelect",
+    "showTitle",
+    "showUpgrades",
+    "updateState"
+   ],
+   "writes": [],
+   "memberMutates": [],
+   "moduleRefs": [],
+   "head": "return {"
+  }
+ ],
+ "writtenBy": {
+  "selectPreviewTimer": [
+   "stopSelectPreviewLoop",
+   "startSelectPreviewLoop"
+  ],
+  "selectPreviewClock": [
+   "startSelectPreviewLoop"
+  ],
+  "activeVisualStyle": [
+   "ensureExternalUiModules",
+   "setSelectedVisualStyle",
+   "applyHeroTheme",
+   "updateState"
+  ],
+  "currentGamepadBinds": [
+   "ensureExternalUiModules",
+   "assignXboxButton",
+   "setGamepadBinds",
+   "listen(dom.btnMouseReset, 'click', () =>"
+  ],
+  "externalHeroesMod": [
+   "ensureExternalUiModules"
+  ],
+  "externalInventoryMod": [
+   "ensureExternalUiModules"
+  ],
+  "externalModulesLoading": [
+   "ensureExternalUiModules"
+  ],
+  "externalOrganicMod": [
+   "ensureExternalUiModules"
+  ],
+  "externalRendererMod": [
+   "ensureExternalUiModules"
+  ],
+  "externalStorageMod": [
+   "ensureExternalUiModules"
+  ],
+  "selectedVisualStyle": [
+   "ensureExternalUiModules",
+   "applyVisualStyleHighlight",
+   "renderVisualStepSection",
+   "confirmHeroSelection"
+  ],
+  "selectedHeroId": [
+   "applySelectHighlight",
+   "applyHeroTheme",
+   "confirmHeroSelection",
+   "showSelect",
+   "setHeroMeta"
+  ],
+  "activeHeroMeta": [
+   "applyHeroTheme"
+  ],
+  "activeSlotsMeta": [
+   "applyHeroTheme"
+  ],
+  "currentGamepadStatus": [
+   "setGamepadStatus",
+   "updateState"
+  ],
+  "capturingXboxAction": [
+   "assignXboxButton",
+   "setControlsTab",
+   "openMouseConfig",
+   "closeMouseConfig",
+   "if (typeof window !== 'undefined' && win",
+   "if (dom.xboxBindRows) {",
+   "if (dom.btnXboxCancelCapture) {",
+   "listen(dom.btnMouseReset, 'click', () =>"
+  ],
+  "lastXboxCaptureFeedback": [
+   "assignXboxButton",
+   "setControlsTab",
+   "openMouseConfig",
+   "closeMouseConfig",
+   "if (dom.xboxBindRows) {",
+   "listen(dom.btnMouseReset, 'click', () =>"
+  ],
+  "activeControlsTab": [
+   "setControlsTab"
+  ],
+  "currentMouseBinds": [
+   "setMouseBinds",
+   "if (dom.mouseBindRows) {"
+  ],
+  "terrainOffscreen": [
+   "renderMapCanvas"
+  ],
+  "lastMinimapData": [
+   "drawMinimap"
+  ],
+  "currentBossRushUnlocked": [
+   "syncTormentAndBossRushUi"
+  ],
+  "currentTormentLevel": [
+   "syncTormentAndBossRushUi"
+  ],
+  "currentUnlockedTorment": [
+   "syncTormentAndBossRushUi"
+  ],
+  "activeMapCampfires": [
+   "openWorldMap"
+  ],
+  "activeBagItems": [
+   "renderInventoryContents"
+  ],
+  "lastInvState": [
+   "renderInventoryContents",
+   "updateState"
+  ],
+  "latestMaterials": [
+   "renderInventoryContents",
+   "renderNpcModalContents",
+   "updateState"
+  ],
+  "activeEnchantCandidates": [
+   "renderNpcModalContents"
+  ],
+  "activeFuseBag": [
+   "renderNpcModalContents"
+  ],
+  "activeNpcOffers": [
+   "renderNpcModalContents"
+  ],
+  "activeNpcQuest": [
+   "renderNpcModalContents"
+  ],
+  "activeNpcRole": [
+   "renderNpcModalContents"
+  ],
+  "bsSelectedFuseIndices": [
+   "renderNpcModalContents",
+   "openNpcModal",
+   "closeNpcModal",
+   "if (dom.npcContent) {"
+  ],
+  "bsSelectedTargetKey": [
+   "renderNpcModalContents",
+   "if (dom.npcContent) {"
+  ],
+  "lastNpcState": [
+   "renderNpcModalContents"
+  ],
+  "activeBlacksmithTab": [
+   "openNpcModal",
+   "closeNpcModal",
+   "if (dom.npcContent) {"
+  ],
+  "activeStashBag": [
+   "renderStashContents"
+  ],
+  "activeStashVault": [
+   "renderStashContents"
+  ],
+  "lastStashState": [
+   "renderStashContents"
+  ],
+  "cachedHeroesMeta": [
+   "showTitle",
+   "showSelect"
+  ],
+  "lastSavedRun": [
+   "showTitle"
+  ],
+  "activeUpgradeCards": [
+   "showUpgrades",
+   "hideUpgrades"
+  ],
+  "comboPopTimer": [
+   "updateState"
+  ],
+  "latestMinimapGuide": [
+   "updateState"
+  ],
+  "bannerTimer": [
+   "showBanner"
+  ],
+  "bsSelectedElement": [
+   "if (dom.npcContent) {"
+  ]
+ },
+ "mutatedBy": {
+  "cache": [
+   "renderHeroPortrait",
+   "ensureExternalUiModules",
+   "setSelectedVisualStyle",
+   "applyHeroTheme",
+   "renderInventoryContents",
+   "renderStashContents",
+   "setFullscreenState",
+   "updateState"
+  ],
+  "dom": [
+   "renderHeroPortrait",
+   "updateSelectSummaryBar",
+   "renderVisualStepSection",
+   "syncStanceButton",
+   "applyHeroTheme",
+   "renderGamepadStatusUI",
+   "renderXboxCaptureSection",
+   "renderXboxBindRows",
+   "setControlsTab",
+   "renderMouseBindRows",
+   "syncTormentAndBossRushUi",
+   "openWorldMap",
+   "renderInventoryContents",
+   "renderNpcModalContents",
+   "renderStashContents",
+   "setFullscreenState",
+   "showTitle",
+   "showSelect",
+   "showUpgrades",
+   "updateState",
+   "showBanner"
+  ],
+  "visualStyleByHero": [
+   "setSelectedVisualStyle",
+   "confirmHeroSelection",
+   "showSelect",
+   "setHeroMeta",
+   "updateState"
+  ],
+  "terrainOffscreen": [
+   "renderMapCanvas"
+  ]
+ },
+ "factoryLines": "2050-5540"
+}
