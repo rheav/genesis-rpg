@@ -1,8 +1,4 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 18 (plan A2, dead state removed):
-createSceneManager  # dead `let transition`, its get/set on the API object and its 2 resets removed (no reader in src/ or index.html)
-createSceneManager.restoreWorldState  # its `transition = {...}` reset line removed
-createSceneManager.reset  # its `transition = {...}` reset line removed
-createSceneManager.transition  # dead state removed: written by 2 resets and a setter, read by nobody
+# Step 19 (HUD phase A, move-only): no exceptions.
