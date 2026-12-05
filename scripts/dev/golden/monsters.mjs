@@ -2,8 +2,8 @@
 // with scripted damage/statuses and a seeded Math.random; one sha1 per scenario + a combined hash.
 // usage: node monsters.mjs [projectRoot] [--no-cursed]
 // Two variants run as separate processes (module-level id counters must start fresh):
-//  - default: statuses include 'cursed'. Curse contagion hits the ps.fx.stop?.() bug (fx: null), so
-//    arena5 and dungeon record frameErrors; that is today's behaviour and it is locked as is.
+//  - default: statuses include 'cursed', so curse contagion spreads statuses with fx: null. Any
+//    frameErrors a scenario records show up in its summary line.
 //  - --no-cursed: the same run without 'cursed', so the dungeon reaches gate -> boss -> kills.
 import { createHash } from 'node:crypto';
 import { rootArg, hasFlag, imp } from './lib.mjs';

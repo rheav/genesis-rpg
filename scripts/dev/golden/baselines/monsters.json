@@ -2,11 +2,11 @@
  "arena1": "bad028ef62914cb008e8363c7e96ca72c4140c03 wave=3 kills=11 mon=1 pk=19 ev=60",
  "arena2": "27ad8e6db876b33fb3804c6a177b7d90cc395b6f wave=3 kills=8 mon=1 pk=21 ev=51",
  "arena3": "895db7f0a85bcda1f7655936f13c7c31f9e859c2 wave=3 kills=3 mon=1 pk=18 ev=46",
- "arena5": "945cb7efadcdfdbc3a8e3736dc137abb885a28ef frameErrors=912 TypeError: Cannot read properties of null (reading 'stop') wave=6 kills=13 mon=1 pk=7 ev=56",
+ "arena5": "724a35a4bf8ed5f86af29ccd4409d58df224530e wave=6 kills=13 mon=1 pk=7 ev=59",
  "arena6": "9cda67ae710f869f2ffe9033d1cf6355a2cf25ab wave=6 kills=4 mon=1 pk=7 ev=49",
  "arena9": "beeb5bf879a17e3b602f20b2dba2081361fa9c26 wave=9 kills=4 mon=1 pk=7 ev=48",
  "overworld": "8096e878a9e0671a78e7f1de671c9de9b53930d0 wave=1 kills=3 mon=13 pk=6 ev=43",
- "dungeon": "af352ca07d121b42ef9a6744e4ab48a1a9ed81cc frameErrors=2069 TypeError: Cannot read properties of null (reading 'stop') wave=1 kills=4 mon=3 pk=0 ev=55",
- "bossrush": "dea434f102be33c9ebf47addaaf7b0f40e3764df wave=1 kills=3 mon=0 pk=0 ev=67",
- "COMBINED": "2597f98f344126121b5a9a9cc3f538f35c1b91bf"
+ "dungeon": "d6b2e838b47b1a3d3ec902fd0a1cb2ad0d91b7d5 wave=1 kills=7 mon=0 pk=0 ev=58",
+ "bossrush": "32c85e315b6092b99ea5a8dac085c9ab1d81bb25 wave=1 kills=3 mon=0 pk=0 ev=67",
+ "COMBINED": "3c1e74bfedda800c843bc4b8a8de6198d9473703"
 }

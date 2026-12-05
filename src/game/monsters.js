@@ -2698,7 +2698,7 @@ function updateMonsterStatuses(m, dt, ctx) {
       );
     }
     if (b.timer <= 0) {
-      b.fx.stop?.();
+      b.fx?.stop?.();
       m.fxList = m.fxList.filter((e) => e.tag !== 'status-burning');
       delete map.burning;
     }
@@ -2711,7 +2711,7 @@ function updateMonsterStatuses(m, dt, ctx) {
       f.solidTimer = Math.max(0, f.solidTimer - dt);
     }
     if (f.timer <= 0) {
-      f.fx.stop?.();
+      f.fx?.stop?.();
       m.fxList = m.fxList.filter((e) => e.tag !== 'status-frozen');
       delete map.frozen;
     }
@@ -2721,7 +2721,7 @@ function updateMonsterStatuses(m, dt, ctx) {
     const s = map.stunned;
     s.timer -= dt;
     if (s.timer <= 0) {
-      s.fx.stop?.();
+      s.fx?.stop?.();
       m.fxList = m.fxList.filter((e) => e.tag !== 'status-stunned');
       delete map.stunned;
     }
@@ -2748,7 +2748,7 @@ function updateMonsterStatuses(m, dt, ctx) {
       );
     }
     if (bl.timer <= 0) {
-      bl.fx.stop?.();
+      bl.fx?.stop?.();
       m.fxList = m.fxList.filter((e) => e.tag !== 'status-bleeding');
       delete map.bleeding;
     }
@@ -2775,7 +2775,7 @@ function updateMonsterStatuses(m, dt, ctx) {
       );
     }
     if (ps.timer <= 0) {
-      ps.fx.stop?.();
+      ps.fx?.stop?.();
       m.fxList = m.fxList.filter((e) => e.tag !== 'status-poisoned');
       delete map.poisoned;
     }
