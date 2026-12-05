@@ -1,5 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 30 (Mage start* and updatePlayerAction branches into src/game/skills/classes/, move-only).
-updatePlayerAction  # the 8 Mage branches (arcane-bolt, fireball, frost-nova, lightning-call, fire-tornado, meteor-call, blizzard-vortex, shatter-lance) become 'return updateX(player, dt, ctx, act);'; their bodies moved token-identical into skills/classes/mage*.js as updateX (checked by AST token compare)
+# Step 31 (Ranger start* and updatePlayerAction branches into src/game/skills/classes/, move-only).
+updatePlayerAction  # the 8 Ranger branches (quick-shot, dagger-flurry, arrow-volley, starfall-barrage, venom-rain, piercing-nova, shadow-reap, frost-fangs) become 'return updateX(player, dt, ctx, act);'; their bodies moved token-identical into skills/classes/ranger*.js as updateX (checked by AST token compare)
