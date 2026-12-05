@@ -1,11 +1,9 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 81 (main.js input actions): six boot() functions moved to src/app/inputActions.js createInputActions(app).
-boot  # the six functions left; `Object.assign(app, createInputActions(app))` and its destructure added after createSceneTransitions
-boot.toggleSprint  # moved; `combatCtx` became `app.combatCtx` (combatCtx is created after the factory), the rest token-identical
-boot.toggleWeaponStance  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
-boot.triggerQuickPotion  # moved; `combatCtx` -> `app.combatCtx` and `hud.showBanner` -> `app.hud.showBanner` (hud is created after the factory)
-boot.processSystemAndQueueActions  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
-boot.flushCombatActions  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
-boot.readFrameInput  # moved (the plan's pollFrameInput); its 3 `hud.` became `app.hud.`, the rest token-identical
+# Step 82 (main.js hero session): enterWithHero, continueSavedRun and the bodies of the onSelectVisualStyle and
+# onStartBossRush HUD callbacks moved to src/app/heroSession.js createHeroSession(app).
+boot  # the two functions left; the two callback bodies became one-line calls; `Object.assign(app, createHeroSession(app))` and its destructure added after createInputActions
+boot.enterWithHero  # moved; `combatCtx` became `app.combatCtx` and `hud.` became `app.hud.` (both are created after the factory), the rest token-identical
+boot.continueSavedRun  # moved; `combatCtx` became `app.combatCtx` and `hud.` became `app.hud.`, the rest token-identical
+boot.hud  # the createHUD call: onSelectVisualStyle and onStartBossRush bodies moved (as selectVisualStyle and startBossRushFromMenu, dedented, `hud.`/`combatCtx` -> `app.hud.`/`app.combatCtx`); the methods now call them
