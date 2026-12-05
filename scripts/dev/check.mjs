@@ -11,6 +11,7 @@ const steps = [
   node('node_modules/eslint/bin/eslint.js', 'src/', '--quiet'),
   node('scripts/dev/check/links.mjs'),
   node('scripts/dev/check/cycles.mjs'),
+  node('scripts/dev/check/verbatim.mjs'),
   node('scripts/dev/check/facade-keys.mjs'),
   ...(existsSync(join(ROOT, 'scripts/dev/golden/run.mjs')) ? [node('scripts/dev/golden/run.mjs')] : []),
   ['npm run build', 'npm', ['run', 'build', '--silent']],
