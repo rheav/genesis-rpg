@@ -1,12 +1,12 @@
 {
- "arena1": "17de94190ed7a7eff9cd48d695b23c6355ce4bf3 wave=3 kills=11 mon=1 pk=23 ev=60",
- "arena2": "7e99785723f638c99d96ff7b39c71284959a5487 wave=3 kills=8 mon=1 pk=20 ev=51",
- "arena3": "2d6ff6848cf1158ee0a34785f9680f885131ca1e wave=3 kills=3 mon=1 pk=16 ev=47",
- "arena5": "ca5acd288660ceba03b35735863dbd00dc254c67 wave=6 kills=13 mon=1 pk=11 ev=54",
- "arena6": "78015ad18c3753424449a23815b47c00c4fee3c3 wave=6 kills=4 mon=1 pk=11 ev=48",
- "arena9": "05bf8b26e29e696d1c19dd311b38f6aa9bf2710c wave=9 kills=4 mon=1 pk=11 ev=48",
- "overworld": "46a5d98c039f9fa6d069c39dcdc12595aeeacd6f wave=1 kills=3 mon=13 pk=3 ev=44",
- "dungeon": "7eba78f152ca8b3a570a2f788b90461f4f27b350 wave=1 kills=8 mon=0 pk=1 ev=58",
- "bossrush": "b66c44f9bb87e178a290255c1bb000a21d734210 wave=1 kills=3 mon=0 pk=0 ev=67",
- "COMBINED": "9af8cfa533581f5f4b315081ddd25d083949583e"
+ "arena1": "458f71a4546065efcbf130cc9626784156e91366 wave=3 kills=11 mon=1 pk=23 ev=55",
+ "arena2": "54fd0fac63626e52383d44ee0db5ad0363727182 wave=3 kills=8 mon=1 pk=20 ev=48",
+ "arena3": "145ca22fe9ac595982561aac4322debba807fa27 wave=3 kills=3 mon=1 pk=16 ev=45",
+ "arena5": "aff51df82f845ba981dd82b10698939da1074a7e wave=6 kills=13 mon=1 pk=11 ev=47",
+ "arena6": "a9103a47b7eb5146c54f0ae4aff300d6d4b4aabf wave=6 kills=4 mon=1 pk=11 ev=46",
+ "arena9": "f96dfcb1135062eee05d3f508ace945a86cb61ec wave=9 kills=4 mon=1 pk=11 ev=46",
+ "overworld": "d9c08f5faf109c6595968b610226a9a20687894c wave=1 kills=3 mon=13 pk=3 ev=42",
+ "dungeon": "b135ebfc66cc5a64725329286f1413b5371f54de wave=1 kills=8 mon=0 pk=1 ev=52",
+ "bossrush": "5c2540db434e1c890514f687013bc2a3534b88ff wave=1 kills=3 mon=0 pk=0 ev=64",
+ "COMBINED": "fe37cc612e80c88e410f03c7bdf680d44898c703"
 }

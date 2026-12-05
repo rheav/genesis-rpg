@@ -1907,7 +1907,6 @@ export function createMonsterManager() {
               const label = matMeta ? `+${amt} ${matMeta.name}` : `+${amt} Material`;
               spawnFloatingText(ctx, player.wx, player.wz, 22, label, true, matMeta?.color || PAL.gold);
               emitSfx(ctx, 'crystal', player.wx, 0);
-              ctx?.showBanner?.(label, 1400);
             } else if (pk.kind === 'gear') {
               const item = pk.item || pk.value;
               if (item) {
