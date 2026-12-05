@@ -1716,8 +1716,8 @@ export function reflectProjectile(pr, player, ctx, triggerFx = false) {
         player,
         pr.wx,
         pr.wz,
-        52 * (mods.aoeRadiusMult || 1),
-        34 * (mods.aoeRadiusMult || 1),
+        52,
+        34,
         reflectedDmg,
         {
           forceCrit: true,
@@ -1820,8 +1820,8 @@ export function tryParryProjectiles(player, ctx, radius = 68) {
         player,
         player.wx,
         player.wz,
-        82 * (player.mods.aoeRadiusMult || 1),
-        52 * (player.mods.aoeRadiusMult || 1),
+        82,
+        52,
         24 * player.mods.mirrorAegis,
         {
           forceCrit: true,
@@ -2685,7 +2685,6 @@ function startMageLightningCall(player, input, ctx) {
   const ldz = targetWz - player.wz;
   syncPlayerYawFromAim(player, Math.hypot(ldx, ldz) > 6 ? Math.atan2(ldz * zs, ldx) : aim.angle);
 
-  const aoeRad = player.mods?.aoeRadiusMult || 1;
   const strikeFx = spawnWorldFx(ctx, lightningStrikeMod, targetWx, targetWz, 0, { light: 0.4 });
   const origUpdate = strikeFx.update.bind(strikeFx);
   const bolts = [
@@ -2704,8 +2703,8 @@ function startMageLightningCall(player, input, ctx) {
           player,
           targetWx,
           targetWz,
-          44 * aoeRad,
-          30 * aoeRad,
+          44,
+          30,
           s.dmg,
           {
             forceCrit: s.crit,
@@ -2771,8 +2770,8 @@ function spawnConsecrationZone(player, wx, wz, ctx) {
         player,
         clamped.wx,
         clamped.wz,
-        zoneRad,
-        zoneRad * 0.65,
+        108,
+        108 * 0.65,
         13,
         {
           critChance: 0.14,
@@ -4280,7 +4279,6 @@ export function updatePlayerAction(player, dt, ctx) {
     act.actT += dt * 1.5;
     if (!act.smote && act.elapsed >= 0.32) {
       act.smote = true;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const smFx = spawnWorldFx(ctx, smiteMod, act.targetWx, act.targetWz, 0, { palette: PAL.gold, light: 0.4 });
       smFx?.update?.(0.45);
 
@@ -4293,8 +4291,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         act.targetWx,
         act.targetWz,
-        96 * aoeRad,
-        62 * aoeRad,
+        96,
+        62,
         38,
         {
           critChance: 0.18,
@@ -4894,7 +4892,6 @@ export function updatePlayerAction(player, dt, ctx) {
     act.actT += dt * 1.55 * spdScale;
     if (!act.smote && act.elapsed >= 0.34) {
       act.smote = true;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const smFx = spawnWorldFx(ctx, smiteMod, act.targetWx, act.targetWz, 0, {
         palette: PAL.gold,
         light: 0.4,
@@ -4904,8 +4901,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         act.targetWx,
         act.targetWz,
-        106 * aoeRad,
-        68 * aoeRad,
+        106,
+        68,
         44,
         {
           critChance: 0.2,
@@ -4939,7 +4936,6 @@ export function updatePlayerAction(player, dt, ctx) {
     while (act.pillarsDone < times.length && act.elapsed >= times[act.pillarsDone]) {
       const idx = act.pillarsDone;
       act.pillarsDone += 1;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const rawWx = act.targetWx + (idx === 0 ? 0 : (act.dirX || player.face) * (idx * 34) + offsets[idx] * 0.45);
       const rawWz = act.targetWz + (idx === 0 ? 0 : (idx === 1 ? -18 : 18));
       const pos = clampPosSafe(rawWx, rawWz, 20, ctx);
@@ -4953,8 +4949,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         pos.wx,
         pos.wz,
-        74 * aoeRad,
-        48 * aoeRad,
+        74,
+        48,
         32,
         {
           critChance: 0.18,
@@ -4997,15 +4993,14 @@ export function updatePlayerAction(player, dt, ctx) {
     if (!act.slammed && act.elapsed >= leapEnd) {
       act.slammed = true;
       player.wy = 0;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       spawnConsecrationZone(player, player.wx, player.wz, ctx);
 
       const r = hitMonstersInBox(
         player,
         player.wx,
         player.wz,
-        104 * aoeRad,
-        66 * aoeRad,
+        104,
+        66,
         52,
         {
           critChance: 0.22,
@@ -5098,8 +5093,8 @@ export function updatePlayerAction(player, dt, ctx) {
               player,
               act.targetWx,
               act.targetWz,
-              84 * aoeRad,
-              54 * aoeRad,
+              84,
+              54,
               26,
               {
                 critChance: 0.18,
@@ -5124,8 +5119,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         act.targetWx,
         act.targetWz,
-        74 * aoeRad,
-        48 * aoeRad,
+        74,
+        48,
         18,
         {
           critChance: 0.12,
@@ -5262,8 +5257,8 @@ export function updatePlayerAction(player, dt, ctx) {
               player,
               entry.wx,
               entry.wz,
-              rX,
-              rZ,
+              78,
+              54,
               4,
               {
                 critChance: 0.1,
@@ -5413,8 +5408,8 @@ export function updatePlayerAction(player, dt, ctx) {
             player,
             entry.wx,
             entry.wz,
-            96 * aoeRad,
-            64 * aoeRad,
+            96,
+            64,
             12,
             {
               knockback: 0,
@@ -5435,8 +5430,8 @@ export function updatePlayerAction(player, dt, ctx) {
             player,
             entry.wx,
             entry.wz,
-            106 * aoeRad,
-            68 * aoeRad,
+            106,
+            68,
             52,
             {
               critChance: 0.24,
@@ -5643,8 +5638,8 @@ export function updatePlayerAction(player, dt, ctx) {
             player,
             entry.wx,
             entry.wz,
-            90 * aoeRad,
-            58 * aoeRad,
+            90,
+            58,
             10,
             {
               critChance: 0.14,
@@ -5696,7 +5691,6 @@ export function updatePlayerAction(player, dt, ctx) {
     act.actT += dt * 1.5;
     if (!act.smote && act.elapsed >= 0.34) {
       act.smote = true;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const smFx = spawnWorldFx(ctx, smiteMod, act.targetWx, act.targetWz, 0, {
         palette: PAL.gold,
         light: 0.42,
@@ -5707,8 +5701,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         act.targetWx,
         act.targetWz,
-        106 * aoeRad,
-        68 * aoeRad,
+        106,
+        68,
         46,
         {
           critChance: 0.2,
@@ -5744,7 +5738,6 @@ export function updatePlayerAction(player, dt, ctx) {
     act.actT += dt * 1.5;
     if (!act.triggered && act.elapsed >= 0.3) {
       act.triggered = true;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const actorDesc = buildActorFromPose(player.pose, player.paletteMap);
       const resFx = spawnWorldFx(ctx, resurrectionMod, player.wx, player.wz + 2, 0, {
         actor: actorDesc,
@@ -5776,8 +5769,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         act.targetWx,
         act.targetWz,
-        118 * aoeRad,
-        74 * aoeRad,
+        118,
+        74,
         54,
         {
           critChance: 0.24,
@@ -5811,7 +5804,6 @@ export function updatePlayerAction(player, dt, ctx) {
     while (act.pillarsDone < times.length && act.elapsed >= times[act.pillarsDone]) {
       const idx = act.pillarsDone;
       act.pillarsDone += 1;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
       const pos = clampPosSafe(
         act.targetWx + (act.dirX || player.face) * (idx * 38),
         act.targetWz + (idx === 1 ? -16 : idx === 2 ? 16 : 0),
@@ -5828,8 +5820,8 @@ export function updatePlayerAction(player, dt, ctx) {
         player,
         pos.wx,
         pos.wz,
-        80 * aoeRad,
-        52 * aoeRad,
+        80,
+        52,
         36,
         {
           critChance: 0.2,
