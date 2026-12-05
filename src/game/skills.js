@@ -1625,9 +1625,14 @@ function hitMonstersInBox(player, cx, cz, rangeX, rangeZ, damage, hitOpts, ctx, 
 }
 
 function advanceAlongWorld(player, dx, dz, ctx) {
-  const next = clampPosSafe(player.wx + dx, player.wz + dz, player.radius || 10, ctx);
-  player.wx = next.wx;
-  player.wz = next.wz;
+  // substeps shorter than the radius: one big clamp could land past a thin wall (closed boss door)
+  const r = player.radius || 10;
+  const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (r * 0.8)));
+  for (let i = 0; i < n; i++) {
+    const next = clampPosSafe(player.wx + dx / n, player.wz + dz / n, r, ctx);
+    player.wx = next.wx;
+    player.wz = next.wz;
+  }
 }
 
 /**
@@ -4969,14 +4974,12 @@ export function updatePlayerAction(player, dt, ctx) {
     const leapEnd = 0.42;
     if (!act.slammed) {
       const u = clamp(act.elapsed / leapEnd, 0, 1);
-      const pos = clampPosSafe(
-        act.startWx + (act.targetWx - act.startWx) * u,
-        act.startWz + (act.targetWz - act.startWz) * u,
-        player.radius || 10,
+      advanceAlongWorld(
+        player,
+        act.startWx + (act.targetWx - act.startWx) * u - player.wx,
+        act.startWz + (act.targetWz - act.startWz) * u - player.wz,
         ctx
       );
-      player.wx = pos.wx;
-      player.wz = pos.wz;
       player.wy = Math.sin(u * Math.PI) * 56;
     }
     if (!act.slammed && act.elapsed >= leapEnd) {
