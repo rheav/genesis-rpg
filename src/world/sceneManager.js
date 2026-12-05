@@ -461,7 +461,7 @@ export function createSceneManager() {
       if (loot.heart) mgr.spawnPickup('heart', chest.wx - 14, chest.wz + 10, 28, ctx);
       if (loot.mana) mgr.spawnPickup('mana', chest.wx + 14, chest.wz + 10, 28, ctx);
       if ((chest.secret || loot.gearRarity || chest.rarityHint) && typeof mgr.spawnGearDrop === 'function') {
-        mgr.spawnGearDrop(chest.wx, chest.wz + 14, chest.rarityHint || loot.gearRarity || 'epic', ctx);
+        mgr.spawnGearDrop(chest.wx, chest.wz + 14, chest.rarityHint || loot.gearRarity || 'epic', ctx, player?.id);
       }
     } else if (player) {
       player.gold = (player.gold || 0) + (loot.coins || 50);

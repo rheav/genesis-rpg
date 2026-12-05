@@ -94,8 +94,8 @@
  "necromancer:3:orbiting-death-skulls": "47967321b739 frames=150 log=2 fxNames=0",
  "necromancer:5:void-black-hole": "0449e30ce9f0 frames=150 log=7 fxNames=4",
  "necromancer:5:lich-reaper-form": "0f16e8d06027 frames=150 log=7 fxNames=3",
- "cleric:3:solar-constellation-bow": "a6df94e69cca frames=150 log=19 fxNames=3",
- "cleric:3:prism-halo-beam": "a76f125f0e55 frames=150 log=13 fxNames=3",
- "cleric:5:choir-of-resurrection": "bb9f4a044d97 frames=150 log=7 fxNames=3",
- "cleric:5:cathedral-halo-storm": "4ba779aec654 frames=150 log=14 fxNames=3"
+ "cleric:3:solar-constellation-bow": "ffed29d0c1ef frames=150 log=11 fxNames=3",
+ "cleric:3:prism-halo-beam": "c7a7276faec3 frames=150 log=13 fxNames=3",
+ "cleric:5:choir-of-resurrection": "b4c0d017fe5a frames=150 log=7 fxNames=3",
+ "cleric:5:cathedral-halo-storm": "fbf51e714910 frames=150 log=14 fxNames=3"
 }

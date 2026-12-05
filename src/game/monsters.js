@@ -695,6 +695,9 @@ function makeGhost(wx, wz, wave, opts = {}) {
 
 export const ELITE_AFFIXES = ['vampiric', 'frostbound', 'volatile', 'arcane_shield', 'swift'];
 
+// Primary affix or a secondary one added by attachSingleEliteAffix
+const monsterHasAffix = (m, key) => m.affix === key || (Array.isArray(m.affixes) && m.affixes.includes(key));
+
 const ELITE_TITLES = {
   vampiric: 'Bloodthirsty',
   frostbound: 'Frostbound',
@@ -801,7 +804,7 @@ function dealMonsterDamage(m, baseDmg, fromWx, fromWz, ctx, player) {
   const dmg = Math.max(1, Math.round(baseDmg));
   const hit = player.takeDamage(dmg, fromWx, fromWz, ctx, m);
   if (hit && m && m.isElite && m.hp > 0) {
-    const hasAffix = (key) => m.affix === key || (Array.isArray(m.affixes) && m.affixes.includes(key));
+    const hasAffix = (key) => monsterHasAffix(m, key);
     if (hasAffix('vampiric')) {
       const heal = Math.max(8, Math.round(dmg * 0.65));
       m.hp = Math.min(m.maxHp, m.hp + heal);
@@ -3193,7 +3196,7 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
       if (st.elapsed >= st.duration) {
         m.ghostPhasing = false;
         m.attackState = null;
-        m.aiCooldown = m.affix === 'swift' ? 1.1 : 1.55;
+        m.aiCooldown = monsterHasAffix(m, 'swift') ? 1.1 : 1.55;
       }
       return;
     }
@@ -3232,7 +3235,7 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
       }
       if (st.elapsed >= st.duration) {
         m.attackState = null;
-        const swiftFactor = m.affix === 'swift' ? 0.75 : 1;
+        const swiftFactor = monsterHasAffix(m, 'swift') ? 0.75 : 1;
         if (m.isBoss) {
           m.aiCooldown = m.enraged ? 1.05 : 1.55;
         } else {

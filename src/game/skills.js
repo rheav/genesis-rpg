@@ -5536,7 +5536,7 @@ export function updatePlayerAction(player, dt, ctx) {
       player.fxList.push({ fx: arrowFx2, rotate2d: true, angle: fxAngle, pivotY: -18 });
     }
 
-    const sweepPiercerLine = (lineAngle, forceCrit = false) => {
+    const sweepPiercerLine = (lineAngle, forceCrit = false, hitSet = null) => {
       const zs = getZScale(ctx);
       const cos = Math.cos(lineAngle);
       const sin = Math.sin(lineAngle);
@@ -5551,6 +5551,10 @@ export function updatePlayerAction(player, dt, ctx) {
         const along = dx * cos + dy * sin;
         const perp = Math.abs(-dx * sin + dy * cos);
         if (along >= -8 && along <= 240 && perp <= 24 + (m.radius || 10)) {
+          if (hitSet) {
+            if (hitSet.has(m.id)) continue;
+            hitSet.add(m.id);
+          }
           const searingStacks = m.statusesMap?.searing?.stacks || 0;
           const baseDmg = Math.round(34 * stanceMult) + searingStacks * 12;
           const res = applyDamageToMonster(
@@ -5599,7 +5603,9 @@ export function updatePlayerAction(player, dt, ctx) {
 
     if (!act.firedOne && act.elapsed >= 0.34) {
       act.firedOne = true;
-      for (const ang of angles) sweepPiercerLine(ang, false);
+      // Constellation's three lines overlap near the hero: each target takes one arrow
+      const volleyHits = new Set();
+      for (const ang of angles) sweepPiercerLine(ang, false, volleyHits);
     }
     if (act.variant === 'twin' && !act.firedTwo && act.elapsed >= 0.5) {
       act.firedTwo = true;
