@@ -1370,13 +1370,22 @@ async function boot() {
   window.addEventListener('keydown', onEscapeCapture, { capture: true });
 
   // Alt+Tab or a hidden tab pauses into the menu (toggleMenu also turns music and ambience off)
+  // A loss during a scene transition is held until the transition ends (flag, not hasFocus(): headless has no focus)
+  let focusLostPending = false;
   const onFocusLost = () => {
-    if (mode === 'playing' && !transitionState) toggleMenu(true);
+    if (mode !== 'playing') return;
+    if (transitionState) focusLostPending = true;
+    else toggleMenu(true);
+  };
+  const onFocusGained = () => {
+    focusLostPending = false;
   };
   const onVisibilityChange = () => {
     if (document.hidden) onFocusLost();
+    else focusLostPending = false;
   };
   window.addEventListener('blur', onFocusLost);
+  window.addEventListener('focus', onFocusGained);
   document.addEventListener('visibilitychange', onVisibilityChange);
 
   // Responsive viewport resize & fullscreen listeners
@@ -1887,6 +1896,10 @@ async function boot() {
         transitionState = null;
         syncAudioState();
         persistRunStats({ force: true });
+        if (focusLostPending) {
+          focusLostPending = false;
+          onFocusLost();
+        }
       }
     } else if (mode === 'title' || (mode === 'select' && !hasEnteredArena)) {
       // Live animated Bastion Haven behind Title / initial Champion Select
@@ -2002,6 +2015,7 @@ async function boot() {
       window.removeEventListener('keydown', unlockOnce);
       window.removeEventListener('keydown', onEscapeCapture, { capture: true });
       window.removeEventListener('blur', onFocusLost);
+      window.removeEventListener('focus', onFocusGained);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       audio.destroy();
       input.destroy();
