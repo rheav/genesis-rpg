@@ -1752,8 +1752,9 @@ export function createMonsterManager() {
           if (nextRem <= 0) {
             const spec = scene.campSpawns?.find((s) => s.id === spawnId);
             if (spec) {
+              // wait until the player is out of aggro range, so a camp never refills on top of them
               const playerClose =
-                player && Math.hypot(player.wx - spec.wx, player.wz - spec.wz) < 42;
+                player && Math.hypot(player.wx - spec.wx, player.wz - spec.wz) < (spec.aggroRadius ?? 155) + 60;
               if (playerClose) {
                 scene._campCooldowns.set(spawnId, 2.0);
               } else {
