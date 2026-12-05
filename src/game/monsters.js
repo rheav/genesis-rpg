@@ -1227,11 +1227,17 @@ export function createMonsterManager() {
           ];
 
       if (isRift) {
-        spawnWorldFx(ctx, portalMod, event.wx, event.wz - 10, 0, {
+        const pfx = spawnWorldFx(ctx, portalMod, event.wx, event.wz - 10, 0, {
           palette: PAL.arcane,
           width: 17,
           height: 29,
         });
+        // the portal loops forever: fade it out once the rift is cleared or expires
+        const upd = pfx.update;
+        pfx.update = (dt) => {
+          if (event.completed) pfx.stop();
+          return upd(dt);
+        };
       }
       spawnWorldFx(ctx, darkExplosionMod, event.wx, event.wz, 0, {});
 

@@ -1795,6 +1795,8 @@ async function boot() {
   }
 
   let wasGamepadCapturing = false;
+  const MENU_MODES = new Set(['menu', 'inventory', 'map', 'npc', 'stash', 'mouse']);
+  let menuFrameNo = 0;
 
   // Each phase is guarded (src/app/frame-guard.js): one bad frame logs and shows an error box, and the
   // loop keeps running instead of freezing the canvas for good.
@@ -1805,7 +1807,9 @@ async function boot() {
       const dt = Math.min(0.05, Math.max(0, rawDt));
       runPhase('input', readFrameInput);
       runPhase('update', updateFrame, dt);
-      runPhase('render', renderCurrentFrame);
+      // behind the 86-94% opaque menu overlays the world is redrawn at ~15 Hz instead of every frame
+      const behindMenu = MENU_MODES.has(mode) && !transitionState;
+      if (!behindMenu || (menuFrameNo++ & 3) === 0) runPhase('render', renderCurrentFrame);
       runPhase('hud', updateHud);
     } finally {
       rafId = requestAnimationFrame(tick);
