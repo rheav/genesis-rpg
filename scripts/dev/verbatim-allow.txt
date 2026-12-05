@@ -1,8 +1,6 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 65 (HUD NPC panel):
-createHUD  # NPC state, functions, updateState/loader blocks and listeners moved to hud/screens/npcPanel.js; delegators, the npcPanel calls and createNpcPanel take their place
-createHUD.updateState  # its NPC refresh block became npcPanel.refreshNpcFromSnapshot(snapshot, rawCores, invChanged), moved verbatim into npcPanel.js
-createHUD.ensureExternalUiModules  # its NPC re-render block became npcPanel.rerenderNpcIfOpen()
-createHUD.renderNpcModalContents  # moved to npcPanel.js; its one read of the createHUD let externalInventoryMod became getInventoryMod() (the loader reassigns that let)
+# Step 66 (HUD world map and title screen):
+createHUD  # map/title state, functions and listeners moved to hud/screens/{worldMapPanel,titleScreen}.js; delegators and the two factory calls take their place; the keydown Enter-on-title read of lastSavedRun became titleScreen.getLastSavedRun()
+createHUD.showTitle  # moved to titleScreen.js; its one write of the createHUD let cachedHeroesMeta became setCachedHeroesMeta(resolvedHeroesMeta) (showSelect still reads that let)

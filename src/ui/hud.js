@@ -1,4 +1,4 @@
-import { confirmDialog, isConfirmDialogOpen } from './confirm-dialog.js';
+import { isConfirmDialogOpen } from './confirm-dialog.js';
 import { cycleDialogFocus } from './dialog-focus.js';
 import { setText, setAttr } from './dom-set.js';
 import { DEFAULT_MOUSE_BINDS, MOUSE_BUTTON_ROWS, VALID_BIND_VALUES, FALLBACK_GAMEPAD_BINDS, FALLBACK_GAMEPAD_BUTTON_LABELS, XBOX_CHIP_LABELS, XBOX_ACTION_ROWS, XBOX_ACTION_KEY_SET, normalizeMouseBinds } from './hud/bindsConfig.js';
@@ -6,7 +6,7 @@ import { queryHudDom } from './hud/domRefs.js';
 import { escapeHtml, clamp, formatHpInt, formatDuration, shortResourceTag, normalizeClearedCount, TORMENT_NAMES } from './hud/format.js';
 import { DEFAULT_HEROES } from './hud/heroCatalog.js';
 import { VALID_VISUAL_STYLES, normalizeVisualStyleId, SLOT_KEYS, normalizeHeroMeta, normalizeHeroesCollection, buildFiveSlots, resolveModelListAndDescriptions } from './hud/heroMeta.js';
-import { computeQuestCompassArrow, renderStatusTagsHtml, parseInteractPrompt, renderMapRegionsHtml, renderFastTravelHtml, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
+import { computeQuestCompassArrow, renderStatusTagsHtml, parseInteractPrompt, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
 import { formatQuestReward } from './hud/npcMarkup.js';
 import { createMapCanvasRenderer } from './hud/mapCanvas.js';
 import { HERO_PORTRAITS } from './hud/portraits.js';
@@ -14,7 +14,9 @@ import { createInventoryPanel } from './hud/screens/inventoryPanel.js';
 import { createMenuPanel, syncMuteButton } from './hud/screens/menuPanel.js';
 import { createNpcPanel } from './hud/screens/npcPanel.js';
 import { createStashPanel } from './hud/screens/stashPanel.js';
+import { createTitleScreen } from './hud/screens/titleScreen.js';
 import { createUpgradePanel } from './hud/screens/upgradePanel.js';
+import { createWorldMapPanel } from './hud/screens/worldMapPanel.js';
 import { renderHeroCardMarkup, renderModelCardsMarkup, drawOrganicPreviewOnCanvas } from './hud/selectMarkup.js';
 
 export function createHUD(callbacks = {}) {
@@ -58,11 +60,6 @@ export function createHUD(callbacks = {}) {
   let lastMinimapData = null;
   let selectPreviewTimer = null;
   let selectPreviewClock = 0;
-  let lastSavedRun = null;
-  let activeMapCampfires = [];
-  let currentTormentLevel = 0;
-  let currentUnlockedTorment = 0;
-  let currentBossRushUnlocked = false;
   let currentMouseBinds = { ...DEFAULT_MOUSE_BINDS };
   let activeControlsTab = 'mouse';
   let currentGamepadBinds = { ...FALLBACK_GAMEPAD_BINDS };
@@ -913,99 +910,16 @@ export function createHUD(callbacks = {}) {
     renderMapCanvas(dom.minimapCanvas, minimapData, false);
   }
 
-  function syncTormentAndBossRushUi(info = {}) {
-    if (info.unlockedTorment != null) {
-      currentUnlockedTorment = clamp(Math.round(Number(info.unlockedTorment) || 0), 0, 3);
-    } else if (info.dungeonsCleared != null && normalizeClearedCount(info.dungeonsCleared) >= 3 && currentUnlockedTorment < 1) {
-      currentUnlockedTorment = 3;
-    }
-    if (info.tormentLevel != null) {
-      currentTormentLevel = clamp(Math.round(Number(info.tormentLevel) || 0), 0, 3);
-    }
-    if (info.bossRushUnlocked != null) {
-      currentBossRushUnlocked = Boolean(info.bossRushUnlocked);
-    } else if (info.dungeonsCleared != null && normalizeClearedCount(info.dungeonsCleared) >= 3) {
-      currentBossRushUnlocked = true;
-    }
-
-    const containers = [dom.titleTormentSelector, dom.mapTormentSelector];
-    for (const container of containers) {
-      if (!container) continue;
-      const btns = container.querySelectorAll('[data-torment-tier]');
-      for (const btn of btns) {
-        const tier = Math.round(Number(btn.dataset.tormentTier) || 0);
-        const unlocked = tier <= currentUnlockedTorment;
-        btn.disabled = !unlocked;
-        btn.classList.toggle('is-active', tier === currentTormentLevel);
-        btn.setAttribute('aria-pressed', tier === currentTormentLevel ? 'true' : 'false');
-        btn.title = unlocked ? `Play on ${TORMENT_NAMES[tier] || 'Torment'}` : 'Clear all 3 Dungeons to unlock Torment tiers';
-      }
-    }
-
-    if (dom.btnBossRush) {
-      dom.btnBossRush.disabled = !currentBossRushUnlocked;
-    }
-    if (dom.btnMapBossRush) {
-      dom.btnMapBossRush.disabled = !currentBossRushUnlocked;
-    }
+  function syncTormentAndBossRushUi(info) {
+    return worldMapPanel.syncTormentAndBossRushUi(info);
   }
 
   function openWorldMap(mapState) {
-    hideTitle();
-    hideSelect();
-    closeMenu(false);
-    closeMouseConfig();
-    closeInventory(false);
-    closeNpcModal(false);
-    closeStashModal(false);
-
-    const state = mapState && typeof mapState === 'object' ? mapState : {};
-    const inDungeon = Boolean(state.inDungeon);
-    const cleared = normalizeClearedCount(state.dungeonsCleared);
-    const total = Math.max(1, Number(state.totalDungeons) || (Array.isArray(state.dungeons) ? state.dungeons.length : 3) || 3);
-
-    syncTormentAndBossRushUi({
-      tormentLevel: state.tormentLevel,
-      unlockedTorment: state.unlockedTorment,
-      bossRushUnlocked: state.bossRushUnlocked,
-      dungeonsCleared: cleared,
-    });
-
-    if (dom.mapZoneBadge) {
-      const zoneLabel = state.zoneName || (inDungeon ? 'Dungeon' : 'Overworld');
-      dom.mapZoneBadge.textContent = `${inDungeon ? 'DUNGEON' : 'OVERWORLD'} · ${String(zoneLabel).toUpperCase()}`;
-    }
-    if (dom.mapDungeonProgress) {
-      dom.mapDungeonProgress.textContent = `DUNGEONS ${cleared}/${total}`;
-    }
-    if (dom.mapRegionsList) {
-      dom.mapRegionsList.innerHTML = renderMapRegionsHtml(state);
-    }
-
-    activeMapCampfires = Array.isArray(state.campfires) ? state.campfires : [];
-    if (dom.mapFastTravelList) {
-      dom.mapFastTravelList.innerHTML = renderFastTravelHtml(activeMapCampfires, inDungeon);
-    }
-
-    if (state.minimapColors || state.colors || state.player || state.regions) {
-      renderMapCanvas(dom.worldMapCanvas, state, true);
-    }
-
-    if (dom.mapOverlay) {
-      dom.mapOverlay.classList.add('is-open');
-      dom.mapOverlay.setAttribute('aria-hidden', 'false');
-    }
+    return worldMapPanel.openWorldMap(mapState);
   }
 
-  function closeWorldMap(notify = false) {
-    const wasOpen = Boolean(dom.mapOverlay?.classList.contains('is-open'));
-    if (dom.mapOverlay) {
-      dom.mapOverlay.classList.remove('is-open');
-      dom.mapOverlay.setAttribute('aria-hidden', 'true');
-    }
-    if (notify && wasOpen) {
-      callbacks.onToggleMap?.(false);
-    }
+  function closeWorldMap(notify) {
+    return worldMapPanel.closeWorldMap(notify);
   }
 
   function renderInventoryContents(invState, force) {
@@ -1051,122 +965,12 @@ export function createHUD(callbacks = {}) {
     }
   }
 
-  function formatSavedRunSummary(savedRun) {
-    if (!savedRun || typeof savedRun !== 'object') return '';
-    const heroRaw = savedRun.heroName || savedRun.heroId || '';
-    const heroLabel = heroRaw
-      ? String(heroRaw).charAt(0).toUpperCase() + String(heroRaw).slice(1)
-      : 'Champion';
-    const lvl = Math.max(1, Math.round(Number(savedRun.level) || 1));
-    const zone = String(savedRun.zoneName || savedRun.biomeName || 'Bastion Outskirts').trim();
-    const gold = Math.max(0, Math.round(Number(savedRun.gold) || 0));
-    const cleared = normalizeClearedCount(savedRun.dungeonsCleared);
-    const total = Math.max(1, Number(savedRun.totalDungeons) || 3);
-    return `${heroLabel} · LVL ${lvl} · ${zone} · ${gold}g · Dungeons ${cleared}/${total}`;
-  }
-
   function showTitle(records, heroesMeta, savedRun) {
-    hideSelect();
-    hideUpgrades();
-    closeMenu(false);
-    closeMouseConfig();
-    closeWorldMap(false);
-    closeInventory(false);
-    closeNpcModal(false);
-    closeStashModal(false);
-
-    let resolvedHeroesMeta = null;
-    let resolvedSavedRun = savedRun ?? null;
-    if (heroesMeta && typeof heroesMeta === 'object') {
-      if (
-        Array.isArray(heroesMeta) ||
-        heroesMeta.knight ||
-        heroesMeta.mage ||
-        heroesMeta.ranger ||
-        heroesMeta.paladin ||
-        heroesMeta.necromancer ||
-        heroesMeta.cleric
-      ) {
-        resolvedHeroesMeta = heroesMeta;
-      } else if (
-        resolvedSavedRun == null &&
-        (heroesMeta.heroId || heroesMeta.heroName || heroesMeta.level != null || heroesMeta.zoneName || heroesMeta.timestamp)
-      ) {
-        resolvedSavedRun = heroesMeta;
-      }
-    }
-    if (resolvedHeroesMeta) {
-      cachedHeroesMeta = resolvedHeroesMeta;
-    }
-
-    const rec = records && typeof records === 'object' ? records : {};
-    if (dom.recRunsPlayed) {
-      dom.recRunsPlayed.textContent = `RUNS: ${Math.max(0, Math.round(Number(rec.runsPlayed) || 0))}`;
-    }
-    if (dom.recBestWave) {
-      dom.recBestWave.textContent = String(Math.max(0, Math.round(Number(rec.bestWave) || 0)));
-    }
-    if (dom.recMaxCombo) {
-      const mc = Math.max(0, Math.round(Number(rec.maxCombo) || 0));
-      dom.recMaxCombo.textContent = mc > 0 ? `x${mc}` : '0';
-    }
-    if (dom.recTotalKills) {
-      dom.recTotalKills.textContent = String(Math.max(0, Math.round(Number(rec.totalKills) || 0)));
-    }
-    if (dom.recBestTime) {
-      dom.recBestTime.textContent = formatDuration(rec.bestTimeSec, true);
-    }
-    if (dom.recTotalGold) {
-      dom.recTotalGold.textContent = String(Math.max(0, Math.round(Number(rec.totalGold) || 0)));
-    }
-    if (dom.recDungeonsCleared) {
-      const cleared = normalizeClearedCount(rec.dungeonsCleared);
-      const total = Math.max(1, Number(rec.totalDungeons) || 3);
-      dom.recDungeonsCleared.textContent = `${cleared}/${total}`;
-    }
-    if (dom.recBossRush) {
-      dom.recBossRush.textContent = formatDuration(rec.bossRushBestSec ?? rec.bestBossRushSec, true);
-    }
-
-    lastSavedRun =
-      resolvedSavedRun &&
-      typeof resolvedSavedRun === 'object' &&
-      (resolvedSavedRun.heroId || resolvedSavedRun.heroName || resolvedSavedRun.level != null)
-        ? resolvedSavedRun
-        : null;
-
-    syncTormentAndBossRushUi({
-      tormentLevel: rec.tormentLevel ?? lastSavedRun?.tormentLevel,
-      unlockedTorment: rec.unlockedTorment ?? lastSavedRun?.unlockedTorment,
-      bossRushUnlocked: rec.bossRushUnlocked ?? lastSavedRun?.bossRushUnlocked,
-      dungeonsCleared: rec.dungeonsCleared ?? lastSavedRun?.dungeonsCleared,
-    });
-
-    if (dom.btnContinue) {
-      dom.btnContinue.classList.toggle('is-hidden', !lastSavedRun);
-    }
-    if (dom.continueSummary) {
-      if (lastSavedRun) {
-        dom.continueSummary.textContent = formatSavedRunSummary(lastSavedRun);
-        dom.continueSummary.classList.remove('is-hidden');
-      } else {
-        dom.continueSummary.textContent = '';
-        dom.continueSummary.classList.add('is-hidden');
-      }
-    }
-
-    if (dom.titleOverlay) {
-      dom.titleOverlay.classList.add('is-open');
-      dom.titleOverlay.setAttribute('aria-hidden', 'false');
-    }
-    if (lastSavedRun) dom.btnContinue?.focus({ preventScroll: true });
+    return titleScreen.showTitle(records, heroesMeta, savedRun);
   }
 
   function hideTitle() {
-    if (dom.titleOverlay) {
-      dom.titleOverlay.classList.remove('is-open');
-      dom.titleOverlay.setAttribute('aria-hidden', 'true');
-    }
+    return titleScreen.hideTitle();
   }
 
   function confirmHeroSelection(heroId, styleId) {
@@ -2007,33 +1811,10 @@ export function createHUD(callbacks = {}) {
   }
 
   // Bind UI Listeners
-  listen(dom.btnPlay, 'click', async () => {
-    dom.btnPlay.blur();
-    // NEW RUN erases the single save slot once a hero is confirmed: ask first (clearCampaignRun keeps a backup)
-    if (lastSavedRun) {
-      const ok = await confirmDialog({
-        title: 'START A NEW RUN?',
-        message: `This erases your saved run (${formatSavedRunSummary(lastSavedRun)}). A backup copy of it is kept.`,
-        confirmLabel: 'ERASE & START NEW',
-        cancelLabel: 'KEEP MY RUN',
-        host: dom.titleOverlay?.parentElement,
-      });
-      if (!ok) {
-        dom.btnContinue?.focus({ preventScroll: true });
-        return;
-      }
-    }
-    hideTitle();
-    callbacks.onStartGame?.();
+  const titleScreen = createTitleScreen({
+    dom, callbacks, listen, syncTormentAndBossRushUi, setCachedHeroesMeta: (meta) => { cachedHeroesMeta = meta; },
+    hideSelect, hideUpgrades, closeMenu, closeMouseConfig, closeWorldMap, closeInventory, closeNpcModal, closeStashModal,
   });
-
-  if (dom.btnContinue) {
-    listen(dom.btnContinue, 'click', () => {
-      dom.btnContinue.blur();
-      hideTitle();
-      callbacks.onContinueRun?.(lastSavedRun);
-    });
-  }
 
   if (dom.selectCards) {
     listen(dom.selectCards, 'click', (e) => {
@@ -2171,7 +1952,7 @@ export function createHUD(callbacks = {}) {
           if (e.key === 'Enter' && !isConfirmDialogOpen() && !focusedBtn) {
             e.preventDefault();
             e.stopImmediatePropagation?.();
-            if (lastSavedRun && dom.btnContinue) {
+            if (titleScreen.getLastSavedRun() && dom.btnContinue) {
               dom.btnContinue.click();
             } else {
               hideTitle();
@@ -2276,20 +2057,6 @@ export function createHUD(callbacks = {}) {
     });
   }
 
-  if (dom.mapFastTravelList) {
-    listen(dom.mapFastTravelList, 'click', (e) => {
-      const btn = e.target.closest?.('[data-campfire-index]');
-      if (!btn || btn.disabled) return;
-      btn.blur();
-      const idx = Number(btn.dataset.campfireIndex);
-      if (Number.isInteger(idx) && activeMapCampfires[idx]) {
-        const cf = activeMapCampfires[idx];
-        closeWorldMap(false);
-        callbacks.onFastTravel?.(cf);
-      }
-    });
-  }
-
   listen(dom.btnMap, 'click', () => {
     dom.btnMap.blur();
     callbacks.onToggleMap?.();
@@ -2310,35 +2077,10 @@ export function createHUD(callbacks = {}) {
     hideTitle, hideSelect, closeMenu, closeMouseConfig, closeWorldMap, closeInventory, closeNpcModal,
   });
 
-  for (const selectorEl of [dom.titleTormentSelector, dom.mapTormentSelector]) {
-    if (!selectorEl) continue;
-    listen(selectorEl, 'click', (e) => {
-      const btn = e.target.closest?.('[data-torment-tier]');
-      if (!btn || btn.disabled) return;
-      btn.blur();
-      const tier = clamp(Math.round(Number(btn.dataset.tormentTier) || 0), 0, 3);
-      syncTormentAndBossRushUi({ tormentLevel: tier });
-      callbacks.onSetTorment?.(tier);
-    });
-  }
-
-  if (dom.btnBossRush) {
-    listen(dom.btnBossRush, 'click', () => {
-      if (dom.btnBossRush.disabled) return;
-      dom.btnBossRush.blur();
-      hideTitle();
-      callbacks.onStartBossRush?.();
-    });
-  }
-
-  if (dom.btnMapBossRush) {
-    listen(dom.btnMapBossRush, 'click', () => {
-      if (dom.btnMapBossRush.disabled) return;
-      dom.btnMapBossRush.blur();
-      closeWorldMap(false);
-      callbacks.onStartBossRush?.();
-    });
-  }
+  const worldMapPanel = createWorldMapPanel({
+    dom, callbacks, listen, renderMapCanvas,
+    hideTitle, hideSelect, closeMenu, closeMouseConfig, closeInventory, closeNpcModal, closeStashModal,
+  });
 
   if (dom.btnSprint) {
     listen(dom.btnSprint, 'click', (e) => {
@@ -2380,19 +2122,6 @@ export function createHUD(callbacks = {}) {
     dom.interactPrompt.blur();
     callbacks.onInteract?.();
   });
-
-  listen(dom.btnMapClose, 'click', () => {
-    dom.btnMapClose.blur();
-    closeWorldMap(true);
-  });
-
-  if (dom.mapOverlay) {
-    listen(dom.mapOverlay, 'click', (e) => {
-      if (e.target === dom.mapOverlay) {
-        closeWorldMap(true);
-      }
-    });
-  }
 
   if (dom.actionBar) {
     listen(dom.actionBar, 'click', (e) => {
