@@ -1,16 +1,18 @@
 import { confirmDialog, isConfirmDialogOpen } from './confirm-dialog.js';
-import { focusDialog, releaseDialogFocus, cycleDialogFocus } from './dialog-focus.js';
+import { cycleDialogFocus } from './dialog-focus.js';
 import { setText, setAttr } from './dom-set.js';
 import { DEFAULT_MOUSE_BINDS, MOUSE_BUTTON_ROWS, VALID_BIND_VALUES, FALLBACK_GAMEPAD_BINDS, FALLBACK_GAMEPAD_BUTTON_LABELS, XBOX_CHIP_LABELS, XBOX_ACTION_ROWS, XBOX_ACTION_KEY_SET, normalizeMouseBinds } from './hud/bindsConfig.js';
 import { queryHudDom } from './hud/domRefs.js';
 import { escapeHtml, clamp, formatHpInt, formatDuration, shortResourceTag, normalizeClearedCount, TORMENT_NAMES } from './hud/format.js';
 import { DEFAULT_HEROES } from './hud/heroCatalog.js';
 import { VALID_VISUAL_STYLES, normalizeVisualStyleId, SLOT_KEYS, normalizeHeroMeta, normalizeHeroesCollection, buildFiveSlots, resolveModelListAndDescriptions } from './hud/heroMeta.js';
-import { computeQuestCompassArrow, renderUpgradeCardsMarkup, renderStatusTagsHtml, parseInteractPrompt, renderMapRegionsHtml, renderFastTravelHtml, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
+import { computeQuestCompassArrow, renderStatusTagsHtml, parseInteractPrompt, renderMapRegionsHtml, renderFastTravelHtml, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
 import { computeCollectionSig, resolveFarmMaterialsList, renderMaterialsPillsHtml, normalizeItemRarity, renderInvStatsBarHtml, renderEquippedSlotsHtml, renderBackpackGridHtml, renderStashGridHtml } from './hud/itemMarkup.js';
 import { DEFAULT_BLACKSMITH_OFFERS, DEFAULT_ALCHEMIST_OFFERS, formatQuestReward, resolveNpcRole, NEXT_FUSE_RARITY, collectEnchantCandidates, collectFuseBackpack, renderNpcContentHtml } from './hud/npcMarkup.js';
 import { createMapCanvasRenderer } from './hud/mapCanvas.js';
 import { HERO_PORTRAITS, NPC_PORTRAITS } from './hud/portraits.js';
+import { createMenuPanel, syncMuteButton } from './hud/screens/menuPanel.js';
+import { createUpgradePanel } from './hud/screens/upgradePanel.js';
 import { renderHeroCardMarkup, renderModelCardsMarkup, drawOrganicPreviewOnCanvas } from './hud/selectMarkup.js';
 
 export function createHUD(callbacks = {}) {
@@ -55,7 +57,6 @@ export function createHUD(callbacks = {}) {
   let selectPreviewTimer = null;
   let selectPreviewClock = 0;
   let lastSavedRun = null;
-  let activeUpgradeCards = [];
   let activeMapCampfires = [];
   let activeBagItems = [];
   let lastNpcState = null;
@@ -855,40 +856,16 @@ export function createHUD(callbacks = {}) {
     }
   }
 
-  function openMenu(notify = true) {
-    hideTitle();
-    hideSelect();
-    closeMouseConfig();
-    closeWorldMap(false);
-    closeInventory(false);
-    closeNpcModal(false);
-    closeStashModal(false);
-    const wasOpen = Boolean(dom.menuOverlay?.classList.contains('is-open'));
-    if (dom.menuOverlay) {
-      dom.menuOverlay.classList.add('is-open');
-      dom.menuOverlay.setAttribute('aria-hidden', 'false');
-      focusDialog(dom.menuOverlay);
-    }
-    if (notify && !wasOpen) {
-      callbacks.onOpenMenu?.(true);
-    }
+  function openMenu(notify) {
+    return menuPanel.openMenu(notify);
   }
 
-  function closeMenu(notify = true) {
-    const wasOpen = Boolean(dom.menuOverlay?.classList.contains('is-open'));
-    if (dom.menuOverlay) {
-      releaseDialogFocus(dom.menuOverlay);
-      dom.menuOverlay.classList.remove('is-open');
-      dom.menuOverlay.setAttribute('aria-hidden', 'true');
-    }
-    if (notify && wasOpen) {
-      callbacks.onOpenMenu?.(false);
-      callbacks.onCloseMenu?.();
-    }
+  function closeMenu(notify) {
+    return menuPanel.closeMenu(notify);
   }
 
   function isMenuOpen() {
-    return Boolean(dom.menuOverlay?.classList.contains('is-open'));
+    return menuPanel.isMenuOpen();
   }
 
   function openMouseConfig(initialTab) {
@@ -1548,60 +1525,11 @@ export function createHUD(callbacks = {}) {
   }
 
   function showUpgrades(cards, levelOrOpts) {
-    activeUpgradeCards = Array.isArray(cards) ? cards.slice(0, 3) : [];
-    const isMastery = Boolean(levelOrOpts && typeof levelOrOpts === 'object' && levelOrOpts.isMastery);
-    let eyebrow = isMastery ? 'SKILL MASTERY!' : 'BLESSING OF THE ARENA';
-    let queuedCount = 0;
-    if (typeof levelOrOpts === 'number' && Number.isFinite(levelOrOpts)) {
-      eyebrow = `LEVEL ${Math.max(1, Math.round(levelOrOpts))} REACHED`;
-    } else if (typeof levelOrOpts === 'string' && levelOrOpts.trim()) {
-      eyebrow = levelOrOpts.trim().toUpperCase();
-    } else if (levelOrOpts && typeof levelOrOpts === 'object') {
-      if (levelOrOpts.eyebrow) eyebrow = String(levelOrOpts.eyebrow).trim().toUpperCase();
-      else if (levelOrOpts.level != null) {
-        const lvlNum = Math.max(1, Math.round(Number(levelOrOpts.level) || 1));
-        eyebrow = isMastery ? `SKILL MASTERY · LVL ${lvlNum}!` : `LEVEL ${lvlNum} REACHED`;
-      }
-      queuedCount = Math.max(0, Math.round(Number(levelOrOpts.queuedCount) || 0));
-    }
-    if (dom.upgradeEyebrow) {
-      dom.upgradeEyebrow.textContent = eyebrow;
-    }
-    if (dom.upgradeQueueBadge) {
-      dom.upgradeQueueBadge.classList.toggle('is-hidden', queuedCount <= 0);
-      if (queuedCount > 0) {
-        dom.upgradeQueueBadge.textContent = `+${queuedCount} QUEUED`;
-      }
-    }
-    if (dom.upgradeCards) {
-      dom.upgradeCards.innerHTML = renderUpgradeCardsMarkup(activeUpgradeCards, isMastery);
-    }
-    if (dom.upgradeDock) {
-      dom.upgradeDock.classList.toggle('is-mastery', isMastery);
-      dom.upgradeDock.classList.remove('is-hidden', 'is-open');
-      void dom.upgradeDock.offsetWidth;
-      dom.upgradeDock.classList.add('is-open');
-      dom.upgradeDock.setAttribute('aria-hidden', 'false');
-    }
+    return upgradePanel.showUpgrades(cards, levelOrOpts);
   }
 
   function hideUpgrades() {
-    activeUpgradeCards = [];
-    if (dom.upgradeQueueBadge) {
-      dom.upgradeQueueBadge.classList.add('is-hidden');
-    }
-    if (dom.upgradeDock) {
-      dom.upgradeDock.classList.remove('is-open', 'is-mastery');
-      dom.upgradeDock.classList.add('is-hidden');
-      dom.upgradeDock.setAttribute('aria-hidden', 'true');
-    }
-  }
-
-  function pickUpgradeByIndex(idx) {
-    if (idx < 0 || idx >= activeUpgradeCards.length) return;
-    const chosenCard = activeUpgradeCards[idx];
-    hideUpgrades();
-    callbacks.onPickUpgrade?.(chosenCard, idx);
+    return upgradePanel.hideUpgrades();
   }
 
   function setHeroMeta(heroMeta) {
@@ -2203,15 +2131,7 @@ export function createHUD(callbacks = {}) {
       }
     }
 
-    if (dom.btnMute && snapshot.muted !== undefined) {
-      const muted = Boolean(snapshot.muted);
-      if (muted !== cache.muted) {
-        cache.muted = muted;
-        setText(dom.btnMute, muted ? 'Áudio SFX: MUDO' : 'Áudio SFX: ON');
-        dom.btnMute.classList.toggle('is-muted', muted);
-        setAttr(dom.btnMute, 'aria-pressed', muted ? 'true' : 'false');
-      }
-    }
+    syncMuteButton(dom, cache, snapshot);
 
     if (snapshot.fullscreen !== undefined) {
       setFullscreenState(snapshot.fullscreen);
@@ -2458,23 +2378,7 @@ export function createHUD(callbacks = {}) {
     confirmHeroSelection(selectedHeroId, selectedVisualStyle);
   });
 
-  if (dom.upgradeDock) {
-    const swallowPointer = (e) => {
-      e.stopPropagation();
-    };
-    listen(dom.upgradeDock, 'pointerdown', swallowPointer);
-    listen(dom.upgradeDock, 'mousedown', swallowPointer);
-    listen(dom.upgradeDock, 'click', (e) => {
-      e.stopPropagation();
-      const cardBtn = e.target.closest?.('[data-upgrade-index]');
-      if (!cardBtn) return;
-      cardBtn.blur();
-      const idx = Number(cardBtn.dataset.upgradeIndex);
-      if (Number.isInteger(idx)) {
-        pickUpgradeByIndex(idx);
-      }
-    });
-  }
+  const upgradePanel = createUpgradePanel({ dom, callbacks, listen });
 
   if (typeof window !== 'undefined' && window.addEventListener) {
     listen(
@@ -3002,56 +2906,9 @@ export function createHUD(callbacks = {}) {
     });
   }
 
-  if (dom.btnMenu) {
-    listen(dom.btnMenu, 'click', () => {
-      dom.btnMenu.blur();
-      // main decides: a refused open (scene transition, title, select) must not leave the overlay up
-      callbacks.onOpenMenu?.(!isMenuOpen());
-    });
-  }
-
-  if (dom.btnMenuClose) {
-    listen(dom.btnMenuClose, 'click', () => {
-      dom.btnMenuClose.blur();
-      closeMenu(true);
-    });
-  }
-
-  if (dom.menuOverlay) {
-    const swallowMenuPointer = (e) => {
-      e.stopPropagation();
-    };
-    listen(dom.menuOverlay, 'pointerdown', swallowMenuPointer);
-    listen(dom.menuOverlay, 'mousedown', swallowMenuPointer);
-    listen(dom.menuOverlay, 'click', (e) => {
-      e.stopPropagation();
-      if (e.target === dom.menuOverlay) {
-        closeMenu(true);
-      }
-    });
-  }
-
-  listen(dom.btnFullscreen, 'click', () => {
-    dom.btnFullscreen.blur();
-    callbacks.onToggleFullscreen?.();
-  });
-
-  listen(dom.btnMute, 'click', () => {
-    dom.btnMute.blur();
-    callbacks.onToggleMute?.();
-  });
-
-  listen(dom.btnRespawn, 'click', () => {
-    dom.btnRespawn.blur();
-    closeMenu(true);
-    callbacks.onRespawnWave?.();
-  });
-
-  listen(dom.btnSwitchHero, 'click', () => {
-    dom.btnSwitchHero.blur();
-    // Back to play first, so a refused switch (combat, fallen) leaves the game running, not a hidden menu
-    closeMenu(true);
-    callbacks.onOpenSelect?.();
+  const menuPanel = createMenuPanel({
+    dom, callbacks, listen,
+    hideTitle, hideSelect, closeMouseConfig, closeWorldMap, closeInventory, closeNpcModal, closeStashModal,
   });
 
   applyMouseBadgesToActionBar();
