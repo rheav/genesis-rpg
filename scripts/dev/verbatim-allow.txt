@@ -1,4 +1,4 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 25 (renderer ground marks, interactables and world objects into src/engine/renderer/, move-only): none.
+# Step 26 (renderer gear, posed actor and companion into src/engine/renderer/, move-only): none.
