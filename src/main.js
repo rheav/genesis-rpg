@@ -738,6 +738,7 @@ async function boot() {
 
   function openNpcDialog(npc) {
     if (!npc || !hasEnteredArena || transitionState || player.hp <= 0) return;
+    persistRunStats(); // bank gold picked up since the last 3 s save before any of it is spent
     activeNpc = npc;
     if (mode !== 'npc') modeBeforeNpc = mode;
     mode = 'npc';
@@ -776,6 +777,7 @@ async function boot() {
 
   function openStashDialog() {
     if (!hasEnteredArena || transitionState || player.hp <= 0) return;
+    persistRunStats(); // same as openNpcDialog: count fresh gold before it can be spent
     if (mode !== 'stash') modeBeforeStash = mode;
     mode = 'stash';
     pendingCombatActions.length = 0;
