@@ -17,12 +17,6 @@ import * as darkExplosionMod from '../../vendor/pixelfx/src/fx/shadow/dark-explo
 import * as poofMod from '../../vendor/pixelfx/src/fx/spawn/poof.js';
 import * as hitSparkMod from '../../vendor/pixelfx/src/fx/impacts/hit-spark.js';
 
-import * as heartPickupMod from '../../vendor/pixelfx/src/fx/pickups/heart-pickup.js';
-import * as crystalShardMod from '../../vendor/pixelfx/src/fx/pickups/crystal-shard.js';
-import * as coinSpinMod from '../../vendor/pixelfx/src/fx/pickups/coin-spin.js';
-import * as xpOrbMod from '../../vendor/pixelfx/src/fx/pickups/xp-orb.js';
-import * as gemSpinMod from '../../vendor/pixelfx/src/fx/pickups/gem-spin.js';
-import * as powerStarMod from '../../vendor/pixelfx/src/fx/pickups/power-star.js';
 import * as collectBurstMod from '../../vendor/pixelfx/src/fx/pickups/collect-burst.js';
 import * as chestOpenMod from '../../vendor/pixelfx/src/fx/pickups/chest-open.js';
 import * as barrelExplosionMod from '../../vendor/pixelfx/src/fx/explosions/barrel-explosion.js';
@@ -31,19 +25,13 @@ import * as meteorMod from '../../vendor/pixelfx/src/fx/fire/meteor.js';
 import * as flamePillarMod from '../../vendor/pixelfx/src/fx/fire/flame-pillar.js';
 import * as lightningStrikeMod from '../../vendor/pixelfx/src/fx/lightning/lightning-strike.js';
 import * as cursedMod from '../../vendor/pixelfx/src/fx/status/cursed.js';
-import * as rageMod from '../../vendor/pixelfx/src/fx/status/rage.js';
-import * as statusFrozenMod from '../../vendor/pixelfx/src/fx/status/frozen.js';
-import * as burningMod from '../../vendor/pixelfx/src/fx/status/burning.js';
-import * as hasteMod from '../../vendor/pixelfx/src/fx/status/haste.js';
 import * as poisonedMod from '../../vendor/pixelfx/src/fx/status/poisoned.js';
 import * as poisonCloudMod from '../../vendor/pixelfx/src/fx/nature/poison-cloud.js';
-import * as divineShieldMod from '../../vendor/pixelfx/src/fx/holy/divine-shield.js';
 
 import {
   HURT_POSE_TRACK,
   VOID_PAL,
   buildActorFromPose,
-  buildBoxActor,
   applyDamageToMonster,
   clampPosSafe,
   emitSfx,
@@ -65,13 +53,15 @@ import {
 } from './inventory.js';
 import { Z_SCALE } from '../engine/camera.js';
 import { BIOMES } from '../engine/arena.js';
-import { mSeed, takeDestructibleId, takePickupId } from './monsters/ids.js';
+import { mSeed, takeDestructibleId } from './monsters/ids.js';
 import { updateMonsterStatuses } from './monsters/statuses.js';
 import { computeEnemyIdlePose, computeEnemyWalkPose } from './monsters/poses.js';
 import { findChaseTarget, makeAnglePair, steerMonsterYaw, steerMonsterYawToAngle, stepChaseWithSlide } from './monsters/steering.js';
 import { makeDummy, makeGhost, makeSkull, makeSlime } from './monsters/factories/critters.js';
 import { makeArcher, makeCultist, makeSkeleton, makeSummoner } from './monsters/factories/humanoids.js';
 import { makeBoss, makeMimic } from './monsters/factories/bosses.js';
+import { createPickupEntry, resolveMonsterMaterialDrop } from './monsters/pickups.js';
+import { applyEliteAffix, applyTormentScaling } from './monsters/elites.js';
 
 const BIOME_CYCLE = ['courtyard', 'crypt', 'sanctum'];
 
@@ -80,111 +70,8 @@ export function getBiomeForWave(wave = 1) {
   return BIOME_CYCLE[idx];
 }
 
-export const ELITE_AFFIXES = ['vampiric', 'frostbound', 'volatile', 'arcane_shield', 'swift'];
-
 // Primary affix or a secondary one added by attachSingleEliteAffix
 const monsterHasAffix = (m, key) => m.affix === key || (Array.isArray(m.affixes) && m.affixes.includes(key));
-
-const ELITE_TITLES = {
-  vampiric: 'Bloodthirsty',
-  frostbound: 'Frostbound',
-  volatile: 'Volatile',
-  arcane_shield: 'Shielded',
-  swift: 'Swift',
-};
-
-function getEnemyActorDesc(m) {
-  if (m.pose) return buildActorFromPose(m.pose, m.paletteMap);
-  if (m.kind === 'slime') return buildBoxActor(26, 22, -13, -22, '#47c752');
-  if (m.kind === 'ghost') return buildBoxActor(22, 34, -11, -44, '#a3b8e2');
-  if (m.kind === 'skull') return buildBoxActor(22, 22, -11, -48, '#efe2bf');
-  return buildBoxActor(20, 38, -10, -38, '#b8a078');
-}
-
-function attachSingleEliteAffix(m, affix) {
-  if (!m || !affix) return;
-  if (!Array.isArray(m.affixes)) m.affixes = [];
-  if (m.affixes.includes(affix)) return;
-  m.affixes.push(affix);
-
-  const actor = getEnemyActorDesc(m);
-  if (affix === 'vampiric') {
-    const fx = createFx(rageMod, { x: 0, y: 0, actor, seed: mSeed() });
-    m.fxList.push({ fx, tag: 'elite-aura' });
-  } else if (affix === 'frostbound') {
-    const fx = createFx(statusFrozenMod, { x: 0, y: 0, actor, seed: mSeed() });
-    m.fxList.push({ fx, tag: 'elite-aura' });
-  } else if (affix === 'volatile') {
-    const fx = createFx(burningMod, { x: 0, y: 0, actor, seed: mSeed() });
-    m.fxList.push({ fx, tag: 'elite-aura' });
-  } else if (affix === 'arcane_shield') {
-    m.eliteShield = (m.eliteShield || 0) + Math.round(m.maxHp * 0.32);
-    if (!m.fxList.some((e) => e.tag === 'elite-shield')) {
-      const fx = createFx(divineShieldMod, {
-        x: 0,
-        y: 0,
-        radius: 26,
-        light: 0.72,
-        palette: PAL.arcane,
-        seed: mSeed(),
-      });
-      m.fxList.push({ fx, tag: 'elite-shield' });
-    }
-  } else if (affix === 'swift') {
-    m.speed = Math.round((m.speed || 60) * 1.38);
-    const fx = createFx(hasteMod, { x: 0, y: 0, actor, seed: mSeed() });
-    m.fxList.push({ fx, tag: 'elite-aura' });
-  }
-}
-
-export function applyEliteAffix(m, affixHint = null, torment = 0) {
-  if (!m || m.kind === 'dummy') return m;
-  const affix =
-    affixHint && ELITE_AFFIXES.includes(affixHint)
-      ? affixHint
-      : ELITE_AFFIXES[Math.floor(Math.random() * ELITE_AFFIXES.length)];
-  m.isElite = true;
-  m.affix = affix;
-  m.affixes = [];
-  m.showHpBar = true;
-  m.maxHp = Math.round((m.maxHp || 80) * 1.72);
-  m.hp = m.maxHp;
-  if (m.maxPosture > 0) {
-    m.maxPosture = Math.round(m.maxPosture * 1.45);
-  }
-  m.damageMult = Number(((m.damageMult || 1) * 1.22).toFixed(2));
-  const prefix = ELITE_TITLES[affix] || 'Elite';
-  if (!String(m.name || '').startsWith(prefix)) {
-    m.name = `${prefix} ${m.name || 'Champion'}`;
-  }
-
-  attachSingleEliteAffix(m, affix);
-  if (torment >= 1) {
-    const others = ELITE_AFFIXES.filter((a) => a !== affix);
-    const second = others[Math.floor(Math.random() * others.length)];
-    attachSingleEliteAffix(m, second);
-  }
-  return m;
-}
-
-export function applyTormentScaling(m, torment = 0) {
-  const t = Math.max(0, Math.min(3, Math.floor(torment || 0)));
-  if (!m || m.kind === 'dummy' || t <= 0) return m;
-  m.torment = t;
-  m.maxHp = Math.round((m.maxHp || 80) * (1 + 0.45 * t));
-  m.hp = m.maxHp;
-  m.damageMult = Number(((m.damageMult || 1) * (1 + 0.3 * t)).toFixed(2));
-  if (m.maxPosture > 0) {
-    m.maxPosture = Math.round(m.maxPosture * (1 + 0.25 * t));
-  }
-  if (m.isElite && (!Array.isArray(m.affixes) || m.affixes.length < 2)) {
-    const existing = m.affix || m.affixes?.[0];
-    const others = ELITE_AFFIXES.filter((a) => a !== existing);
-    const second = others[Math.floor(Math.random() * others.length)];
-    attachSingleEliteAffix(m, second);
-  }
-  return m;
-}
 
 function dealMonsterDamage(m, baseDmg, fromWx, fromWz, ctx, player) {
   if (!player || player.hp <= 0) return false;
@@ -223,106 +110,6 @@ function chooseClearSpawn(baseWx, baseWz, radius, player, ctx) {
     }
   }
   return pos;
-}
-
-function getMaterialPalette(materialId) {
-  if (materialId === 'slime_gel') return PAL.poison;
-  if (materialId === 'frost_essence') return PAL.ice;
-  if (materialId === 'ember_dust') return PAL.fire;
-  return PAL.gold;
-}
-
-function resolveMonsterMaterialDrop(m, ctx, manager) {
-  const scene = ctx?.sceneManager?.activeScene || manager?.activeScene;
-  const region =
-    ctx?.sceneManager?.getRegionAt?.(m.wx, m.wz) ||
-    scene?.getRegionAt?.(m.wx, m.wz) ||
-    null;
-  if (region?.materialId && FARM_MATERIALS[region.materialId]) {
-    return region.materialId;
-  }
-  const sid = String(m.spawnId || '').toLowerCase();
-  const cid = String(m.campId || '').toLowerCase();
-  if (sid.startsWith('ec_') || cid.startsWith('ec_')) return 'slime_gel';
-  if (sid.startsWith('ao_') || cid.startsWith('ao_')) return 'bone_shard';
-  if (sid.startsWith('fr_') || cid.startsWith('fr_')) return 'frost_essence';
-  if (
-    sid.startsWith('sd_') ||
-    sid.startsWith('tm_') ||
-    sid.startsWith('sc_') ||
-    cid.startsWith('sd_') ||
-    cid.startsWith('tm_') ||
-    cid.startsWith('sc_')
-  ) {
-    return 'ember_dust';
-  }
-  const sceneId = String(scene?.id || manager?.biome || '').toLowerCase();
-  if (sceneId === 'crypt_courtyard' || sceneId === 'crypt') return 'bone_shard';
-  if (sceneId === 'frozen_catacombs') return 'frost_essence';
-  if (sceneId === 'storm_sanctum' || sceneId === 'sanctum') return 'ember_dust';
-  if (m.kind === 'slime') return 'slime_gel';
-  if (m.kind === 'ghost') return 'frost_essence';
-  if (m.kind === 'skeleton' || m.kind === 'cultist' || m.kind === 'skull' || m.kind === 'archer' || m.kind === 'summoner') {
-    return 'bone_shard';
-  }
-  return 'slime_gel';
-}
-
-function createPickupEntry(kind, wx, wz, value) {
-  let fx;
-  let extra = {};
-  if (kind === 'heart') {
-    fx = createFx(heartPickupMod, { x: 0, y: 0, light: 0.36, seed: mSeed() });
-  } else if (kind === 'mana') {
-    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.ice, light: 0.36, seed: mSeed() });
-  } else if (kind === 'coin') {
-    fx = createFx(coinSpinMod, { x: 0, y: 0, light: 0.36, seed: mSeed() });
-  } else if (kind === 'core') {
-    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.arcane, light: 0.38, seed: mSeed() });
-  } else if (kind === 'material') {
-    const rawId =
-      typeof value === 'object' && value
-        ? value.materialId
-        : typeof value === 'string'
-          ? value
-          : 'slime_gel';
-    const materialId = FARM_MATERIALS[rawId] ? rawId : 'slime_gel';
-    const amount =
-      typeof value === 'object' && value
-        ? Math.max(1, Math.floor(value.amount || 1))
-        : 1;
-    fx = createFx(gemSpinMod, {
-      x: 0,
-      y: 0,
-      palette: getMaterialPalette(materialId),
-      light: 0.36,
-      seed: mSeed(),
-    });
-    extra = { materialId, amount, value: amount };
-  } else if (kind === 'gear') {
-    const item = typeof value === 'object' && value ? value : rollLootItem();
-    const isHigh = item.rarity === 'epic' || item.rarity === 'legendary';
-    fx = createFx(isHigh ? powerStarMod : gemSpinMod, { x: 0, y: 0, light: 0.38, seed: mSeed() });
-    extra = { item, rarity: item.rarity, value: item };
-  } else {
-    fx = createFx(xpOrbMod, { x: 0, y: 0, light: 0.35, seed: mSeed() });
-  }
-
-  const ang = Math.random() * Math.PI * 2;
-  const spd = 48 + Math.random() * 55;
-  return {
-    id: `pk-${takePickupId()}`,
-    kind,
-    wx,
-    wz,
-    wy: 8,
-    vx: Math.cos(ang) * spd,
-    vz: Math.sin(ang) * spd * 0.65,
-    value,
-    age: 0,
-    fx,
-    ...extra,
-  };
 }
 
 export function createMonsterManager() {
@@ -3165,3 +2952,4 @@ function executeCultistSpell(m, st, player, ctx, manager, zScale = Z_SCALE) {
   });
   emitSfx(ctx, 'fireball', m.wx, 0);
 }
+export { ELITE_AFFIXES, applyEliteAffix, applyTormentScaling } from './monsters/elites.js';

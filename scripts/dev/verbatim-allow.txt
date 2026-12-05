@@ -1,5 +1,6 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 37 (makeDummy/makeSkull/makeSlime/makeGhost to monsters/factories/critters.js, makeSkeleton/makeCultist/
-# makeArcher/makeSummoner to humanoids.js, makeMimic/makeBoss to bosses.js): move-only, no exceptions.
+# Step 38 (ELITE_AFFIXES/ELITE_TITLES/getEnemyActorDesc/attachSingleEliteAffix/applyEliteAffix/applyTormentScaling to
+# monsters/elites.js, getMaterialPalette/resolveMonsterMaterialDrop/createPickupEntry to monsters/pickups.js): move-only,
+# no exceptions.
