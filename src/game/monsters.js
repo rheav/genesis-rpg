@@ -11,9 +11,7 @@ import * as darkExplosionMod from '../../vendor/pixelfx/src/fx/shadow/dark-explo
 import * as poofMod from '../../vendor/pixelfx/src/fx/spawn/poof.js';
 import * as hitSparkMod from '../../vendor/pixelfx/src/fx/impacts/hit-spark.js';
 
-import * as collectBurstMod from '../../vendor/pixelfx/src/fx/pickups/collect-burst.js';
 import * as chestOpenMod from '../../vendor/pixelfx/src/fx/pickups/chest-open.js';
-import * as barrelExplosionMod from '../../vendor/pixelfx/src/fx/explosions/barrel-explosion.js';
 import * as portalMod from '../../vendor/pixelfx/src/fx/arcane/portal.js';
 import * as cursedMod from '../../vendor/pixelfx/src/fx/status/cursed.js';
 
@@ -31,15 +29,7 @@ import {
   spawnFloatingText,
   spawnWorldFx,
 } from './skills.js';
-import { grantPlayerXp } from './upgrades.js';
-import {
-  FARM_MATERIALS,
-  RARITY_META,
-  addFarmMaterial,
-  advanceQuests,
-  giveItemToPlayer,
-  rollLootItem,
-} from './inventory.js';
+import { advanceQuests } from './inventory.js';
 import { BIOMES } from '../engine/arena.js';
 import { mSeed, takeDestructibleId } from './monsters/ids.js';
 import { updateMonsterStatuses } from './monsters/statuses.js';
@@ -47,7 +37,8 @@ import { computeEnemyIdlePose, computeEnemyWalkPose } from './monsters/poses.js'
 import { makeDummy, makeGhost, makeSkull, makeSlime } from './monsters/factories/critters.js';
 import { makeArcher, makeCultist, makeSkeleton, makeSummoner } from './monsters/factories/humanoids.js';
 import { makeBoss, makeMimic } from './monsters/factories/bosses.js';
-import { createPickupEntry, resolveMonsterMaterialDrop } from './monsters/pickups.js';
+import { pickupMethods, resolveMonsterMaterialDrop, updatePickups } from './monsters/pickups.js';
+import { destructibleMethods, updateDestructibles } from './monsters/manager/destructibles.js';
 import { applyEliteAffix, applyTormentScaling } from './monsters/elites.js';
 import { chooseClearSpawn, getBiomeForWave } from './monsters/manager/waveDirector.js';
 import { updateMonsterAI } from './monsters/ai/monsterAI.js';
@@ -87,27 +78,6 @@ export function createMonsterManager() {
       if (!m) return;
       manager.lastTargetId = m.id;
       manager.lastTargetTimer = 5.0;
-    },
-
-    spawnPickup(kind, wx, wz, value = 0, ctx = null) {
-      const safe = clampPosSafe(wx, wz, 8, ctx);
-      const entry = createPickupEntry(kind, safe.wx, safe.wz, value);
-      manager.pickups.push(entry);
-      return entry;
-    },
-
-    spawnGearDrop(wx, wz, rarityHint = null, ctx = null, heroId = null) {
-      const torment = manager.getTorment(ctx);
-      const item = rollLootItem(rarityHint, heroId, torment);
-      return manager.spawnPickup('gear', wx, wz, item, ctx);
-    },
-
-    spawnCoreDrop(wx, wz, count = 1, ctx = null) {
-      return manager.spawnPickup('core', wx, wz, count, ctx);
-    },
-
-    spawnMaterialDrop(wx, wz, materialId = 'slime_gel', amount = 1, ctx = null) {
-      return manager.spawnPickup('material', wx, wz, { materialId, amount }, ctx);
     },
 
     spawnFromCampSpec(s, ctx = null, player = null, spawnPoof = false) {
@@ -386,89 +356,6 @@ export function createMonsterManager() {
       emitSfx(ctx, 'bossIntro', boss.wx, 0);
       ctx?.showBanner?.(`BOSS RUSH ${waveNum}/3: ${boss.name.toUpperCase()}`, 2200);
       return boss;
-    },
-
-    damageDestructible(d, damage, ctx = null, opts = {}) {
-      if (!d || d.hp <= 0) return false;
-      d.hp = Math.max(0, d.hp - Math.max(1, Math.round(damage)));
-      d.flashTimer = 0.14;
-      spawnWorldFx(ctx, hitSparkMod, d.wx, d.wz + 1, 10, {
-        palette: d.kind === 'barrel' ? PAL.fire : PAL.gold,
-      });
-
-      if (d.hp > 0) {
-        emitSfx(ctx, 'hit', d.wx, 0);
-        return true;
-      }
-
-      const idx = manager.destructibles.indexOf(d);
-      if (idx !== -1) manager.destructibles.splice(idx, 1);
-      const scDest = manager.activeScene?.destructibles;
-      if (Array.isArray(scDest)) {
-        const sIdx = scDest.indexOf(d);
-        if (sIdx !== -1) scDest.splice(sIdx, 1);
-      }
-
-      if (d.kind === 'barrel') {
-        const bFx = spawnWorldFx(ctx, barrelExplosionMod, d.wx, d.wz, 0, {});
-        bFx.update(0.76);
-        emitSfx(ctx, 'barrel', d.wx, 0);
-        ctx?.addHitstop?.(0.09);
-        ctx?.addShake?.(5.0, 0.36);
-
-        const blastRadX = 96;
-        const blastRadZ = 62;
-        for (let mi = manager.monsters.length - 1; mi >= 0; mi--) {
-          const m = manager.monsters[mi];
-          if (!m || m.hp <= 0) continue;
-          if (Math.abs(m.wx - d.wx) <= blastRadX + (m.radius || 10) && Math.abs(m.wz - d.wz) <= blastRadZ) {
-            applyDamageToMonster(
-              m,
-              54,
-              {
-                player: ctx?.player || opts?.player || null,
-                fromWx: d.wx,
-                fromWz: d.wz,
-                forceCrit: true,
-                knockback: 210,
-                status: 'burning',
-                statusDuration: 3.4,
-                skin: 'char',
-                palette: PAL.fire,
-                element: 'fire',
-                isAoe: true,
-                postureDmg: 36,
-              },
-              ctx
-            );
-          }
-        }
-
-        // Chain detonation of nearby barrels & crates
-        for (let di = manager.destructibles.length - 1; di >= 0; di--) {
-          const other = manager.destructibles[di];
-          if (!other || other.hp <= 0) continue;
-          if (Math.abs(other.wx - d.wx) <= blastRadX && Math.abs(other.wz - d.wz) <= blastRadZ) {
-            manager.damageDestructible(other, 40, ctx, opts);
-          }
-        }
-      } else {
-        spawnWorldFx(ctx, poofMod, d.wx, d.wz, 0, { palette: PAL.gold });
-        emitSfx(ctx, 'crateBreak', d.wx, 0);
-        ctx?.addShake?.(1.8, 0.14);
-
-        manager.spawnPickup('coin', d.wx - 8, d.wz, 14, ctx);
-        const bonusRoll = Math.random();
-        if (bonusRoll < 0.38) {
-          manager.spawnPickup('heart', d.wx + 10, d.wz + 4, 24, ctx);
-        } else if (bonusRoll < 0.72) {
-          manager.spawnPickup('mana', d.wx + 10, d.wz + 4, 24, ctx);
-        } else {
-          manager.spawnPickup('xp', d.wx + 10, d.wz + 4, 15, ctx);
-        }
-      }
-
-      return true;
     },
 
     getBossEnemy() {
@@ -796,112 +683,8 @@ export function createMonsterManager() {
         }
       }
 
-      // Advance destructibles hit flash
-      for (let i = manager.destructibles.length - 1; i >= 0; i--) {
-        const d = manager.destructibles[i];
-        if (d.flashTimer > 0) d.flashTimer = Math.max(0, d.flashTimer - dt);
-      }
-
-      // Advance pickups (bounce, magnetism, collection)
-      for (let i = manager.pickups.length - 1; i >= 0; i--) {
-        const pk = manager.pickups[i];
-        pk.age += dt;
-        pk.fx?.update?.(dt);
-
-        if (Math.abs(pk.vx) > 0.5 || Math.abs(pk.vz) > 0.5) {
-          pk.wx += pk.vx * dt;
-          pk.wz += pk.vz * dt;
-          const damp = Math.exp(-7 * dt);
-          pk.vx *= damp;
-          pk.vz *= damp;
-        }
-        pk.wy = Math.abs(Math.sin(pk.age * 7.5)) * Math.max(0, 1 - pk.age / 0.5) * 14;
-
-        const safe = clampPosSafe(pk.wx, pk.wz, 6, ctx);
-        pk.wx = safe.wx;
-        pk.wz = safe.wz;
-
-        if (player && player.hp > 0 && pk.age >= 0.14) {
-          const dx = player.wx - pk.wx;
-          const dz = player.wz - pk.wz;
-          const dist = Math.hypot(dx, dz / zScale);
-          if (dist <= 72 && dist > 1) {
-            const pull = (230 + (72 - dist) * 3.4) * dt;
-            pk.wx += (dx / dist) * pull;
-            pk.wz += ((dz / zScale) / dist) * pull * zScale;
-          }
-          const postDist = Math.hypot(player.wx - pk.wx, (player.wz - pk.wz) / zScale);
-          if (pk.age >= 0.16 && postDist <= 22) {
-            if (pk.kind === 'coin') {
-              const gain = pk.value || 10;
-              player.gold = (player.gold || 0) + gain;
-              spawnFloatingText(ctx, player.wx, player.wz, 20, `+${gain}G`, false, PAL.gold);
-              emitSfx(ctx, 'coin', player.wx, 0);
-            } else if (pk.kind === 'xp') {
-              const gain = pk.value || 20;
-              if (player.gainXp) {
-                player.gainXp(gain, ctx);
-              } else {
-                grantPlayerXp(player, gain, ctx);
-              }
-              spawnFloatingText(ctx, player.wx, player.wz, 18, `+${gain} XP`, false, PAL.arcane);
-              emitSfx(ctx, 'xp', player.wx, 0);
-            } else if (pk.kind === 'heart') {
-              const heal = pk.value || 22;
-              player.hp = Math.min(player.maxHp, player.hp + heal);
-              spawnFloatingText(ctx, player.wx, player.wz, 20, `+${heal} HP`, false, PAL.poison);
-              emitSfx(ctx, 'heal', player.wx, 0);
-            } else if (pk.kind === 'mana') {
-              const resGain = pk.value || 22;
-              player.resource = Math.min(player.maxResource, player.resource + resGain);
-              const unit = player.id === 'mage' ? 'MP' : player.id === 'ranger' ? 'FOC' : 'STA';
-              spawnFloatingText(ctx, player.wx, player.wz, 20, `+${resGain} ${unit}`, false, PAL.ice);
-              emitSfx(ctx, 'powerup', player.wx, 0);
-            } else if (pk.kind === 'core') {
-              const amt = Number.isFinite(pk.value) ? pk.value : 1;
-              player.crystalCores = (player.crystalCores || 0) + amt;
-              advanceQuests(player, 'core_pickup', { amount: amt }, ctx);
-              spawnFloatingText(ctx, player.wx, player.wz, 22, `+${amt} CORE`, true, PAL.arcane);
-              emitSfx(ctx, 'crystal', player.wx, 0);
-            } else if (pk.kind === 'material') {
-              const matId = pk.materialId || 'slime_gel';
-              const amt = pk.amount || pk.value || 1;
-              addFarmMaterial(player, matId, amt, null);
-              const matMeta = FARM_MATERIALS[matId];
-              const label = matMeta ? `+${amt} ${matMeta.name}` : `+${amt} Material`;
-              spawnFloatingText(ctx, player.wx, player.wz, 22, label, true, matMeta?.color || PAL.gold);
-              emitSfx(ctx, 'crystal', player.wx, 0);
-            } else if (pk.kind === 'gear') {
-              const item = pk.item || pk.value;
-              if (item) {
-                const gearRes = giveItemToPlayer(player, item, ctx);
-                const rLbl = RARITY_META[item.rarity]?.label || 'Gear';
-                spawnFloatingText(
-                  ctx,
-                  player.wx,
-                  player.wz,
-                  24,
-                  gearRes.salvaged ? `+${gearRes.gold}G` : `+${item.name}`,
-                  item.rarity === 'epic' || item.rarity === 'legendary',
-                  PAL.gold
-                );
-                if (!gearRes.salvaged) {
-                  ctx?.showBanner?.(`LOOT: ${item.name} (${rLbl})`, 1800);
-                }
-              }
-            }
-            spawnWorldFx(ctx, collectBurstMod, pk.wx, pk.wz, 6, {
-              palette:
-                pk.kind === 'coin' || pk.kind === 'gear'
-                  ? PAL.gold
-                  : pk.kind === 'mana'
-                    ? PAL.ice
-                    : PAL.arcane,
-            });
-            manager.pickups.splice(i, 1);
-          }
-        }
-      }
+      updateDestructibles(manager, dt);
+      updatePickups(manager, dt, player, ctx, zScale);
 
       // Advance worldFx & floatingTexts
       for (let i = manager.worldFx.length - 1; i >= 0; i--) {
@@ -1640,6 +1423,7 @@ export function createMonsterManager() {
     },
   };
 
+  Object.assign(manager, pickupMethods(manager), destructibleMethods(manager));
   return manager;
 }
 export { getBiomeForWave } from './monsters/manager/waveDirector.js';
