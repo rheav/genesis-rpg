@@ -733,9 +733,9 @@ export const INTEGRATION_BLUEPRINT = {
     'Mapa completo dos arquivos reais em src/ que serão estendidos após aprovação do protótipo (sem quebrar saves antigos nem a cadência da Fase 9/10).',
   files: [
     {
-      path: 'src/game/heroes.js',
+      path: 'src/data/heroClasses.js & src/game/heroes.js',
       purpose: 'Registrar HEROES.necromancer & HEROES.cleric, stances ("scythe"/"staff" e "censer"/"holy_bow"), e pose idle/walk com backpedal 360°.',
-      snippet: `// Adicionar em HEROES (src/game/heroes.js):
+      snippet: `// Adicionar em HEROES (src/data/heroClasses.js):
 necromancer: {
   id: 'necromancer',
   name: 'Necromancer',
@@ -771,11 +771,12 @@ cleric: {
 }`,
     },
     {
-      path: 'src/game/skills.js',
+      path: 'src/game/skills/palettes.js & src/game/skills/classes/',
       purpose: 'Adicionar paletas PALETTE_MAPS.{necromancer,cleric}, handlers 1–5 (incluindo linha perfurante 240px do Holy Arrow + Plague Miasma DoT pool) e status cursed/blighted.',
       snippet: `// Linha perfurante Solar Piercer em src/game/skills/classes/cleric.js:
-import * as holyArrowMod from '../../vendor/pixelfx/src/fx/holy/holy-arrow.js';
-import * as plagueMiasmaMod from '../../vendor/pixelfx/src/fx/shadow/plague-miasma.js';
+import * as holyArrowMod from '../../../../vendor/pixelfx/src/fx/holy/holy-arrow.js';
+// (src/game/skills/classes/necromancer.js)
+import * as plagueMiasmaMod from '../../../../vendor/pixelfx/src/fx/shadow/plague-miasma.js';
 
 function fireSolarPiercerLine(player, angle, ctx) {
   const fx = createFx(holyArrowMod, { x: 0, y: 0, flip: false, range: 220, seed: seed() });
@@ -793,9 +794,9 @@ function fireSolarPiercerLine(player, angle, ctx) {
 }`,
     },
     {
-      path: 'src/engine/renderer.js',
+      path: 'src/engine/renderer/gear/frontAttachments.js & backAttachments.js',
       purpose: 'Renderização 3D em 24 ângulos: mitra/estola/halo/turíbulo/arco Hard-Light (Cleric) e capuz/costelas/capa/foice 2H/filactério (Necromancer).',
-      snippet: `// Em src/engine/renderer.js (drawFrontAttachments / drawBackAttachments):
+      snippet: `// Em src/engine/renderer/gear/{frontAttachments,backAttachments}.js (drawFrontAttachments / drawBackAttachments):
 if (entity.attachment === 'necromancer') {
   drawNecromancerGear(frame, J, aim3d, whole, stance, scale, tint, weaponStance);
 } else if (entity.attachment === 'cleric') {
@@ -803,16 +804,16 @@ if (entity.attachment === 'necromancer') {
 }`,
     },
     {
-      path: 'src/game/upgrades.js & src/game/inventory.js',
+      path: 'src/data/masteryBranches.js & src/data/gearPool.js',
       purpose: 'Adicionar MASTERY_BRANCHES.{necromancer,cleric} (Nv. 5 e Nv. 10) e os 16 itens exclusivos de GEAR_POOL com rollLootItem(..., heroId).',
-      snippet: `// Em src/game/upgrades.js:
+      snippet: `// Em src/data/masteryBranches.js:
 MASTERY_BRANCHES.necromancer = { tier5: ['hex-detonation', 'orbiting-death-skulls'], tier10: ['void-black-hole', 'lich-reaper-form'] };
 MASTERY_BRANCHES.cleric = { tier5: ['solar-constellation-bow', 'prism-halo-beam'], tier10: ['choir-of-resurrection', 'cathedral-halo-storm'] };`,
     },
     {
       path: 'src/game/audio.js & src/ui/hud.js',
       purpose: 'Novos cues de áudio sintetizados (solarPiercer, holyChime, darkCast, curseHex, scytheReap) e barras SOUL/GRACE + cards na tela de seleção.',
-      snippet: `// CSS em styles.css / hud.js para barras de recurso:
+      snippet: `// CSS em src/styles/*.css / src/ui/hud/ para barras de recurso:
 // SOUL: gradiente violeta-esmeralda | GRACE: gradiente ouro-ciano prismático`,
     },
   ],

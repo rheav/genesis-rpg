@@ -20,17 +20,56 @@ The modularization plan is `docs/auditoria-2026-12-05/03-modularizacao.md`.
 - Dev tools, goldens and baselines live in `scripts/dev/` (never copied to `dist/`). Changing a baseline is its own
   commit with the reason.
 
-## Module layout (target state, being reached step by step)
-- Each big file becomes a **facade** at the same path with the same exports. Its implementation lives in the
-  **sibling folder of the same name**: `skills.js` + `skills/`, `renderer.js` + `renderer/`, `hud.js` + `hud/`, ….
+## Module layout
+Layers, import only downwards (cycles fail `npm run check`): `vendor/` (pixelfx, plinkfx; do not edit) → `src/data/`
+(content tables, no logic) → `src/engine/` → `src/game/` → `src/world/` → `src/ui/` → `src/app/` + `src/main.js`. One known upward import: `src/data/gearPool.js` uses
+`src/game/inventory/gearNormalize.js`.
+
+- **Facade + sibling folder:** a big module is a **facade** at its old path with the same exports; its implementation
+  lives in the **sibling folder of the same name**: `skills.js` + `skills/`, `renderer.js` + `renderer/`, `hud.js` +
+  `hud/`, `monsters.js` + `monsters/`, `heroes.js` + `heroes/`, `inventory.js` + `inventory/`, `organicSprites.js` +
+  `organicSprites/`, `overworld.js` + `overworld/`, `dungeons.js` + `dungeons/`, `sceneManager.js` + `sceneManager/`.
 - The facade re-exports explicitly (`export { a, b } from './x/…'`, never `export *`). Nothing inside `x/` imports
   `../x.js`. Code outside always imports the facade. `npm run check` fails on a lost export or a new cycle.
-- Content tables go to `src/data/`, code taken out of `boot()` to `src/app/`, CSS to `src/styles/` via `@import`.
-- Move-only refactors keep behaviour exactly: cut by script from a checked snapshot, by symbol name, no reformatting.
-  Behaviour changes are separate commits.
-- Never add code to a giant file when a new module fits. Target 150-500 lines per file, 600 max.
-- Do not move `src/engine/assets.js` (it uses `import.meta.url`), and do not turn `hud.js`'s `import()` calls into
-  static imports: they fail silently into fallbacks.
+- Move-only refactors keep behaviour exactly: cut by script, by symbol name, no reformatting; declared exceptions go
+  in `scripts/dev/verbatim-allow.txt`. Behaviour changes are separate commits.
+
+| What | Where |
+|---|---|
+| Class stats, labels, skills; items, rarities; gear pool | `src/data/heroClasses.js`, `items.js`, `gearPool.js` |
+| Upgrade cards, masteries, quests, shops, enchants | `src/data/upgradePool.js`, `masteryBranches.js`, `questChain.js`, `shopOffers.js`, `enchantElements.js` |
+| Visual models, organic palettes | `src/data/visualModels.js`, `organicClassPresets.js` |
+| Hero skill (start + update) | `src/game/skills/classes/<hero>.js` (masteries in `<hero>Masteries.js`) |
+| Skill routing and keys | `src/game/skills/actions.js` |
+| Damage, status, projectiles, defense, blink | `src/game/skills/{damage,status,projectiles,defense,mobility}.js` |
+| Hero and common monster palettes | `src/game/skills/palettes.js`; bosses in `src/game/monsters/bossPalettes.js` |
+| Enemy factories, AI, waves/spawns/death | `src/game/monsters/factories/`, `monsters/ai/`, `monsters/manager/`, `pickups.js` |
+| Player state and update | `src/game/heroes.js` + `src/game/heroes/` |
+| Inventory, shops, forge, quests (logic) | `src/game/inventory/` |
+| Overworld terrain and content | `src/world/overworld/` (`content/` for chests, NPCs, camps) |
+| Dungeons: ASCII layouts and runtime | `src/world/dungeons/defs.js`, `layout.js`, `tileEntities.js`, `runtime.js` |
+| Scene switching, chests, events, world save | `src/world/sceneManager/` |
+| World and entity drawing | `src/engine/renderer/` (passes in `passes/`, hero/NPC gear in `gear/`) |
+| HUD screens and modals; per-frame HUD update | `src/ui/hud/screens/` (HTML in `hud/*Markup.js`, ids in `domRefs.js`); `src/ui/hud/update/` |
+| Run state `S` and `app` (in `boot()`), modes, drafts, session, loop | `src/main.js`; factories in `src/app/` |
+| CSS | `src/styles/<screen>.css` + an `@import` line in `styles.css` (import order is cascade order) |
+
+- New file: target 150-500 lines, 600 max. If a file would pass 600, split it first (move-only commit), then add the
+  feature. Known exceptions: `src/ui/hud.js` (828, HUD core), `src/engine/assets.js` (706), `src/game/storage.js`
+  (657) and `index.html`.
+- Mutable module state has **one owner** that exports a function (imported bindings cannot be assigned):
+  `monsters/ids.js` (`take*Id`, `mSeed`), `skills/world.js` (`seed`), `inventory/gearItems.js` (`nextSeed`),
+  `upgrades.js` (`upgradeSeed`), `sceneManager/sceneShared.js` (`fxSeed`), renderer caches in their own files.
+- World tables that change at runtime (chests, campfires, destructibles, NPCs) are factories (`makeX()`), never module
+  consts. Factories (`createX(app)`, HUD panels) never destructure a mutable field of `S`, `W`, `ctx`, `app.hud` or
+  `app.combatCtx` at the top; read it at call time.
+- `src/engine/renderer/gear/legacyHero*.js` is the unreachable legacy procedural hero gear, isolated to be deleted
+  later; `npc_commander` still uses the knight branch of the attachments.
+- Do not move `src/engine/assets.js` (it computes its root with `import.meta.url`; the manifest would 404 silently).
+- `hud.js` (`ensureExternalUiModules`) loads `organicSprites.js`, `heroes.js`, `storage.js`, `inventory.js` and
+  `renderer.js` with `import(…).catch(() => null)`: moving or renaming one of their exports fails silently into
+  fallbacks, and these calls must not become static imports.
+- The build copies only `src/`, `vendor/`, `assets/`, `mockups/`: a new top-level folder 404s silently.
 
 ## Working rules
 - Desktop only: no mobile layout, no narrow-viewport testing.
