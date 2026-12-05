@@ -1,6 +1,6 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 63 (HUD upgrade and menu panels):
-createHUD  # upgrade/menu state, functions and listeners moved to hud/screens/{upgradePanel,menuPanel}.js; delegators and the two create*Panel calls take their place
-createHUD.updateState  # the mute-button block became syncMuteButton(dom, cache, snapshot) (menuPanel.js), same position
+# Step 64 (HUD stash and inventory panels):
+createHUD  # stash/inventory state, functions and listeners moved to hud/screens/{stashPanel,inventoryPanel}.js; delegators and the two create*Panel calls take their place
+createHUD.renderInventoryContents  # moved to inventoryPanel.js; its one read of the createHUD let externalInventoryMod became getInventoryMod() (the loader reassigns that let)

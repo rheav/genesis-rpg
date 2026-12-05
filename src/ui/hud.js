@@ -7,11 +7,13 @@ import { escapeHtml, clamp, formatHpInt, formatDuration, shortResourceTag, norma
 import { DEFAULT_HEROES } from './hud/heroCatalog.js';
 import { VALID_VISUAL_STYLES, normalizeVisualStyleId, SLOT_KEYS, normalizeHeroMeta, normalizeHeroesCollection, buildFiveSlots, resolveModelListAndDescriptions } from './hud/heroMeta.js';
 import { computeQuestCompassArrow, renderStatusTagsHtml, parseInteractPrompt, renderMapRegionsHtml, renderFastTravelHtml, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
-import { computeCollectionSig, resolveFarmMaterialsList, renderMaterialsPillsHtml, normalizeItemRarity, renderInvStatsBarHtml, renderEquippedSlotsHtml, renderBackpackGridHtml, renderStashGridHtml } from './hud/itemMarkup.js';
+import { resolveFarmMaterialsList, renderMaterialsPillsHtml, normalizeItemRarity } from './hud/itemMarkup.js';
 import { DEFAULT_BLACKSMITH_OFFERS, DEFAULT_ALCHEMIST_OFFERS, formatQuestReward, resolveNpcRole, NEXT_FUSE_RARITY, collectEnchantCandidates, collectFuseBackpack, renderNpcContentHtml } from './hud/npcMarkup.js';
 import { createMapCanvasRenderer } from './hud/mapCanvas.js';
 import { HERO_PORTRAITS, NPC_PORTRAITS } from './hud/portraits.js';
+import { createInventoryPanel } from './hud/screens/inventoryPanel.js';
 import { createMenuPanel, syncMuteButton } from './hud/screens/menuPanel.js';
+import { createStashPanel } from './hud/screens/stashPanel.js';
 import { createUpgradePanel } from './hud/screens/upgradePanel.js';
 import { renderHeroCardMarkup, renderModelCardsMarkup, drawOrganicPreviewOnCanvas } from './hud/selectMarkup.js';
 
@@ -58,7 +60,6 @@ export function createHUD(callbacks = {}) {
   let selectPreviewClock = 0;
   let lastSavedRun = null;
   let activeMapCampfires = [];
-  let activeBagItems = [];
   let lastNpcState = null;
   let activeNpcRole = 'commander';
   let activeNpcOffers = [];
@@ -69,9 +70,6 @@ export function createHUD(callbacks = {}) {
   let bsSelectedFuseIndices = [];
   let activeEnchantCandidates = [];
   let activeFuseBag = [];
-  let lastStashState = null;
-  let activeStashBag = [];
-  let activeStashVault = [];
   let currentTormentLevel = 0;
   let currentUnlockedTorment = 0;
   let currentBossRushUnlocked = false;
@@ -1022,76 +1020,16 @@ export function createHUD(callbacks = {}) {
     }
   }
 
-  function renderInventoryContents(invState, force = true) {
-    const state = invState && typeof invState === 'object' ? invState : {};
-    shared.lastInvState = state;
-    const heldMats = state.materials || shared.latestMaterials;
-    if (state.materials && typeof state.materials === 'object') {
-      shared.latestMaterials = { ...shared.latestMaterials, ...state.materials };
-    }
-    const sig = computeCollectionSig({
-      gold: state.gold,
-      stats: state.stats,
-      materials: heldMats,
-      equipped: state.equipped,
-      backpack: state.backpack ?? state.bag ?? state.items,
-    });
-    if (!force && sig === cache.invSig) return false;
-    cache.invSig = sig;
-    const equipped = state.equipped && typeof state.equipped === 'object' ? state.equipped : {};
-    const backpack = Array.isArray(state.backpack)
-      ? state.backpack
-      : Array.isArray(state.bag)
-        ? state.bag
-        : Array.isArray(state.items)
-          ? state.items
-          : [];
-    const capacity = Math.max(16, Number(state.capacity ?? state.maxBagSlots) || 16);
-    activeBagItems = backpack.slice(0, capacity);
-
-    if (dom.invStatsBar) {
-      dom.invStatsBar.innerHTML = renderInvStatsBarHtml(state);
-    }
-    if (dom.invMaterialsBar) {
-      const matList = resolveFarmMaterialsList(externalInventoryMod);
-      dom.invMaterialsBar.innerHTML = renderMaterialsPillsHtml(heldMats, matList, 'MATERIAIS');
-    }
-    if (dom.invEquippedSlots) {
-      dom.invEquippedSlots.innerHTML = renderEquippedSlotsHtml(equipped);
-    }
-    if (dom.invBagCount) {
-      dom.invBagCount.textContent = `${activeBagItems.filter(Boolean).length} / ${capacity}`;
-    }
-    if (dom.invBackpackGrid) {
-      dom.invBackpackGrid.innerHTML = renderBackpackGridHtml(activeBagItems, equipped, capacity);
-    }
+  function renderInventoryContents(invState, force) {
+    return inventoryPanel.renderInventoryContents(invState, force);
   }
 
   function openInventory(invState) {
-    hideTitle();
-    hideSelect();
-    closeMenu(false);
-    closeMouseConfig();
-    closeWorldMap(false);
-    closeNpcModal(false);
-    closeStashModal(false);
-
-    renderInventoryContents(invState || shared.lastInvState || {});
-    if (dom.inventoryOverlay) {
-      dom.inventoryOverlay.classList.add('is-open');
-      dom.inventoryOverlay.setAttribute('aria-hidden', 'false');
-    }
+    return inventoryPanel.openInventory(invState);
   }
 
-  function closeInventory(notify = false) {
-    const wasOpen = Boolean(dom.inventoryOverlay?.classList.contains('is-open'));
-    if (dom.inventoryOverlay) {
-      dom.inventoryOverlay.classList.remove('is-open');
-      dom.inventoryOverlay.setAttribute('aria-hidden', 'true');
-    }
-    if (notify && wasOpen) {
-      callbacks.onToggleInventory?.(false);
-    }
+  function closeInventory(notify) {
+    return inventoryPanel.closeInventory(notify);
   }
 
   function renderNpcModalContents(npcState) {
@@ -1232,86 +1170,16 @@ export function createHUD(callbacks = {}) {
     }
   }
 
-  function renderStashContents(stashState, force = true) {
-    const state = stashState && typeof stashState === 'object' ? stashState : {};
-    lastStashState = state;
-    const sig = computeCollectionSig({
-      gold: state.gold,
-      cores: state.crystalCores ?? state.cores,
-      backpack: state.backpack ?? state.bag,
-      stash: state.stash ?? state.vault ?? state.items,
-    });
-    if (!force && sig === cache.stashSig) return false;
-    cache.stashSig = sig;
-    const bagCap = Math.max(16, Number(state.bagCapacity ?? state.backpackCapacity) || 16);
-    const vaultCap = Math.max(24, Number(state.stashCapacity ?? state.vaultCapacity) || 24);
-    const rawBag = Array.isArray(state.backpack)
-      ? state.backpack
-      : Array.isArray(state.bag)
-        ? state.bag
-        : Array.isArray(shared.lastInvState?.backpack)
-          ? shared.lastInvState.backpack
-          : [];
-    const rawVault = Array.isArray(state.stash)
-      ? state.stash
-      : Array.isArray(state.vault)
-        ? state.vault
-        : Array.isArray(state.items)
-          ? state.items
-          : [];
-    activeStashBag = rawBag.slice(0, bagCap);
-    activeStashVault = rawVault.slice(0, vaultCap);
-
-    const bagCount = activeStashBag.filter(Boolean).length;
-    const vaultCount = activeStashVault.filter(Boolean).length;
-
-    if (dom.stashGoldValue && state.gold != null) {
-      dom.stashGoldValue.textContent = String(Math.max(0, Math.round(Number(state.gold) || 0)));
-    }
-    if (dom.stashCoresValue && (state.crystalCores != null || state.cores != null)) {
-      dom.stashCoresValue.textContent = String(
-        Math.max(0, Math.round(Number(state.crystalCores ?? state.cores) || 0))
-      );
-    }
-    if (dom.stashBagCount) {
-      dom.stashBagCount.textContent = `${bagCount} / ${bagCap}`;
-    }
-    if (dom.stashVaultCount) {
-      dom.stashVaultCount.textContent = `${vaultCount} / ${vaultCap}`;
-    }
-    if (dom.stashBagGrid) {
-      dom.stashBagGrid.innerHTML = renderStashGridHtml(activeStashBag, 'store', vaultCount >= vaultCap, bagCap);
-    }
-    if (dom.stashVaultGrid) {
-      dom.stashVaultGrid.innerHTML = renderStashGridHtml(activeStashVault, 'take', bagCount >= bagCap, vaultCap);
-    }
+  function renderStashContents(stashState, force) {
+    return stashPanel.renderStashContents(stashState, force);
   }
 
   function openStashModal(stashState) {
-    hideTitle();
-    hideSelect();
-    closeMenu(false);
-    closeMouseConfig();
-    closeWorldMap(false);
-    closeInventory(false);
-    closeNpcModal(false);
-
-    renderStashContents(stashState || lastStashState || {});
-    if (dom.stashOverlay) {
-      dom.stashOverlay.classList.add('is-open');
-      dom.stashOverlay.setAttribute('aria-hidden', 'false');
-    }
+    return stashPanel.openStashModal(stashState);
   }
 
-  function closeStashModal(notify = false) {
-    const wasOpen = Boolean(dom.stashOverlay?.classList.contains('is-open'));
-    if (dom.stashOverlay) {
-      dom.stashOverlay.classList.remove('is-open');
-      dom.stashOverlay.setAttribute('aria-hidden', 'true');
-    }
-    if (notify && wasOpen) {
-      callbacks.onCloseStash?.();
-    }
+  function closeStashModal(notify) {
+    return stashPanel.closeStashModal(notify);
   }
 
   function setFullscreenState(isFs) {
@@ -2579,68 +2447,10 @@ export function createHUD(callbacks = {}) {
     callbacks.onToggleMap?.();
   });
 
-  if (dom.btnInventory) {
-    listen(dom.btnInventory, 'click', () => {
-      dom.btnInventory.blur();
-      const isOpen = Boolean(dom.inventoryOverlay?.classList.contains('is-open'));
-      if (isOpen) {
-        closeInventory(true);
-      } else if (typeof callbacks.onToggleInventory === 'function') {
-        callbacks.onToggleInventory(true);
-      } else {
-        openInventory(shared.lastInvState || {});
-      }
-    });
-  }
-
-  if (dom.btnInventoryClose) {
-    listen(dom.btnInventoryClose, 'click', () => {
-      dom.btnInventoryClose.blur();
-      closeInventory(true);
-    });
-  }
-
-  if (dom.inventoryOverlay) {
-    const swallowInvPointer = (e) => {
-      e.stopPropagation();
-    };
-    listen(dom.inventoryOverlay, 'pointerdown', swallowInvPointer);
-    listen(dom.inventoryOverlay, 'mousedown', swallowInvPointer);
-    listen(dom.inventoryOverlay, 'click', (e) => {
-      e.stopPropagation();
-      if (e.target === dom.inventoryOverlay) {
-        closeInventory(true);
-      }
-    });
-  }
-
-  if (dom.invBackpackGrid) {
-    listen(dom.invBackpackGrid, 'click', (e) => {
-      const actionBtn = e.target.closest?.('[data-inv-action]');
-      if (!actionBtn) return;
-      actionBtn.blur();
-      const idx = Number(actionBtn.dataset.bagIndex);
-      if (!Number.isInteger(idx) || idx < 0 || idx >= activeBagItems.length) return;
-      const item = activeBagItems[idx];
-      if (!item) return;
-      const action = actionBtn.dataset.invAction;
-      let nextState = null;
-      if (action === 'equip') {
-        nextState = callbacks.onEquipItem?.(item, idx);
-      } else if (action === 'salvage') {
-        // Rare and better need a second click, so one stray click cannot turn a legendary into gold
-        if (normalizeItemRarity(item.rarity) !== 'common' && actionBtn.dataset.armed !== '1') {
-          actionBtn.dataset.armed = '1';
-          actionBtn.textContent = 'CONFIRM?';
-          return;
-        }
-        nextState = callbacks.onSalvageItem?.(item, idx);
-      }
-      if (nextState && typeof nextState === 'object' && (nextState.equipped || nextState.backpack || nextState.bag)) {
-        openInventory(nextState);
-      }
-    });
-  }
+  const inventoryPanel = createInventoryPanel({
+    dom, cache, callbacks, listen, shared, getInventoryMod: () => externalInventoryMod,
+    hideTitle, hideSelect, closeMenu, closeMouseConfig, closeWorldMap, closeNpcModal, closeStashModal,
+  });
 
   if (dom.btnNpcClose) {
     listen(dom.btnNpcClose, 'click', () => {
@@ -2773,42 +2583,10 @@ export function createHUD(callbacks = {}) {
     });
   }
 
-  if (dom.btnStashClose) {
-    listen(dom.btnStashClose, 'click', () => {
-      dom.btnStashClose.blur();
-      closeStashModal(true);
-    });
-  }
-
-  if (dom.stashOverlay) {
-    const swallowStashPointer = (e) => {
-      e.stopPropagation();
-    };
-    listen(dom.stashOverlay, 'pointerdown', swallowStashPointer);
-    listen(dom.stashOverlay, 'mousedown', swallowStashPointer);
-    listen(dom.stashOverlay, 'click', (e) => {
-      e.stopPropagation();
-      if (e.target === dom.stashOverlay) {
-        closeStashModal(true);
-        return;
-      }
-      const actionBtn = e.target.closest?.('[data-stash-action]');
-      if (!actionBtn || actionBtn.disabled) return;
-      actionBtn.blur();
-      const idx = Number(actionBtn.dataset.itemIndex);
-      if (!Number.isInteger(idx) || idx < 0) return;
-      const mode = actionBtn.dataset.stashAction;
-      let nextState = null;
-      if (mode === 'store') {
-        nextState = callbacks.onStashStore?.(idx, activeStashBag[idx]);
-      } else if (mode === 'take') {
-        nextState = callbacks.onStashTake?.(idx, activeStashVault[idx]);
-      }
-      if (nextState && typeof nextState === 'object' && (nextState.stash || nextState.vault || nextState.backpack || nextState.bag)) {
-        openStashModal(nextState);
-      }
-    });
-  }
+  const stashPanel = createStashPanel({
+    dom, cache, callbacks, listen, shared,
+    hideTitle, hideSelect, closeMenu, closeMouseConfig, closeWorldMap, closeInventory, closeNpcModal,
+  });
 
   for (const selectorEl of [dom.titleTormentSelector, dom.mapTormentSelector]) {
     if (!selectorEl) continue;
