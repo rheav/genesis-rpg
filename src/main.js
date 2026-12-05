@@ -406,6 +406,11 @@ async function boot() {
       });
     },
     requestEnterBossRush() {
+      // Same rule as the title and map buttons: the shrine and the menus must not open it early
+      if (!isBossRushUnlocked()) {
+        hud.showBanner('CLEAR ALL 3 DUNGEONS TO UNLOCK BOSS RUSH', 1700);
+        return;
+      }
       audio.play('portal', { wx: player.wx });
       startSceneTransition({
         kind: 'enterBossRush',
@@ -440,6 +445,7 @@ async function boot() {
       openUpgradeDraft({ reason: 'dungeon', dungeonId, level: player.level });
     },
     onBossRushCleared(elapsedSec) {
+      const firstClear = records.bossRushBestSec == null;
       const sec = Math.max(1, Math.round(Number(elapsedSec) || 1));
       records = saveRunProgress({
         bossRushBestSec: sec,
@@ -448,7 +454,8 @@ async function boot() {
       });
       input.rumble(0.9, 0.75, 280);
       persistRunStats({ force: true });
-      openUpgradeDraft({ reason: 'dungeon', dungeonId: 'boss_rush', level: player.level });
+      // The blessing pick is a one-time reward; repeat clears keep the legendary and cores drop
+      if (firstClear) openUpgradeDraft({ reason: 'dungeon', dungeonId: 'boss_rush', level: player.level });
     },
     onWaveCleared(wave, wasBossWave) {
       persistRunStats({ force: true });
@@ -479,6 +486,14 @@ async function boot() {
 
   // Menu > Reiniciar Acampamentos: puts the living overworld camps back home. Never in a dungeon or in combat
   // (it would heal a boss or a half-dead elite), and killed camps keep their respawn timers (no instant refill).
+  function isBossRushUnlocked() {
+    return (
+      sceneManager.unlockedTorment >= 3 ||
+      sceneManager.clearedDungeons.size >= 3 ||
+      (records.unlockedTorment || 0) >= 3
+    );
+  }
+
   function respawnCurrentZone() {
     if (mode !== 'playing' || transitionState) return;
     audio.unlock();
@@ -1691,10 +1706,7 @@ async function boot() {
       dayPhase: resolveDayPhase(dayTime),
       tormentLevel: sceneManager.tormentLevel,
       unlockedTorment: sceneManager.unlockedTorment,
-      bossRushUnlocked:
-        sceneManager.unlockedTorment >= 3 ||
-        sceneManager.clearedDungeons.size >= 3 ||
-        (records.unlockedTorment || 0) >= 3,
+      bossRushUnlocked: isBossRushUnlocked(),
       bossRushActive: isBossRush,
       bossRushTimeSec: isBossRush ? Math.max(0, monsterManager.bossRushElapsed || 0) : null,
       bossRushWave: isBossRush ? monsterManager.bossRushWave || 1 : null,
