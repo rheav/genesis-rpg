@@ -36,10 +36,6 @@
   --select-accent-soft: rgba(99, 226, 255, 0.22);
 }
 
-.select-header {
-  text-align: left;
-}
-
 .select-title-bar {
   display: flex;
   align-items: center;
@@ -53,25 +49,6 @@
   align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.select-eyebrow {
-  margin: 0;
-  font-size: clamp(8.5px, 0.7vw, 9.5px);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--border-brass-hi);
-  text-transform: uppercase;
-}
-
-.select-title {
-  margin: 0;
-  font-size: clamp(14px, 1.35vw, 19px);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #f8eed8;
-  text-shadow: 2px 2px 0 #05060a;
 }
 
 .select-step-pills {

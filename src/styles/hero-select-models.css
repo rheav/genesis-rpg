@@ -167,31 +167,3 @@
   font-size: clamp(8.5px, 0.74vw, 9.8px);
   color: var(--text-muted);
 }
-
-.enter-arena-btn {
-  appearance: none;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: clamp(11px, 1vw, 13px);
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 6px 20px;
-  color: #161108;
-  background: linear-gradient(180deg, #f3d27a 0%, #c8922f 100%);
-  border: 2px solid #fff0b8;
-  border-radius: 2px;
-  box-shadow:
-    inset 0 -2px 0 #7e5413,
-    0 4px 16px rgba(226, 190, 110, 0.35);
-  transition: filter 90ms ease, transform 70ms ease;
-}
-
-.enter-arena-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-.enter-arena-btn:active {
-  transform: translateY(1px);
-}
