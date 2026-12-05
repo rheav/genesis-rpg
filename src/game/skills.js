@@ -1231,6 +1231,7 @@ export function spawnScorchedPool(player, wx, wz, radius = 56, stacks = 1, ctx =
               palette: PAL.fire,
               silent: true,
               noProc: true,
+              isSpell: true,
             },
             ctx
           );
