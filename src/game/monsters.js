@@ -2366,7 +2366,7 @@ export function createMonsterManager() {
                 ctx
               );
             } else if (!m.isSummoned) {
-              if (Math.random() < 0.72) {
+              if (Math.random() < 0.35) {
                 manager.spawnMaterialDrop(
                   m.wx - 5,
                   m.wz + 6,

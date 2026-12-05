@@ -907,7 +907,8 @@ export function getBlacksmithMaterialCost(offerId, currentRank = 0) {
   } else if (offerId === 'celerity') {
     materialId = r >= 5 ? 'bone_shard' : 'slime_gel';
   }
-  const count = r >= 5 ? 3 : 2;
+  // Grows with the rank so farming materials, not only gold, paces the higher ranks
+  const count = r + 2;
   const meta = FARM_MATERIALS[materialId];
   return {
     materialId,
