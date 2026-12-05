@@ -415,13 +415,15 @@ export function createInput(canvas, camera, initialMouseBinds = null, options = 
 
   function isAimActive() {
     syncGamepad();
+    // A pad player who lets go of the right stick aims by facing, never at a parked mouse cursor
+    if (lastAimSource === 'pad') return Boolean(lastPadSnapshot?.aimActive);
     return Boolean((pointerInside && pointerNorm) || lastPadSnapshot?.aimActive);
   }
 
   function getAimWorld() {
     syncGamepad();
-    if (lastAimSource === 'pad' && lastPadSnapshot?.aimWorld) {
-      return { ...lastPadSnapshot.aimWorld };
+    if (lastAimSource === 'pad') {
+      return lastPadSnapshot?.aimWorld ? { ...lastPadSnapshot.aimWorld } : null;
     }
     if (pointerInside && pointerNorm && canvas && camera && typeof camera.screenToWorld === 'function') {
       const sx = pointerNorm.nx * canvas.width;
