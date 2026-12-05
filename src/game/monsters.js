@@ -73,6 +73,7 @@ import {
 } from './inventory.js';
 import { Z_SCALE } from '../engine/camera.js';
 import { BIOMES } from '../engine/arena.js';
+import { mSeed, takeDestructibleId, takeMonsterId, takePickupId } from './monsters/ids.js';
 
 const BIOME_CYCLE = ['courtyard', 'crypt', 'sanctum'];
 const YAW_STEP = (Math.PI * 2) / 24;
@@ -197,12 +198,6 @@ const BOSS_PALETTES = {
   ),
 };
 
-let nextMonsterId = 1;
-let nextDestructibleId = 1;
-let nextPickupId = 1;
-let nextFxSeed = 300;
-const mSeed = () => (nextFxSeed = (nextFxSeed + 13) % 99991);
-
 function computeEnemyIdlePose(kind, t, face) {
   const b = Math.sin(t * 2.4);
   if (kind === 'skeleton' || kind === 'warden' || kind === 'overlord' || kind === 'mimic') {
@@ -286,7 +281,7 @@ function getActiveStatusList(m) {
 
 function makeDummy(wx, wz, id = null) {
   return {
-    id: id || `dummy-${nextMonsterId++}`,
+    id: id || `dummy-${takeMonsterId()}`,
     kind: 'dummy',
     name: 'Training Dummy',
     wx,
@@ -334,7 +329,7 @@ function makeSkull(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
   const maxHp = Math.round((165 + (wave - 1) * 31) * scale);
   return {
-    id: opts.id || `skull-${nextMonsterId++}`,
+    id: opts.id || `skull-${takeMonsterId()}`,
     kind: 'skull',
     isUndead: true,
     name: opts.name || 'Shadow Skull',
@@ -381,7 +376,7 @@ function makeSkeleton(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
   const maxHp = Math.round((285 + (wave - 1) * 48) * scale);
   return {
-    id: opts.id || `skeleton-${nextMonsterId++}`,
+    id: opts.id || `skeleton-${takeMonsterId()}`,
     kind: 'skeleton',
     isUndead: true,
     name: opts.name || 'Skeletal Vanguard',
@@ -434,7 +429,7 @@ function makeCultist(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
   const maxHp = Math.round((230 + (wave - 1) * 39) * scale);
   return {
-    id: opts.id || `cultist-${nextMonsterId++}`,
+    id: opts.id || `cultist-${takeMonsterId()}`,
     kind: 'cultist',
     name: opts.name || 'Ember Cultist',
     wx,
@@ -487,7 +482,7 @@ function makeArcher(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
   const maxHp = Math.round((200 + (wave - 1) * 34) * scale);
   return {
-    id: opts.id || `archer-${nextMonsterId++}`,
+    id: opts.id || `archer-${takeMonsterId()}`,
     kind: 'archer',
     isUndead: true,
     name: opts.name || 'Briar Archer',
@@ -540,7 +535,7 @@ function makeSummoner(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
   const maxHp = Math.round((275 + (wave - 1) * 45) * scale);
   return {
-    id: opts.id || `summoner-${nextMonsterId++}`,
+    id: opts.id || `summoner-${takeMonsterId()}`,
     kind: 'summoner',
     isUndead: true,
     name: opts.name || 'Void Summoner',
@@ -595,7 +590,7 @@ function makeSlime(wx, wz, wave, opts = {}) {
   const maxHp = Math.round((205 + (wave - 1) * 36) * scale);
   const fx = createFx(slimeMod, { x: 0, y: 0, hop: 24, seed: mSeed() });
   return {
-    id: opts.id || `slime-${nextMonsterId++}`,
+    id: opts.id || `slime-${takeMonsterId()}`,
     kind: 'slime',
     name: opts.name || 'Emerald Slime',
     wx,
@@ -646,7 +641,7 @@ function makeGhost(wx, wz, wave, opts = {}) {
   const maxHp = Math.round((195 + (wave - 1) * 34) * scale);
   const fx = createFx(ghostMod, { x: 0, y: 0, hover: 14, seed: mSeed() });
   return {
-    id: opts.id || `ghost-${nextMonsterId++}`,
+    id: opts.id || `ghost-${takeMonsterId()}`,
     kind: 'ghost',
     isUndead: true,
     name: opts.name || 'Mist Phantom',
@@ -830,7 +825,7 @@ function makeMimic(chest, player = null) {
   const face = player && player.wx < chest.wx ? -1 : 1;
   const initYaw = face < 0 ? Math.PI : 0;
   return {
-    id: `mimic-${nextMonsterId++}`,
+    id: `mimic-${takeMonsterId()}`,
     kind: 'mimic',
     isMimic: true,
     name: 'Cursed Mimic',
@@ -922,7 +917,7 @@ function makeBoss(bossArchetype, wx, wz, wave, levelScale = 1.0) {
 
   const spec = specs[bossArchetype] || specs.warden;
   return {
-    id: `boss-${spec.kind}-${nextMonsterId++}`,
+    id: `boss-${spec.kind}-${takeMonsterId()}`,
     kind: spec.kind,
     bossType: spec.kind,
     isBoss: true,
@@ -1086,7 +1081,7 @@ function createPickupEntry(kind, wx, wz, value) {
   const ang = Math.random() * Math.PI * 2;
   const spd = 48 + Math.random() * 55;
   return {
-    id: `pk-${nextPickupId++}`,
+    id: `pk-${takePickupId()}`,
     kind,
     wx,
     wz,
@@ -1619,7 +1614,7 @@ export function createMonsterManager() {
         const kind = di % 2 === 0 ? 'barrel' : 'crate';
         const pos = chooseClearSpawn(spot[0], spot[1], 14, player, ctx);
         manager.destructibles.push({
-          id: `dest-${nextDestructibleId++}`,
+          id: `dest-${takeDestructibleId()}`,
           kind,
           wx: pos.wx,
           wz: pos.wz,
