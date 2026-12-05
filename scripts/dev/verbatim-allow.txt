@@ -1,8 +1,17 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 68 (HUD updateState sections):
-createHUD  # updateState's sections moved to hud/update/{heroPanel,topCenter,bottomBar}.js; syncStanceButton and resolveActionSlots became one-line wrappers
-createHUD.updateState  # its sections moved verbatim into updateVitals, updateQuestTracker, updateDefenseBadge, updateZonePanels, updateInteractPrompt, updateCombo, updateBossAndTarget, updateActionBar, updatePotions, updateEnvPills, updateSprint (same order; rawCores is now computed just before updateVitals)
-createHUD.syncStanceButton  # body moved verbatim to hud/update/heroPanel.js renderStanceButton(dom, cache, heroId, rawStance); wrapper keeps the original signature
-createHUD.resolveActionSlots  # body moved verbatim to hud/update/bottomBar.js resolveActionSlotsFor(activeSlotsMeta, skills, isDefending); wrapper keeps the original signature
+# Step 69 (HUD hero select):
+createHUD  # hero-select lets, functions and listeners moved to hud/screens/heroSelect.js; delegators and the createHeroSelect call take their place; visualStyleByHero (never reassigned) is now const and passed by reference
+createHUD.ensureExternalUiModules  # its select-overlay block moved verbatim into heroSelect.onModulesReady(organicNewlyReady, heroesNewlyReady), same position
+createHUD.applyHeroTheme  # its write of the moved let selectedHeroId became heroSelect.setSelectedHeroId(meta.id)
+createHUD.setHeroMeta  # its write of the moved let selectedHeroId became heroSelect.setSelectedHeroId(normalized.id)
+createHUD.destroy  # stopSelectPreviewLoop() became heroSelect.stopSelectPreviewLoop()
+createHUD.resolveVisualStyleForHero  # moved to heroSelect.js; reads of the createHUD let externalHeroesMod became getHeroesMod()
+createHUD.renderSelectModelCanvases  # moved to heroSelect.js; the read of the createHUD let externalOrganicMod became getOrganicMod()
+createHUD.startSelectPreviewLoop  # moved to heroSelect.js; the read of the createHUD let externalOrganicMod became getOrganicMod()
+createHUD.updateSelectSummaryBar  # moved to heroSelect.js; reads of externalOrganicMod/externalHeroesMod became getOrganicMod()/getHeroesMod()
+createHUD.renderVisualStepSection  # moved to heroSelect.js; reads of externalOrganicMod/externalHeroesMod became getOrganicMod()/getHeroesMod()
+createHUD.setSelectedVisualStyle  # moved to heroSelect.js; its write of the createHUD let activeVisualStyle became setActiveVisualStyle(resolved)
+createHUD.visualStyleByHero  # same initializer {}; let became const (it is never reassigned, only mutated) and goes to heroSelect by reference
+createHUD.titleScreen  # ctx setCachedHeroesMeta is now the hoisted delegator to heroSelect.setCachedHeroesMeta instead of an arrow writing the moved let
