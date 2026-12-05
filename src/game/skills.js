@@ -556,7 +556,9 @@ export function spawnFloatingText(ctx, wx, wz, wy, text, isCrit = false, palette
   if (!Array.isArray(floatingTexts)) return null;
   const str = String(text ?? '');
   const isMinor = str.startsWith('+');
-  // Merge simultaneous minor popups of the same kind nearby ('+10 XP' + '+10 XP' -> '+20 XP') to avoid clutter
+  const color = resolveFloatingTextColor(str, isCrit, palette);
+  // Merge simultaneous minor popups of the same kind and color nearby ('+10 XP' + '+10 XP' -> '+20 XP');
+  // the color keeps a monster's self-heal apart from the player's lifesteal
   if (isMinor && !isCrit) {
     const kind = str.replace(/\d+/g, '#');
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
@@ -564,6 +566,7 @@ export function spawnFloatingText(ctx, wx, wz, wy, text, isCrit = false, palette
       if (!prev || prev.age > 0.34) continue;
       if (
         prev.isMinor &&
+        prev.color === color &&
         String(prev.text).replace(/\d+/g, '#') === kind &&
         Math.abs((prev.wx || 0) - (wx || 0)) <= 36 &&
         Math.abs((prev.wz || 0) - (wz || 0)) <= 28
@@ -579,7 +582,6 @@ export function spawnFloatingText(ctx, wx, wz, wy, text, isCrit = false, palette
     floatingTexts.shift();
   }
   const duration = isCrit ? 0.64 : 0.48;
-  const color = resolveFloatingTextColor(str, isCrit, palette);
   const entry = {
     wx: (wx || 0) + (Math.random() - 0.5) * 8,
     wz: (wz || 0) + (isCrit ? 2 : 1),
