@@ -6,8 +6,6 @@ import {
   FONTS,
   textWidth,
   STAND,
-  SKINS,
-  DUMMY_PAL,
   hex,
   mix,
   clamp,
@@ -18,367 +16,13 @@ import { getSprite, getTile, blitBuffer } from './assets.js';
 import { ORGANIC_HERO_IDS, renderOrganicHero } from './organicSprites.js';
 import { drawMinimapEvents } from './renderer/minimapEvents.js';
 import { compositeOpaque } from './renderer/composite.js';
-
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-
-const STEEL_HEX = {
-  hi: '#ffffff',
-  a: '#e8edf6',
-  b: '#a4afc6',
-  d: '#68748f',
-  gold: '#ffd84a',
-  goldD: '#b8862a',
-  grip: '#7a3a2a',
-  gripD: '#4a2018',
-  wood: '#8a5a32',
-  woodD: '#5a3820',
-  dark: '#3a3448',
-  darkD: '#262033',
-  olive: '#58663f',
-  oliveA: '#7d8c58',
-  oliveD: '#3a4529',
-};
-
-const SYMBOL_UINT32 = Object.fromEntries([
-  ...Object.entries(DUMMY_PAL).map(([k, v]) => [k, hex(v) >>> 0]),
-  ...Object.entries(STEEL_HEX).map(([k, v]) => [k, hex(v) >>> 0]),
-]);
-
-const SHADOW_RGB = hex('#080610') & 0xffffff;
-const GHOST_DEFAULT = hex('#8fb4ff') >>> 0;
-
-const GEAR = {
-  ink: hex('#0e0c14') >>> 0,
-  steelHi: hex('#ffffff') >>> 0,
-  steelA: hex('#e8edf6') >>> 0,
-  steelB: hex('#9fb0cc') >>> 0,
-  steelD: hex('#5a6782') >>> 0,
-  goldHi: hex('#fff3a8') >>> 0,
-  gold: hex('#ffd84a') >>> 0,
-  goldD: hex('#b8862a') >>> 0,
-  grip: hex('#7a3a2a') >>> 0,
-  gripD: hex('#4a2018') >>> 0,
-  wood: hex('#7c4e2b') >>> 0,
-  woodD: hex('#4c2d17') >>> 0,
-
-  plumeHi: hex('#ff595e') >>> 0,
-  plumeMid: hex('#c92a38') >>> 0,
-  plumeDark: hex('#781622') >>> 0,
-  shieldRed: hex('#9e2434') >>> 0,
-  shieldRedD: hex('#6e1522') >>> 0,
-
-  hatHi: hex('#4a5db5') >>> 0,
-  hatMid: hex('#2d3a7c') >>> 0,
-  hatDark: hex('#1a224d') >>> 0,
-  robeInk: hex('#14091f') >>> 0,
-  robeHi: hex('#9248cc') >>> 0,
-  robeMid: hex('#6a2e9e') >>> 0,
-  robeDark: hex('#3e1b63') >>> 0,
-  robeDeep: hex('#27103f') >>> 0,
-  beardHi: hex('#ffffff') >>> 0,
-  beardMid: hex('#e2e9f2') >>> 0,
-  beardDark: hex('#9fb0c7') >>> 0,
-  beltHi: hex('#8a5730') >>> 0,
-  beltMid: hex('#5e371c') >>> 0,
-  beltDark: hex('#3a200e') >>> 0,
-  buckleHi: hex('#eef5ff') >>> 0,
-  buckleMid: hex('#9aa8bd') >>> 0,
-  gnarlHi: hex('#8a5b35') >>> 0,
-  gnarlMid: hex('#5d3a20') >>> 0,
-  gnarlDark: hex('#361f10') >>> 0,
-  crystCore: hex('#e8fcff') >>> 0,
-  crystBright: hex('#6be5ff') >>> 0,
-  crystMid: hex('#28a2eb') >>> 0,
-  crystDark: hex('#1458a6') >>> 0,
-  orbCore: hex('#ffffff') >>> 0,
-  orbBright: hex('#8ae8ff') >>> 0,
-  orbMid: hex('#3cb8f0') >>> 0,
-  orbRim: hex('#7a48e8') >>> 0,
-
-  boneHi: hex('#f0e7cf') >>> 0,
-  boneMid: hex('#c8bca0') >>> 0,
-  boneDark: hex('#8a7f68') >>> 0,
-  rust: hex('#7c2c24') >>> 0,
-
-  cowlHi: hex('#8a2232') >>> 0,
-  cowlMid: hex('#561522') >>> 0,
-  cowlDark: hex('#2b111c') >>> 0,
-  emberHi: hex('#fff09a') >>> 0,
-  emberMid: hex('#ff7b24') >>> 0,
-  emberDark: hex('#c4281c') >>> 0,
-
-  rangerHi: hex('#4aa873') >>> 0,
-  rangerMid: hex('#2f7852') >>> 0,
-  rangerDark: hex('#1d4a34') >>> 0,
-  rangerDeep: hex('#112c1f') >>> 0,
-  leatherHi: hex('#7d4d2c') >>> 0,
-  leatherMid: hex('#54321c') >>> 0,
-  leatherDark: hex('#2e1a0d') >>> 0,
-  featherRed: hex('#e85845') >>> 0,
-  bowString: hex('#f2e2a0') >>> 0,
-  eyeEmerald: hex('#82ff9e') >>> 0,
-
-  apronHi: hex('#855533') >>> 0,
-  apronMid: hex('#59361e') >>> 0,
-  apronDark: hex('#331c0d') >>> 0,
-  alchHi: hex('#44b57c') >>> 0,
-  alchMid: hex('#257d56') >>> 0,
-  alchDark: hex('#164a35') >>> 0,
-  alchFlask: hex('#56f0d8') >>> 0,
-  alchFlaskHi: hex('#e0fff9') >>> 0,
-  cmdHi: hex('#e04646') >>> 0,
-  cmdMid: hex('#9c222a') >>> 0,
-  cmdDark: hex('#571018') >>> 0,
-
-  palTabardHi: hex('#ffffff') >>> 0,
-  palTabardMid: hex('#e8ecf5') >>> 0,
-  palTabardDark: hex('#b5c0d4') >>> 0,
-  palCrimsonHi: hex('#e03b44') >>> 0,
-  palCrimsonMid: hex('#a61e2b') >>> 0,
-  palCrimsonDark: hex('#5e0f18') >>> 0,
-  palHaloCore: hex('#fff7c8') >>> 0,
-  palHaloMid: hex('#ffd24c') >>> 0,
-  palHaloDark: hex('#d48a1e') >>> 0,
-  palCoreHi: hex('#d8f8ff') >>> 0,
-  palCoreMid: hex('#34a4f4') >>> 0,
-  palCoreDark: hex('#1b589c') >>> 0,
-
-  necroHi: hex('#4f366e') >>> 0,
-  necroMid: hex('#2e1c47') >>> 0,
-  necroDark: hex('#1a0e2b') >>> 0,
-  necroDeep: hex('#0f071a') >>> 0,
-  blightBright: hex('#9efcd0') >>> 0,
-  blightCore: hex('#4ee69e') >>> 0,
-  blightDark: hex('#1d6e4c') >>> 0,
-  soulViolet: hex('#c78cff') >>> 0,
-  necroCyan: hex('#8affef') >>> 0,
-
-  ivoryHi: hex('#fffdf5') >>> 0,
-  ivoryMid: hex('#ece4cf') >>> 0,
-  ivoryDark: hex('#b5ab94') >>> 0,
-  azureHi: hex('#78ccff') >>> 0,
-  azureMid: hex('#3b82d6') >>> 0,
-  azureDark: hex('#1b4585') >>> 0,
-  holyWhite: hex('#ffffff') >>> 0,
-  bowLightStr: hex('#e8fbff') >>> 0,
-};
-
-const ELEMENT_AURA = {
-  fire: { edge: hex('#ff9c3b') >>> 0, core: hex('#fff0a6') >>> 0, glow: hex('#ff6d29') & 0xffffff },
-  ice: { edge: hex('#5ce6ff') >>> 0, core: hex('#e8fcff') >>> 0, glow: hex('#3ec8ff') & 0xffffff },
-  lightning: { edge: hex('#b56eff') >>> 0, core: hex('#f2dbff') >>> 0, glow: hex('#9b4dff') & 0xffffff },
-  blood: { edge: hex('#e8304a') >>> 0, core: hex('#ff9ea8') >>> 0, glow: hex('#d91c38') & 0xffffff },
-};
-
-const RARITY_COLORS = {
-  common: { main: hex('#dce4f0') >>> 0, hi: hex('#ffffff') >>> 0, glow: hex('#b8c7dc') & 0xffffff },
-  rare: { main: hex('#4ca6ff') >>> 0, hi: hex('#b8e2ff') >>> 0, glow: hex('#3b8ef5') & 0xffffff },
-  epic: { main: hex('#c25bff') >>> 0, hi: hex('#f0c2ff') >>> 0, glow: hex('#a642eb') & 0xffffff },
-  legendary: { main: hex('#ffb830') >>> 0, hi: hex('#fff3b0') >>> 0, glow: hex('#ff9c1a') & 0xffffff },
-};
-
-const NPC_PALETTES = {
-  blacksmith: {
-    A: '#ebb48c',
-    B: '#d49068',
-    C: '#a36548',
-    D: '#6e3f2d',
-    E: '#5c4134',
-    F: '#3f2b22',
-    G: '#2a1c17',
-    J: '#1c120e',
-  },
-  alchemist: {
-    A: '#f5cfa8',
-    B: '#52c48c',
-    C: '#2f9668',
-    D: '#1d6647',
-    E: '#257d56',
-    F: '#194f3a',
-    G: '#113628',
-    J: '#1c1222',
-  },
-  commander: {
-    A: '#f2e0a8',
-    B: '#e04e48',
-    C: '#b0282e',
-    D: '#781822',
-    E: '#808ca6',
-    F: '#4e5870',
-    G: '#303647',
-    J: '#1e222e',
-  },
-};
-
-const NPC_BADGE_GLYPHS = {
-  '!': ['010', '010', '010', '000', '010'],
-  '?': ['111', '001', '010', '000', '010'],
-};
-
-const PIL_THEMES = {
-  courtyard: {
-    ink: hex('#0c0a14') >>> 0,
-    hi: hex('#5a5373') >>> 0,
-    lit: hex('#47415c') >>> 0,
-    mid: hex('#363147') >>> 0,
-    dark: hex('#262233') >>> 0,
-    deep: hex('#1a1724') >>> 0,
-    rune: hex('#4e75a3') >>> 0,
-    moss: hex('#284635') >>> 0,
-    mossD: hex('#1b3024') >>> 0,
-  },
-  crypt: {
-    ink: hex('#09101f') >>> 0,
-    hi: hex('#78a8cf') >>> 0,
-    lit: hex('#4b759c') >>> 0,
-    mid: hex('#325173') >>> 0,
-    dark: hex('#203552') >>> 0,
-    deep: hex('#132238') >>> 0,
-    rune: hex('#8ae8ff') >>> 0,
-    moss: hex('#9de0ff') >>> 0,
-    mossD: hex('#4e98c9') >>> 0,
-  },
-  sanctum: {
-    ink: hex('#0a0614') >>> 0,
-    hi: hex('#5e4687') >>> 0,
-    lit: hex('#453269') >>> 0,
-    mid: hex('#30214d') >>> 0,
-    dark: hex('#211636') >>> 0,
-    deep: hex('#140c24') >>> 0,
-    rune: hex('#b57aff') >>> 0,
-    moss: hex('#7542b8') >>> 0,
-    mossD: hex('#49247a') >>> 0,
-  },
-};
-
-const DESTR = {
-  ink: hex('#0e0c14') >>> 0,
-  woodHi: hex('#c48a52') >>> 0,
-  woodLit: hex('#9e6839') >>> 0,
-  woodMid: hex('#754825') >>> 0,
-  woodDark: hex('#4d2d16') >>> 0,
-  barrelHi: hex('#d9463e') >>> 0,
-  barrelMid: hex('#a62826') >>> 0,
-  barrelDark: hex('#691519') >>> 0,
-  ironHi: hex('#9ca8bd') >>> 0,
-  ironMid: hex('#5b6478') >>> 0,
-  ironDark: hex('#343947') >>> 0,
-  hazardHi: hex('#fff099') >>> 0,
-  hazardGlow: hex('#ff6d29') >>> 0,
-};
-
-const HP_INK = hex('#0b0a14') >>> 0;
-const HP_BG = hex('#1d1626') >>> 0;
-const HP_FILL = hex('#d93040') >>> 0;
-const HP_HI = hex('#ff7078') >>> 0;
-
-const POSTURE_FILL = hex('#ebae34') >>> 0;
-const POSTURE_HI = hex('#ffe682') >>> 0;
-const STAGGER_FILL = hex('#62e2ff') >>> 0;
-const STAGGER_HI = hex('#ffffff') >>> 0;
-
-const ENRAGE_RIM = hex('#ff3048') >>> 0;
-
-const TEL_FILL_RGB = hex('#ff3244') & 0xffffff;
-const TEL_HOT_RGB = hex('#ff9c42') & 0xffffff;
-const TEL_EDGE = hex('#ff6854') >>> 0;
-const TEL_BRIGHT = hex('#ffd2a6') >>> 0;
-
-const AIM_DEFAULT = hex('#7cf2ff') >>> 0;
-const AIM_CORE = hex('#ffffff') >>> 0;
-
-const INTERACT_RING_DEFAULT = hex('#ffe066') >>> 0;
-const INTERACT_RING_CORE = hex('#fff7c2') >>> 0;
-const KEYCAP_INK = hex('#0e0c14') >>> 0;
-const KEYCAP_FACE = hex('#f7e6a3') >>> 0;
-const KEYCAP_HI = hex('#fffbe6') >>> 0;
-const KEYCAP_SHADE = hex('#c99a3b') >>> 0;
-const KEYCAP_GLYPH = hex('#1c1226') >>> 0;
-const WORLD_VOID_COL = hex('#100d18') >>> 0;
-
-const AUTO_ANIM_FPS = {
-  ts_water_foam: 7,
-  ts_water_rock_1: 6,
-  ts_water_rock_2: 6,
-  ts_water_rock_3: 6,
-  ts_water_rock_4: 6,
-  ts_pine_tree: 4.5,
-  ts_sheep: 6,
-  ts_watchtower_blue: 7,
-  ts_watchtower_red: 7,
-  dungeon_spout_lava: 8,
-  dungeon_spout_lava_compact: 8,
-  dungeon_spout_water: 8,
-  dungeon_coin: 8,
-  dungeon_heart: 6,
-  dungeon_bomb: 8,
-};
-
-const FLAT_GROUND_SPRITES = new Set([
-  'ts_water_foam',
-  'ts_water_rock_1',
-  'ts_water_rock_2',
-  'ts_water_rock_3',
-  'ts_water_rock_4',
-  'ts_bridge_h',
-  'ts_bridge_v',
-  'ts_bridge_shadow_tile',
-  'ts_bridge_plank_broken',
-  'ts_bridge_plank_broken_2',
-  'ts_bridge_rubble_corner',
-  'ts_tile_shadow',
-  'dungeon_spikes',
-  'dungeon_stairs_down',
-  'dungeon_pit',
-  'dungeon_ladder_pit',
-  'dungeon_skull_floor',
-  'dungeon_button_red',
-  'dungeon_button_blue',
-]);
-
-const NO_SHADOW_SPRITES = new Set([
-  'ts_grass_tufts',
-  'ts_sand_tufts',
-  'ts_bone_diag',
-  'ts_bone_upright',
-  'dungeon_banner_red',
-  'dungeon_banner_blue',
-  'dungeon_banner_green',
-  'dungeon_banner_gold',
-  'dungeon_wall_top_cap',
-  'dungeon_wall_edge_left',
-  'dungeon_wall_pillar',
-  'dungeon_spout_lava',
-  'dungeon_spout_lava_compact',
-  'dungeon_spout_water',
-  'dungeon_spout_slime',
-  'dungeon_arch_tall',
-  'dungeon_gate_corridor_full',
-  'dungeon_gate_tall_shadow',
-  'dungeon_door_closed',
-  'dungeon_door_open',
-  'dungeon_door_arch_closed',
-  'dungeon_door_arch_open',
-]);
-
-const KEY_GLYPHS = {
-  E: ['11111', '10000', '11110', '10000', '11111'],
-  F: ['11111', '10000', '11110', '10000', '10000'],
-  Q: ['01110', '10001', '10101', '10010', '01101'],
-  R: ['11110', '10001', '11110', '10100', '10010'],
-  X: ['10001', '01010', '00100', '01010', '10001'],
-  ' ': ['00000', '01110', '11111', '01110', '00000'],
-};
+import { AIM_CORE, AIM_DEFAULT, BUTTON_BLUE_RGB, BUTTON_RED_RGB, CHEST_GLOW_RGB, CORE_COL, CORE_HI, CORE_MID, DESTR, ELEMENT_AURA, ENRAGE_RIM, EVENT_AMBUSH_COL, EVENT_AMBUSH_HI, EVENT_RIFT_COL, EVENT_RIFT_HI, GEAR, GHOST_DEFAULT, HP_BG, HP_FILL, HP_HI, HP_INK, INTERACT_RING_CORE, INTERACT_RING_DEFAULT, KEYCAP_FACE, KEYCAP_GLOW_RGB, KEYCAP_GLYPH, KEYCAP_HI, KEYCAP_INK, KEYCAP_SHADE, LAVA_GLOW_RGB, MINE_GLOW_RGB, NPC_PALETTES, PIL_THEMES, POSTURE_FILL, POSTURE_HI, RARITY_COLORS, SHADOW_RGB, SLIME_GLOW_RGB, STAGGER_FILL, STAGGER_HI, SYMBOL_UINT32, TEL_BRIGHT, TEL_EDGE, TEL_FILL_RGB, TEL_HOT_RGB, TEXT_DEFAULT_GOLD, TEXT_DEFAULT_WHITE, TEXT_OUTLINE_DEFAULT, WEATHER_COL, WORLD_VOID_COL } from './renderer/palette.js';
+import { BAYER, addGlow, addLightPixel, blendTelegraphPixel, putPixel, resolveSkin, tintColor, toUint32Color } from './renderer/pixel.js';
+import { AUTO_ANIM_FPS, FLAT_GROUND_SPRITES, KEY_GLYPHS, NO_SHADOW_SPRITES, NPC_BADGE_GLYPHS, TEXT_OUTLINE_OFFSETS } from './renderer/spriteTables.js';
 
 const PAL_CACHE = new WeakMap();
 const PILLAR_CACHE = new WeakMap();
 const DESTR_CACHE = new Map();
-
-function toUint32Color(v) {
-  if (typeof v === 'number') return v >>> 0;
-  if (typeof v === 'string') return hex(v) >>> 0;
-  return 0;
-}
 
 function normalizePaletteMap(paletteMap) {
   if (!paletteMap) return null;
@@ -410,75 +54,6 @@ function normalizePaletteMap(paletteMap) {
 
   PAL_CACHE.set(paletteMap, norm);
   return norm;
-}
-
-function resolveSkin(skin, skinAlpha) {
-  if (!skin) return null;
-  let col = 0;
-  let baseAmt = 0;
-  if (typeof skin === 'string') {
-    if (SKINS[skin]) {
-      col = SKINS[skin][0] >>> 0;
-      baseAmt = SKINS[skin][1];
-    } else if (skin.startsWith('#')) {
-      col = hex(skin) >>> 0;
-      baseAmt = 0.6;
-    }
-  } else if (Array.isArray(skin)) {
-    col = toUint32Color(skin[0]);
-    baseAmt = skin[1] ?? 0.6;
-  } else if (typeof skin === 'number') {
-    col = skin >>> 0;
-    baseAmt = 0.6;
-  }
-  if (!col) return null;
-  const w = clamp(baseAmt * (skinAlpha ?? 1), 0, 1);
-  if (w <= 0.005) return null;
-  return { col, w };
-}
-
-function tintColor(c, skinInfo) {
-  if (!skinInfo) return c;
-  if (skinInfo.w >= 0.995) return skinInfo.col;
-  return mix(c, skinInfo.col, skinInfo.w) >>> 0;
-}
-
-function putPixel(frame, px, py, color, alpha = 1, skinInfo = null, clearLight = false) {
-  if (!color || alpha <= 0) return;
-  if (px < 0 || py < 0 || px >= frame.w || py >= frame.h) return;
-  if (alpha < 1 && alpha <= BAYER[((py & 3) << 2) | (px & 3)]) return;
-  const idx = py * frame.w + px;
-  frame.color[idx] = tintColor(color, skinInfo);
-  if (clearLight) frame.light[idx] = 0;
-}
-
-function addLightPixel(frame, px, py, color, k) {
-  const lk = k * 0.48;
-  if (lk <= 0.004 || px < 0 || py < 0 || px >= frame.w || py >= frame.h) return;
-  const idx = py * frame.w + px;
-  const d = frame.light[idx];
-  const r = Math.min(255, ((d & 255) + (color & 255) * lk) | 0);
-  const g = Math.min(255, (((d >>> 8) & 255) + ((color >>> 8) & 255) * lk) | 0);
-  const b = Math.min(255, (((d >>> 16) & 255) + ((color >>> 16) & 255) * lk) | 0);
-  frame.light[idx] = (255 << 24) | (b << 16) | (g << 8) | r;
-}
-
-function addGlow(frame, cx, cy, r, color, k) {
-  if (r < 1 || k <= 0.004) return;
-  const x0 = Math.max(0, Math.floor(cx - r));
-  const x1 = Math.min(frame.w - 1, Math.ceil(cx + r));
-  const y0 = Math.max(0, Math.floor(cy - r));
-  const y1 = Math.min(frame.h - 1, Math.ceil(cy + r));
-  for (let sy = y0; sy <= y1; sy++) {
-    const dy = (sy + 0.5 - cy) / r;
-    for (let sx = x0; sx <= x1; sx++) {
-      const dx = (sx + 0.5 - cx) / r;
-      const d2 = dx * dx + dy * dy;
-      if (d2 >= 1) continue;
-      const f = 1 - Math.sqrt(d2);
-      addLightPixel(frame, sx, sy, color, f * f * k);
-    }
-  }
 }
 
 function commitGearPixels(frame, pxMap, sx, sy, alpha, skinInfo) {
@@ -2595,21 +2170,6 @@ function drawTinyBar(frame, sx, y0, val, maxVal, fillCol, hiCol, barH = 4) {
   }
 }
 
-const LAVA_GLOW_RGB = hex('#ff6d29') & 0xffffff;
-const SLIME_GLOW_RGB = hex('#5ce64a') & 0xffffff;
-const MINE_GLOW_RGB = hex('#ffcc55') & 0xffffff;
-const CHEST_GLOW_RGB = hex('#ffd24a') & 0xffffff;
-const KEYCAP_GLOW_RGB = hex('#ffdf7a') & 0xffffff;
-const BUTTON_BLUE_RGB = hex('#56d8ff') & 0xffffff;
-const BUTTON_RED_RGB = hex('#ff595e') & 0xffffff;
-const EVENT_RIFT_COL = hex('#e052ff') >>> 0;
-const EVENT_RIFT_HI = hex('#f7b8ff') >>> 0;
-const EVENT_AMBUSH_COL = hex('#ffae34') >>> 0;
-const EVENT_AMBUSH_HI = hex('#fff0a8') >>> 0;
-const CORE_COL = hex('#58e8ff') >>> 0;
-const CORE_MID = hex('#2fa4f0') >>> 0;
-const CORE_HI = hex('#eefcff') >>> 0;
-
 function drawMonsterBars(frame, sx, sy, m, clock) {
   const maxHp = Math.max(1, m.maxHp || 1);
   const hp = clamp(m.hp || 0, 0, maxHp);
@@ -2626,22 +2186,6 @@ function drawMonsterBars(frame, sx, sy, m, clock) {
     const val = staggered ? m.maxPosture : clamp(m.posture || 0, 0, m.maxPosture);
     drawTinyBar(frame, sx, y0 + 4, val, m.maxPosture, fill, hi, 3);
   }
-}
-
-function blendTelegraphPixel(frame, px, py, rgb, alpha, lightAdd = 0) {
-  if (px < 0 || py < 0 || px >= frame.w || py >= frame.h) return;
-  const idx = py * frame.w + px;
-  const d = frame.color[idx];
-  const da = (d >>> 24) / 255;
-  // over an opaque ground overlay (bridge, spikes, stairs) tint it and stay opaque, so the warning still shows
-  const oa = da >= 0.99 ? 1 : alpha + da * (1 - alpha);
-  if (oa <= 0.005) return;
-  const k = alpha / oa;
-  const r = (((rgb & 255) * k + (d & 255) * (1 - k)) & 255);
-  const g = ((((rgb >>> 8) & 255) * k + ((d >>> 8) & 255) * (1 - k)) & 255);
-  const b = ((((rgb >>> 16) & 255) * k + ((d >>> 16) & 255) * (1 - k)) & 255);
-  frame.color[idx] = (((oa * 255) & 255) << 24) | (b << 16) | (g << 8) | r;
-  if (lightAdd > 0.005) addLightPixel(frame, px, py, rgb, lightAdd);
 }
 
 function resolveTelegraphAngle(tel, monster) {
@@ -3368,33 +2912,6 @@ function drawSpecialPickup(frame, pk, sx, sy, clock, hasBaseVisual) {
   }
 }
 
-const WEATHER_COL = {
-  rainTail: hex('#5674a8') >>> 0,
-  rainMid: hex('#9cc0f0') >>> 0,
-  rainTip: hex('#e8f4ff') >>> 0,
-  rainLight: hex('#9cc0f0') & 0xffffff,
-  snowTail: hex('#9cb0d0') >>> 0,
-  snowMid: hex('#d8e4f6') >>> 0,
-  snowHi: hex('#ffffff') >>> 0,
-  fireflyMid: hex('#9ad02a') >>> 0,
-  fireflyHi: hex('#f4ffb8') >>> 0,
-  fireflyGlow: hex('#a6eb36') & 0xffffff,
-  sporeMid: hex('#5ce64a') >>> 0,
-  sporeHi: hex('#b4ff8a') >>> 0,
-  emberMid: hex('#ffae42') >>> 0,
-  emberHi: hex('#fff0a8') >>> 0,
-  sprintWind: hex('#dceeff') >>> 0,
-  sprintDust: hex('#cbb592') >>> 0,
-  poisonRim: hex('#1e4d26') & 0xffffff,
-  poisonPool: hex('#3fa838') & 0xffffff,
-  poisonBubble: hex('#9eff59') >>> 0,
-  shrineDark: hex('#262033') >>> 0,
-  shrineMid: hex('#47415c') >>> 0,
-  shrineHi: hex('#766c94') >>> 0,
-  shrineRune: hex('#d86eff') >>> 0,
-  shrineRuneHi: hex('#ffeb99') >>> 0,
-};
-
 function resolveNightFactor(state, scene) {
   if (scene?.isDungeon) return 0;
   if (typeof state.nightFactor === 'number') return clamp(state.nightFactor, 0, 1);
@@ -3880,17 +3397,6 @@ function copyBgSlice(bgSlice, bgSource, viewX, viewY, frameW, frameH) {
     }
   }
 }
-
-const TEXT_OUTLINE_DEFAULT = hex('#080710') >>> 0;
-const TEXT_DEFAULT_WHITE = hex('#f4f7ff') >>> 0;
-const TEXT_DEFAULT_GOLD = hex('#ffe468') >>> 0;
-const TEXT_OUTLINE_OFFSETS = [
-  [-1, 0],
-  [1, 0],
-  [0, -1],
-  [0, 1],
-  [1, 1],
-];
 
 function drawCompactFloatingText(frame, ft, camera, shakeX, shakeY) {
   const str = String(ft.text).trim();
@@ -5240,3 +4746,4 @@ export function createRenderer(canvas) {
     },
   };
 }
+
