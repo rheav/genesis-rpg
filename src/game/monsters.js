@@ -2698,6 +2698,7 @@ function updateMonsterStatuses(m, dt, ctx) {
           skin: 'char',
           palette: PAL.fire,
           silent: true,
+          isSpell: true,
         },
         ctx
       );
@@ -2775,6 +2776,7 @@ function updateMonsterStatuses(m, dt, ctx) {
           skin: 'poison',
           palette: PAL.poison,
           silent: true,
+          isSpell: true,
         },
         ctx
       );
@@ -2802,6 +2804,7 @@ function updateMonsterStatuses(m, dt, ctx) {
           skin: 'char',
           palette: VOID_PAL,
           silent: true,
+          isSpell: true,
         },
         ctx
       );

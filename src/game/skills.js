@@ -1309,7 +1309,8 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
   const effPalette = isUndeadBane ? (palette || PAL.gold) : palette;
 
   let scaledBase = rawDmg;
-  if (!isDot && player && !skipUpgradeScale) {
+  // DoT ticks scale with upgrades too (spell for burn/poison/blight, melee for bleed); crits stay direct-only
+  if (player && !skipUpgradeScale) {
     scaledBase *= player.dmgMult || 1;
     if (element === 'fire' || element === 'ice' || element === 'lightning' || isSpell) {
       scaledBase *= mods.spellDamageMult || 1;
