@@ -1,6 +1,3 @@
-import { PAL } from '../../vendor/pixelfx/src/core/index.js';
-import * as chestOpenMod from '../../vendor/pixelfx/src/fx/pickups/chest-open.js';
-import * as darkExplosionMod from '../../vendor/pixelfx/src/fx/shadow/dark-explosion.js';
 import * as healAoeMod from '../../vendor/pixelfx/src/fx/holy/heal-aoe.js';
 import * as portalMod from '../../vendor/pixelfx/src/fx/arcane/portal.js';
 import { createOverworld } from './overworld.js';
@@ -15,78 +12,29 @@ import {
   updateNpcFacing,
 } from './sceneManager/sceneShared.js';
 import { findNearbyInteractable } from './sceneManager/interactions.js';
+import {
+  createWorldState,
+  setUnlockedTorment as setUnlockedTormentOf,
+  setTormentLevel as setTormentLevelOf,
+  markDungeonCleared as markDungeonClearedOf,
+} from './sceneManager/worldState.js';
+import {
+  syncSceneChests as syncSceneChestsOf,
+  triggerMimicChest as triggerMimicChestOf,
+  openTreasureChest as openTreasureChestOf,
+} from './sceneManager/chestActions.js';
 
 /**
  * Create the Open World + 3 Instanced Dungeons scene manager.
  */
 export function createSceneManager() {
-  const W = {};
-  W.overworld = createOverworld();
-  W.dungeons = new Map();
-  W.activeScene = W.overworld;
-  W.activeId = 'overworld';
-
-  W.clearedDungeons = new Set();
-  W.unlockedCampfires = new Set(['cf_bastion']);
-  W.openedChests = new Set();
-  W.pendingDungeonStates = new Map();
-  const firstCf = W.overworld.campfires[0] || { id: 'cf_bastion', name: 'Bastion Haven Hearth', wx: 470, wz: 1530 };
-  W.lastCampfire = {
-    id: firstCf.id,
-    name: firstCf.name,
-    wx: firstCf.wx,
-    wz: firstCf.wz + 42,
-  };
-
-  W.activeEvent = null;
-  W.eventCooldown = DYNAMIC_EVENT_INTERVAL;
-  W.eventSeq = 0;
-  W.eventSpotIdx = 0;
-  W.tormentLevel = 0;
-  W.unlockedTorment = 0;
-  W.bossRushCleared = false;
-
-  function setUnlockedTorment(lvl) {
-    const clamped = Math.max(0, Math.min(3, Math.floor(lvl || 0)));
-    W.unlockedTorment = Math.max(W.unlockedTorment, clamped);
-    if (W.tormentLevel > W.unlockedTorment) W.tormentLevel = W.unlockedTorment;
-    return W.unlockedTorment;
-  }
-
-  function updateTormentUnlock(ctx = null) {
-    if (W.clearedDungeons.size >= TOTAL_DUNGEONS && W.unlockedTorment < 3) {
-      W.unlockedTorment = 3;
-      ctx?.onTormentUnlocked?.(W.unlockedTorment);
-      ctx?.showBanner?.('TORMENT TIERS I-III & BOSS RUSH UNLOCKED!', 2400);
-    }
-    return W.unlockedTorment;
-  }
-
-  function setTormentLevel(lvl, ctx = null, force = false) {
-    const raw = Math.floor(Number(lvl) || 0);
-    const maxTier = force ? 3 : W.unlockedTorment;
-    const next = Math.max(0, Math.min(maxTier, raw));
-    W.tormentLevel = next;
-    ctx?.onTormentChanged?.(W.tormentLevel, W.unlockedTorment);
-    return W.tormentLevel;
-  }
-
-  function syncSceneChests(scene) {
-    if (!scene || !Array.isArray(scene.chests)) return;
-    for (const ch of scene.chests) {
-      if (!ch) continue;
-      if (ch.opened) {
-        W.openedChests.add(ch.id);
-      } else if (W.openedChests.has(ch.id)) {
-        ch.opened = true;
-        ch.frameIdx = 2;
-        if (ch.kind === 'mimic') {
-          ch.triggered = true;
-          ch.spriteId = 'dungeon_chest_empty';
-        }
-      }
-    }
-  }
+  const W = createWorldState();
+  const setUnlockedTorment = (...a) => setUnlockedTormentOf(W, ...a);
+  const setTormentLevel = (...a) => setTormentLevelOf(W, ...a);
+  const markDungeonCleared = (...a) => markDungeonClearedOf(W, ...a);
+  const syncSceneChests = (...a) => syncSceneChestsOf(W, ...a);
+  const triggerMimicChest = (...a) => triggerMimicChestOf(W, ...a);
+  const openTreasureChest = (...a) => openTreasureChestOf(W, ...a);
 
   function applyPendingDungeonState(dungeonId, scene) {
     if (!scene) return;
@@ -184,75 +132,6 @@ export function createSceneManager() {
 
   function getNearbyInteractable(wx, wz) {
     return findNearbyInteractable(W.activeScene, wx, wz);
-  }
-
-  function triggerMimicChest(chest, player, ctx) {
-    if (!chest || chest.opened) return false;
-    chest.opened = true;
-    chest.triggered = true;
-    chest.frameIdx = 2;
-    W.openedChests.add(chest.id);
-
-    pushWorldFx(ctx, darkExplosionMod, chest.wx, chest.wz, 0, {});
-    ctx?.playSfx?.('bossIntro', { wx: chest.wx });
-    ctx?.addShake?.(3.2, 0.24);
-    ctx?.showBanner?.('IT IS A MIMIC!', 1600);
-
-    if (ctx?.monsterManager?.spawnMimicAmbush) {
-      ctx.monsterManager.spawnMimicAmbush(chest, ctx, player);
-      chest.spriteId = 'dungeon_chest_empty';
-    } else if (ctx?.onMimicAmbush) {
-      ctx.onMimicAmbush(chest, player);
-      chest.spriteId = 'dungeon_chest_empty';
-    }
-    return true;
-  }
-
-  function openTreasureChest(chest, player, ctx) {
-    if (!chest || chest.opened) return false;
-    if (chest.kind === 'mimic') {
-      return triggerMimicChest(chest, player, ctx);
-    }
-
-    chest.opened = true;
-    chest.frameIdx = 2;
-    W.openedChests.add(chest.id);
-    const loot = chest.loot || { coins: 50, xp: 60, heart: true, mana: false };
-
-    pushWorldFx(ctx, chestOpenMod, chest.wx, chest.wz, 0, { palette: PAL.gold });
-    ctx?.playSfx?.('chestOpen', { wx: chest.wx });
-    ctx?.playSfx?.('coin', { wx: chest.wx });
-
-    const mgr = ctx?.monsterManager;
-    if (mgr?.spawnPickup) {
-      const halfCoins = Math.max(10, Math.round((loot.coins || 50) * 0.5));
-      mgr.spawnPickup('coin', chest.wx - 10, chest.wz + 4, halfCoins, ctx);
-      mgr.spawnPickup('coin', chest.wx + 10, chest.wz + 4, halfCoins, ctx);
-      mgr.spawnPickup('xp', chest.wx, chest.wz + 8, loot.xp || 60, ctx);
-      if (loot.heart) mgr.spawnPickup('heart', chest.wx - 14, chest.wz + 10, 28, ctx);
-      if (loot.mana) mgr.spawnPickup('mana', chest.wx + 14, chest.wz + 10, 28, ctx);
-      if ((chest.secret || loot.gearRarity || chest.rarityHint) && typeof mgr.spawnGearDrop === 'function') {
-        mgr.spawnGearDrop(chest.wx, chest.wz + 14, chest.rarityHint || loot.gearRarity || 'epic', ctx, player?.id);
-      }
-    } else if (player) {
-      player.gold = (player.gold || 0) + (loot.coins || 50);
-      if (typeof player.gainXp === 'function') {
-        player.gainXp(loot.xp || 60, ctx);
-      } else {
-        player.xp = (player.xp || 0) + (loot.xp || 60);
-      }
-      if (loot.heart) {
-        player.hp = Math.min(player.maxHp, player.hp + 28);
-      }
-      if (loot.mana) {
-        player.resource = Math.min(player.maxResource, player.resource + 28);
-      }
-    }
-
-    ctx?.onChestOpened?.(chest, loot, player);
-    const bannerPrefix = chest.secret ? 'SECRET VAULT TREASURE FOUND' : 'TREASURE FOUND';
-    ctx?.showBanner?.(`${bannerPrefix} (+${loot.coins || 50}G)!`, chest.secret ? 1900 : 1500);
-    return true;
   }
 
   function enterBossRush(player, ctx = null) {
@@ -471,31 +350,6 @@ export function createSceneManager() {
 
     return { handled: false };
   }
-
-  function markDungeonCleared(dungeonId, ctx) {
-    const id = dungeonId || W.activeId;
-    const def = DUNGEON_DEFS[id];
-    if (!def) return false;
-    const scene = W.dungeons.get(id);
-    if (def.isBossRush) {
-      W.bossRushCleared = true;
-      if (scene) {
-        scene.activateExitPortal(ctx);
-      }
-      return true;
-    }
-    W.clearedDungeons.add(id);
-    if (scene) {
-      scene.activateExitPortal(ctx);
-    }
-    updateTormentUnlock(ctx);
-    return true;
-  }
-
-  W.lastKnownPlayerPos = {
-    wx: W.overworld.spawnPoint.wx,
-    wz: W.overworld.spawnPoint.wz,
-  };
 
   function spawnDynamicEvent(ctx = null, forcedSpot = null) {
     const force = Boolean(forcedSpot?.force);

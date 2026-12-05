@@ -1,50 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 70 (sceneManager state object W):
-createSceneManager  # its 17 closure lets/consts became fields of one const W = {} (to-state-object codemod, in place, nothing moved)
-createSceneManager.activeEvent  # declaration became the assignment W.activeEvent = <same initializer> (state object W)
-createSceneManager.activeId  # declaration became the assignment W.activeId = <same initializer> (state object W)
-createSceneManager.activeScene  # declaration became the assignment W.activeScene = <same initializer> (state object W)
-createSceneManager.applyPendingDungeonState  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.bossRushCleared  # declaration became the assignment W.bossRushCleared = <same initializer> (state object W)
-createSceneManager.clearedDungeons  # declaration became the assignment W.clearedDungeons = <same initializer> (state object W)
-createSceneManager.completeDynamicEvent  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.dungeons  # declaration became the assignment W.dungeons = <same initializer> (state object W)
-createSceneManager.enterBossRush  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.enterDungeon  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.eventCooldown  # declaration became the assignment W.eventCooldown = <same initializer> (state object W)
-createSceneManager.eventSeq  # declaration became the assignment W.eventSeq = <same initializer> (state object W)
-createSceneManager.eventSpotIdx  # declaration became the assignment W.eventSpotIdx = <same initializer> (state object W)
-createSceneManager.exitDungeon  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.exportWorldState  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.fastTravel  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.findEntranceForDungeon  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.firstCf  # its initializer reads W.overworld instead of the closure let overworld
-createSceneManager.getActiveCampfireAt  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.getMinimapData  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.getNearbyInteractable  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.getOrCreateDungeon  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.getRegionAt  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.getWorldMapData  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.interact  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.lastCampfire  # declaration became the assignment W.lastCampfire = <same initializer> (state object W)
-createSceneManager.lastKnownPlayerPos  # declaration became the assignment W.lastKnownPlayerPos = <same initializer> (state object W)
-createSceneManager.markDungeonCleared  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.openedChests  # declaration became the assignment W.openedChests = <same initializer> (state object W)
-createSceneManager.openTreasureChest  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.overworld  # declaration became the assignment W.overworld = <same initializer> (state object W)
-createSceneManager.pendingDungeonStates  # declaration became the assignment W.pendingDungeonStates = <same initializer> (state object W)
-createSceneManager.reset  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.restoreWorldState  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.setTormentLevel  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.setUnlockedTorment  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.spawnDynamicEvent  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.syncSceneChests  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.tormentLevel  # declaration became the assignment W.tormentLevel = <same initializer> (state object W)
-createSceneManager.triggerMimicChest  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.unlockCampfire  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.unlockedCampfires  # declaration became the assignment W.unlockedCampfires = <same initializer> (state object W)
-createSceneManager.unlockedTorment  # declaration became the assignment W.unlockedTorment = <same initializer> (state object W)
-createSceneManager.update  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
-createSceneManager.updateTormentUnlock  # references to the 17 closure state names became W.<name> (to-state-object codemod); nothing else changed
+# Step 71 (sceneManager worldState.js + chestActions.js):
+createSceneManager  # the W initializers moved to createWorldState() (worldState.js) and 7 inner functions moved out; the facade binds them with (...a) => fn(W, ...a)
+createSceneManager.markDungeonCleared  # moved to worldState.js with W as 1st param; its call updateTormentUnlock(ctx) became updateTormentUnlock(W, ctx)
+createSceneManager.openTreasureChest  # moved to chestActions.js with W as 1st param; its call triggerMimicChest(chest, player, ctx) became triggerMimicChest(W, chest, player, ctx)
