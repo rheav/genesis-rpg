@@ -4326,7 +4326,8 @@ export function createHUD(callbacks = {}) {
           const qTitle = String(q.title || q.name || q.desc || 'Active Quest');
           if (dom.questTitle.textContent !== qTitle) dom.questTitle.textContent = qTitle;
         }
-        const hintText = inDungeon ? '' : String(
+        // in a dungeon only the scene guide (the exit portal) has a meaningful direction
+        const hintText = inDungeon ? String(sceneGuide?.label || '') : String(
           q.actionHint ||
             qGuide?.actionHint ||
             q.zoneHint ||
