@@ -2203,6 +2203,7 @@ export function createMonsterManager() {
             const spreadBlight = Math.max(1, Math.ceil((m.statusesMap.blighted?.stacks || 1) * 0.5));
             const spreadPoison = m.statusesMap.poisoned ? Math.max(1, Math.ceil((m.statusesMap.poisoned.stacks || 1) * 0.5)) : 0;
             spawnWorldFx(ctx, darkExplosionMod, m.wx, m.wz, 0, {
+              budget: true,
               size: 0.78,
               palette: ['#090412', '#26104a', '#522296', '#8d48e6', '#b678ff', '#6ae696', '#e8ffef'],
             });
@@ -2330,7 +2331,7 @@ export function createMonsterManager() {
             emitSfx(ctx, 'chestOpen', m.wx, 0);
           } else {
             if (m.kind === 'cultist' || m.kind === 'summoner') {
-              spawnWorldFx(ctx, darkExplosionMod, m.wx, m.wz, 0, {});
+              spawnWorldFx(ctx, darkExplosionMod, m.wx, m.wz, 0, { budget: true });
             } else if (m.kind === 'slime') {
               spawnWorldFx(ctx, acidSplashMod, m.wx, m.wz, 0, {});
             } else {

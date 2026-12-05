@@ -510,9 +510,10 @@ export function clampPosSafe(wx, wz, radius, ctx) {
 
 export function spawnWorldFx(ctx, mod, wx, wz, wy = 0, opts = {}) {
   const { worldFx } = getCombatWorld(ctx);
-  const { rotate2d, angle, pivotY, layer, ...fxOpts } = opts || {};
-  // budget for the heavy explosions (several cultist/summoner deaths at once): extras become a cheap poof
-  const cap = mod === darkExplosionMod ? 2 : mod === smallExplosionMod ? 4 : Infinity;
+  const { rotate2d, angle, pivotY, layer, budget, ...fxOpts } = opts || {};
+  // budget (opt-in, death bursts only) for several cultist/summoner deaths at once: extras become a cheap poof;
+  // attack cues, boss deaths and impacts always play in full
+  const cap = !budget ? Infinity : mod === darkExplosionMod ? 2 : mod === smallExplosionMod ? 4 : Infinity;
   if (cap !== Infinity && worldFx.reduce((n, e) => n + (e.fx?.meta === mod.meta), 0) >= cap) mod = poofMod;
   const fx = createFx(mod, { x: 0, y: 0, seed: seed(), light: 0.38, ...fxOpts });
   const entry = { wx, wz, wy, fx };
