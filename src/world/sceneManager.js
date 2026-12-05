@@ -70,13 +70,6 @@ export function createSceneManager() {
     return tormentLevel;
   }
 
-  let transition = {
-    active: false,
-    kind: null,
-    targetId: null,
-    elapsed: 0,
-  };
-
   function syncSceneChests(scene) {
     if (!scene || !Array.isArray(scene.chests)) return;
     for (const ch of scene.chests) {
@@ -870,7 +863,6 @@ export function createSceneManager() {
     tormentLevel = 0;
     unlockedTorment = 0;
     bossRushCleared = Boolean(saved.bossRushCleared);
-    transition = { active: false, kind: null, targetId: null, elapsed: 0 };
 
     if (Array.isArray(saved.clearedDungeons)) {
       for (const dId of saved.clearedDungeons) {
@@ -999,7 +991,6 @@ export function createSceneManager() {
     };
     activeScene = overworld;
     activeId = 'overworld';
-    transition = { active: false, kind: null, targetId: null, elapsed: 0 };
 
     ctx?.camera?.setWorldSize?.(overworld.worldWidth, overworld.worldHeight, overworld.zScale ?? 1.0, 0);
     if (player) {
@@ -1060,12 +1051,6 @@ export function createSceneManager() {
     },
     setTormentLevel,
     setUnlockedTorment,
-    get transition() {
-      return transition;
-    },
-    set transition(next) {
-      transition = next || { active: false, kind: null, targetId: null, elapsed: 0 };
-    },
     getActiveScene() {
       activeScene.ensureBgBuffer?.();
       return activeScene;
