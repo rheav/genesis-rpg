@@ -1,6 +1,11 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 66 (HUD world map and title screen):
-createHUD  # map/title state, functions and listeners moved to hud/screens/{worldMapPanel,titleScreen}.js; delegators and the two factory calls take their place; the keydown Enter-on-title read of lastSavedRun became titleScreen.getLastSavedRun()
-createHUD.showTitle  # moved to titleScreen.js; its one write of the createHUD let cachedHeroesMeta became setCachedHeroesMeta(resolvedHeroesMeta) (showSelect still reads that let)
+# Step 67 (HUD controls panel):
+createHUD  # controls lets, functions and listeners moved to hud/screens/controlsPanel.js; delegators and the factory call take their place; the keydown Esc branch, the loader's storage block and the updateState gamepad block call controlsPanel.handleControlsEscape/onStorageModReady/syncGamepadFromSnapshot
+createHUD.updateState  # its gamepad-status block moved verbatim into controlsPanel.syncGamepadFromSnapshot(snapshot)
+createHUD.ensureExternalUiModules  # its storage-ready block became "if (storageNewlyReady) controlsPanel.onStorageModReady()" (same condition, same body)
+createHUD.applyMouseBadgesToActionBar  # moved to controlsPanel.js; the read of the createHUD let activeSlotsMeta became getActiveSlotsMeta()
+createHUD.renderMouseBindRows  # moved to controlsPanel.js; the read of the createHUD let activeSlotsMeta became getActiveSlotsMeta()
+createHUD.normalizeGamepadBindsLocal  # moved to controlsPanel.js; reads of the createHUD let externalStorageMod became getStorageMod()
+createHUD.formatXboxButtonText  # moved to controlsPanel.js; reads of the createHUD let externalStorageMod became getStorageMod()
