@@ -836,8 +836,11 @@ export function applyStatusToMonster(m, statusName, duration, ctx, statusOpts = 
     const existing = m.statusesMap.blighted;
     setMonsterStatusSkin(m, 'poison', duration);
     if (existing) {
+      // A source capped at N stacks (Skull Bolt, Miasma) neither raises nor prolongs a stronger blight
+      const cap = Math.min(4, statusOpts?.maxStacks || 4);
+      if ((existing.stacks || 1) > cap) return;
       existing.timer = Math.max(existing.timer, duration);
-      existing.stacks = Math.min(4, (existing.stacks || 1) + 1);
+      existing.stacks = Math.min(cap, (existing.stacks || 1) + 1);
       return;
     }
     m.statusesMap.blighted = { timer: duration, tickTimer: 0.5, stacks: 1, fx: SILENT_STATUS_FX };
@@ -1284,6 +1287,7 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
     forceCrit = false,
     status = null,
     statusDuration = 0,
+    statusMaxStacks = 0,
     skin = null,
     palette = null,
     shiver = 0,
@@ -1543,6 +1547,7 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
       electrified: Boolean(opts.electrified || element === 'lightning' || skin === 'shock'),
       element,
       skin,
+      maxStacks: statusMaxStacks,
     });
   }
 
@@ -3443,7 +3448,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz + dirZ * 22,
         40,
         26,
-        12,
+        17,
         { critChance: 0.14, knockback: 60, postureDmg: 10 },
         ctx
       );
@@ -3472,7 +3477,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz + dirZ * 22,
         42,
         28,
-        11,
+        15,
         { critChance: 0.14, knockback: 45, postureDmg: 10 },
         ctx
       );
@@ -3486,7 +3491,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz + dirZ * 22,
         42,
         28,
-        11,
+        15,
         { critChance: 0.14, knockback: 65, postureDmg: 10 },
         ctx
       );
@@ -3519,7 +3524,7 @@ export function updatePlayerAction(player, dt, ctx) {
         hitCz,
         48,
         30,
-        24,
+        33,
         { critChance: 0.22, knockback: 165, element: 'heavy', isAoe: true, postureDmg: 26, palette: PAL.fire },
         ctx
       );
@@ -3588,7 +3593,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz,
         30,
         26,
-        26,
+        32,
         { critChance: 0.18, knockback: 130, postureDmg: 18 },
         ctx,
         act.hitSet
@@ -3613,7 +3618,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz + dirZ * 20,
         38,
         28,
-        26,
+        32,
         { critChance: 0.24, knockback: 155, postureDmg: 24 },
         ctx,
         act.hitSet
@@ -3651,7 +3656,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz,
         96,
         56,
-        34,
+        50,
         {
           critChance: 0.18,
           knockback: 195,
@@ -3696,7 +3701,7 @@ export function updatePlayerAction(player, dt, ctx) {
         mod: plasmaShotMod,
         modOpts: { palette: PAL.arcane, size: 4, speed: 210, light: 0.38 },
         speed: 225,
-        damage: 12,
+        damage: 13,
         critChance: 0.12,
         knockback: 65,
         radius: 9,
@@ -3774,7 +3779,7 @@ export function updatePlayerAction(player, dt, ctx) {
         player.wz,
         96,
         58,
-        22,
+        30,
         {
           critChance: 0.14,
           knockback: 68,
@@ -3868,7 +3873,7 @@ export function updatePlayerAction(player, dt, ctx) {
     if (act.hitsDone < hitTimes.length && act.elapsed >= hitTimes[act.hitsDone]) {
       const idx = act.hitsDone;
       act.hitsDone += 1;
-      const dmg = idx === 2 ? 15 : 10;
+      const dmg = idx === 2 ? 13 : 9;
       const cx = player.wx + act.dirX * 30;
       const cz = player.wz + act.dirZ * 20;
       const res = hitMonstersInBox(
@@ -3882,7 +3887,7 @@ export function updatePlayerAction(player, dt, ctx) {
           critChance: idx === 2 ? 0.18 : 0.12,
           knockback: idx === 2 ? 120 : 45,
           status: 'bleeding',
-          statusDuration: 4.0,
+          statusDuration: 2.5,
           element: 'physical',
           isSpell: false,
           postureDmg: idx === 2 ? 14 : 7,
@@ -4819,7 +4824,7 @@ export function updatePlayerAction(player, dt, ctx) {
         hitWz,
         52,
         34,
-        22,
+        12,
         {
           critChance: 0.14,
           knockback: 135,
@@ -5033,7 +5038,7 @@ export function updatePlayerAction(player, dt, ctx) {
           mod: skullBoltMod,
           modOpts: { speed: 220, light: 0.38 },
           speed: 248,
-          damage: 13,
+          damage: 8,
           critChance: 0.12,
           knockback: 55,
           radius: 10,
@@ -5043,6 +5048,7 @@ export function updatePlayerAction(player, dt, ctx) {
           resourceLabel: 'SOUL',
           status: 'blighted',
           statusDuration: 3.5,
+          statusMaxStacks: 1,
           isSpell: true,
           element: 'physical',
           palette: VOID_PAL,
@@ -5241,7 +5247,7 @@ export function updatePlayerAction(player, dt, ctx) {
             if (!m || m.hp <= 0) continue;
             if (Math.abs(m.wx - entry.wx) <= rX + (m.radius || 10) && Math.abs(m.wz - entry.wz) <= rZ + 8) {
               m.graspingSlowTimer = Math.max(m.graspingSlowTimer || 0, 0.75);
-              applyStatusToMonster(m, 'blighted', 3.5, ctx);
+              applyStatusToMonster(m, 'blighted', 1.2, ctx, { maxStacks: 2 });
               hitSet.add(m.id);
             }
           }
@@ -5252,13 +5258,13 @@ export function updatePlayerAction(player, dt, ctx) {
               entry.wz,
               rX,
               rZ,
-              9,
+              4,
               {
                 critChance: 0.1,
                 knockback: 12,
                 isDot: true,
                 status: 'poisoned',
-                statusDuration: 3.5,
+                statusDuration: 0.8,
                 isAoe: true,
                 isSpell: true,
                 palette: PLAGUE_PAL,
@@ -5967,6 +5973,7 @@ function spawnMageProjectile(player, aim, cfg, ctx) {
             element: cfg.element || 'physical',
             status: cfg.status || null,
             statusDuration: cfg.statusDuration || 0,
+            statusMaxStacks: cfg.statusMaxStacks || 0,
             postureDmg: cfg.postureDmg ?? 9,
           },
           c
