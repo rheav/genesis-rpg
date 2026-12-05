@@ -1496,7 +1496,7 @@ function buildOverworldContent() {
     { id: 'ec_4c', campId: 'ec_island_ruins', kind: 'cultist', name: 'Grove Warlock', wx: 2385, wz: 1900, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.25, elite: true },
 
     // Ashen Outpost Camps (Nv. 5-8, 2 well-spaced groups = 5 mobs)
-    { id: 'ao_1a', campId: 'ao_south_camp', kind: 'skeleton', name: 'Ashen Skeleton', wx: 445, wz: 705, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.25 },
+    { id: 'ao_1a', campId: 'ao_south_camp', kind: 'skeleton', name: 'Ashen Skeleton', wx: 445, wz: 705, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.25, elite: true },
     { id: 'ao_1b', campId: 'ao_south_camp', kind: 'archer', name: 'Cinder Bowman', wx: 525, wz: 740, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.25 },
 
     { id: 'ao_2a', campId: 'ao_mine_camp', kind: 'summoner', name: 'Ashen Summoner', wx: 765, wz: 550, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.4, elite: true },

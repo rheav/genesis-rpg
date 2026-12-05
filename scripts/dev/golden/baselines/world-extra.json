@@ -1,12 +1,12 @@
 {
  "ow": {
-  "alias": "207e4ccbb37f",
+  "alias": "c5162104c67d",
   "sharedBetweenCalls": [
    ".dungeonEntrances.[].palette",
    ".regions",
    ".regions.[]"
   ],
-  "aliasAfterUpdate": "e7a1f0fe3a87"
+  "aliasAfterUpdate": "62bdcdf6d65e"
  },
  "dg": {
   "crypt_courtyard": {
