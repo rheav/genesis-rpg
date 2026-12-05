@@ -17,6 +17,7 @@ import {
 import { FRAME_W, FRAME_H, Z_SCALE, MIN_FRAME_W, MAX_FRAME_W } from './camera.js';
 import { getSprite, getTile, blitBuffer } from './assets.js';
 import { ORGANIC_HERO_IDS, renderOrganicHero } from './organicSprites.js';
+import { drawMinimapEvents } from './renderer/minimapEvents.js';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
@@ -4293,6 +4294,9 @@ export function drawMinimap(targetCanvas, minimapData = {}, opts = {}) {
       ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
     }
   }
+
+  // 3b. Timed world events (pulsing ring)
+  drawMinimapEvents(ctx, data.events, toPx);
 
   // 4. Player central highlight
   let playerPx = null;
