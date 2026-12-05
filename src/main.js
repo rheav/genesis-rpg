@@ -37,6 +37,7 @@ import {
   stashStoreItem,
   stashTakeItem,
   MAX_STASH_SIZE,
+  MAX_BACKPACK_SIZE,
 } from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
 import { reportError, runPhase } from './app/frame-guard.js';
@@ -803,6 +804,19 @@ async function boot() {
     const id = HEROES[heroId] ? heroId : 'knight';
     const isFirstEntry = !hasEnteredArena;
     const prevPlayer = player;
+    if (!isFirstEntry && prevPlayer && prevPlayer.id !== id) {
+      // Off-class gear goes to the backpack; a full pack would auto-salvage it into gold, so refuse instead
+      const offClass = ['weapon', 'helm', 'ring', 'rune'].filter((slot) => {
+        const eq = prevPlayer.equipment?.[slot];
+        return eq && eq.hero && eq.hero !== 'all' && eq.hero !== id;
+      }).length;
+      const missing = offClass - (MAX_BACKPACK_SIZE - (prevPlayer.backpack?.length || 0));
+      if (missing > 0) {
+        closeHeroSelect();
+        hud.showBanner(`FREE ${missing} BACKPACK SLOT${missing > 1 ? 'S' : ''} TO SWITCH HERO`, 2000);
+        return;
+      }
+    }
     const spawnX = isFirstEntry ? sceneManager.overworld.spawnPoint.wx : prevPlayer.wx;
     const spawnZ = isFirstEntry ? sceneManager.overworld.spawnPoint.wz : prevPlayer.wz;
     const clamped = sceneManager.clampPos(spawnX, spawnZ, 10);

@@ -664,7 +664,7 @@ export function getActiveMasteryForSkill(player, skillKey) {
   for (const val of Object.values(mMap)) {
     const id = typeof val === 'string' ? val : val?.id;
     const def = MASTERY_BY_ID[id];
-    if (def && def.skillKey === String(skillKey)) {
+    if (def && def.hero === player.id && def.skillKey === String(skillKey)) {
       return def;
     }
   }
@@ -754,6 +754,8 @@ export function recomputePlayerMods(player) {
           : Math.max(1, Math.floor(entry?.stacks || 1));
       const def = UPGRADE_BY_ID[id];
       if (!def || typeof def.apply !== 'function') continue;
+      // Another class's upgrades stay owned (switching back restores them) but do nothing for this hero
+      if (def.hero && def.hero !== 'all' && def.hero !== player.id) continue;
       for (let s = 0; s < stacks; s++) {
         def.apply(mods, player);
       }
