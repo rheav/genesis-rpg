@@ -332,7 +332,7 @@ function makeSkull(wx, wz, wave, opts = {}) {
     seed: mSeed(),
   });
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((275 + (wave - 1) * 48) * scale);
+  const maxHp = Math.round((165 + (wave - 1) * 31) * scale);
   return {
     id: opts.id || `skull-${nextMonsterId++}`,
     kind: 'skull',
@@ -379,7 +379,7 @@ function makeSkull(wx, wz, wave, opts = {}) {
 
 function makeSkeleton(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((485 + (wave - 1) * 80) * scale);
+  const maxHp = Math.round((285 + (wave - 1) * 48) * scale);
   return {
     id: opts.id || `skeleton-${nextMonsterId++}`,
     kind: 'skeleton',
@@ -432,7 +432,7 @@ function makeSkeleton(wx, wz, wave, opts = {}) {
 
 function makeCultist(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((380 + (wave - 1) * 62) * scale);
+  const maxHp = Math.round((230 + (wave - 1) * 39) * scale);
   return {
     id: opts.id || `cultist-${nextMonsterId++}`,
     kind: 'cultist',
@@ -485,7 +485,7 @@ function makeCultist(wx, wz, wave, opts = {}) {
 
 function makeArcher(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((330 + (wave - 1) * 52) * scale);
+  const maxHp = Math.round((200 + (wave - 1) * 34) * scale);
   return {
     id: opts.id || `archer-${nextMonsterId++}`,
     kind: 'archer',
@@ -538,7 +538,7 @@ function makeArcher(wx, wz, wave, opts = {}) {
 
 function makeSummoner(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((450 + (wave - 1) * 72) * scale);
+  const maxHp = Math.round((275 + (wave - 1) * 45) * scale);
   return {
     id: opts.id || `summoner-${nextMonsterId++}`,
     kind: 'summoner',
@@ -592,7 +592,7 @@ function makeSummoner(wx, wz, wave, opts = {}) {
 
 function makeSlime(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((335 + (wave - 1) * 56) * scale);
+  const maxHp = Math.round((205 + (wave - 1) * 36) * scale);
   const fx = createFx(slimeMod, { x: 0, y: 0, hop: 24, seed: mSeed() });
   return {
     id: opts.id || `slime-${nextMonsterId++}`,
@@ -643,7 +643,7 @@ function makeSlime(wx, wz, wave, opts = {}) {
 
 function makeGhost(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((325 + (wave - 1) * 52) * scale);
+  const maxHp = Math.round((195 + (wave - 1) * 34) * scale);
   const fx = createFx(ghostMod, { x: 0, y: 0, hover: 14, seed: mSeed() });
   return {
     id: opts.id || `ghost-${nextMonsterId++}`,
