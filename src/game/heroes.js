@@ -2,7 +2,6 @@ import {
   createFx,
   poseAt,
   STAND,
-  READY,
   PAL,
   clamp,
 } from '../../vendor/pixelfx/src/core/index.js';
