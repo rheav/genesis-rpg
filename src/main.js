@@ -1,5 +1,6 @@
 import { createHUD } from './ui/hud.js';
 import { isConfirmDialogOpen } from './ui/confirm-dialog.js';
+import { padNavigate } from './ui/pad-nav.js';
 import { loadAllAssets } from './engine/assets.js';
 import { createCamera } from './engine/camera.js';
 import { createRenderer } from './engine/renderer.js';
@@ -1521,6 +1522,20 @@ async function boot() {
     const rawActions = input.consumeActions();
     for (let i = 0; i < rawActions.length; i++) {
       const act = rawActions[i];
+      if (act.startsWith('nav')) {
+        // Pad menu navigation, only while an overlay or the card pick is up (in combat the D-pad and A keep their binds)
+        if (!transitionState && (mode !== 'playing' || activeDraft)) {
+          padNavigate(act);
+          // The A that picks a card must not also reach interact once the pick has closed the cards
+          if (act === 'navConfirm') return;
+        }
+        continue;
+      }
+      if (act === 'back') {
+        // The pad's back button is Escape: the same handlers close every overlay, cancel a confirm and pause
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
+        continue;
+      }
       if (act === 'fullscreen') {
         toggleFullscreen();
         continue;

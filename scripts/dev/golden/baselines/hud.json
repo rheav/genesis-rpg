@@ -114,5 +114,8 @@
   "showUpgrades",
   "updateState"
  ],
- "problems": []
+ "problems": [
+  "move: FALLBACK_GAMEPAD_BINDS changed in src/ui/hud.js",
+  "move: XBOX_ACTION_ROWS changed in src/ui/hud.js"
+ ]
 }

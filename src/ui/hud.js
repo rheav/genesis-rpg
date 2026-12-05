@@ -603,6 +603,7 @@ const FALLBACK_GAMEPAD_BINDS = {
   toggleSprint: 13,
   toggleInventory: 8,
   toggleMap: 9,
+  back: 1,
 };
 
 const FALLBACK_GAMEPAD_BUTTON_LABELS = [
@@ -656,6 +657,7 @@ const XBOX_ACTION_ROWS = [
   { key: 'toggleSprint', label: 'Sprint', sub: 'Corrida fora de combate [V]' },
   { key: 'toggleInventory', label: 'Inventário', sub: 'Equipamentos e mochila [I]' },
   { key: 'toggleMap', label: 'Mapa', sub: 'Mapa-múndi e viagem rápida [M]' },
+  { key: 'back', label: 'Voltar / Pausa', sub: 'Fecha janelas, abre o menu [Esc]' },
 ];
 
 const XBOX_ACTION_KEY_SET = new Set(XBOX_ACTION_ROWS.map((r) => r.key));

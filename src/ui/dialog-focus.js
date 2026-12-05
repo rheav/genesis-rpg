@@ -2,8 +2,8 @@
 // and keep Tab / Shift+Tab cycling through its buttons.
 const returnFocus = new WeakMap();
 
-const visibleButtons = (root) =>
-  [...root.querySelectorAll('button:not([disabled])')].filter((b) => b.getClientRects().length > 0);
+const visibleButtons = (root, selector = 'button:not([disabled])') =>
+  [...root.querySelectorAll(selector)].filter((b) => b.getClientRects().length > 0);
 
 export function focusDialog(root) {
   if (!root || root.contains(document.activeElement)) return;
@@ -20,8 +20,8 @@ export function releaseDialogFocus(root) {
   else document.activeElement.blur();
 }
 
-export function cycleDialogFocus(root, backwards = false) {
-  const btns = visibleButtons(root);
+export function cycleDialogFocus(root, backwards = false, selector = undefined) {
+  const btns = visibleButtons(root, selector);
   if (!btns.length) return;
   const i = btns.indexOf(document.activeElement);
   const next = i < 0 ? 0 : (i + (backwards ? -1 : 1) + btns.length) % btns.length;

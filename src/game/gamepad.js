@@ -44,6 +44,16 @@ const ACTION_BIND_ENTRIES = [
   ['toggleSprint', 'toggleSprint'],
   ['toggleInventory', 'toggleInventory'],
   ['toggleMap', 'toggleMap'],
+  ['back', 'back'],
+];
+
+// Menus use the fixed Xbox layout (src/ui/pad-nav.js), whatever the combat binds are
+const NAV_BUTTONS = [
+  [12, 'navUp'],
+  [13, 'navDown'],
+  [14, 'navLeft'],
+  [15, 'navRight'],
+  [0, 'navConfirm'],
 ];
 
 /**
@@ -202,6 +212,16 @@ export function createGamepadController(initialBinds = DEFAULT_GAMEPAD_BINDS) {
       };
     } else if (!lastAimActive) {
       lastAimWorld = null;
+    }
+
+    // A button still held when a remap capture starts (the A that opened it) is not taken as the new bind
+    for (let i = 0; i < GAMEPAD_BUTTON_COUNT; i++) {
+      prevCaptureDown[i] = isBtnDown(buttons[i], thresholdForButton(i));
+    }
+
+    // Nav first: the A that opens an NPC must not also press a button in the dialog it opened
+    for (const [btnIdx, navAction] of NAV_BUTTONS) {
+      edgeTrigger(`nav${btnIdx}`, btnIdx, isBtnDown(buttons[btnIdx]), actions, navAction);
     }
 
     const defIdx = currentBinds.defend;

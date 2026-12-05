@@ -100,6 +100,7 @@ export const DEFAULT_GAMEPAD_BINDS = Object.freeze({
   toggleSprint: 13,
   toggleInventory: 8,
   toggleMap: 9,
+  back: 1,
 });
 
 export const GAMEPAD_BUTTON_LABELS = Object.freeze([
