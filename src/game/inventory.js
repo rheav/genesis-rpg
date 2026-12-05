@@ -901,7 +901,7 @@ export function getBlacksmithMaterialCost(offerId, currentRank = 0) {
   if (r < 2) return null;
   let materialId = 'slime_gel';
   if (offerId === 'temper') {
-    materialId = r >= 5 ? 'ember_dust' : 'bone_shard';
+    materialId = r >= 7 ? 'ember_dust' : r >= 5 ? 'frost_essence' : 'bone_shard';
   } else if (offerId === 'fortify') {
     materialId = r >= 5 ? 'frost_essence' : 'slime_gel';
   } else if (offerId === 'celerity') {
