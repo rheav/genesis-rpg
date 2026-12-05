@@ -1,7 +1,6 @@
 import {
   createFrame,
   clearFrame,
-  composite,
   posed,
   skeleton,
   FONTS,
@@ -18,6 +17,7 @@ import { FRAME_W, FRAME_H, Z_SCALE, MIN_FRAME_W, MAX_FRAME_W } from './camera.js
 import { getSprite, getTile, blitBuffer } from './assets.js';
 import { ORGANIC_HERO_IDS, renderOrganicHero } from './organicSprites.js';
 import { drawMinimapEvents } from './renderer/minimapEvents.js';
+import { compositeOpaque } from './renderer/composite.js';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
@@ -5196,7 +5196,7 @@ export function createRenderer(canvas) {
     }
 
     const lightK = 0.45 + nightFactor * 0.2;
-    composite(frame, imageData.data, bgSlice, lightK);
+    compositeOpaque(frame, imageData.data, bgSlice, lightK);
     ctx.putImageData(imageData, 0, 0);
 
     const mmCanvas = opts?.minimapCanvas ?? state.minimapCanvas ?? null;
