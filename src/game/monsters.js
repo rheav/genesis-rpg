@@ -2330,17 +2330,20 @@ export function createMonsterManager() {
             }
             const scale = m.damageMult || 1;
             const eliteBonus = m.isElite ? 1.85 : 1;
+            // Summoned minions are endless, so they pay a sliver and never drop hearts or mana
+            const summonedMult = m.isSummoned ? 0.15 : 1;
             const xpVal = Math.round(
               (m.kind === 'skeleton' || m.kind === 'summoner' ? 15 : m.kind === 'cultist' ? 14 : 10) *
                 scale *
-                eliteBonus
+                eliteBonus *
+                summonedMult
             );
             const coinVal = Math.round(
-              (m.kind === 'skeleton' || m.kind === 'summoner' ? 14 : 10) * scale * eliteBonus
+              (m.kind === 'skeleton' || m.kind === 'summoner' ? 14 : 10) * scale * eliteBonus * summonedMult
             );
             manager.spawnPickup('xp', m.wx - 4, m.wz, xpVal, ctx);
             manager.spawnPickup('coin', m.wx + 4, m.wz + 2, coinVal, ctx);
-            const dropRoll = Math.random();
+            const dropRoll = m.isSummoned ? 1 : Math.random();
             if (dropRoll < 0.22) {
               manager.spawnPickup('heart', m.wx, m.wz - 4, 22, ctx);
             } else if (dropRoll < 0.44) {
@@ -3464,7 +3467,8 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
 
     if (m.aiCooldown <= 0 && absDx <= 290 && Math.abs(dz) <= 115) {
       const aliveMinions = manager.monsters.filter((x) => x && x.hp > 0 && x.summonOwnerId === m.id).length;
-      if (aliveMinions < 2) {
+      // At most 6 summons per summoner life, so it cannot feed an endless minion farm
+      if (aliveMinions < 2 && (m.summonsLeft ?? 6) > 0) {
         const spot = clampPosSafe(m.wx + m.face * 44, m.wz + (Math.random() < 0.5 ? -18 : 18), 12, ctx);
         m.attackState = {
           phase: 'telegraph',
@@ -3774,6 +3778,7 @@ function executeArcherShot(m, st, player, ctx, manager, zScale = Z_SCALE) {
 function executeSummonerSpell(m, st, player, ctx, manager, zScale = Z_SCALE) {
   const dmgMult = m.damageMult || 1;
   if (st.spell === 'summon') {
+    m.summonsLeft = (m.summonsLeft ?? 6) - 1;
     const tx = st.targetWx;
     const tz = st.targetWz;
     const riseFx = spawnWorldFx(ctx, summonRiseMod, tx, tz, 0, {});
