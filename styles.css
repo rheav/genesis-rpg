@@ -223,14 +223,14 @@ body {
 }
 
 .quest-tag {
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 900;
   letter-spacing: 0.08em;
   color: var(--border-brass-hi);
 }
 
 .quest-progress {
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 900;
   padding: 1px 5px;
   border: 1px solid #4c5778;
@@ -246,7 +246,7 @@ body {
 }
 
 .quest-title {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   color: #f6ebd6;
   text-shadow: 1px 1px 0 #05060a;
@@ -276,14 +276,14 @@ body {
 }
 
 .quest-guide-hint {
-  font-size: 8.6px;
+  font-size: 11px;
   font-weight: 700;
   color: #b7e3ff;
   line-height: 1.2;
 }
 
 .quest-reward {
-  font-size: 8.5px;
+  font-size: 10px;
   color: var(--text-muted);
 }
 
@@ -1502,7 +1502,7 @@ body {
   place-items: center;
   height: 15px;
   padding: 0 3px;
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.03em;
   background: rgba(20, 26, 44, 0.9);
@@ -2163,7 +2163,7 @@ body {
 
 .hero-card-fantasy {
   margin: 0;
-  font-size: clamp(8.2px, 0.68vw, 9px);
+  font-size: clamp(10px, 0.78vw, 11px);
   line-height: 1.15;
   color: var(--text-muted);
   display: -webkit-box;
@@ -2189,7 +2189,7 @@ body {
 }
 
 .mini-k {
-  font-size: 7.2px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-dim);
@@ -2263,12 +2263,13 @@ body {
 
 .kit-desc,
 .skill-row-desc {
-  font-size: clamp(8px, 0.66vw, 8.8px);
+  font-size: clamp(11px, 0.86vw, 12px);
   color: var(--text-muted);
   line-height: 1.14;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .select-model-cards {
@@ -2375,7 +2376,7 @@ body {
 
 .model-card-badge {
   padding: 1px 4px;
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -2392,7 +2393,7 @@ body {
 
 .model-card-desc {
   margin: 0;
-  font-size: clamp(8px, 0.68vw, 9px);
+  font-size: clamp(10px, 0.78vw, 11px);
   line-height: 1.18;
   color: var(--text-muted);
   display: -webkit-box;
@@ -2402,7 +2403,7 @@ body {
 }
 
 .model-card-meta {
-  font-size: 7.8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--text-dim);
@@ -3581,12 +3582,12 @@ body {
 }
 
 .npc-row-desc {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
 .npc-row-meta {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   color: #93e8ff;
 }
