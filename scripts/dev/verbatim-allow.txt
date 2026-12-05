@@ -1,9 +1,9 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 55 (monsters manager: scene spawns and world hazards): spawnFromCampSpec/spawnDynamicEventEncounters/
-# spawnMimicAmbush/syncWithScene move verbatim into sceneSpawnMethods(manager) (monsters/manager/sceneSpawns.js); the
-# update blocks for camp respawn timers, dungeon floor spikes and overworld poison pools move verbatim into
-# updateWorldHazards(manager, dt, player, ctx, scene, zScale).
-createMonsterManager.manager  # the literal loses the 4 moved methods; update calls updateWorldHazards in the same place
-createMonsterManager  # its Object.assign gains sceneSpawnMethods(manager) between pickupMethods and destructibleMethods
+# Step 56 (monsters manager: wave director): startBossRushWave/spawnWave/resetArena move verbatim into
+# waveMethods(manager) (monsters/manager/waveDirector.js); the update blocks for the dungeon vanguard clear, the arena
+# portal entry, the boss rush gauntlet and the arena wave clear move verbatim into updateWaveDirector(manager, dt,
+# player, ctx, scene, zScale), still the last statement of update.
+createMonsterManager.manager  # the literal loses the 3 moved methods; update calls updateWaveDirector as its last statement
+createMonsterManager  # its Object.assign gains waveMethods(manager) between sceneSpawnMethods and destructibleMethods
