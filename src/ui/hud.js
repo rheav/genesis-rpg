@@ -5187,6 +5187,12 @@ export function createHUD(callbacks = {}) {
       if (action === 'equip') {
         nextState = callbacks.onEquipItem?.(item, idx);
       } else if (action === 'salvage') {
+        // Rare and better need a second click, so one stray click cannot turn a legendary into gold
+        if (normalizeItemRarity(item.rarity) !== 'common' && actionBtn.dataset.armed !== '1') {
+          actionBtn.dataset.armed = '1';
+          actionBtn.textContent = 'CONFIRM?';
+          return;
+        }
         nextState = callbacks.onSalvageItem?.(item, idx);
       }
       if (nextState && typeof nextState === 'object' && (nextState.equipped || nextState.backpack || nextState.bag)) {

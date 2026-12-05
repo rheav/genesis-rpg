@@ -809,6 +809,14 @@ export function computeGearStats(equipment = {}, blacksmithRanks = {}) {
   return stats;
 }
 
+// True when giveItemToPlayer could only auto-salvage the item: no free compatible slot and a full backpack.
+// Paid and quest rewards check this first and refuse, so they are never turned into gold behind the player's back.
+function wouldAutoSalvage(player, gear) {
+  const slotEmpty = !player.equipment?.[gear.slot];
+  const heroOk = !gear.hero || gear.hero === 'all' || gear.hero === player.id;
+  return !(slotEmpty && heroOk) && (player.backpack?.length || 0) >= MAX_BACKPACK_SIZE;
+}
+
 export function giveItemToPlayer(player, item, ctx = {}) {
   if (!player || !item) return { added: false, equipped: false, salvaged: false, item: null };
   const gear = cloneGearItem(item);
@@ -1083,6 +1091,11 @@ export function buyAlchemistOffer(player, offerId, ctx = {}) {
   }
   if ((player.gold || 0) < offer.cost) {
     return { ok: false, reason: 'insufficient_gold', cost: offer.cost, gold: player.gold || 0 };
+  }
+  // shortcut: the relic is rolled after paying, so any full backpack refuses; fine while 1 free slot is enough
+  if (offerId === 'mystery_gear' && (player.backpack?.length || 0) >= MAX_BACKPACK_SIZE) {
+    ctx?.showBanner?.('Mochila cheia: libere 1 espaço para a relíquia', 1800);
+    return { ok: false, reason: 'backpack_full' };
   }
   const mc = offer.materialCost || null;
   if (mc) {
@@ -1466,8 +1479,12 @@ export function claimQuest(player, ctx = {}) {
   const xp = q.rewardXp ?? def?.rewardXp ?? 120;
   const tplId = q.rewardTemplateId ?? def?.rewardTemplateId ?? 'wardens_edge';
 
-  player.gold = (player.gold || 0) + gold;
   const rewardItem = createItemFromTemplate(tplId);
+  if (wouldAutoSalvage(player, rewardItem)) {
+    ctx?.showBanner?.('Mochila cheia: libere 1 espaço para receber a recompensa', 1800);
+    return { ok: false, reason: 'backpack_full', quest: { ...q } };
+  }
+  player.gold = (player.gold || 0) + gold;
   const itemRes = giveItemToPlayer(player, rewardItem, ctx);
 
   if (typeof player.gainXp === 'function') {
