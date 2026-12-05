@@ -258,6 +258,16 @@ async function scenario() {
     return `from=${outside} to=${text('zone-name')}`;
   });
 
+  await step('new-run confirm', async () => {
+    // A save exists: NEW RUN asks first, Escape keeps the run, Enter is left on CONTINUE
+    await loadTitle();
+    const focus = ev('document.activeElement?.id');
+    await click('#btn-play', 300);
+    const dialog = ev(`!!document.querySelector('.confirm-overlay')`);
+    await press('Escape', 300);
+    return `focus=${focus} dialog=${dialog} after-esc=${ev(`!!document.querySelector('.confirm-overlay')`)} open=${ev(OPEN_LIST)}`;
+  });
+
   await step('continue', async () => {
     await loadTitle();
     await click('#btn-continue', 0);

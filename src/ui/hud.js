@@ -1,3 +1,5 @@
+import { confirmDialog, isConfirmDialogOpen } from './confirm-dialog.js';
+
 const ORGANIC_MODEL_IDS = ['hd_tactics', 'snes_compact', 'tiny_sturdy'];
 const VALID_VISUAL_STYLES = new Set(ORGANIC_MODEL_IDS);
 
@@ -3920,6 +3922,7 @@ export function createHUD(callbacks = {}) {
       dom.titleOverlay.classList.add('is-open');
       dom.titleOverlay.setAttribute('aria-hidden', 'false');
     }
+    if (lastSavedRun) dom.btnContinue?.focus({ preventScroll: true });
   }
 
   function hideTitle() {
@@ -4836,8 +4839,22 @@ export function createHUD(callbacks = {}) {
   }
 
   // Bind UI Listeners
-  listen(dom.btnPlay, 'click', () => {
+  listen(dom.btnPlay, 'click', async () => {
     dom.btnPlay.blur();
+    // NEW RUN erases the single save slot once a hero is confirmed: ask first (clearCampaignRun keeps a backup)
+    if (lastSavedRun) {
+      const ok = await confirmDialog({
+        title: 'START A NEW RUN?',
+        message: `This erases your saved run (${formatSavedRunSummary(lastSavedRun)}). A backup copy of it is kept.`,
+        confirmLabel: 'ERASE & START NEW',
+        cancelLabel: 'KEEP MY RUN',
+        host: dom.titleOverlay?.parentElement,
+      });
+      if (!ok) {
+        dom.btnContinue?.focus({ preventScroll: true });
+        return;
+      }
+    }
     hideTitle();
     callbacks.onStartGame?.();
   });
@@ -4992,11 +5009,17 @@ export function createHUD(callbacks = {}) {
         }
 
         if (dom.titleOverlay?.classList.contains('is-open')) {
-          if (e.key === 'Enter' && document.activeElement !== dom.btnContinue) {
+          // A focused title button takes Enter itself; otherwise Enter continues the saved run, or starts one
+          const focusedBtn = document.activeElement instanceof HTMLButtonElement && dom.titleOverlay.contains(document.activeElement);
+          if (e.key === 'Enter' && !isConfirmDialogOpen() && !focusedBtn) {
             e.preventDefault();
             e.stopImmediatePropagation?.();
-            hideTitle();
-            callbacks.onStartGame?.();
+            if (lastSavedRun && dom.btnContinue) {
+              dom.btnContinue.click();
+            } else {
+              hideTitle();
+              callbacks.onStartGame?.();
+            }
           }
         }
       },

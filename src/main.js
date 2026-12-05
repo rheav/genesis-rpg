@@ -1,4 +1,5 @@
 import { createHUD } from './ui/hud.js';
+import { isConfirmDialogOpen } from './ui/confirm-dialog.js';
 import { loadAllAssets } from './engine/assets.js';
 import { createCamera } from './engine/camera.js';
 import { createRenderer } from './engine/renderer.js';
@@ -1331,7 +1332,7 @@ async function boot() {
       e.preventDefault();
       e.stopImmediatePropagation?.();
       toggleMenu(true);
-    } else if (mode === 'title') {
+    } else if (mode === 'title' && !isConfirmDialogOpen()) {
       e.preventDefault();
       e.stopImmediatePropagation?.();
     }

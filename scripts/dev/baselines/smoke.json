@@ -39,6 +39,7 @@
   "stash: open=stash closed=none",
   "level-up: cards=3 level=LVL 2 after=none",
   "dungeon: from=Ashen Outpost to=Cripta do Pátio",
+  "new-run confirm: focus=btn-continue dialog=true after-esc=false open=title",
   "continue: hero=Necromancer zone=Cripta do Pátio open=none",
   "loop: game canvas still changing"
 ]

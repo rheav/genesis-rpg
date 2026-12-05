@@ -1,3 +1,5 @@
+@import url('./src/styles/confirm-dialog.css');
+
 :root {
   --bg-void: #07080d;
   --bg-crypt: #0d0f18;

@@ -2,6 +2,7 @@ const STORAGE_KEY = 'genesis_rpg_records_v1';
 const MOUSE_BINDS_KEY = 'genesis_rpg_mouse_binds_v1';
 const GAMEPAD_BINDS_KEY = 'genesis_rpg_gamepad_binds_v1';
 const RUN_SAVE_KEY = 'genesis_rpg_run_save_v1';
+const RUN_SAVE_BACKUP_KEY = 'genesis_rpg_run_save_v1_prev'; // the run NEW RUN replaced
 const STASH_KEY = 'genesis_rpg_stash_v1';
 const HERO_VISUAL_STYLES_KEY = 'genesis_rpg_hero_visual_styles_v1';
 const MAX_STASH_SIZE = 24;
@@ -577,23 +578,28 @@ export function saveCampaignRun(snapshot) {
   return sanitized;
 }
 
-export function loadCampaignRun() {
-  const storage = getStorage();
-  if (!storage) return null;
+function readCampaignRun(storage, key) {
   try {
-    const raw = storage.getItem(RUN_SAVE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return sanitizeCampaignRun(parsed);
+    const raw = storage.getItem(key);
+    return raw ? sanitizeCampaignRun(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
+}
+
+// The run save, or the backup clearCampaignRun kept when the save is missing or unreadable
+export function loadCampaignRun() {
+  const storage = getStorage();
+  if (!storage) return null;
+  return readCampaignRun(storage, RUN_SAVE_KEY) ?? readCampaignRun(storage, RUN_SAVE_BACKUP_KEY);
 }
 
 export function clearCampaignRun() {
   const storage = getStorage();
   if (storage) {
     try {
+      const prev = storage.getItem(RUN_SAVE_KEY);
+      if (prev) storage.setItem(RUN_SAVE_BACKUP_KEY, prev);
       storage.removeItem(RUN_SAVE_KEY);
     } catch {
       // Ignore security errors
