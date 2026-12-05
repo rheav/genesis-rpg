@@ -39,6 +39,7 @@ import {
   MAX_STASH_SIZE,
 } from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
+import { reportError, runPhase } from './app/frame-guard.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
 import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
@@ -1697,11 +1698,23 @@ async function boot() {
 
   let wasGamepadCapturing = false;
 
+  // Each phase is guarded (src/app/frame-guard.js): one bad frame logs and shows an error box, and the
+  // loop keeps running instead of freezing the canvas for good.
   function tick(now) {
-    const rawDt = (now - lastTime) / 1000;
-    lastTime = now;
-    const dt = Math.min(0.05, Math.max(0, rawDt));
+    try {
+      const rawDt = (now - lastTime) / 1000;
+      lastTime = now;
+      const dt = Math.min(0.05, Math.max(0, rawDt));
+      runPhase('input', readFrameInput);
+      runPhase('update', updateFrame, dt);
+      runPhase('render', renderCurrentFrame);
+      runPhase('hud', updateHud);
+    } finally {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
 
+  function readFrameInput() {
     const capturingGamepad = Boolean(mode === 'mouse' && hud.isGamepadCapturing?.());
     if (capturingGamepad) {
       wasGamepadCapturing = true;
@@ -1721,7 +1734,9 @@ async function boot() {
       processSystemAndQueueActions();
     }
     hud.setGamepadStatus(gamepad.getStatus());
+  }
 
+  function updateFrame(dt) {
     // Screen-space overlay FX
     for (let i = overlayFx.length - 1; i >= 0; i--) {
       const ov = overlayFx[i];
@@ -1849,10 +1864,6 @@ async function boot() {
       camera.follow(player.wx, player.wz, dt);
       camera.update(dt);
     }
-
-    renderCurrentFrame();
-    updateHud();
-    rafId = requestAnimationFrame(tick);
   }
 
   // Initial sync & render before first rAF tick
@@ -1882,7 +1893,7 @@ async function boot() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot, { once: true });
+  document.addEventListener('DOMContentLoaded', () => boot().catch((err) => reportError('boot', err)), { once: true });
 } else {
-  boot();
+  boot().catch((err) => reportError('boot', err));
 }

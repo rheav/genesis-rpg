@@ -358,7 +358,7 @@ async function build() {
 
   // 4. Verify HTML entrypoints + every JS/MJS syntax & relative ESM import in dist/
   const htmlDist = readFileSync(join(DIST, 'index.html'), 'utf8');
-  for (const assetRef of ['./styles.css', './src/main.js']) {
+  for (const assetRef of ['./styles.css', './src/app/error-overlay.js', './src/main.js']) {
     if (!htmlDist.includes(assetRef)) {
       throw new Error(`dist/index.html missing expected reference: ${assetRef}`);
     }
