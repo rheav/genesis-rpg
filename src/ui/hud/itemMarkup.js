@@ -403,3 +403,11 @@ export function renderStashGridHtml(items, mode, destFull, capacity) {
   }
   return cells.join('');
 }
+
+export function computeCollectionSig(state) {
+  try {
+    return JSON.stringify(state);
+  } catch {
+    return String(Date.now());
+  }
+}
