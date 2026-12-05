@@ -1,0 +1,4 @@
+# Exports deliberately removed since v1.0.0, skipped by scripts/dev/check/facade-keys.mjs.
+# One per line: "path name  # reason". Permanent (unlike verbatim-allow.txt): a removed export stays removed.
+src/engine/arena.js createArena  # step 12: dead legacy arena, zero importers (owner approved)
+src/engine/arena.js WORLD_WIDTH  # step 12: only createArena used it (owner approved)

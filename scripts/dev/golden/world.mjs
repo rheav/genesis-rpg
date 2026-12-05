@@ -43,5 +43,4 @@ for (const id of Object.keys(dg.DUNGEON_DEFS)) {
   res.dg[id].afterPuzzle = h(strip({ g: [...s.solidGrid], m: [...s.minimapColors], d: s.doors, sp: s.spikes, p: s.portal, a: s.getActiveSpikeAt(100, 100) }));
 }
 res.ar = { exports: Object.keys(ar).sort(), biomes: h(strip(ar.BIOMES)), bounds: strip(ar.WORLD_BOUNDS) };
-const a = ar.createArena('crypt'); res.ar.arena = { bg: h(a.bgBuffer), props: h(strip(a.props)), clamp: strip(a.clampPos(300, 200, 10)) };
 console.log(JSON.stringify(res, null, 1));

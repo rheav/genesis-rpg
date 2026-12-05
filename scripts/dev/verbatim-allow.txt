@@ -1,3 +1,30 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
+# Step 12: dead arena code deleted (owner approved; zero importers, ctx.arena points to the active scene).
+WORLD_WIDTH  # step 12: deleted, only createArena used it
+BAYER  # step 12: deleted, only renderBiomeBuffer used it
+buildRowTable  # step 12: deleted, only renderBiomeBuffer used it
+renderBiomeBuffer  # step 12: deleted, only createArena used it
+createBiomePillars  # step 12: deleted, only createArena used it
+createBiomeProps  # step 12: deleted, only createArena used it
+createArena  # step 12: deleted, zero importers
+buildRowTable.y  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.C  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.rows  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.rowLookup  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.parapetTop  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.skylineTop  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.archCenters  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.bannerCenters  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.moonX  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.moonY  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.moonR  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.ledgeTop  # step 12: inner declaration of a deleted dead function
+renderBiomeBuffer.isInArch  # step 12: inner declaration of a deleted dead function
+createBiomeProps.wallX  # step 12: inner declaration of a deleted dead function
+createArena.width  # step 12: inner declaration of a deleted dead function
+createArena.height  # step 12: inner declaration of a deleted dead function
+createArena.bgBuffer  # step 12: inner declaration of a deleted dead function
+createArena.pillars  # step 12: inner declaration of a deleted dead function
+createArena.arena  # step 12: inner declaration of a deleted dead function

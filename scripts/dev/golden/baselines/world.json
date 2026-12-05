@@ -391,16 +391,9 @@
  "ar": {
   "exports": [
    "BIOMES",
-   "WORLD_BOUNDS",
-   "WORLD_WIDTH",
-   "createArena"
+   "WORLD_BOUNDS"
   ],
   "biomes": "f0e6058e3af8",
-  "bounds": "{\"minX\":48,\"maxX\":1392,\"minZ\":28,\"maxZ\":430}",
-  "arena": {
-   "bg": "26eba3fa56fc",
-   "props": "8f98da4446b4",
-   "clamp": "{\"wx\":300,\"wz\":200}"
-  }
+  "bounds": "{\"minX\":48,\"maxX\":1392,\"minZ\":28,\"maxZ\":430}"
  }
 }
