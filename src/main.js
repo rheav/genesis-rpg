@@ -357,9 +357,10 @@ async function boot() {
     pickups: monsterManager.pickups,
     worldFx: monsterManager.worldFx,
     floatingTexts: monsterManager.floatingTexts,
-    addHitstop(dur) {
+    addHitstop(dur, opts) {
       if (!dur || dur <= 0) return;
-      hitstopTimer = Math.max(hitstopTimer, Math.min(0.065, dur));
+      // Boss kill, stagger and parry ({ major: true }) may freeze longer than ordinary hits
+      hitstopTimer = Math.max(hitstopTimer, Math.min(opts?.major ? 0.14 : 0.065, dur));
       if (dur >= 0.06) {
         input.rumble(
           Math.min(0.85, 0.28 + dur * 3.8),

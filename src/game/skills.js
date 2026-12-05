@@ -1486,7 +1486,7 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
       m.attackState = null;
       spawnFloatingText(ctx, m.wx, m.wz, 28, 'STAGGERED!', true, PAL.gold);
       emitSfx(ctx, 'stagger', m.wx, opts.combo ?? 0);
-      ctx?.addHitstop?.(0.1);
+      ctx?.addHitstop?.(0.1, { major: true });
       ctx?.addShake?.(1.6, 0.2);
     }
   }
@@ -1812,7 +1812,7 @@ export function tryParryProjectiles(player, ctx, radius = 68) {
     player.fxList.push({ fx: createFx(parryMod, { x: 0, y: 0, height: 28, light: 0.38, seed: seed() }) });
     spawnParryRadiantBurst(player);
     emitSfx(ctx, 'parry', player.wx, player.combo || 0);
-    ctx?.addHitstop?.(0.11);
+    ctx?.addHitstop?.(0.11, { major: true });
     ctx?.addShake?.(1.7, 0.18);
     ctx?.showBanner?.('REFLECT!', 700);
     if ((player.mods?.mirrorAegis || 0) > 0) {
@@ -6076,7 +6076,7 @@ export function resolvePlayerDefense(player, dmg, fromWx, fromWz, attacker, ctx,
 
     spawnFloatingText(ctx, player.wx, player.wz, 10, reflectedProj ? 'REFLECT!' : 'PARRY!', true, PAL.gold);
     emitSfx(ctx, reflectedProj ? 'ricochet' : 'parry', player.wx, player.combo || 0);
-    ctx?.addHitstop?.(0.11);
+    ctx?.addHitstop?.(0.11, { major: true });
     ctx?.addShake?.(1.6, 0.18);
     ctx?.showBanner?.(reflectedProj ? 'REFLECT!' : 'PARRY!', 700);
 

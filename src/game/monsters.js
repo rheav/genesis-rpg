@@ -2280,7 +2280,7 @@ export function createMonsterManager() {
               ctx
             );
             emitSfx(ctx, 'victory', m.wx, 0);
-            ctx?.addHitstop?.(0.14);
+            ctx?.addHitstop?.(0.14, { major: true });
             ctx?.addShake?.(4.8, 0.36);
 
             advanceQuests(
