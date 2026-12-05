@@ -1,9 +1,6 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 79 (main.js drafts and scene transitions): code moved from boot() to src/app/{drafts,sceneTransitions}.js.
-boot  # the 6 moved declarations replaced by createDrafts(app), createSceneTransitions(app), a destructure and Object.assign(app, { onFocusLost })
-boot.hud  # the createHUD callbacks onPickUpgrade(card) and onFastTravel(campfire) now call pickUpgrade(card) / beginFastTravel(campfire); their old bodies moved (hud -> app.hud, combatCtx -> app.combatCtx)
-boot.updateFrame  # the S.transitionState branch now calls stepTransition(dt); its old body moved to sceneTransitions.js (combatCtx -> app.combatCtx, onFocusLost -> app.onFocusLost)
-boot.openUpgradeDraft  # moved to drafts.js; hud is read as app.hud when it runs (hud is created after the factory)
-boot.respawnCurrentZone  # moved to sceneTransitions.js; hud -> app.hud, combatCtx -> app.combatCtx (both created after the factory)
+# Step 80 (main.js combatCtx.js): the combatCtx literal moved from boot() to src/app/combatCtx.js createCombatCtx(app).
+boot  # the literal replaced by `const combatCtx = createCombatCtx(app);` (app.combatCtx = combatCtx stays right after)
+boot.combatCtx  # moved to createCombatCtx; its 3 `hud.showBanner` became `app.hud.showBanner` (hud is created after the factory), the rest token-identical
