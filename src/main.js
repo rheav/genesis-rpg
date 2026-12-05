@@ -93,48 +93,56 @@ async function boot() {
     halfSpan: () => camera.frameW * 0.5,
   });
 
-  let mouseBinds = loadMouseBinds();
-  let gamepadBinds = loadGamepadBinds();
+  const mouseBinds = loadMouseBinds();
+  const gamepadBinds = loadGamepadBinds();
   const gamepad = createGamepadController(gamepadBinds);
   const input = createInput(canvas, camera, mouseBinds, { gamepad });
   const monsterManager = createMonsterManager();
 
-  let heroVisualStyles = loadHeroVisualStyles();
-  let player = createPlayer('knight', {
+  const heroVisualStyles = loadHeroVisualStyles();
+  const player = createPlayer('knight', {
     wx: initialScene.spawnPoint.wx,
     wz: initialScene.spawnPoint.wz,
     visualStyle: heroVisualStyles.knight || getHeroVisualStyle('knight'),
   });
 
-  let mode = 'title'; // 'title' | 'select' | 'playing' | 'menu' | 'mouse' | 'map' | 'inventory' | 'npc' | 'stash'
-  let modeBeforeMenu = 'playing';
-  let modeBeforeMouse = 'playing';
-  let modeBeforeMap = 'playing';
-  let modeBeforeInventory = 'playing';
-  let modeBeforeNpc = 'playing';
-  let modeBeforeStash = 'playing';
-  let activeNpc = null;
-  let hasEnteredArena = false;
-  let dayTime = 0.25;
-  let hitstopTimer = 0;
-  let reviveTimer = 0;
-  let rafId = 0;
-  let lastTime = performance.now();
-
-  let records = loadRecords();
-  let accountStash = loadAccountStash();
-  let runTimeSec = 0;
-  let maxRunCombo = 0;
-  let persistedRunKills = 0;
-  let persistedRunGold = 0;
-  let lastPersistedLevel = 1;
-  let timePersistAcc = 0;
-
-  let activeDraft = null;
-  const pendingDrafts = [];
-  let transitionState = null;
-  const overlayFx = [];
-  const pendingCombatActions = [];
+  const S = {
+    mouseBinds,
+    gamepadBinds,
+    heroVisualStyles,
+    player,
+    mode: 'title', // 'title' | 'select' | 'playing' | 'menu' | 'mouse' | 'map' | 'inventory' | 'npc' | 'stash'
+    modeBeforeMenu: 'playing',
+    modeBeforeMouse: 'playing',
+    modeBeforeMap: 'playing',
+    modeBeforeInventory: 'playing',
+    modeBeforeNpc: 'playing',
+    modeBeforeStash: 'playing',
+    activeNpc: null,
+    hasEnteredArena: false,
+    dayTime: 0.25,
+    hitstopTimer: 0,
+    reviveTimer: 0,
+    rafId: 0,
+    lastTime: performance.now(),
+    records: loadRecords(),
+    accountStash: loadAccountStash(),
+    runTimeSec: 0,
+    maxRunCombo: 0,
+    persistedRunKills: 0,
+    persistedRunGold: 0,
+    lastPersistedLevel: 1,
+    timePersistAcc: 0,
+    activeDraft: null,
+    pendingDrafts: [],
+    transitionState: null,
+    overlayFx: [],
+    pendingCombatActions: [],
+    saveFailureShown: false,
+    focusLostPending: false,
+    wasGamepadCapturing: false,
+    menuFrameNo: 0,
+  };
 
   function syncViewportSize() {
     const rect = stageEl.getBoundingClientRect();
@@ -142,7 +150,7 @@ async function boot() {
     const vh = Math.max(1, Math.round(rect.height || window.innerHeight || 720));
     const { frameW, frameH } = renderer.resize(vw, vh);
     camera.setFrameSize(frameW, frameH);
-    camera.snap(player.wx, player.wz);
+    camera.snap(S.player.wx, S.player.wz);
   }
 
   function toggleFullscreen() {
@@ -160,10 +168,10 @@ async function boot() {
   }
 
   function buildCampaignSnapshot() {
-    if (!hasEnteredArena || !player) return null;
-    const runData = player.exportRunData();
-    const worldState = sceneManager.exportWorldState(player);
-    const zoneName = sceneManager.getZoneName(player.wx, player.wz);
+    if (!S.hasEnteredArena || !S.player) return null;
+    const runData = S.player.exportRunData();
+    const worldState = sceneManager.exportWorldState(S.player);
+    const zoneName = sceneManager.getZoneName(S.player.wx, S.player.wz);
     return {
       ...runData,
       zoneName,
@@ -177,8 +185,8 @@ async function boot() {
       unlockedTorment: worldState.unlockedTorment ?? sceneManager.unlockedTorment,
       tormentLevel: worldState.tormentLevel ?? sceneManager.tormentLevel,
       worldState,
-      runTimeSec: Math.floor(runTimeSec),
-      pendingDrafts: [activeDraft, ...pendingDrafts].filter(Boolean).map((d) => ({
+      runTimeSec: Math.floor(S.runTimeSec),
+      pendingDrafts: [S.activeDraft, ...S.pendingDrafts].filter(Boolean).map((d) => ({
         reason: d.reason,
         level: d.level,
         isMastery: Boolean(d.isMastery || d.reason === 'mastery'),
@@ -193,20 +201,19 @@ async function boot() {
   function reopenDrafts(saved = []) {
     const drafts = Array.isArray(saved) ? [...saved] : [];
     for (const tier of [5, 10]) {
-      if (player.level >= tier && !ownsMasteryTier(player, tier) && !drafts.some((d) => d.isMastery && d.level === tier)) {
+      if (S.player.level >= tier && !ownsMasteryTier(S.player, tier) && !drafts.some((d) => d.isMastery && d.level === tier)) {
         drafts.push({ reason: 'mastery', isMastery: true, level: tier });
       }
     }
     for (const d of drafts) openUpgradeDraft(d);
   }
 
-  let saveFailureShown = false;
   function saveCurrentCampaign() {
     const snap = buildCampaignSnapshot();
     if (!snap) return null;
     const saved = saveCampaignRun(snap);
-    if (!saved && !saveFailureShown) {
-      saveFailureShown = true; // once per session: the autosave retries every 3 s
+    if (!saved && !S.saveFailureShown) {
+      S.saveFailureShown = true; // once per session: the autosave retries every 3 s
       hud.showBanner('SAVE FAILED — BROWSER STORAGE IS FULL OR BLOCKED', 3200);
     }
     return saved;
@@ -222,7 +229,7 @@ async function boot() {
   }
 
   function syncAudioState() {
-    const isGameplay = hasEnteredArena && mode === 'playing' && !transitionState;
+    const isGameplay = S.hasEnteredArena && S.mode === 'playing' && !S.transitionState;
     audio.setAmbienceActive(isGameplay);
     audio.setMusicTheme(resolveDesiredMusicTheme());
     audio.setMusicActive(isGameplay);
@@ -230,55 +237,55 @@ async function boot() {
 
   function persistRunStats({ force = false, runIncrement = 0 } = {}) {
     const kills = monsterManager.kills || 0;
-    const gold = player?.gold || 0;
-    const level = player?.level || 1;
+    const gold = S.player?.gold || 0;
+    const level = S.player?.level || 1;
     const clearedList = Array.from(sceneManager.clearedDungeons);
-    maxRunCombo = Math.max(maxRunCombo, player?.combo || 0);
+    S.maxRunCombo = Math.max(S.maxRunCombo, S.player?.combo || 0);
 
-    const killsDelta = Math.max(0, kills - persistedRunKills);
-    const goldDelta = Math.max(0, gold - persistedRunGold);
+    const killsDelta = Math.max(0, kills - S.persistedRunKills);
+    const goldDelta = Math.max(0, gold - S.persistedRunGold);
     const changed =
       force ||
       runIncrement > 0 ||
       killsDelta > 0 ||
       goldDelta > 0 ||
-      level > lastPersistedLevel ||
-      maxRunCombo > records.maxCombo ||
-      clearedList.length > (records.dungeonsCleared || 0);
+      level > S.lastPersistedLevel ||
+      S.maxRunCombo > S.records.maxCombo ||
+      clearedList.length > (S.records.dungeonsCleared || 0);
 
     if (!changed) return false;
 
-    persistedRunKills += killsDelta;
-    persistedRunGold += goldDelta;
-    lastPersistedLevel = Math.max(lastPersistedLevel, level);
+    S.persistedRunKills += killsDelta;
+    S.persistedRunGold += goldDelta;
+    S.lastPersistedLevel = Math.max(S.lastPersistedLevel, level);
 
-    records = saveRunProgress({
-      bestWave: Math.max(records.bestWave || 0, clearedList.length + 1),
+    S.records = saveRunProgress({
+      bestWave: Math.max(S.records.bestWave || 0, clearedList.length + 1),
       bestLevel: level,
-      maxCombo: maxRunCombo,
+      maxCombo: S.maxRunCombo,
       killsDelta,
       goldDelta,
-      bestTimeSec: Math.floor(runTimeSec),
+      bestTimeSec: Math.floor(S.runTimeSec),
       dungeonsCleared: clearedList,
       clearedDungeons: clearedList,
-      unlockedTorment: Math.max(records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
+      unlockedTorment: Math.max(S.records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
       tormentLevel: sceneManager.tormentLevel || 0,
       runIncrement,
     });
 
-    if (hasEnteredArena) {
+    if (S.hasEnteredArena) {
       saveCurrentCampaign();
     }
     return true;
   }
 
   function startSceneTransition({ kind, targetId = null, campfire = null, useBurn = false, palette = PAL.arcane }) {
-    if (transitionState) return;
-    pendingCombatActions.length = 0;
+    if (S.transitionState) return;
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
 
     const mod = useBurn ? burnAwayMod : diamondWipeMod;
-    transitionState = {
+    S.transitionState = {
       kind,
       targetId,
       campfire,
@@ -294,15 +301,15 @@ async function boot() {
   }
 
   function buildDraftHeaderOpts(draftInfo) {
-    return buildDraftHeaderOptsOf(draftInfo, player);
+    return buildDraftHeaderOptsOf(draftInfo, S.player);
   }
 
   function openUpgradeDraft(draftInfo) {
-    if (activeDraft) {
-      pendingDrafts.push(draftInfo);
-      hud.showUpgrades(activeDraft.cards, {
-        ...activeDraft.headerOpts,
-        queuedCount: pendingDrafts.length,
+    if (S.activeDraft) {
+      S.pendingDrafts.push(draftInfo);
+      hud.showUpgrades(S.activeDraft.cards, {
+        ...S.activeDraft.headerOpts,
+        queuedCount: S.pendingDrafts.length,
       });
       return;
     }
@@ -310,13 +317,13 @@ async function boot() {
     const cards = Array.isArray(draftInfo?.cards) && draftInfo.cards.length > 0
       ? draftInfo.cards
       : isMastery
-        ? player.rollMasteries(draftInfo.level || player.level)
-        : player.rollUpgrades(3);
+        ? S.player.rollMasteries(draftInfo.level || S.player.level)
+        : S.player.rollUpgrades(3);
     const headerOpts = buildDraftHeaderOpts(draftInfo);
-    activeDraft = {
+    S.activeDraft = {
       reason: draftInfo?.reason || (isMastery ? 'mastery' : 'levelup'),
       isMastery,
-      level: draftInfo?.level ?? player.level,
+      level: draftInfo?.level ?? S.player.level,
       dungeonId: draftInfo?.dungeonId || null,
       cards,
       headerOpts,
@@ -324,7 +331,7 @@ async function boot() {
     audio.play(isMastery ? 'quest' : 'cardDeal');
     hud.showUpgrades(cards, {
       ...headerOpts,
-      queuedCount: pendingDrafts.length,
+      queuedCount: S.pendingDrafts.length,
     });
   }
 
@@ -339,7 +346,7 @@ async function boot() {
     camera,
     monsterManager,
     mgr: monsterManager,
-    player,
+    player: S.player,
     monsters: monsterManager.monsters,
     projectiles: monsterManager.projectiles,
     destructibles: monsterManager.destructibles,
@@ -349,7 +356,7 @@ async function boot() {
     addHitstop(dur, opts) {
       if (!dur || dur <= 0) return;
       // Boss kill, stagger and parry ({ major: true }) may freeze longer than ordinary hits
-      hitstopTimer = Math.max(hitstopTimer, Math.min(opts?.major ? 0.14 : 0.065, dur));
+      S.hitstopTimer = Math.max(S.hitstopTimer, Math.min(opts?.major ? 0.14 : 0.065, dur));
       if (dur >= 0.06) {
         input.rumble(
           Math.min(0.85, 0.28 + dur * 3.8),
@@ -387,7 +394,7 @@ async function boot() {
           : dungeonId === 'crypt_courtyard'
             ? PAL.fire
             : PAL.arcane;
-      audio.play('portal', { wx: player.wx });
+      audio.play('portal', { wx: S.player.wx });
       startSceneTransition({
         kind: 'enterDungeon',
         targetId: dungeonId,
@@ -401,7 +408,7 @@ async function boot() {
         hud.showBanner('CLEAR ALL 3 DUNGEONS TO UNLOCK BOSS RUSH', 1700);
         return;
       }
-      audio.play('portal', { wx: player.wx });
+      audio.play('portal', { wx: S.player.wx });
       startSceneTransition({
         kind: 'enterBossRush',
         useBurn: false,
@@ -409,7 +416,7 @@ async function boot() {
       });
     },
     requestExitDungeon() {
-      audio.play('portal', { wx: player.wx });
+      audio.play('portal', { wx: S.player.wx });
       startSceneTransition({
         kind: 'exitDungeon',
         useBurn: false,
@@ -432,12 +439,12 @@ async function boot() {
       if (clearedCount >= 3) {
         hud.showBanner('ALL 3 DUNGEONS CONQUERED! TORMENT & BOSS RUSH UNLOCKED!', 2400);
       }
-      openUpgradeDraft({ reason: 'dungeon', dungeonId, level: player.level });
+      openUpgradeDraft({ reason: 'dungeon', dungeonId, level: S.player.level });
     },
     onBossRushCleared(elapsedSec) {
-      const firstClear = records.bossRushBestSec == null;
+      const firstClear = S.records.bossRushBestSec == null;
       const sec = Math.max(1, Math.round(Number(elapsedSec) || 1));
-      records = saveRunProgress({
+      S.records = saveRunProgress({
         bossRushBestSec: sec,
         unlockedTorment: Math.max(3, sceneManager.unlockedTorment || 0),
         tormentLevel: sceneManager.tormentLevel || 0,
@@ -445,11 +452,11 @@ async function boot() {
       input.rumble(0.9, 0.75, 280);
       persistRunStats({ force: true });
       // The blessing pick is a one-time reward; repeat clears keep the legendary and cores drop
-      if (firstClear) openUpgradeDraft({ reason: 'dungeon', dungeonId: 'boss_rush', level: player.level });
+      if (firstClear) openUpgradeDraft({ reason: 'dungeon', dungeonId: 'boss_rush', level: S.player.level });
     },
     onWaveCleared(wave, wasBossWave) {
       persistRunStats({ force: true });
-      openUpgradeDraft({ reason: 'wave', wave, wasBossWave, level: player.level });
+      openUpgradeDraft({ reason: 'wave', wave, wasBossWave, level: S.player.level });
     },
     onChestOpened() {
       persistRunStats({ force: true });
@@ -480,50 +487,50 @@ async function boot() {
     return (
       sceneManager.unlockedTorment >= 3 ||
       sceneManager.clearedDungeons.size >= 3 ||
-      (records.unlockedTorment || 0) >= 3
+      (S.records.unlockedTorment || 0) >= 3
     );
   }
 
   function respawnCurrentZone() {
-    if (mode !== 'playing' || transitionState) return;
+    if (S.mode !== 'playing' || S.transitionState) return;
     audio.unlock();
     if (!sceneManager.isOverworld) {
       hud.showBanner('CAMP RESET WORKS ONLY IN THE OVERWORLD', 1400);
       return;
     }
-    if (player.hp <= 0 || isPlayerInCombat(player, monsterManager.monsters)) {
+    if (S.player.hp <= 0 || isPlayerInCombat(S.player, monsterManager.monsters)) {
       hud.showBanner("CAN'T RESET CAMPS IN COMBAT", 1300);
       return;
     }
     // syncWithScene rebuilds the camps only; unpicked drops and live event mobs are carried over
     const pickups = monsterManager.pickups.slice();
     const eventMobs = monsterManager.monsters.filter((m) => m.eventId && m.hp > 0);
-    monsterManager.syncWithScene(sceneManager.activeScene, combatCtx, player);
+    monsterManager.syncWithScene(sceneManager.activeScene, combatCtx, S.player);
     monsterManager.pickups.push(...pickups);
     monsterManager.monsters.push(...eventMobs);
-    audio.play('wave', { wx: player.wx });
+    audio.play('wave', { wx: S.player.wx });
     hud.showBanner('LIVING CAMPS RESET', 1500);
   }
 
   function toggleMenu(forceState) {
     if (
-      !hasEnteredArena ||
-      mode === 'mouse' ||
-      mode === 'map' ||
-      mode === 'inventory' ||
-      mode === 'npc' ||
-      mode === 'stash' ||
-      mode === 'title' ||
-      mode === 'select' ||
-      transitionState
+      !S.hasEnteredArena ||
+      S.mode === 'mouse' ||
+      S.mode === 'map' ||
+      S.mode === 'inventory' ||
+      S.mode === 'npc' ||
+      S.mode === 'stash' ||
+      S.mode === 'title' ||
+      S.mode === 'select' ||
+      S.transitionState
     ) {
       return;
     }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : mode !== 'menu';
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'menu';
     if (shouldOpen) {
-      if (mode !== 'menu') modeBeforeMenu = mode;
-      mode = 'menu';
-      pendingCombatActions.length = 0;
+      if (S.mode !== 'menu') S.modeBeforeMenu = S.mode;
+      S.mode = 'menu';
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
       audio.unlock();
       audio.play('select', { volume: 0.72 });
@@ -531,13 +538,13 @@ async function boot() {
       syncAudioState();
     } else {
       hud.closeMenu?.(false);
-      pendingCombatActions.length = 0;
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
-      mode =
-        hasEnteredArena && modeBeforeMenu === 'playing'
+      S.mode =
+        S.hasEnteredArena && S.modeBeforeMenu === 'playing'
           ? 'playing'
-          : hasEnteredArena
-            ? modeBeforeMenu
+          : S.hasEnteredArena
+            ? S.modeBeforeMenu
             : 'title';
       syncAudioState();
     }
@@ -545,113 +552,113 @@ async function boot() {
 
   function openHeroSelect() {
     // Switching rebuilds the hero, so it must not work as a free revive or a mid-fight escape
-    if (hasEnteredArena && (player.hp <= 0 || reviveTimer > 0 || isPlayerInCombat(player, monsterManager.monsters))) {
-      hud.showBanner(player.hp <= 0 || reviveTimer > 0 ? "CAN'T SWITCH HERO WHILE FALLEN" : "CAN'T SWITCH HERO IN COMBAT", 1300);
+    if (S.hasEnteredArena && (S.player.hp <= 0 || S.reviveTimer > 0 || isPlayerInCombat(S.player, monsterManager.monsters))) {
+      hud.showBanner(S.player.hp <= 0 || S.reviveTimer > 0 ? "CAN'T SWITCH HERO WHILE FALLEN" : "CAN'T SWITCH HERO IN COMBAT", 1300);
       return;
     }
     // The swap rebuilds the hero, and an open card pick (level-up, L5/L10 mastery) would be thrown away
-    if (hasEnteredArena && (activeDraft || pendingDrafts.length > 0)) {
+    if (S.hasEnteredArena && (S.activeDraft || S.pendingDrafts.length > 0)) {
       hud.showBanner('PICK YOUR BLESSING BEFORE SWITCHING HERO', 1500);
       return;
     }
-    mode = 'select';
-    pendingCombatActions.length = 0;
+    S.mode = 'select';
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
     syncAudioState();
-    heroVisualStyles = loadHeroVisualStyles();
+    S.heroVisualStyles = loadHeroVisualStyles();
     hud.showSelect(HEROES, {
-      ...(hasEnteredArena
-        ? { heroId: player.id, visualStyle: player.visualStyle }
+      ...(S.hasEnteredArena
+        ? { heroId: S.player.id, visualStyle: S.player.visualStyle }
         : {}),
-      visualStyles: heroVisualStyles,
+      visualStyles: S.heroVisualStyles,
     });
   }
 
   function closeHeroSelect() {
-    if (!hasEnteredArena) {
-      mode = 'title';
+    if (!S.hasEnteredArena) {
+      S.mode = 'title';
       hud.hideSelect();
       hud.showTitle(loadRecords(), HEROES, loadCampaignRun());
       syncAudioState();
       return;
     }
-    mode = 'playing';
-    pendingCombatActions.length = 0;
+    S.mode = 'playing';
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
     hud.hideSelect();
-    hud.setHeroMeta({ ...HEROES[player.id], visualStyle: player.visualStyle });
-    hud.setSelectedVisualStyle?.(player.visualStyle, player.id);
+    hud.setHeroMeta({ ...HEROES[S.player.id], visualStyle: S.player.visualStyle });
+    hud.setSelectedVisualStyle?.(S.player.visualStyle, S.player.id);
     syncAudioState();
     updateHud();
   }
 
   function toggleWorldMap(forceState) {
     if (
-      mode === 'menu' ||
-      mode === 'mouse' ||
-      mode === 'inventory' ||
-      mode === 'npc' ||
-      mode === 'stash' ||
-      mode === 'title' ||
-      (mode === 'select' && !hasEnteredArena) ||
-      transitionState
+      S.mode === 'menu' ||
+      S.mode === 'mouse' ||
+      S.mode === 'inventory' ||
+      S.mode === 'npc' ||
+      S.mode === 'stash' ||
+      S.mode === 'title' ||
+      (S.mode === 'select' && !S.hasEnteredArena) ||
+      S.transitionState
     ) {
       return;
     }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : mode !== 'map';
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'map';
     // Fallen: the map (and its fast travel, which refills HP) waits for the revive at the hearth
-    if (shouldOpen && hasEnteredArena && (player.hp <= 0 || reviveTimer > 0)) return;
+    if (shouldOpen && S.hasEnteredArena && (S.player.hp <= 0 || S.reviveTimer > 0)) return;
     if (shouldOpen) {
-      if (mode !== 'map') modeBeforeMap = mode;
-      mode = 'map';
-      pendingCombatActions.length = 0;
+      if (S.mode !== 'map') S.modeBeforeMap = S.mode;
+      S.mode = 'map';
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
       audio.unlock();
       audio.play('mapOpen');
       syncAudioState();
-      const mapState = sceneManager.getMinimapData(player, monsterManager.monsters);
+      const mapState = sceneManager.getMinimapData(S.player, monsterManager.monsters);
       hud.openWorldMap(mapState);
     } else {
       hud.closeWorldMap(false);
-      pendingCombatActions.length = 0;
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
-      mode =
-        hasEnteredArena && modeBeforeMap === 'playing'
+      S.mode =
+        S.hasEnteredArena && S.modeBeforeMap === 'playing'
           ? 'playing'
-          : hasEnteredArena
-            ? modeBeforeMap
+          : S.hasEnteredArena
+            ? S.modeBeforeMap
             : 'title';
       syncAudioState();
     }
   }
 
   function buildInventoryModalState() {
-    return buildInventoryModalStateOf(player);
+    return buildInventoryModalStateOf(S.player);
   }
 
   function buildNpcModalState(npc) {
-    return buildNpcModalStateOf(player, npc, activeNpc, sceneManager);
+    return buildNpcModalStateOf(S.player, npc, S.activeNpc, sceneManager);
   }
 
   function toggleInventory(forceState) {
     if (
-      !hasEnteredArena ||
-      mode === 'menu' ||
-      mode === 'mouse' ||
-      mode === 'map' ||
-      mode === 'npc' ||
-      mode === 'stash' ||
-      mode === 'title' ||
-      mode === 'select' ||
-      transitionState
+      !S.hasEnteredArena ||
+      S.mode === 'menu' ||
+      S.mode === 'mouse' ||
+      S.mode === 'map' ||
+      S.mode === 'npc' ||
+      S.mode === 'stash' ||
+      S.mode === 'title' ||
+      S.mode === 'select' ||
+      S.transitionState
     ) {
       return;
     }
-    const shouldOpen = typeof forceState === 'boolean' ? forceState : mode !== 'inventory';
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : S.mode !== 'inventory';
     if (shouldOpen) {
-      if (mode !== 'inventory') modeBeforeInventory = mode;
-      mode = 'inventory';
-      pendingCombatActions.length = 0;
+      if (S.mode !== 'inventory') S.modeBeforeInventory = S.mode;
+      S.mode = 'inventory';
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
       audio.unlock();
       audio.play('mapOpen');
@@ -659,25 +666,25 @@ async function boot() {
       hud.openInventory(buildInventoryModalState());
     } else {
       hud.closeInventory(false);
-      pendingCombatActions.length = 0;
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
-      mode =
-        hasEnteredArena && modeBeforeInventory === 'playing'
+      S.mode =
+        S.hasEnteredArena && S.modeBeforeInventory === 'playing'
           ? 'playing'
-          : hasEnteredArena
-            ? modeBeforeInventory
+          : S.hasEnteredArena
+            ? S.modeBeforeInventory
             : 'title';
       syncAudioState();
     }
   }
 
   function openNpcDialog(npc) {
-    if (!npc || !hasEnteredArena || transitionState || player.hp <= 0) return;
+    if (!npc || !S.hasEnteredArena || S.transitionState || S.player.hp <= 0) return;
     persistRunStats(); // bank gold picked up since the last 3 s save before any of it is spent
-    activeNpc = npc;
-    if (mode !== 'npc') modeBeforeNpc = mode;
-    mode = 'npc';
-    pendingCombatActions.length = 0;
+    S.activeNpc = npc;
+    if (S.mode !== 'npc') S.modeBeforeNpc = S.mode;
+    S.mode = 'npc';
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
     audio.unlock();
     audio.play('select');
@@ -686,61 +693,61 @@ async function boot() {
   }
 
   function closeNpcDialog() {
-    activeNpc = null;
+    S.activeNpc = null;
     hud.closeNpcModal(false);
-    pendingCombatActions.length = 0;
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
-    mode =
-      hasEnteredArena && modeBeforeNpc === 'playing'
+    S.mode =
+      S.hasEnteredArena && S.modeBeforeNpc === 'playing'
         ? 'playing'
-        : hasEnteredArena
-          ? modeBeforeNpc
+        : S.hasEnteredArena
+          ? S.modeBeforeNpc
           : 'title';
     syncAudioState();
   }
 
   function buildStashModalState() {
-    return buildStashModalStateOf(player, accountStash);
+    return buildStashModalStateOf(S.player, S.accountStash);
   }
 
   function openStashDialog() {
-    if (!hasEnteredArena || transitionState || player.hp <= 0) return;
+    if (!S.hasEnteredArena || S.transitionState || S.player.hp <= 0) return;
     persistRunStats(); // same as openNpcDialog: count fresh gold before it can be spent
-    if (mode !== 'stash') modeBeforeStash = mode;
-    mode = 'stash';
-    pendingCombatActions.length = 0;
+    if (S.mode !== 'stash') S.modeBeforeStash = S.mode;
+    S.mode = 'stash';
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
     audio.unlock();
-    audio.play('chestOpen', { wx: player.wx });
+    audio.play('chestOpen', { wx: S.player.wx });
     syncAudioState();
     hud.openStashModal(buildStashModalState());
   }
 
   function closeStashDialog() {
     hud.closeStashModal(false);
-    pendingCombatActions.length = 0;
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
-    mode =
-      hasEnteredArena && modeBeforeStash === 'playing'
+    S.mode =
+      S.hasEnteredArena && S.modeBeforeStash === 'playing'
         ? 'playing'
-        : hasEnteredArena
-          ? modeBeforeStash
+        : S.hasEnteredArena
+          ? S.modeBeforeStash
           : 'title';
     syncAudioState();
   }
 
   function toggleSprint() {
-    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
+    if (S.mode !== 'playing' || S.transitionState || S.activeDraft || S.player.hp <= 0) return;
     audio.unlock();
-    player.toggleSprint(null, combatCtx);
+    S.player.toggleSprint(null, combatCtx);
     audio.play('select', { volume: 0.7 });
     updateHud();
   }
 
   function toggleWeaponStance() {
-    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
+    if (S.mode !== 'playing' || S.transitionState || S.activeDraft || S.player.hp <= 0) return;
     audio.unlock();
-    const nextStance = player.toggleWeaponStance?.(combatCtx);
+    const nextStance = S.player.toggleWeaponStance?.(combatCtx);
     if (nextStance) {
       input.rumble(0.32, 0.24, 90);
       persistRunStats({ force: true });
@@ -749,9 +756,9 @@ async function boot() {
   }
 
   function triggerQuickPotion(kind) {
-    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
+    if (S.mode !== 'playing' || S.transitionState || S.activeDraft || S.player.hp <= 0) return;
     audio.unlock();
-    const res = player.usePotion(kind, combatCtx);
+    const res = S.player.usePotion(kind, combatCtx);
     if (!res?.ok) {
       if (res?.reason === 'empty') {
         audio.play('error');
@@ -770,8 +777,8 @@ async function boot() {
     audio.play('select');
 
     const id = HEROES[heroId] ? heroId : 'knight';
-    const isFirstEntry = !hasEnteredArena;
-    const prevPlayer = player;
+    const isFirstEntry = !S.hasEnteredArena;
+    const prevPlayer = S.player;
     if (!isFirstEntry && prevPlayer && prevPlayer.id !== id) {
       // Off-class gear goes to the backpack; a full pack would auto-salvage it into gold, so refuse instead
       const offClass = ['weapon', 'helm', 'ring', 'rune'].filter((slot) => {
@@ -792,42 +799,42 @@ async function boot() {
     const chosenStyle =
       typeof requestedStyle === 'string' && requestedStyle.trim()
         ? requestedStyle.trim().toLowerCase()
-        : heroVisualStyles[id] || getHeroVisualStyle(id);
-    heroVisualStyles = saveHeroVisualStyle(id, chosenStyle);
-    const finalStyle = heroVisualStyles[id] || chosenStyle;
+        : S.heroVisualStyles[id] || getHeroVisualStyle(id);
+    S.heroVisualStyles = saveHeroVisualStyle(id, chosenStyle);
+    const finalStyle = S.heroVisualStyles[id] || chosenStyle;
 
-    player = createPlayer(id, {
+    S.player = createPlayer(id, {
       wx: clamped.wx,
       wz: clamped.wz,
       visualStyle: finalStyle,
     });
-    player.weaponStance = resolveHeroStance(id, player.weaponStance);
-    combatCtx.player = player;
-    reviveTimer = 0;
-    hitstopTimer = 0;
-    activeNpc = null;
-    activeDraft = null;
-    pendingDrafts.length = 0;
+    S.player.weaponStance = resolveHeroStance(id, S.player.weaponStance);
+    combatCtx.player = S.player;
+    S.reviveTimer = 0;
+    S.hitstopTimer = 0;
+    S.activeNpc = null;
+    S.activeDraft = null;
+    S.pendingDrafts.length = 0;
     hud.hideUpgrades();
     hud.closeMenu?.(false);
     hud.closeInventory(false);
     hud.closeNpcModal(false);
     hud.closeStashModal(false);
-    pendingCombatActions.length = 0;
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
 
     if (isFirstEntry) {
-      runTimeSec = 0;
-      maxRunCombo = 0;
-      persistedRunKills = 0;
-      persistedRunGold = 0;
-      lastPersistedLevel = 1;
+      S.runTimeSec = 0;
+      S.maxRunCombo = 0;
+      S.persistedRunKills = 0;
+      S.persistedRunGold = 0;
+      S.lastPersistedLevel = 1;
       clearCampaignRun();
-      sceneManager.reset(combatCtx, player, {
-        unlockedTorment: records.unlockedTorment || 0,
-        tormentLevel: sceneManager.tormentLevel ?? records.tormentLevel ?? 0,
+      sceneManager.reset(combatCtx, S.player, {
+        unlockedTorment: S.records.unlockedTorment || 0,
+        tormentLevel: sceneManager.tormentLevel ?? S.records.tormentLevel ?? 0,
       });
-      hasEnteredArena = true;
+      S.hasEnteredArena = true;
       persistRunStats({ force: true, runIncrement: 1 });
     } else if (prevPlayer) {
       // Preserve full Phase 6-13 run progression when switching champions or visual models mid-adventure
@@ -838,39 +845,39 @@ async function boot() {
         delete prevRun.weaponStance;
       }
       prevRun.visualStyle = finalStyle;
-      player.restoreRunData(prevRun);
-      player.setVisualStyle?.(finalStyle, false);
-      player.weaponStance = resolveHeroStance(id, player.weaponStance);
+      S.player.restoreRunData(prevRun);
+      S.player.setVisualStyle?.(finalStyle, false);
+      S.player.weaponStance = resolveHeroStance(id, S.player.weaponStance);
       for (const slot of ['weapon', 'helm', 'ring', 'rune']) {
-        const eq = player.equipment?.[slot];
+        const eq = S.player.equipment?.[slot];
         if (eq && eq.hero && eq.hero !== 'all' && eq.hero !== id) {
-          player.equipment[slot] = null;
-          giveItemToPlayer(player, eq, combatCtx);
+          S.player.equipment[slot] = null;
+          giveItemToPlayer(S.player, eq, combatCtx);
         }
       }
-      player.recomputeStats();
+      S.player.recomputeStats();
       // Same HP/resource share and the same cooldowns as before the switch: switching is not a free heal
-      player.hp = Math.max(1, Math.round(player.maxHp * (prevPlayer.hp / Math.max(1, prevPlayer.maxHp))));
-      player.resource = Math.round(player.maxResource * (prevPlayer.resource / Math.max(1, prevPlayer.maxResource)));
-      for (const s of player.skills) {
+      S.player.hp = Math.max(1, Math.round(S.player.maxHp * (prevPlayer.hp / Math.max(1, prevPlayer.maxHp))));
+      S.player.resource = Math.round(S.player.maxResource * (prevPlayer.resource / Math.max(1, prevPlayer.maxResource)));
+      for (const s of S.player.skills) {
         const prevSkill = prevPlayer.skills?.find((p) => p.key === s.key);
         if (prevSkill) s.cooldown = Math.min(s.maxCooldown, prevSkill.cooldown);
       }
-      player.blinkCooldown = prevPlayer.blinkCooldown || 0;
+      S.player.blinkCooldown = prevPlayer.blinkCooldown || 0;
       persistRunStats({ force: true });
     }
 
-    mode = 'playing';
-    hud.setHeroMeta({ ...HEROES[id], visualStyle: player.visualStyle });
-    hud.setSelectedVisualStyle?.(player.visualStyle, id);
+    S.mode = 'playing';
+    hud.setHeroMeta({ ...HEROES[id], visualStyle: S.player.visualStyle });
+    hud.setSelectedVisualStyle?.(S.player.visualStyle, id);
     hud.hideSelect();
-    camera.snap(player.wx, player.wz);
+    camera.snap(S.player.wx, S.player.wz);
     syncAudioState();
     updateHud();
     if (!isFirstEntry) reopenDrafts();
 
     if (isFirstEntry) {
-      audio.play('wave', { wx: player.wx });
+      audio.play('wave', { wx: S.player.wx });
       hud.showBanner(`BASTION HAVEN — ${HEROES[id].name.toUpperCase()}`, 1900);
     } else {
       hud.showBanner(`${HEROES[id].name.toUpperCase()} READY`, 1400);
@@ -890,34 +897,34 @@ async function boot() {
     const fallbackSpawn = sceneManager.overworld.spawnPoint;
     const wx = save.playerPos?.wx ?? save.worldState?.playerPos?.wx ?? fallbackSpawn.wx;
     const wz = save.playerPos?.wz ?? save.worldState?.playerPos?.wz ?? fallbackSpawn.wz;
-    const styleForRun = save.visualStyle || heroVisualStyles[heroId] || getHeroVisualStyle(heroId);
-    heroVisualStyles = saveHeroVisualStyle(heroId, styleForRun);
-    const resolvedRunStyle = heroVisualStyles[heroId] || styleForRun;
+    const styleForRun = save.visualStyle || S.heroVisualStyles[heroId] || getHeroVisualStyle(heroId);
+    S.heroVisualStyles = saveHeroVisualStyle(heroId, styleForRun);
+    const resolvedRunStyle = S.heroVisualStyles[heroId] || styleForRun;
 
-    player = createPlayer(heroId, {
+    S.player = createPlayer(heroId, {
       wx,
       wz,
       visualStyle: resolvedRunStyle,
     });
-    combatCtx.player = player;
-    player.restoreRunData({ ...save, visualStyle: resolvedRunStyle });
-    player.setVisualStyle?.(resolvedRunStyle, false);
-    player.weaponStance = resolveHeroStance(heroId, save.weaponStance ?? player.weaponStance);
-    player.recomputeStats?.();
-    sceneManager.restoreWorldState(save.worldState || save, combatCtx, player);
+    combatCtx.player = S.player;
+    S.player.restoreRunData({ ...save, visualStyle: resolvedRunStyle });
+    S.player.setVisualStyle?.(resolvedRunStyle, false);
+    S.player.weaponStance = resolveHeroStance(heroId, save.weaponStance ?? S.player.weaponStance);
+    S.player.recomputeStats?.();
+    sceneManager.restoreWorldState(save.worldState || save, combatCtx, S.player);
 
-    runTimeSec = Number.isFinite(save.runTimeSec) ? save.runTimeSec : 0;
-    maxRunCombo = Math.max(0, save.maxCombo || 0);
-    persistedRunKills = save.kills || 0;
-    persistedRunGold = save.gold || 0;
-    lastPersistedLevel = player.level || 1;
-    monsterManager.kills = Math.max(monsterManager.kills || 0, persistedRunKills);
+    S.runTimeSec = Number.isFinite(save.runTimeSec) ? save.runTimeSec : 0;
+    S.maxRunCombo = Math.max(0, save.maxCombo || 0);
+    S.persistedRunKills = save.kills || 0;
+    S.persistedRunGold = save.gold || 0;
+    S.lastPersistedLevel = S.player.level || 1;
+    monsterManager.kills = Math.max(monsterManager.kills || 0, S.persistedRunKills);
 
-    reviveTimer = 0;
-    hitstopTimer = 0;
-    activeNpc = null;
-    activeDraft = null;
-    pendingDrafts.length = 0;
+    S.reviveTimer = 0;
+    S.hitstopTimer = 0;
+    S.activeNpc = null;
+    S.activeDraft = null;
+    S.pendingDrafts.length = 0;
     hud.hideUpgrades();
     hud.closeMenu?.(false);
     hud.closeInventory(false);
@@ -925,24 +932,24 @@ async function boot() {
     hud.closeStashModal(false);
     hud.closeWorldMap(false);
     hud.closeMouseConfig();
-    pendingCombatActions.length = 0;
+    S.pendingCombatActions.length = 0;
     input.consumeActions();
 
-    hasEnteredArena = true;
-    mode = 'playing';
+    S.hasEnteredArena = true;
+    S.mode = 'playing';
     hud.hideTitle();
     hud.hideSelect();
-    hud.setHeroMeta({ ...HEROES[heroId], visualStyle: player.visualStyle });
-    hud.setSelectedVisualStyle?.(player.visualStyle, heroId);
+    hud.setHeroMeta({ ...HEROES[heroId], visualStyle: S.player.visualStyle });
+    hud.setSelectedVisualStyle?.(S.player.visualStyle, heroId);
     syncViewportSize();
-    camera.snap(player.wx, player.wz);
+    camera.snap(S.player.wx, S.player.wz);
     syncAudioState();
     updateHud();
 
     reopenDrafts(save.pendingDrafts);
 
-    const zone = sceneManager.getZoneName(player.wx, player.wz);
-    hud.showBanner(`RESUMED AT ${zone.toUpperCase()} — LVL ${player.level}`, 1900);
+    const zone = sceneManager.getZoneName(S.player.wx, S.player.wz);
+    hud.showBanner(`RESUMED AT ${zone.toUpperCase()} — LVL ${S.player.level}`, 1900);
   }
 
   const hud = createHUD({
@@ -957,12 +964,12 @@ async function boot() {
     onSelectVisualStyle(styleId, heroId) {
       audio.unlock();
       audio.play('select', { volume: 0.72 });
-      const targetId = HEROES[heroId] ? heroId : hud.getSelectedHeroId?.() || player.id;
-      heroVisualStyles = saveHeroVisualStyle(targetId, styleId);
-      if (player && player.id === targetId && typeof player.setVisualStyle === 'function') {
-        player.setVisualStyle(heroVisualStyles[targetId] || styleId, false);
+      const targetId = HEROES[heroId] ? heroId : hud.getSelectedHeroId?.() || S.player.id;
+      S.heroVisualStyles = saveHeroVisualStyle(targetId, styleId);
+      if (S.player && S.player.id === targetId && typeof S.player.setVisualStyle === 'function') {
+        S.player.setVisualStyle(S.heroVisualStyles[targetId] || styleId, false);
         updateHud();
-        if (hasEnteredArena) {
+        if (S.hasEnteredArena) {
           saveCurrentCampaign();
         }
       }
@@ -972,15 +979,15 @@ async function boot() {
     },
     onPickUpgrade(card) {
       audio.unlock();
-      const draft = activeDraft;
-      activeDraft = null;
+      const draft = S.activeDraft;
+      S.activeDraft = null;
       const isMastery = Boolean(draft?.isMastery || draft?.reason === 'mastery');
       if (card) {
         if (isMastery) {
-          player.applyMastery(card, combatCtx);
+          S.player.applyMastery(card, combatCtx);
           input.rumble(0.55, 0.4, 150);
         } else {
-          player.applyUpgrade(card, combatCtx);
+          S.player.applyUpgrade(card, combatCtx);
         }
       }
       persistRunStats({ force: true });
@@ -993,8 +1000,8 @@ async function boot() {
         hud.showBanner(`${card.name.toUpperCase()} ACQUIRED`, 1300);
       }
 
-      if (pendingDrafts.length > 0) {
-        const nextDraft = pendingDrafts.shift();
+      if (S.pendingDrafts.length > 0) {
+        const nextDraft = S.pendingDrafts.shift();
         openUpgradeDraft(nextDraft);
         return;
       }
@@ -1003,8 +1010,8 @@ async function boot() {
     },
     onInteract() {
       audio.unlock();
-      if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
-      sceneManager.interact(player, combatCtx);
+      if (S.mode !== 'playing' || S.transitionState || S.activeDraft || S.player.hp <= 0) return;
+      sceneManager.interact(S.player, combatCtx);
     },
     onToggleMap(forceState) {
       toggleWorldMap(forceState);
@@ -1013,15 +1020,15 @@ async function boot() {
       audio.unlock();
       if (!campfire) return;
       // Travel refills HP and resource at the campfire, so it must not be a mid-fight escape and heal
-      if (player.hp <= 0 || reviveTimer > 0 || isPlayerInCombat(player, monsterManager.monsters)) {
+      if (S.player.hp <= 0 || S.reviveTimer > 0 || isPlayerInCombat(S.player, monsterManager.monsters)) {
         toggleWorldMap(false);
         hud.showBanner("CAN'T FAST TRAVEL IN COMBAT", 1300);
         return;
       }
-      mode = 'playing';
-      pendingCombatActions.length = 0;
+      S.mode = 'playing';
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
-      audio.play('blink', { wx: player.wx });
+      audio.play('blink', { wx: S.player.wx });
       startSceneTransition({
         kind: 'fastTravel',
         campfire,
@@ -1038,7 +1045,7 @@ async function boot() {
     },
     onEquipItem(item, bagIndex) {
       audio.unlock();
-      const res = player.equipItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
+      const res = S.player.equipItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
       if (!res?.ok && res?.reason === 'wrong_hero') {
         audio.play('error');
       } else if (res?.ok) {
@@ -1049,7 +1056,7 @@ async function boot() {
     },
     onSalvageItem(item, bagIndex) {
       audio.unlock();
-      const res = player.salvageItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
+      const res = S.player.salvageItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
       if (res?.ok) {
         hud.showBanner(`SALVAGED +${res.gold}G`, 1100);
         persistRunStats({ force: true });
@@ -1062,7 +1069,7 @@ async function boot() {
     },
     onBlacksmithUpgrade(offerId) {
       audio.unlock();
-      const res = applyBlacksmithUpgrade(player, offerId, combatCtx);
+      const res = applyBlacksmithUpgrade(S.player, offerId, combatCtx);
       if (!res?.ok && res?.reason === 'insufficient_gold') {
         audio.play('error');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
@@ -1072,11 +1079,11 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       }
-      return buildNpcModalState(activeNpc);
+      return buildNpcModalState(S.activeNpc);
     },
     onBlacksmithEnchant(targetRef, element) {
       audio.unlock();
-      const res = enchantItem(player, targetRef, element, combatCtx);
+      const res = enchantItem(S.player, targetRef, element, combatCtx);
       if (!res?.ok) {
         audio.play('error');
         if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 80 GOLD TO ENCHANT', 1200);
@@ -1086,11 +1093,11 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       }
-      return buildNpcModalState(activeNpc);
+      return buildNpcModalState(S.activeNpc);
     },
     onBlacksmithFuse(indices) {
       audio.unlock();
-      const res = fuseBackpackItems(player, indices, combatCtx);
+      const res = fuseBackpackItems(S.player, indices, combatCtx);
       if (!res?.ok) {
         audio.play('error');
         if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 60 GOLD TO FUSE', 1200);
@@ -1101,13 +1108,13 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       }
-      return buildNpcModalState(activeNpc);
+      return buildNpcModalState(S.activeNpc);
     },
     onStashStore(bagIdx, item) {
       audio.unlock();
-      const res = stashStoreItem(player, Number.isInteger(bagIdx) ? bagIdx : item, accountStash, combatCtx);
+      const res = stashStoreItem(S.player, Number.isInteger(bagIdx) ? bagIdx : item, S.accountStash, combatCtx);
       if (res?.ok) {
-        accountStash = saveAccountStash(accountStash);
+        S.accountStash = saveAccountStash(S.accountStash);
         persistRunStats({ force: true });
         updateHud();
       } else if (res?.reason === 'stash_full') {
@@ -1117,9 +1124,9 @@ async function boot() {
     },
     onStashTake(stashIdx, item) {
       audio.unlock();
-      const res = stashTakeItem(player, Number.isInteger(stashIdx) ? stashIdx : item, accountStash, combatCtx);
+      const res = stashTakeItem(S.player, Number.isInteger(stashIdx) ? stashIdx : item, S.accountStash, combatCtx);
       if (res?.ok) {
-        accountStash = saveAccountStash(accountStash);
+        S.accountStash = saveAccountStash(S.accountStash);
         persistRunStats({ force: true });
         updateHud();
       } else if (res?.reason === 'backpack_full') {
@@ -1134,11 +1141,11 @@ async function boot() {
       audio.unlock();
       audio.play('select');
       const next = sceneManager.setTormentLevel(tier, combatCtx);
-      records = saveRunProgress({
-        unlockedTorment: Math.max(records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
+      S.records = saveRunProgress({
+        unlockedTorment: Math.max(S.records.unlockedTorment || 0, sceneManager.unlockedTorment || 0),
         tormentLevel: next,
       });
-      if (hasEnteredArena) {
+      if (S.hasEnteredArena) {
         saveCurrentCampaign();
       }
       const tierNames = ['NORMAL', 'TORMENT I', 'TORMENT II', 'TORMENT III'];
@@ -1147,7 +1154,7 @@ async function boot() {
     },
     onStartBossRush() {
       audio.unlock();
-      if (!hasEnteredArena) {
+      if (!S.hasEnteredArena) {
         const existing = loadCampaignRun();
         if (existing) {
           continueSavedRun(existing);
@@ -1155,7 +1162,7 @@ async function boot() {
           enterWithHero('knight');
         }
       } else {
-        mode = 'playing';
+        S.mode = 'playing';
         hud.closeMenu?.(false);
         hud.closeWorldMap(false);
         hud.closeInventory(false);
@@ -1173,7 +1180,7 @@ async function boot() {
     },
     onAlchemistBuy(offerId) {
       audio.unlock();
-      const res = buyAlchemistOffer(player, offerId, combatCtx);
+      const res = buyAlchemistOffer(S.player, offerId, combatCtx);
       if (!res?.ok && res?.reason === 'insufficient_gold') {
         audio.play('error');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
@@ -1183,29 +1190,29 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       }
-      return buildNpcModalState(activeNpc);
+      return buildNpcModalState(S.activeNpc);
     },
     onQuestAction(action) {
       audio.unlock();
       if (action === 'claim') {
-        const res = claimQuest(player, combatCtx);
+        const res = claimQuest(S.player, combatCtx);
         if (res?.ok) {
           persistRunStats({ force: true });
           updateHud();
         }
       } else if (action === 'accept') {
-        const res = acceptQuest(player, combatCtx);
+        const res = acceptQuest(S.player, combatCtx);
         if (res?.ok) {
           audio.play('select');
           persistRunStats({ force: true });
           updateHud();
         }
       }
-      return buildNpcModalState(activeNpc);
+      return buildNpcModalState(S.activeNpc);
     },
     onTriggerAction(actionKey) {
       audio.unlock();
-      if (mode !== 'playing' || transitionState) return;
+      if (S.mode !== 'playing' || S.transitionState) return;
       input.pushUiAction(actionKey);
     },
     onRespawnWave() {
@@ -1229,16 +1236,16 @@ async function boot() {
     onUpdateMouseBinds(nextBinds) {
       audio.unlock();
       audio.play('select');
-      mouseBinds = saveMouseBinds(nextBinds);
-      input.setMouseBinds(mouseBinds);
-      hud.setMouseBinds(mouseBinds);
+      S.mouseBinds = saveMouseBinds(nextBinds);
+      input.setMouseBinds(S.mouseBinds);
+      hud.setMouseBinds(S.mouseBinds);
     },
     onChangeGamepadBinds(nextBinds) {
       audio.unlock();
       audio.play('select');
-      gamepadBinds = saveGamepadBinds(nextBinds);
-      gamepad.setBinds(gamepadBinds);
-      hud.setGamepadBinds(gamepadBinds);
+      S.gamepadBinds = saveGamepadBinds(nextBinds);
+      gamepad.setBinds(S.gamepadBinds);
+      hud.setGamepadBinds(S.gamepadBinds);
     },
     onOpenMenu(isOpen) {
       toggleMenu(Boolean(isOpen));
@@ -1246,21 +1253,21 @@ async function boot() {
     onOpenMouseConfig(isOpen) {
       audio.unlock();
       audio.play('select');
-      pendingCombatActions.length = 0;
+      S.pendingCombatActions.length = 0;
       input.consumeActions();
       if (isOpen) {
-        if (mode !== 'mouse') modeBeforeMouse = mode;
-        mode = 'mouse';
+        if (S.mode !== 'mouse') S.modeBeforeMouse = S.mode;
+        S.mode = 'mouse';
         hud.setGamepadBinds(gamepad.getBinds());
         hud.setGamepadStatus(gamepad.getStatus());
         syncAudioState();
       } else {
         hud.closeMenu?.(false);
-        mode =
-          hasEnteredArena && (modeBeforeMouse === 'playing' || modeBeforeMouse === 'menu')
+        S.mode =
+          S.hasEnteredArena && (S.modeBeforeMouse === 'playing' || S.modeBeforeMouse === 'menu')
             ? 'playing'
-            : hasEnteredArena
-              ? modeBeforeMouse
+            : S.hasEnteredArena
+              ? S.modeBeforeMouse
               : 'title';
         syncAudioState();
       }
@@ -1268,18 +1275,18 @@ async function boot() {
   });
 
   const onEscapeCapture = (e) => {
-    if (e.key !== 'Escape' || e.repeat || transitionState) return;
-    if (mode === 'select') {
+    if (e.key !== 'Escape' || e.repeat || S.transitionState) return;
+    if (S.mode === 'select') {
       e.preventDefault();
       e.stopImmediatePropagation?.();
       audio.unlock();
       audio.play('select');
       closeHeroSelect();
-    } else if (mode === 'playing') {
+    } else if (S.mode === 'playing') {
       e.preventDefault();
       e.stopImmediatePropagation?.();
       toggleMenu(true);
-    } else if (mode === 'title' && !isConfirmDialogOpen()) {
+    } else if (S.mode === 'title' && !isConfirmDialogOpen()) {
       e.preventDefault();
       e.stopImmediatePropagation?.();
     }
@@ -1288,18 +1295,17 @@ async function boot() {
 
   // Alt+Tab or a hidden tab pauses into the menu (toggleMenu also turns music and ambience off)
   // A loss during a scene transition is held until the transition ends (flag, not hasFocus(): headless has no focus)
-  let focusLostPending = false;
   const onFocusLost = () => {
-    if (mode !== 'playing') return;
-    if (transitionState) focusLostPending = true;
+    if (S.mode !== 'playing') return;
+    if (S.transitionState) S.focusLostPending = true;
     else toggleMenu(true);
   };
   const onFocusGained = () => {
-    focusLostPending = false;
+    S.focusLostPending = false;
   };
   const onVisibilityChange = () => {
     if (document.hidden) onFocusLost();
-    else focusLostPending = false;
+    else S.focusLostPending = false;
   };
   window.addEventListener('blur', onFocusLost);
   window.addEventListener('focus', onFocusGained);
@@ -1332,31 +1338,31 @@ async function boot() {
   // Initial viewport calibration, Overworld camp sync, and Title Screen
   syncViewportSize();
   const initialSave = loadCampaignRun();
-  const { bootUnlockedTorment, bootTormentLevel } = resolveBootTorment(records, initialSave);
-  sceneManager.reset(combatCtx, player, {
+  const { bootUnlockedTorment, bootTormentLevel } = resolveBootTorment(S.records, initialSave);
+  sceneManager.reset(combatCtx, S.player, {
     unlockedTorment: bootUnlockedTorment,
     tormentLevel: bootTormentLevel,
   });
-  camera.snap(player.wx, player.wz);
-  hud.setHeroMeta({ ...HEROES.knight, visualStyle: player.visualStyle });
-  hud.setSelectedVisualStyle?.(player.visualStyle, 'knight');
-  hud.setMouseBinds(mouseBinds);
-  hud.setGamepadBinds(gamepadBinds);
+  camera.snap(S.player.wx, S.player.wz);
+  hud.setHeroMeta({ ...HEROES.knight, visualStyle: S.player.visualStyle });
+  hud.setSelectedVisualStyle?.(S.player.visualStyle, 'knight');
+  hud.setMouseBinds(S.mouseBinds);
+  hud.setGamepadBinds(S.gamepadBinds);
   hud.setGamepadStatus(gamepad.getStatus());
   hud.setFullscreenState(Boolean(document.fullscreenElement));
   hud.showTitle(
     {
-      ...records,
+      ...S.records,
       unlockedTorment: bootUnlockedTorment,
       tormentLevel: bootTormentLevel,
-      bossRushUnlocked: bootUnlockedTorment >= 3 || (records.dungeonsCleared || 0) >= 3,
+      bossRushUnlocked: bootUnlockedTorment >= 3 || (S.records.dungeonsCleared || 0) >= 3,
     },
     HEROES,
     initialSave
   );
 
   function separatePlayerFromWorld() {
-    separatePlayerFromWorldOf(player, camera, monsterManager, sceneManager);
+    separatePlayerFromWorldOf(S.player, camera, monsterManager, sceneManager);
   }
 
   function processSystemAndQueueActions() {
@@ -1365,7 +1371,7 @@ async function boot() {
       const act = rawActions[i];
       if (act.startsWith('nav')) {
         // Pad menu navigation, only while an overlay or the card pick is up (in combat the D-pad and A keep their binds)
-        if (!transitionState && (mode !== 'playing' || activeDraft)) {
+        if (!S.transitionState && (S.mode !== 'playing' || S.activeDraft)) {
           padNavigate(act);
           // The A that picks a card must not also reach interact once the pick has closed the cards
           if (act === 'navConfirm') return;
@@ -1391,30 +1397,30 @@ async function boot() {
       }
       if (act === 'toggleSelect') {
         if (
-          mode === 'menu' ||
-          mode === 'mouse' ||
-          mode === 'map' ||
-          mode === 'inventory' ||
-          mode === 'npc' ||
-          mode === 'stash' ||
-          transitionState
+          S.mode === 'menu' ||
+          S.mode === 'mouse' ||
+          S.mode === 'map' ||
+          S.mode === 'inventory' ||
+          S.mode === 'npc' ||
+          S.mode === 'stash' ||
+          S.transitionState
         ) {
           continue;
         }
         audio.unlock();
         audio.play('select');
-        if (mode === 'select') {
+        if (S.mode === 'select') {
           closeHeroSelect();
-        } else if (mode === 'playing') {
+        } else if (S.mode === 'playing') {
           openHeroSelect();
         }
         return;
       }
       // An open level-up/mastery pick pauses the game: only the system actions above go through
-      if (mode !== 'playing' || transitionState || activeDraft) continue;
+      if (S.mode !== 'playing' || S.transitionState || S.activeDraft) continue;
       if (act === 'interact') {
-        if (player.hp > 0) {
-          sceneManager.interact(player, combatCtx);
+        if (S.player.hp > 0) {
+          sceneManager.interact(S.player, combatCtx);
         }
         continue;
       }
@@ -1438,35 +1444,35 @@ async function boot() {
         respawnCurrentZone();
         continue;
       }
-      pendingCombatActions.push(act);
+      S.pendingCombatActions.push(act);
     }
   }
 
   function flushCombatActions() {
-    if (mode !== 'playing' || transitionState || pendingCombatActions.length === 0) return;
-    while (pendingCombatActions.length > 0) {
-      const act = pendingCombatActions.shift();
-      if (player.hp > 0) {
-        player.triggerAction(act, combatCtx, input);
+    if (S.mode !== 'playing' || S.transitionState || S.pendingCombatActions.length === 0) return;
+    while (S.pendingCombatActions.length > 0) {
+      const act = S.pendingCombatActions.shift();
+      if (S.player.hp > 0) {
+        S.player.triggerAction(act, combatCtx, input);
       }
     }
   }
 
   function buildQuestGuideState() {
-    return buildQuestGuideStateOf(player, sceneManager);
+    return buildQuestGuideStateOf(S.player, sceneManager);
   }
 
   function buildZoneInfo(aliveEnemies = 0) {
-    return buildZoneInfoOf(aliveEnemies, player, sceneManager, monsterManager);
+    return buildZoneInfoOf(aliveEnemies, S.player, sceneManager, monsterManager);
   }
 
   function updateHud() {
-    const minimapData = sceneManager.getMinimapData(player, monsterManager.monsters);
+    const minimapData = sceneManager.getMinimapData(S.player, monsterManager.monsters);
     const nearby =
-      mode === 'playing' && !transitionState
-        ? sceneManager.getNearbyInteractable(player.wx, player.wz)
+      S.mode === 'playing' && !S.transitionState
+        ? sceneManager.getNearbyInteractable(S.player.wx, S.player.wz)
         : null;
-    const rawTarget = monsterManager.getTargetEnemy(player);
+    const rawTarget = monsterManager.getTargetEnemy(S.player);
     const target =
       rawTarget &&
       rawTarget.kind === 'dummy' &&
@@ -1496,13 +1502,13 @@ async function boot() {
           : 'courtyard';
 
     hud.updateState({
-      ...player.getHudSnapshot(),
+      ...S.player.getHudSnapshot(),
       quests: questSnap,
       quest: activeQuest,
       questGuide,
       minimapGuide,
-      playerPos: { wx: player.wx, wz: player.wz },
-      materials: { ...(player.materials || {}) },
+      playerPos: { wx: S.player.wx, wz: S.player.wz },
+      materials: { ...(S.player.materials || {}) },
       zoneInfo,
       wave: isBossRush ? monsterManager.bossRushWave || 1 : monsterManager.wave,
       kills: monsterManager.kills,
@@ -1514,9 +1520,9 @@ async function boot() {
       totalDungeons: minimapData.totalDungeons,
       minimapData,
       interactPrompt: nearby ? nearby.label : null,
-      runTimeSec,
-      dayTime,
-      dayPhase: resolveDayPhase(dayTime),
+      runTimeSec: S.runTimeSec,
+      dayTime: S.dayTime,
+      dayPhase: resolveDayPhase(S.dayTime),
       tormentLevel: sceneManager.tormentLevel,
       unlockedTorment: sceneManager.unlockedTorment,
       bossRushUnlocked: isBossRushUnlocked(),
@@ -1524,7 +1530,7 @@ async function boot() {
       bossRushTimeSec: isBossRush ? Math.max(0, monsterManager.bossRushElapsed || 0) : null,
       bossRushWave: isBossRush ? monsterManager.bossRushWave || 1 : null,
       gamepadConnected: input.isGamepadConnected(),
-      stashModal: mode === 'stash' ? buildStashModalState() : null,
+      stashModal: S.mode === 'stash' ? buildStashModalState() : null,
       boss,
       targetEnemy: target
         ? {
@@ -1547,22 +1553,22 @@ async function boot() {
   function renderCurrentFrame() {
     const activeScene = sceneManager.activeScene;
     const region = sceneManager.isOverworld
-      ? sceneManager.getRegionAt?.(player.wx, player.wz)
+      ? sceneManager.getRegionAt?.(S.player.wx, S.player.wz)
       : null;
     const weather = sceneManager.isOverworld
       ? region?.weather ?? activeScene?.weather ?? 'clear'
       : activeScene?.weather ?? 'clear';
     const nearby =
-      mode === 'playing' && !transitionState && player.hp > 0
-        ? sceneManager.getNearbyInteractable(player.wx, player.wz)
+      S.mode === 'playing' && !S.transitionState && S.player.hp > 0
+        ? sceneManager.getNearbyInteractable(S.player.wx, S.player.wz)
         : null;
     const { minimapGuide } = buildQuestGuideState();
 
     renderer.render(
       {
         scene: activeScene,
-        player,
-        companion: player?.companion || null,
+        player: S.player,
+        companion: S.player?.companion || null,
         monsters: monsterManager.monsters,
         destructibles: monsterManager.destructibles,
         pickups: monsterManager.pickups,
@@ -1572,7 +1578,7 @@ async function boot() {
         stash: activeScene?.stash || activeScene?.stashChest || null,
         bossShrine: activeScene?.bossShrine || null,
         poisonPools: sceneManager.isOverworld ? activeScene?.poisonPools || [] : [],
-        dayTime,
+        dayTime: S.dayTime,
         weather,
         chests: activeScene?.chests || [],
         levers: activeScene?.levers || [],
@@ -1584,54 +1590,52 @@ async function boot() {
         projectiles: monsterManager.projectiles,
         worldFx: monsterManager.worldFx,
         floatingTexts: monsterManager.floatingTexts,
-        aimCursor: mode === 'playing' && !transitionState ? player.aimCursor : null,
-        overlayFx,
-        transitionFx: transitionState ? transitionState.fx : null,
+        aimCursor: S.mode === 'playing' && !S.transitionState ? S.player.aimCursor : null,
+        overlayFx: S.overlayFx,
+        transitionFx: S.transitionState ? S.transitionState.fx : null,
       },
       camera,
       activeScene
     );
   }
 
-  let wasGamepadCapturing = false;
   const MENU_MODES = new Set(['menu', 'inventory', 'map', 'npc', 'stash', 'mouse']);
-  let menuFrameNo = 0;
 
   // Each phase is guarded (src/app/frame-guard.js): one bad frame logs and shows an error box, and the
   // loop keeps running instead of freezing the canvas for good.
   function tick(now) {
     try {
-      const rawDt = (now - lastTime) / 1000;
-      lastTime = now;
+      const rawDt = (now - S.lastTime) / 1000;
+      S.lastTime = now;
       const dt = Math.min(0.05, Math.max(0, rawDt));
       runPhase('input', readFrameInput);
       runPhase('update', updateFrame, dt);
       // behind the 86-94% opaque menu overlays the world is redrawn at ~15 Hz instead of every frame
-      const behindMenu = MENU_MODES.has(mode) && !transitionState;
-      if (!behindMenu || (menuFrameNo++ & 3) === 0) runPhase('render', renderCurrentFrame);
+      const behindMenu = MENU_MODES.has(S.mode) && !S.transitionState;
+      if (!behindMenu || (S.menuFrameNo++ & 3) === 0) runPhase('render', renderCurrentFrame);
       runPhase('hud', updateHud);
     } finally {
-      rafId = requestAnimationFrame(tick);
+      S.rafId = requestAnimationFrame(tick);
     }
   }
 
   function readFrameInput() {
-    const capturingGamepad = Boolean(mode === 'mouse' && hud.isGamepadCapturing?.());
+    const capturingGamepad = Boolean(S.mode === 'mouse' && hud.isGamepadCapturing?.());
     if (capturingGamepad) {
-      wasGamepadCapturing = true;
+      S.wasGamepadCapturing = true;
       const pressed = gamepad.readCapturePress();
       if (pressed !== null) {
         audio.unlock();
         audio.play('select', { volume: 0.78 });
         hud.applyCapturedGamepadButton(pressed);
       }
-      pendingCombatActions.length = 0;
-    } else if (wasGamepadCapturing) {
-      wasGamepadCapturing = false;
+      S.pendingCombatActions.length = 0;
+    } else if (S.wasGamepadCapturing) {
+      S.wasGamepadCapturing = false;
       input.consumeActions();
-      pendingCombatActions.length = 0;
+      S.pendingCombatActions.length = 0;
     } else {
-      input.pollGamepad(player);
+      input.pollGamepad(S.player);
       processSystemAndQueueActions();
     }
     hud.setGamepadStatus(gamepad.getStatus());
@@ -1639,51 +1643,51 @@ async function boot() {
 
   function updateFrame(dt) {
     // Screen-space overlay FX
-    for (let i = overlayFx.length - 1; i >= 0; i--) {
-      const ov = overlayFx[i];
+    for (let i = S.overlayFx.length - 1; i >= 0; i--) {
+      const ov = S.overlayFx[i];
       ov.fx?.update?.(dt);
-      if (ov.fx?.done?.()) overlayFx.splice(i, 1);
+      if (ov.fx?.done?.()) S.overlayFx.splice(i, 1);
     }
 
     // Active diamond-wipe / burn-away transition (Dungeon entry/exit, Boss Rush, Campfire fast travel)
-    if (transitionState) {
-      transitionState.fx.update(dt);
+    if (S.transitionState) {
+      S.transitionState.fx.update(dt);
       sceneManager.update(dt, null, combatCtx);
       camera.update(dt);
 
-      if (!transitionState.swapped && transitionState.fx.t >= transitionState.swapAt) {
-        transitionState.swapped = true;
-        if (transitionState.kind === 'enterDungeon') {
-          sceneManager.enterDungeon(transitionState.targetId, player, combatCtx);
-          audio.play('doorOpen', { wx: player.wx });
-        } else if (transitionState.kind === 'enterBossRush') {
-          sceneManager.enterBossRush(player, combatCtx);
-          audio.play('bossIntro', { wx: player.wx });
-        } else if (transitionState.kind === 'exitDungeon') {
-          sceneManager.exitDungeon(player, combatCtx);
-        } else if (transitionState.kind === 'fastTravel') {
-          sceneManager.fastTravel(transitionState.campfire, player, combatCtx);
+      if (!S.transitionState.swapped && S.transitionState.fx.t >= S.transitionState.swapAt) {
+        S.transitionState.swapped = true;
+        if (S.transitionState.kind === 'enterDungeon') {
+          sceneManager.enterDungeon(S.transitionState.targetId, S.player, combatCtx);
+          audio.play('doorOpen', { wx: S.player.wx });
+        } else if (S.transitionState.kind === 'enterBossRush') {
+          sceneManager.enterBossRush(S.player, combatCtx);
+          audio.play('bossIntro', { wx: S.player.wx });
+        } else if (S.transitionState.kind === 'exitDungeon') {
+          sceneManager.exitDungeon(S.player, combatCtx);
+        } else if (S.transitionState.kind === 'fastTravel') {
+          sceneManager.fastTravel(S.transitionState.campfire, S.player, combatCtx);
         }
-        camera.snap(player.wx, player.wz);
+        camera.snap(S.player.wx, S.player.wz);
       }
 
-      if (transitionState.fx.done?.()) {
-        transitionState = null;
+      if (S.transitionState.fx.done?.()) {
+        S.transitionState = null;
         syncAudioState();
         persistRunStats({ force: true });
-        if (focusLostPending) {
-          focusLostPending = false;
+        if (S.focusLostPending) {
+          S.focusLostPending = false;
           onFocusLost();
         }
       }
-    } else if (mode === 'title' || (mode === 'select' && !hasEnteredArena)) {
+    } else if (S.mode === 'title' || (S.mode === 'select' && !S.hasEnteredArena)) {
       // Live animated Bastion Haven behind Title / initial Champion Select
       sceneManager.update(dt, null, combatCtx);
-      player.update(dt, IDLE_INPUT, combatCtx);
+      S.player.update(dt, IDLE_INPUT, combatCtx);
       monsterManager.update(dt, null, combatCtx);
-      camera.follow(player.wx, player.wz, dt);
+      camera.follow(S.player.wx, S.player.wz, dt);
       camera.update(dt);
-    } else if (mode !== 'playing' || activeDraft) {
+    } else if (S.mode !== 'playing' || S.activeDraft) {
       // Combat paused during Inventory, NPC Shop/Quest, Stash, World Map, Mouse Config, mid-run Hero Select,
       // or an open level-up/mastery card pick
       sceneManager.update(dt, null, combatCtx);
@@ -1699,24 +1703,24 @@ async function boot() {
         if (ft.fx?.done?.() || ft.done?.()) monsterManager.floatingTexts.splice(i, 1);
       }
       camera.update(dt);
-    } else if (hitstopTimer > 0) {
+    } else if (S.hitstopTimer > 0) {
       // Dramatic impact freeze: pause actors/combat while keeping screenshake & slow ambient fire
-      hitstopTimer = Math.max(0, hitstopTimer - dt);
+      S.hitstopTimer = Math.max(0, S.hitstopTimer - dt);
       sceneManager.update(dt * 0.25, null, combatCtx);
       camera.update(dt);
     } else {
-      runTimeSec += dt;
-      timePersistAcc += dt;
-      dayTime = (dayTime + dt / 150) % 1;
+      S.runTimeSec += dt;
+      S.timePersistAcc += dt;
+      S.dayTime = (S.dayTime + dt / 150) % 1;
 
       flushCombatActions();
-      sceneManager.update(dt, player, combatCtx);
+      sceneManager.update(dt, S.player, combatCtx);
 
-      if (player.hp <= 0) {
-        if (reviveTimer <= 0) {
-          reviveTimer = 1.8;
+      if (S.player.hp <= 0) {
+        if (S.reviveTimer <= 0) {
+          S.reviveTimer = 1.8;
           input.rumble(0.85, 0.7, 260);
-          audio.play('gameOver', { wx: player.wx });
+          audio.play('gameOver', { wx: S.player.wx });
           persistRunStats({ force: true });
           hud.showBanner(
             sceneManager.isOverworld
@@ -1725,45 +1729,45 @@ async function boot() {
             1750
           );
         } else {
-          reviveTimer -= dt;
-          if (reviveTimer <= 0) {
-            reviveTimer = 0;
-            player.revive();
+          S.reviveTimer -= dt;
+          if (S.reviveTimer <= 0) {
+            S.reviveTimer = 0;
+            S.player.revive();
             if (!sceneManager.isOverworld) {
-              sceneManager.exitDungeon(player, combatCtx);
+              sceneManager.exitDungeon(S.player, combatCtx);
             }
             const cf = sceneManager.lastCampfire;
             if (cf) {
-              const safe = sceneManager.clampPos(cf.wx, cf.wz, player.radius || 10);
-              player.wx = safe.wx;
-              player.wz = safe.wz;
+              const safe = sceneManager.clampPos(cf.wx, cf.wz, S.player.radius || 10);
+              S.player.wx = safe.wx;
+              S.player.wz = safe.wz;
             }
-            camera.snap(player.wx, player.wz);
-            audio.play('campfire', { wx: player.wx });
+            camera.snap(S.player.wx, S.player.wz);
+            audio.play('campfire', { wx: S.player.wx });
             hud.showBanner(
               `REVIVED AT ${(cf?.name || 'BASTION HAVEN').toUpperCase()}`,
               1500
             );
           }
         }
-        player.update(dt, IDLE_INPUT, combatCtx);
+        S.player.update(dt, IDLE_INPUT, combatCtx);
       } else {
-        player.update(dt, input, combatCtx);
+        S.player.update(dt, input, combatCtx);
       }
 
-      monsterManager.update(dt, player, combatCtx);
+      monsterManager.update(dt, S.player, combatCtx);
       separatePlayerFromWorld();
 
-      if (timePersistAcc >= 3.0) {
-        timePersistAcc = 0;
+      if (S.timePersistAcc >= 3.0) {
+        S.timePersistAcc = 0;
         // kills and gold are flushed here too; persistRunStats already saves the campaign when it writes
-        if (!persistRunStats({ force: Math.floor(runTimeSec) > records.bestTimeSec })) saveCurrentCampaign();
+        if (!persistRunStats({ force: Math.floor(S.runTimeSec) > S.records.bestTimeSec })) saveCurrentCampaign();
       } else {
-        maxRunCombo = Math.max(maxRunCombo, player?.combo || 0); // a combo peak can fade before the next flush
+        S.maxRunCombo = Math.max(S.maxRunCombo, S.player?.combo || 0); // a combo peak can fade before the next flush
       }
 
       audio.setMusicTheme(resolveDesiredMusicTheme());
-      camera.follow(player.wx, player.wz, dt);
+      camera.follow(S.player.wx, S.player.wz, dt);
       camera.update(dt);
     }
   }
@@ -1771,13 +1775,13 @@ async function boot() {
   // Initial sync & render before first rAF tick
   updateHud();
   renderCurrentFrame();
-  rafId = requestAnimationFrame(tick);
+  S.rafId = requestAnimationFrame(tick);
 
   window.addEventListener(
     'beforeunload',
     () => {
       persistRunStats({ force: true });
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(S.rafId);
       resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('fullscreenchange', onFullscreenChange);

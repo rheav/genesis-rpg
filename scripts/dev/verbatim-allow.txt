@@ -1,10 +1,85 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 74 (sceneManager worldPersistence.js):
-createSceneManager  # 3 inner functions moved to worldPersistence.js; the facade binds them with (...a) => fn(W, ...a); the syncSceneChests/getOrCreateDungeon bindings and the persistence-only imports went with them
-createSceneManager.exportWorldState  # moved to worldPersistence.js with W as 1st param; syncSceneChests(...) became syncSceneChests(W, ...)
-createSceneManager.restoreWorldState  # moved to worldPersistence.js with W as 1st param; setUnlockedTorment, unlockCampfire, syncSceneChests and getOrCreateDungeon calls now pass W
-createSceneManager.reset  # moved to worldPersistence.js as resetWorld (the plan's name) with W as 1st param; body unchanged; the facade keeps the "reset" key
-createSceneManager.syncSceneChests  # binding dropped: its only callers moved to worldPersistence.js, which imports chestActions.syncSceneChests
-createSceneManager.getOrCreateDungeon  # binding dropped: its only caller moved to worldPersistence.js, which imports travel.getOrCreateDungeon
+# Step 75 (main.js state object S, in place in boot): the 35 boot closure variables became fields of one const S literal.
+boot  # 35 closure lets/queues became one const S literal at the old 'let mode' position; mouseBinds, gamepadBinds, heroVisualStyles and player are const locals feeding it; every reference is now S.<name>
+boot.mouseBinds  # let became const: the initial value is passed into the S literal; later reads/writes use S.mouseBinds
+boot.gamepadBinds  # let became const: the initial value is passed into the S literal; later reads/writes use S.gamepadBinds
+boot.heroVisualStyles  # let became const: the initial value is passed into the S literal; later reads/writes use S.heroVisualStyles
+boot.player  # let became const: the initial value is passed into the S literal; later reads/writes use S.player
+boot.mode  # closure variable is now field S.mode of the S literal (same initializer)
+boot.modeBeforeMenu  # closure variable is now field S.modeBeforeMenu of the S literal (same initializer)
+boot.modeBeforeMouse  # closure variable is now field S.modeBeforeMouse of the S literal (same initializer)
+boot.modeBeforeMap  # closure variable is now field S.modeBeforeMap of the S literal (same initializer)
+boot.modeBeforeInventory  # closure variable is now field S.modeBeforeInventory of the S literal (same initializer)
+boot.modeBeforeNpc  # closure variable is now field S.modeBeforeNpc of the S literal (same initializer)
+boot.modeBeforeStash  # closure variable is now field S.modeBeforeStash of the S literal (same initializer)
+boot.activeNpc  # closure variable is now field S.activeNpc of the S literal (same initializer)
+boot.hasEnteredArena  # closure variable is now field S.hasEnteredArena of the S literal (same initializer)
+boot.dayTime  # closure variable is now field S.dayTime of the S literal (same initializer)
+boot.hitstopTimer  # closure variable is now field S.hitstopTimer of the S literal (same initializer)
+boot.reviveTimer  # closure variable is now field S.reviveTimer of the S literal (same initializer)
+boot.rafId  # closure variable is now field S.rafId of the S literal (same initializer)
+boot.lastTime  # closure variable is now field S.lastTime of the S literal (same initializer)
+boot.records  # closure variable is now field S.records of the S literal (same initializer)
+boot.accountStash  # closure variable is now field S.accountStash of the S literal (same initializer)
+boot.runTimeSec  # closure variable is now field S.runTimeSec of the S literal (same initializer)
+boot.maxRunCombo  # closure variable is now field S.maxRunCombo of the S literal (same initializer)
+boot.persistedRunKills  # closure variable is now field S.persistedRunKills of the S literal (same initializer)
+boot.persistedRunGold  # closure variable is now field S.persistedRunGold of the S literal (same initializer)
+boot.lastPersistedLevel  # closure variable is now field S.lastPersistedLevel of the S literal (same initializer)
+boot.timePersistAcc  # closure variable is now field S.timePersistAcc of the S literal (same initializer)
+boot.activeDraft  # closure variable is now field S.activeDraft of the S literal (same initializer)
+boot.pendingDrafts  # closure variable is now field S.pendingDrafts of the S literal (same initializer)
+boot.transitionState  # closure variable is now field S.transitionState of the S literal (same initializer)
+boot.overlayFx  # const queue is now field S.overlayFx of the S literal (same [] initializer, mutated in place as before)
+boot.pendingCombatActions  # closure variable is now field S.pendingCombatActions of the S literal (same initializer)
+boot.syncViewportSize  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildCampaignSnapshot  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.reopenDrafts  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.saveFailureShown  # closure variable is now field S.saveFailureShown of the S literal (same initializer)
+boot.saveCurrentCampaign  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.syncAudioState  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.persistRunStats  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.startSceneTransition  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildDraftHeaderOpts  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.openUpgradeDraft  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.combatCtx  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.isBossRushUnlocked  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.respawnCurrentZone  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.toggleMenu  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.openHeroSelect  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.closeHeroSelect  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.toggleWorldMap  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildInventoryModalState  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildNpcModalState  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.toggleInventory  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.openNpcDialog  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.closeNpcDialog  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildStashModalState  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.openStashDialog  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.closeStashDialog  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.toggleSprint  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.toggleWeaponStance  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.triggerQuickPotion  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.enterWithHero  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.continueSavedRun  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.hud  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.onEscapeCapture  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.focusLostPending  # closure variable is now field S.focusLostPending of the S literal (same initializer)
+boot.onFocusLost  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.onFocusGained  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.onVisibilityChange  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.{ bootUnlockedTorment , bootTormentLevel }  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.separatePlayerFromWorld  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.processSystemAndQueueActions  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.flushCombatActions  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildQuestGuideState  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.buildZoneInfo  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.updateHud  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.renderCurrentFrame  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.wasGamepadCapturing  # closure variable is now field S.wasGamepadCapturing of the S literal (same initializer)
+boot.menuFrameNo  # closure variable is now field S.menuFrameNo of the S literal (same initializer)
+boot.tick  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.readFrameInput  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
+boot.updateFrame  # references to boot closure variables rewritten to S.<name> by the to-state-object codemod; nothing else changed
