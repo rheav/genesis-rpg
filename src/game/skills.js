@@ -8,12 +8,6 @@ import {
 } from '../../vendor/pixelfx/src/core/index.js';
 
 import * as swordSlashMod from '../../vendor/pixelfx/src/fx/melee/sword-slash.js';
-import * as doubleSlashMod from '../../vendor/pixelfx/src/fx/melee/double-slash.js';
-import * as heavyCleaveMod from '../../vendor/pixelfx/src/fx/melee/heavy-cleave.js';
-import * as swordComboMod from '../../vendor/pixelfx/src/fx/moves/sword-combo.js';
-import * as dashStrikeMod from '../../vendor/pixelfx/src/fx/moves/dash-strike.js';
-import * as groundPoundMod from '../../vendor/pixelfx/src/fx/moves/ground-pound.js';
-import * as groundSlamMod from '../../vendor/pixelfx/src/fx/impacts/ground-slam.js';
 import * as divineShieldMod from '../../vendor/pixelfx/src/fx/holy/divine-shield.js';
 
 import * as fireballThrowMod from '../../vendor/pixelfx/src/fx/moves/fireball-throw.js';
@@ -23,13 +17,11 @@ import * as spellChargeMod from '../../vendor/pixelfx/src/fx/arcane/spell-charge
 import * as frostNovaMod from '../../vendor/pixelfx/src/fx/ice/frost-nova.js';
 import * as lightningCallMod from '../../vendor/pixelfx/src/fx/moves/lightning-call.js';
 import * as lightningStrikeMod from '../../vendor/pixelfx/src/fx/lightning/lightning-strike.js';
-import * as thunderclapMod from '../../vendor/pixelfx/src/fx/lightning/thunderclap.js';
 import * as forceFieldMod from '../../vendor/pixelfx/src/fx/scifi/force-field.js';
 import * as blinkOutMod from '../../vendor/pixelfx/src/fx/arcane/blink-out.js';
 import * as blinkInMod from '../../vendor/pixelfx/src/fx/arcane/blink-in.js';
 
 import * as hitSparkMod from '../../vendor/pixelfx/src/fx/impacts/hit-spark.js';
-import * as earthSpikeMod from '../../vendor/pixelfx/src/fx/nature/earth-spike.js';
 import * as poofMod from '../../vendor/pixelfx/src/fx/spawn/poof.js';
 import * as arrowShotMod from '../../vendor/pixelfx/src/fx/moves/arrow-shot.js';
 import * as arrowMod from '../../vendor/pixelfx/src/fx/projectiles/arrow.js';
@@ -45,7 +37,6 @@ import * as holySmiteMod from '../../vendor/pixelfx/src/fx/moves/holy-smite.js';
 import * as smiteMod from '../../vendor/pixelfx/src/fx/holy/smite.js';
 import * as poisonCloudMod from '../../vendor/pixelfx/src/fx/nature/poison-cloud.js';
 import * as scytheReapMod from '../../vendor/pixelfx/src/fx/melee/scythe-reap.js';
-import * as arcaneOrbMod from '../../vendor/pixelfx/src/fx/arcane/arcane-orb.js';
 import * as blessedHammerMod from '../../vendor/pixelfx/src/fx/holy/blessed-hammer.js';
 import * as consecrationMod from '../../vendor/pixelfx/src/fx/holy/consecration.js';
 import * as celestialCleaveMod from '../../vendor/pixelfx/src/fx/holy/celestial-cleave.js';
@@ -58,15 +49,17 @@ import * as hexSigilMod from '../../vendor/pixelfx/src/fx/shadow/hex-sigil.js';
 import * as blackHoleMod from '../../vendor/pixelfx/src/fx/shadow/black-hole.js';
 import * as darkExplosionMod from '../../vendor/pixelfx/src/fx/shadow/dark-explosion.js';
 import { getActiveMasteryForSkill } from './upgrades.js';
-import { advanceAlongWorld, clampPosSafe, emitSfx, getCombatWorld, getWorldBounds, getZScale, seed, snapYaw, spawnFloatingText, spawnWorldFx, syncPlayerYawFromAim } from './skills/world.js';
-import { DEFENSE_POSES, buildActorFromPose, buildBoxActor, cleanPose } from './skills/actors.js';
+import { advanceAlongWorld, clampPosSafe, emitSfx, getCombatWorld, getWorldBounds, getZScale, seed, spawnFloatingText, spawnWorldFx, syncPlayerYawFromAim } from './skills/world.js';
+import { DEFENSE_POSES, buildActorFromPose, cleanPose } from './skills/actors.js';
 import { PLAGUE_PAL, VOID_PAL } from './skills/palettes.js';
 import { findBestAimPoint, getPlayerAimVector, resolveActionAngle, resolveTargetedPoint } from './skills/aim.js';
-import { applyDamageToMonster, hitDestructiblesInBox, hitMonstersInBox, spawnScorchedPool, triggerChainArc } from './skills/damage.js';
+import { applyDamageToMonster, hitDestructiblesInBox, hitMonstersInBox, spawnScorchedPool } from './skills/damage.js';
 import { applyStatusToMonster, clearMonsterStatus } from './skills/status.js';
 import { spawnMageProjectile } from './skills/projectiles.js';
 import { stopPlayerDefense, tryParryProjectiles } from './skills/defense.js';
 import { setPlayerSprint } from './skills/mobility.js';
+import { startKnightBladeCombo, startKnightDashStrike, startKnightGroundPound, startKnightSlash, updateBladeCombo, updateDashStrike, updateGroundPound, updateSwordSlash } from './skills/classes/knight.js';
+import { startKnightBloodCleave, startKnightHolySmite, startKnightSeismicTremor, startKnightStormDash, updateBloodCleave, updateHolySmite, updateSeismicTremor, updateStormDash } from './skills/classes/knightMasteries.js';
 
 // ---- Player action state machine
 
@@ -573,95 +566,6 @@ function startMageShatterLance(player, input, ctx) {
   return true;
 }
 
-function startKnightHolySmite(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  const target = clampPosSafe(player.wx + aim.dirX * 48, player.wz + aim.dirZ * 26, 20, ctx);
-  player.action = {
-    kind: 'skill',
-    id: 'holy-smite',
-    elapsed: 0,
-    actT: -0.1,
-    duration: 0.72,
-    cancelAt: 0.6,
-    angle,
-    targetWx: target.wx,
-    targetWz: target.wz,
-    smote: false,
-  };
-  emitSfx(ctx, 'parry', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightSeismicTremor(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.invulnTimer = Math.max(player.invulnTimer, 0.36);
-  player.action = {
-    kind: 'skill',
-    id: 'seismic-tremor',
-    elapsed: 0,
-    actT: -0.12,
-    duration: 0.78,
-    cancelAt: 0.66,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    spikesDone: 0,
-  };
-  emitSfx(ctx, 'swing', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightStormDash(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.invulnTimer = Math.max(player.invulnTimer, 0.3);
-  player.action = {
-    kind: 'skill',
-    id: 'storm-dash',
-    elapsed: 0,
-    actT: -0.1,
-    duration: 0.54,
-    cancelAt: 0.44,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    dashDist: 165,
-    dashedDist: 0,
-    ghostTimer: 0,
-    arcTimer: 0,
-    hitSet: new Set(),
-    slashSpawned: false,
-  };
-  emitSfx(ctx, 'dash', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightBloodCleave(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.invulnTimer = Math.max(player.invulnTimer, 0.28);
-  player.action = {
-    kind: 'skill',
-    id: 'blood-cleave',
-    elapsed: 0,
-    actT: -0.1,
-    duration: 0.58,
-    cancelAt: 0.46,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    dashDist: 84,
-    dashedDist: 0,
-    ghostTimer: 0,
-    hitSet: new Set(),
-    cleaved: false,
-  };
-  emitSfx(ctx, 'dash', player.wx, player.combo || 0);
-  return true;
-}
-
 function startRangerVenomRain(player, input, ctx) {
   const aim = findBestAimPoint(player, input, ctx, 360);
   const rawAim = input?.getAimWorld?.();
@@ -743,91 +647,6 @@ function startRangerFrostFangs(player, input, ctx) {
     hitsDone: 0,
   };
   emitSfx(ctx, 'dagger', player.wx, player.combo || 0);
-  return true;
-}
-
-// ---- Knight Attacks & Skills
-
-function startKnightSlash(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.action = {
-    kind: 'atk',
-    id: 'sword-slash',
-    elapsed: 0,
-    actT: -0.18,
-    duration: 0.56,
-    cancelAt: 0.42,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    fxSpawned: false,
-    hitDone: false,
-    stepped: false,
-  };
-  emitSfx(ctx, 'swing', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightBladeCombo(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.action = {
-    kind: 'skill',
-    id: 'blade-combo',
-    elapsed: 0,
-    actT: -0.14,
-    duration: 1.62,
-    cancelAt: 1.48,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    stage: 0,
-    hitFlags: [false, false, false, false],
-    fxFlags: [false, false, false],
-  };
-  emitSfx(ctx, 'comboSlash', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightDashStrike(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  const angle = syncPlayerYawFromAim(player, aim.angle);
-  player.invulnTimer = Math.max(player.invulnTimer, 0.24);
-  player.action = {
-    kind: 'skill',
-    id: 'dash-strike',
-    elapsed: 0,
-    actT: -0.12,
-    duration: 0.56,
-    cancelAt: 0.46,
-    dirX: aim.dirX,
-    dirZ: aim.dirZ,
-    angle,
-    dashDist: 128,
-    dashedDist: 0,
-    ghostTimer: 0,
-    hitSet: new Set(),
-    slashSpawned: false,
-  };
-  emitSfx(ctx, 'dash', player.wx, player.combo || 0);
-  return true;
-}
-
-function startKnightGroundPound(player, input, ctx) {
-  const aim = getPlayerAimVector(player, input, ctx);
-  syncPlayerYawFromAim(player, aim.angle);
-  player.invulnTimer = Math.max(player.invulnTimer, 0.36);
-  player.action = {
-    kind: 'skill',
-    id: 'ground-pound',
-    elapsed: 0,
-    actT: -0.15,
-    duration: 0.85,
-    cancelAt: 0.74,
-    slammed: false,
-  };
-  emitSfx(ctx, 'swing', player.wx, player.combo || 0);
   return true;
 }
 
@@ -1563,323 +1382,13 @@ export function updatePlayerAction(player, dt, ctx) {
 
   act.elapsed += dt;
 
-  // ---- Knight Sword Slash
-  if (act.id === 'sword-slash') {
-    const dirX = act.dirX ?? player.face;
-    const dirZ = act.dirZ ?? 0;
-    const windSpeed = act.actT < 0 ? 1.35 : 0.85;
-    act.actT += dt * windSpeed;
-    if (!act.fxSpawned && act.actT >= 0) {
-      act.fxSpawned = true;
-      const fxAngle = resolveActionAngle(act, player, ctx);
-      const fx = createFx(swordSlashMod, {
-        x: 0,
-        y: 0,
-        flip: false,
-        light: 0.38,
-        seed: seed(),
-      });
-      player.fxList.push({ fx, rotate2d: true, angle: fxAngle, pivotY: -18 });
-    }
-    if (!act.stepped && act.actT >= 0.01) {
-      act.stepped = true;
-      advanceAlongWorld(player, dirX * 6, dirZ * 6, ctx);
-    }
-    if (!act.hitDone && act.actT >= 0.06) {
-      act.hitDone = true;
-      const res = hitMonstersInBox(
-        player,
-        player.wx + dirX * 26,
-        player.wz + dirZ * 20,
-        38,
-        28,
-        13,
-        { critChance: 0.12, knockback: 105, postureDmg: 10 },
-        ctx
-      );
-      if (res.hits > 0) {
-        player.resource = Math.min(player.maxResource, player.resource + Math.min(12, res.hits * 4));
-        ctx?.addHitstop?.(res.anyCrit ? 0.085 : 0.045);
-        ctx?.addShake?.(res.anyCrit ? 1.4 : 0.75, 0.14);
-      }
-    }
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(swordSlashMod.act.poses, act.actT), 1, player.yaw);
-  }
+  if (act.id === 'sword-slash') return updateSwordSlash(player, dt, ctx, act);
 
-  // ---- Knight Skill 1: Blade Combo
-  if (act.id === 'blade-combo') {
-    const dirX = act.dirX ?? player.face;
-    const dirZ = act.dirZ ?? 0;
-    const fxAngle = resolveActionAngle(act, player, ctx);
-    const speed = act.actT < 0 ? 1.8 : 1.0;
-    act.actT += dt * speed;
+  if (act.id === 'blade-combo') return updateBladeCombo(player, dt, ctx, act);
 
-    // 3 chained FX + 4 hit beats matching sword-combo timing (0.06, 0.56, 0.66, 1.375)
-    if (!act.fxFlags[0] && act.actT >= 0) {
-      act.fxFlags[0] = true;
-      player.fxList.push({
-        fx: createFx(swordSlashMod, { x: 0, y: 0, flip: false, light: 0.38, seed: seed() }),
-        rotate2d: true,
-        angle: fxAngle,
-        pivotY: -18,
-      });
-    }
-    if (!act.hitFlags[0] && act.actT >= 0.06) {
-      act.hitFlags[0] = true;
-      advanceAlongWorld(player, dirX * 12, dirZ * 10, ctx);
-      const r1 = hitMonstersInBox(
-        player,
-        player.wx + dirX * 28,
-        player.wz + dirZ * 22,
-        40,
-        26,
-        17,
-        { critChance: 0.14, knockback: 60, postureDmg: 10 },
-        ctx
-      );
-      if (r1.hits > 0) {
-        ctx?.addHitstop?.(0.04);
-        ctx?.addShake?.(0.8, 0.11);
-      }
-    }
+  if (act.id === 'dash-strike') return updateDashStrike(player, dt, ctx, act);
 
-    if (!act.fxFlags[1] && act.actT >= 0.5) {
-      act.fxFlags[1] = true;
-      emitSfx(ctx, 'comboSlash', player.wx, (player.combo || 0) + 1);
-      player.fxList.push({
-        fx: createFx(doubleSlashMod, { x: 0, y: 0, flip: false, light: 0.38, seed: seed() }),
-        rotate2d: true,
-        angle: fxAngle,
-        pivotY: -18,
-      });
-    }
-    if (!act.hitFlags[1] && act.actT >= 0.56) {
-      act.hitFlags[1] = true;
-      advanceAlongWorld(player, dirX * 10, dirZ * 8, ctx);
-      const r2 = hitMonstersInBox(
-        player,
-        player.wx + dirX * 30,
-        player.wz + dirZ * 22,
-        42,
-        28,
-        15,
-        { critChance: 0.14, knockback: 45, postureDmg: 10 },
-        ctx
-      );
-      if (r2.hits > 0) ctx?.addShake?.(0.75, 0.1);
-    }
-    if (!act.hitFlags[2] && act.actT >= 0.66) {
-      act.hitFlags[2] = true;
-      const r3 = hitMonstersInBox(
-        player,
-        player.wx + dirX * 30,
-        player.wz + dirZ * 22,
-        42,
-        28,
-        15,
-        { critChance: 0.14, knockback: 65, postureDmg: 10 },
-        ctx
-      );
-      if (r3.hits > 0) {
-        ctx?.addHitstop?.(0.05);
-        ctx?.addShake?.(1.0, 0.12);
-      }
-    }
-
-    if (!act.fxFlags[2] && act.actT >= 1.04) {
-      act.fxFlags[2] = true;
-      emitSfx(ctx, 'comboSlash', player.wx, (player.combo || 0) + 2);
-      spawnWorldFx(ctx, heavyCleaveMod, player.wx, player.wz, 0, {
-        flip: false,
-        rotate2d: true,
-        angle: fxAngle,
-        pivotY: -18,
-        light: 0.4,
-      });
-    }
-    if (!act.hitFlags[3] && act.actT >= 1.375) {
-      act.hitFlags[3] = true;
-      advanceAlongWorld(player, dirX * 12, dirZ * 10, ctx);
-      const hitCx = player.wx + dirX * 34;
-      const hitCz = player.wz + dirZ * 24;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
-      const r4 = hitMonstersInBox(
-        player,
-        hitCx,
-        hitCz,
-        48,
-        30,
-        33,
-        { critChance: 0.22, knockback: 165, element: 'heavy', isAoe: true, postureDmg: 26, palette: PAL.fire },
-        ctx
-      );
-      if ((player.mods?.scorchedEarth || 0) > 0) {
-        spawnScorchedPool(
-          player,
-          hitCx,
-          hitCz,
-          50 * aoeRad,
-          player.mods.scorchedEarth,
-          ctx
-        );
-      }
-      if (r4.hits > 0) {
-        ctx?.addHitstop?.(0.11);
-        ctx?.addShake?.(1.8, 0.2);
-      } else {
-        ctx?.addShake?.(1.0, 0.14);
-      }
-    }
-
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(swordComboMod.act.poses, act.actT), 1, player.yaw);
-  }
-
-  // ---- Knight Skill 2: Dash Strike
-  if (act.id === 'dash-strike') {
-    const dirX = act.dirX ?? player.face;
-    const dirZ = act.dirZ ?? 0;
-    const fxAngle = resolveActionAngle(act, player, ctx);
-    const speed = act.actT < 0 ? 1.8 : 1.0;
-    act.actT += dt * speed;
-    if (act.actT >= 0 && act.actT <= 0.24) {
-      const targetDist = act.dashDist * clamp(act.actT / 0.2, 0, 1);
-      const step = targetDist - act.dashedDist;
-      if (step > 0) {
-        act.dashedDist = targetDist;
-        advanceAlongWorld(player, dirX * step, dirZ * step, ctx);
-      }
-      act.ghostTimer -= dt;
-      if (act.ghostTimer <= 0 && (act.ghostsSpawned || 0) < 2 && player.ghosts.length < 2) {
-        act.ghostTimer = 0.085;
-        act.ghostsSpawned = (act.ghostsSpawned || 0) + 1;
-        const gYaw = snapYaw(player.yaw);
-        const gPose = cleanPose(poseAt(dashStrikeMod.act.poses, Math.min(0.16, act.actT)), 1, gYaw);
-        player.ghosts.push({
-          wx: player.wx,
-          wz: player.wz,
-          wy: player.wy,
-          face: 1,
-          yaw: gYaw,
-          pose: gPose,
-          alpha: 0.36,
-          tint: '#7ec4ff',
-          life: 0.22,
-          maxLife: 0.22,
-        });
-      }
-      // Pierce foes along the 360-degree dash path
-      const r = hitMonstersInBox(
-        player,
-        player.wx,
-        player.wz,
-        30,
-        26,
-        32,
-        { critChance: 0.18, knockback: 130, postureDmg: 18 },
-        ctx,
-        act.hitSet
-      );
-      if (r.hits > 0) {
-        ctx?.addHitstop?.(0.08);
-        ctx?.addShake?.(1.4, 0.18);
-      }
-    }
-    if (!act.slashSpawned && act.actT >= 0.16) {
-      act.slashSpawned = true;
-      emitSfx(ctx, 'swing', player.wx, player.combo || 0);
-      player.fxList.push({
-        fx: createFx(swordSlashMod, { x: 0, y: 0, flip: false, light: 0.4, seed: seed() }),
-        rotate2d: true,
-        angle: fxAngle,
-        pivotY: -18,
-      });
-      const rEnd = hitMonstersInBox(
-        player,
-        player.wx + dirX * 26,
-        player.wz + dirZ * 20,
-        38,
-        28,
-        32,
-        { critChance: 0.24, knockback: 155, postureDmg: 24 },
-        ctx,
-        act.hitSet
-      );
-      if (rEnd.hits > 0) {
-        ctx?.addHitstop?.(0.11);
-        ctx?.addShake?.(1.7, 0.2);
-      }
-    }
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(dashStrikeMod.act.poses, Math.min(0.45, act.actT)), 1, player.yaw);
-  }
-
-  // ---- Knight Skill 3: Ground Pound
-  if (act.id === 'ground-pound') {
-    const speed = act.actT < 0 ? 2.0 : 1.25;
-    act.actT += dt * speed;
-    const rawPose = poseAt(groundPoundMod.act.poses, act.actT);
-    player.wy = Math.max(0, -(rawPose.y || 0));
-
-    if (!act.slammed && act.actT >= 0.62) {
-      act.slammed = true;
-      player.wy = 0;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
-      spawnWorldFx(ctx, groundSlamMod, player.wx, player.wz, 0, {
-        reach: Math.round(92 * aoeRad),
-        light: 0.4,
-      });
-      const r = hitMonstersInBox(
-        player,
-        player.wx,
-        player.wz,
-        96,
-        56,
-        50,
-        {
-          critChance: 0.18,
-          knockback: 195,
-          status: 'stunned',
-          statusDuration: 1.6,
-          element: 'heavy',
-          isAoe: true,
-          postureDmg: 34,
-          palette: PAL.gold,
-        },
-        ctx
-      );
-      if ((player.mods?.scorchedEarth || 0) > 0) {
-        spawnScorchedPool(
-          player,
-          player.wx,
-          player.wz,
-          76 * aoeRad,
-          player.mods.scorchedEarth,
-          ctx
-        );
-      }
-      emitSfx(ctx, 'groundPound', player.wx, player.combo || 0);
-      ctx?.addShake?.(2.2, 0.26);
-      if (r.hits > 0) ctx?.addHitstop?.(0.12);
-    }
-
-    if (act.elapsed >= act.duration) {
-      player.wy = 0;
-      player.action = null;
-      return null;
-    }
-    return cleanPose(rawPose, 1, player.yaw);
-  }
+  if (act.id === 'ground-pound') return updateGroundPound(player, dt, ctx, act);
 
   // ---- Mage Basic Attack: Arcane Bolt
   if (act.id === 'arcane-bolt') {
@@ -2458,261 +1967,13 @@ export function updatePlayerAction(player, dt, ctx) {
     return { ...cleanPose(poseAt(frostNovaMod.act.poses, Math.max(0, act.actT)), 1, player.yaw), sa: -0.9 };
   }
 
-  // Knight Tier 5A: Holy Smite (+28 HP heal)
-  if (act.id === 'holy-smite') {
-    act.actT += dt * 1.5;
-    if (!act.smote && act.elapsed >= 0.32) {
-      act.smote = true;
-      const smFx = spawnWorldFx(ctx, smiteMod, act.targetWx, act.targetWz, 0, { palette: PAL.gold, light: 0.4 });
-      smFx?.update?.(0.45);
+  if (act.id === 'holy-smite') return updateHolySmite(player, dt, ctx, act);
 
-      // Heal Knight +28 HP
-      const prevHp = player.hp;
-      player.hp = Math.min(player.maxHp, player.hp + 28);
-      spawnFloatingText(ctx, player.wx, player.wz, 20, `+${Math.max(28, Math.round(player.hp - prevHp)) || 28} HP`, true, PAL.gold);
+  if (act.id === 'seismic-tremor') return updateSeismicTremor(player, dt, ctx, act);
 
-      const r = hitMonstersInBox(
-        player,
-        act.targetWx,
-        act.targetWz,
-        96,
-        62,
-        38,
-        {
-          critChance: 0.18,
-          knockback: 165,
-          status: 'stunned',
-          statusDuration: 1.6,
-          element: 'heavy',
-          isAoe: true,
-          postureDmg: 36,
-          palette: PAL.gold,
-        },
-        ctx
-      );
-      emitSfx(ctx, 'groundPound', act.targetWx, player.combo || 0);
-      ctx?.addShake?.(2.0, 0.22);
-      if (r.hits > 0) ctx?.addHitstop?.(0.11);
-    }
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(holySmiteMod.act.poses, act.actT), 1, player.yaw);
-  }
+  if (act.id === 'storm-dash') return updateStormDash(player, dt, ctx, act);
 
-  // Knight Tier 5B: Seismic Tremor (Triple Cascading Earth Spikes)
-  if (act.id === 'seismic-tremor') {
-    act.actT += dt * 1.45;
-    const rawPose = poseAt(groundPoundMod.act.poses, Math.min(0.95, act.actT));
-    player.wy = act.spikesDone === 0 ? Math.max(0, -(rawPose.y || 0)) : 0;
-    const spikeTimes = [0.24, 0.38, 0.52];
-    if (act.spikesDone < spikeTimes.length && act.elapsed >= spikeTimes[act.spikesDone]) {
-      const idx = act.spikesDone;
-      act.spikesDone += 1;
-      player.wy = 0;
-      const aoeRad = player.mods?.aoeRadiusMult || 1;
-      const dist = (idx + 1) * 44;
-      const sx = act.targetWx ?? player.wx + act.dirX * dist;
-      const sz = act.targetWz ?? player.wz + act.dirZ * dist * 0.72;
-      void sx; void sz;
-      const px = player.wx + act.dirX * dist;
-      const pz = player.wz + act.dirZ * dist * 0.72;
-      const spFx = spawnWorldFx(ctx, earthSpikeMod, px, pz, 0, {
-        height: Math.round((56 + idx * 8) * aoeRad),
-        light: 0.38,
-      });
-      spFx?.update?.(0.28);
-      const r = hitMonstersInBox(
-        player,
-        px,
-        pz,
-        54,
-        36,
-        24,
-        {
-          critChance: 0.16,
-          knockback: 130,
-          status: 'stunned',
-          statusDuration: 1.4,
-          element: 'heavy',
-          isAoe: true,
-          postureDmg: 24,
-          palette: PAL.fire,
-        },
-        ctx
-      );
-      emitSfx(ctx, 'groundPound', px, player.combo || 0);
-      ctx?.addShake?.(1.6, 0.16);
-      if (r.hits > 0) ctx?.addHitstop?.(0.06);
-    }
-    if (act.elapsed >= act.duration) {
-      player.wy = 0;
-      player.action = null;
-      return null;
-    }
-    return cleanPose(rawPose, 1, player.yaw);
-  }
-
-  // Knight Tier 10A: Storm Dash (Chain Lightning Trail)
-  if (act.id === 'storm-dash') {
-    const dirX = act.dirX ?? player.face;
-    const dirZ = act.dirZ ?? 0;
-    act.actT += dt * (act.actT < 0 ? 1.8 : 1.0);
-    if (act.actT >= 0 && act.actT <= 0.26) {
-      const targetDist = act.dashDist * clamp(act.actT / 0.22, 0, 1);
-      const step = targetDist - act.dashedDist;
-      if (step > 0) {
-        act.dashedDist = targetDist;
-        advanceAlongWorld(player, dirX * step, dirZ * step, ctx);
-      }
-      if (!act.thunderSpawned) {
-        act.thunderSpawned = true;
-        spawnWorldFx(ctx, thunderclapMod, player.wx, player.wz + 1, 0, {
-          actor: buildBoxActor(16, 30, -8, -30, '#e8fcff'),
-          reach: 52,
-          light: 0.36,
-        });
-      }
-      act.ghostTimer -= dt;
-      if (act.ghostTimer <= 0 && (act.ghostsSpawned || 0) < 2 && player.ghosts.length < 2) {
-        act.ghostTimer = 0.085;
-        act.ghostsSpawned = (act.ghostsSpawned || 0) + 1;
-        const gYaw = snapYaw(player.yaw);
-        player.ghosts.push({
-          wx: player.wx,
-          wz: player.wz,
-          wy: player.wy,
-          face: 1,
-          yaw: gYaw,
-          pose: cleanPose(poseAt(dashStrikeMod.act.poses, Math.min(0.16, act.actT)), 1, gYaw),
-          alpha: 0.36,
-          tint: '#ffe066',
-          life: 0.22,
-          maxLife: 0.22,
-        });
-      }
-      hitMonstersInBox(
-        player,
-        player.wx,
-        player.wz,
-        40,
-        30,
-        28,
-        {
-          critChance: 0.18,
-          knockback: 125,
-          status: 'electrified',
-          statusDuration: 1.5,
-          element: 'lightning',
-          palette: PAL.volt,
-          postureDmg: 22,
-        },
-        ctx,
-        act.hitSet
-      );
-    }
-    if (!act.slashSpawned && act.actT >= 0.16) {
-      act.slashSpawned = true;
-      emitSfx(ctx, 'lightning', player.wx, player.combo || 0);
-      triggerChainArc(
-        { id: 'storm-dash-origin', wx: player.wx, wz: player.wz },
-        20,
-        player,
-        ctx
-      );
-    }
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(dashStrikeMod.act.poses, Math.min(0.45, act.actT)), 1, player.yaw);
-  }
-
-  // Knight Tier 10B: Blood Cleave (Bleeding + 15% HP Lifesteal Finisher)
-  if (act.id === 'blood-cleave') {
-    const dirX = act.dirX ?? player.face;
-    const dirZ = act.dirZ ?? 0;
-    act.actT += dt * (act.actT < 0 ? 1.8 : 1.0);
-    if (act.actT >= 0 && act.actT <= 0.2) {
-      const targetDist = act.dashDist * clamp(act.actT / 0.18, 0, 1);
-      const step = targetDist - act.dashedDist;
-      if (step > 0) {
-        act.dashedDist = targetDist;
-        advanceAlongWorld(player, dirX * step, dirZ * step, ctx);
-      }
-      hitMonstersInBox(
-        player,
-        player.wx,
-        player.wz,
-        28,
-        24,
-        13,
-        {
-          critChance: 0.15,
-          knockback: 40,
-          status: 'bleeding',
-          statusDuration: 3.0,
-          element: 'heavy',
-          palette: PAL.blood,
-          postureDmg: 10,
-        },
-        ctx,
-        act.hitSet
-      );
-    }
-    if (!act.cleaved && act.elapsed >= 0.22) {
-      act.cleaved = true;
-      const fxAngle = resolveActionAngle(act, player, ctx);
-      spawnWorldFx(ctx, heavyCleaveMod, player.wx, player.wz, 0, {
-        flip: false,
-        rotate2d: true,
-        angle: fxAngle,
-        pivotY: -18,
-        palette: PAL.blood,
-        light: 0.38,
-      });
-      const cx = player.wx - dirX * 4;
-      const cz = player.wz - dirZ * 4;
-      const { monsters } = getCombatWorld(ctx);
-      let totalLeech = 0;
-      for (const m of monsters) {
-        if (!m || m.hp <= 0) continue;
-        if (Math.abs(m.wx - cx) <= 68 + (m.radius || 10) && Math.abs(m.wz - cz) <= 38) {
-          const r = applyDamageToMonster(
-            m,
-            34,
-            {
-              player,
-              fromWx: player.wx,
-              fromWz: player.wz,
-              critChance: 0.22,
-              knockback: 165,
-              status: 'bleeding',
-              statusDuration: 4.5,
-              element: 'heavy',
-              palette: PAL.blood,
-              postureDmg: 30,
-            },
-            ctx
-          );
-          if (r.hit) totalLeech += Math.max(4, Math.round(r.damage * 0.15));
-        }
-      }
-      if (totalLeech > 0 && player.hp > 0) {
-        player.hp = Math.min(player.maxHp, player.hp + totalLeech);
-        spawnFloatingText(ctx, player.wx, player.wz, 22, `+${totalLeech} HP`, true, PAL.blood);
-      }
-      emitSfx(ctx, 'swing', player.wx, player.combo || 0);
-      ctx?.addHitstop?.(0.09);
-      ctx?.addShake?.(1.6, 0.18);
-    }
-    if (act.elapsed >= act.duration) {
-      player.action = null;
-      return null;
-    }
-    return cleanPose(poseAt(dashStrikeMod.act.poses, Math.min(0.45, Math.max(0, act.actT))), 1, player.yaw);
-  }
+  if (act.id === 'blood-cleave') return updateBloodCleave(player, dt, ctx, act);
 
   // Ranger Tier 5A: Venom Rain (Poison Cloud + Poisoned DoT)
   if (act.id === 'venom-rain') {

@@ -1,4 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 28 (skills defense, mobility and companion into src/game/skills/, move-only): none.
+# Step 29 (Knight start* and updatePlayerAction branches into src/game/skills/classes/, move-only): none.
+updatePlayerAction  # the 8 Knight branches (sword-slash, blade-combo, dash-strike, ground-pound, holy-smite, seismic-tremor, storm-dash, blood-cleave) become 'return updateX(player, dt, ctx, act);'; their bodies moved token-identical into skills/classes/knight*.js as updateX (checked by AST token compare)
