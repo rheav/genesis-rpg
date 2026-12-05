@@ -244,7 +244,7 @@ async function boot() {
       maxRunCombo > records.maxCombo ||
       clearedList.length > (records.dungeonsCleared || 0);
 
-    if (!changed) return;
+    if (!changed) return false;
 
     persistedRunKills += killsDelta;
     persistedRunGold += goldDelta;
@@ -267,6 +267,7 @@ async function boot() {
     if (hasEnteredArena) {
       saveCurrentCampaign();
     }
+    return true;
   }
 
   function startSceneTransition({ kind, targetId = null, campfire = null, useBurn = false, palette = PAL.arcane }) {
@@ -1956,10 +1957,10 @@ async function boot() {
 
       if (timePersistAcc >= 3.0) {
         timePersistAcc = 0;
-        persistRunStats({ force: Math.floor(runTimeSec) > records.bestTimeSec });
-        saveCurrentCampaign();
+        // kills and gold are flushed here too; persistRunStats already saves the campaign when it writes
+        if (!persistRunStats({ force: Math.floor(runTimeSec) > records.bestTimeSec })) saveCurrentCampaign();
       } else {
-        persistRunStats();
+        maxRunCombo = Math.max(maxRunCombo, player?.combo || 0); // a combo peak can fade before the next flush
       }
 
       audio.setMusicTheme(resolveDesiredMusicTheme());
