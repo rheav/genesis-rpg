@@ -465,15 +465,9 @@ function resolveDirection(opts) {
   if (typeof opts.dir === 'string') return opts.dir.toUpperCase();
   const rawYaw = opts.yaw ?? opts.pose?.yaw;
   if (typeof rawYaw === 'number' && Number.isFinite(rawYaw)) {
-    const a = snapYaw24(rawYaw);
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    if (s <= -0.58) return 'N';
-    if (s >= 0.62) return 'S';
-    if (c >= 0.55 && Math.abs(s) < 0.45) return 'E';
-    if (c <= -0.55 && Math.abs(s) < 0.45) return 'W';
-    if (c >= 0) return s < 0 ? 'NE' : 'SE';
-    return s < 0 ? 'NW' : 'SW';
+    // 8 equal 45° sectors (3 of the 24 snapped steps each); +angle points south (screen down)
+    const idx = ((Math.round(snapYaw24(rawYaw) / (Math.PI / 4)) % 8) + 8) % 8;
+    return ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][idx];
   }
   return (opts.face ?? opts.pose?.face ?? 1) < 0 ? 'W' : 'E';
 }
@@ -981,13 +975,14 @@ function drawOrganicHeroToGrid(g, heroId, modelId, dir, animMode, weaponStance, 
   const isGuard = animMode === 'guard';
   const walkPh = isWalk ? Math.sin(clock * 7.8) : 0;
   const walkAbs = isWalk ? Math.abs(walkPh) : 0;
-  const breath = isWalk ? 0 : Math.round(Math.sin(clock * 2.6) * 0.45);
-  const bobY = isWalk ? -Math.round(walkAbs * 1.25) : isGuard ? 2 : breath;
+  // idle breathing: the upper body rises and falls 1 px, legs and hips stay planted
+  const breath = animMode === 'idle' ? Math.round(Math.sin(clock * 2.6) * 1.4) : 0;
+  const bobY = isWalk ? -Math.round(walkAbs * 1.25) : isGuard ? 2 : 0;
 
   const legLen = modelCfg.legRows;
   const torsoLen = modelCfg.torsoRows;
   const hipY = baseY - legLen + bobY;
-  const waistY = hipY - 2;
+  const waistY = hipY - 2 + breath;
   const shoulderY = waistY - torsoLen + 2;
   const headCy = shoulderY - Math.round(7.2 * modelCfg.headScale);
 
