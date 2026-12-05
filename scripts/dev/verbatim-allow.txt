@@ -1,6 +1,6 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 20 (HUD domRefs.js, move-only):
-createHUD  # the dom literal moved out; the only body change is "const dom = queryHudDom();"
-createHUD.dom  # its object literal moved byte-identical into queryHudDom() in src/ui/hud/domRefs.js
+# Step 21 (main.js pure functions into src/app/, move-only):
+boot.buildNpcModalState  # moved to src/app/modalState.js; one token added: buildInventoryModalState(player), which now takes player; boot keeps a same-name wrapper
+boot  # the moved bodies became one-line wrappers; bootUnlockedTorment/bootTormentLevel now come from resolveBootTorment()

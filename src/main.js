@@ -26,9 +26,6 @@ import {
   saveHeroVisualStyle,
 } from './game/storage.js';
 import {
-  getBlacksmithOffers,
-  getAlchemistOffers,
-  getQuestSnapshot,
   applyBlacksmithUpgrade,
   buyAlchemistOffer,
   acceptQuest,
@@ -38,12 +35,25 @@ import {
   fuseBackpackItems,
   stashStoreItem,
   stashTakeItem,
-  MAX_STASH_SIZE,
   MAX_BACKPACK_SIZE,
 } from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
 import { reportError, runPhase } from './app/frame-guard.js';
 import { isPlayerInCombat } from './app/combat-state.js';
+import {
+  buildInventoryModalState as buildInventoryModalStateOf,
+  buildNpcModalState as buildNpcModalStateOf,
+  buildStashModalState as buildStashModalStateOf,
+} from './app/modalState.js';
+import { separatePlayerFromWorld as separatePlayerFromWorldOf } from './app/gameLoop.js';
+import {
+  resolveDayPhase,
+  buildQuestGuideState as buildQuestGuideStateOf,
+  buildZoneInfo as buildZoneInfoOf,
+} from './app/presenter.js';
+import { resolveHeroStance } from './app/heroSession.js';
+import { buildDraftHeaderOpts as buildDraftHeaderOptsOf } from './app/drafts.js';
+import { resolveBootTorment } from './app/persistence.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
 import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
@@ -147,14 +157,6 @@ async function boot() {
     } catch {
       // Ignore fullscreen rejection in headless/unsupported contexts
     }
-  }
-
-  function resolveDayPhase(t) {
-    const wrapped = ((Number(t) || 0) % 1 + 1) % 1;
-    if (wrapped >= 0.92 || wrapped < 0.12) return 'DAWN';
-    if (wrapped >= 0.12 && wrapped < 0.44) return 'DAY';
-    if (wrapped >= 0.44 && wrapped < 0.60) return 'DUSK';
-    return 'NIGHT';
   }
 
   function buildCampaignSnapshot() {
@@ -292,21 +294,7 @@ async function boot() {
   }
 
   function buildDraftHeaderOpts(draftInfo) {
-    if (draftInfo?.isMastery || draftInfo?.reason === 'mastery') {
-      const lvl = Math.max(1, Math.round(Number(draftInfo.level ?? player.level) || 5));
-      return {
-        eyebrow: `SKILL MASTERY · LVL ${lvl}!`,
-        level: lvl,
-        isMastery: true,
-      };
-    }
-    if (draftInfo?.reason === 'dungeon') {
-      return { eyebrow: 'DUNGEON BLESSING' };
-    }
-    if (draftInfo?.reason === 'levelup') {
-      return { level: Math.max(1, Math.round(Number(draftInfo.level ?? player.level) || 1)) };
-    }
-    return { eyebrow: 'BLESSING OF THE ARENA' };
+    return buildDraftHeaderOptsOf(draftInfo, player);
   }
 
   function openUpgradeDraft(draftInfo) {
@@ -638,64 +626,11 @@ async function boot() {
   }
 
   function buildInventoryModalState() {
-    const snap = player.getHudSnapshot();
-    return snap.inventory || {
-      equipped: snap.equipment,
-      equipment: snap.equipment,
-      backpack: snap.backpack,
-      capacity: 16,
-      gold: player.gold || 0,
-      crystalCores: player.crystalCores || 0,
-      stats: snap.stats,
-    };
+    return buildInventoryModalStateOf(player);
   }
 
   function buildNpcModalState(npc) {
-    const npcObj =
-      npc ||
-      activeNpc || {
-        id: 'npc_commander',
-        role: 'commander',
-        name: 'Comandante Vane',
-        title: 'Bastion Guard',
-      };
-    const role = String(npcObj.role || 'commander').toLowerCase();
-    const base = {
-      npc: npcObj,
-      role,
-      gold: Math.round(player.gold || 0),
-      crystalCores: Math.round(player.crystalCores || 0),
-      materials: { ...(player.materials || {}) },
-    };
-
-    if (role === 'blacksmith') {
-      base.ranks = { ...(player.blacksmithRanks || {}) };
-      base.equipped = player.equipment || {};
-      base.backpack = Array.isArray(player.backpack) ? player.backpack.slice() : [];
-      base.inventory = buildInventoryModalState();
-      base.offers = getBlacksmithOffers(player);
-    } else if (role === 'alchemist') {
-      base.offers = getAlchemistOffers(player);
-    } else {
-      const qSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons, player.level);
-      const activeQ = qSnap?.active || player.quests?.active || null;
-      const done = Boolean(
-        activeQ &&
-          (activeQ.status === 'ready' ||
-            activeQ.completed ||
-            (activeQ.progress || 0) >= (activeQ.target || 1))
-      );
-      base.allComplete = Boolean(qSnap?.allCompleted ?? player.quests?.allCompleted);
-      base.quest = activeQ
-        ? {
-            ...activeQ,
-            active: activeQ.status === 'active' || activeQ.status === 'ready',
-            readyToTurnIn: done,
-            completed: done,
-          }
-        : null;
-    }
-    return base;
+    return buildNpcModalStateOf(player, npc, activeNpc, sceneManager);
   }
 
   function toggleInventory(forceState) {
@@ -765,14 +700,7 @@ async function boot() {
   }
 
   function buildStashModalState() {
-    return {
-      backpack: Array.isArray(player.backpack) ? player.backpack.slice() : [],
-      stash: accountStash.slice(),
-      bagCapacity: 16,
-      stashCapacity: MAX_STASH_SIZE,
-      gold: Math.round(player.gold || 0),
-      crystalCores: Math.round(player.crystalCores || 0),
-    };
+    return buildStashModalStateOf(player, accountStash);
   }
 
   function openStashDialog() {
@@ -835,19 +763,6 @@ async function boot() {
       return;
     }
     persistRunStats({ force: true });
-  }
-
-  const STANCE_CONFIG_BY_HERO = {
-    paladin: { valid: new Set(['hammer', 'sword_shield']), defaultStance: 'hammer' },
-    necromancer: { valid: new Set(['scythe', 'staff']), defaultStance: 'scythe' },
-    cleric: { valid: new Set(['holy_bow', 'censer']), defaultStance: 'holy_bow' },
-  };
-
-  function resolveHeroStance(heroId, candidateStance) {
-    const cfg = STANCE_CONFIG_BY_HERO[heroId];
-    if (!cfg) return null;
-    const normalized = String(candidateStance || '').trim().toLowerCase();
-    return cfg.valid.has(normalized) ? normalized : cfg.defaultStance;
   }
 
   function enterWithHero(heroId, requestedStyle = null) {
@@ -1417,15 +1332,7 @@ async function boot() {
   // Initial viewport calibration, Overworld camp sync, and Title Screen
   syncViewportSize();
   const initialSave = loadCampaignRun();
-  const bootUnlockedTorment = Math.max(
-    records.unlockedTorment || 0,
-    initialSave?.unlockedTorment || 0,
-    (records.dungeonsCleared || 0) >= 3 ? 3 : 0
-  );
-  const bootTormentLevel = Math.min(
-    bootUnlockedTorment,
-    records.tormentLevel ?? initialSave?.tormentLevel ?? 0
-  );
+  const { bootUnlockedTorment, bootTormentLevel } = resolveBootTorment(records, initialSave);
   sceneManager.reset(combatCtx, player, {
     unlockedTorment: bootUnlockedTorment,
     tormentLevel: bootTormentLevel,
@@ -1448,84 +1355,8 @@ async function boot() {
     initialSave
   );
 
-  function separateCircle(entityA, entityB, shareA, shareB, radA, radB, zScale) {
-    const zWeight = zScale < 0.9 ? 1.4 : 1.0;
-    const dx = entityA.wx - entityB.wx;
-    const rawDz = entityA.wz - entityB.wz;
-    const scaledDz = rawDz * zWeight;
-    const minDist = radA + radB + 1;
-    const d2 = dx * dx + scaledDz * scaledDz;
-    if (d2 >= minDist * minDist) return false;
-
-    let nx;
-    let nz;
-    let dist;
-    if (d2 < 1e-4) {
-      nx = entityA.wx >= entityB.wx ? 1 : -1;
-      nz = 0;
-      dist = 0;
-    } else {
-      dist = Math.sqrt(d2);
-      nx = dx / dist;
-      nz = scaledDz / dist;
-    }
-
-    const overlap = minDist - dist;
-    if (shareA > 0) {
-      entityA.wx += nx * overlap * shareA;
-      entityA.wz += (nz * overlap * shareA) / zWeight;
-    }
-    if (shareB > 0) {
-      entityB.wx -= nx * overlap * shareB;
-      entityB.wz -= (nz * overlap * shareB) / zWeight;
-    }
-    return true;
-  }
-
   function separatePlayerFromWorld() {
-    if (!player || player.hp <= 0) return;
-    if ((player.wy || 0) > 16 || player.blinkHideTimer > 0) return;
-    if (player.action?.id === 'dash-strike') return;
-
-    const zScale = camera.zScale || 1.0;
-    const pRadius = player.radius || 10;
-    const monsters = monsterManager.monsters;
-
-    for (let i = 0; i < monsters.length; i++) {
-      const m = monsters[i];
-      if (!m || m.hp <= 0) continue;
-      const dummyPinned = m.kind === 'dummy';
-      const moved = separateCircle(
-        player,
-        m,
-        dummyPinned ? 1.0 : 0.6,
-        dummyPinned ? 0.0 : 0.4,
-        pRadius,
-        m.radius || 10,
-        zScale
-      );
-      if (moved) {
-        if (!dummyPinned) {
-          const mc = sceneManager.clampPos(m.wx, m.wz, m.radius || 10);
-          m.wx = mc.wx;
-          m.wz = mc.wz;
-        }
-        const pc = sceneManager.clampPos(player.wx, player.wz, pRadius);
-        player.wx = pc.wx;
-        player.wz = pc.wz;
-      }
-    }
-
-    const destructibles = monsterManager.destructibles || [];
-    for (let i = 0; i < destructibles.length; i++) {
-      const d = destructibles[i];
-      if (!d || d.hp <= 0) continue;
-      if (separateCircle(player, d, 1.0, 0.0, pRadius, d.radius || 11, zScale)) {
-        const pc = sceneManager.clampPos(player.wx, player.wz, pRadius);
-        player.wx = pc.wx;
-        player.wz = pc.wz;
-      }
-    }
+    separatePlayerFromWorldOf(player, camera, monsterManager, sceneManager);
   }
 
   function processSystemAndQueueActions() {
@@ -1622,69 +1453,11 @@ async function boot() {
   }
 
   function buildQuestGuideState() {
-    const questSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons, player.level);
-    const activeQuest = questSnap?.active || null;
-    const hasCoords = Number.isFinite(questSnap?.guideWx) && Number.isFinite(questSnap?.guideWz);
-    const questGuide = hasCoords
-      ? {
-          wx: questSnap.guideWx,
-          wz: questSnap.guideWz,
-          guideWx: questSnap.guideWx,
-          guideWz: questSnap.guideWz,
-          zoneHint: questSnap.zoneHint || '',
-          actionHint: questSnap.actionHint || '',
-          label: questSnap.zoneHint || activeQuest?.title || 'Objetivo',
-        }
-      : null;
-
-    const activeScene = sceneManager.activeScene;
-    let minimapGuide = null;
-    if (sceneManager.isOverworld && !sceneManager.isBossRush) {
-      minimapGuide = questGuide;
-    } else if (activeScene?.exitPortal?.active && Number.isFinite(activeScene.exitPortal.wx)) {
-      minimapGuide = {
-        wx: activeScene.exitPortal.wx,
-        wz: activeScene.exitPortal.wz,
-        label: 'Portal de Saída',
-      };
-    }
-
-    return { questSnap, activeQuest, questGuide, minimapGuide };
+    return buildQuestGuideStateOf(player, sceneManager);
   }
 
   function buildZoneInfo(aliveEnemies = 0) {
-    const activeScene = sceneManager.activeScene;
-    const isBossRush = Boolean(activeScene?.isBossRush || sceneManager.isBossRush);
-    if (sceneManager.isOverworld && !isBossRush) {
-      const region = sceneManager.getRegionAt?.(player.wx, player.wz);
-      return {
-        isOverworld: true,
-        regionId: region?.id || 'bastion_haven',
-        zoneName: region?.name || sceneManager.getZoneName(player.wx, player.wz) || 'Bastion Haven',
-        levelRange: region?.levelRange || 'Cidade Segura',
-        recommendedLevel: region?.recommendedLevel ?? 1,
-        safeZone: Boolean(region?.safeZone),
-        materialId: region?.materialId || null,
-      };
-    }
-    const pendingVanguard = Array.isArray(monsterManager.timedEvents)
-      ? monsterManager.timedEvents.filter((ev) => ev?.isVanguardWave).length
-      : 0;
-    const waveLabel = isBossRush
-      ? monsterManager.bossRushWave || 1
-      : activeScene?.gateUnlocked
-        ? 2
-        : 1;
-    return {
-      isOverworld: false,
-      zoneName: activeScene?.name || 'Dungeon',
-      levelRange: activeScene?.levelRange || 'Dungeon',
-      recommendedLevel: activeScene?.recommendedLevel ?? 1,
-      safeZone: false,
-      materialId: activeScene?.materialId || null,
-      waveLabel,
-      enemyCount: aliveEnemies + pendingVanguard,
-    };
+    return buildZoneInfoOf(aliveEnemies, player, sceneManager, monsterManager);
   }
 
   function updateHud() {
