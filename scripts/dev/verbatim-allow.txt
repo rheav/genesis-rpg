@@ -1,9 +1,11 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 56 (monsters manager: wave director): startBossRushWave/spawnWave/resetArena move verbatim into
-# waveMethods(manager) (monsters/manager/waveDirector.js); the update blocks for the dungeon vanguard clear, the arena
-# portal entry, the boss rush gauntlet and the arena wave clear move verbatim into updateWaveDirector(manager, dt,
-# player, ctx, scene, zScale), still the last statement of update.
-createMonsterManager.manager  # the literal loses the 3 moved methods; update calls updateWaveDirector as its last statement
-createMonsterManager  # its Object.assign gains waveMethods(manager) between sceneSpawnMethods and destructibleMethods
+# Step 57 (monsters manager: projectiles, per-monster tick and death): the update blocks for projectiles, the
+# per-monster loop and the soft separation move verbatim into updateProjectiles(manager, dt, player, ctx, scene)
+# (monsters/manager/projectiles.js, with bounds/isWallBlocked/pillars), updateMonsters(manager, dt, player, ctx, scene,
+# zScale) and separateMonsters(manager, zScale) (monsters/manager/monsterTick.js); the body of the death branch moves
+# into handleMonsterDeath(manager, m, player, ctx, scene, zScale) (monsters/manager/monsterDeath.js), while the
+# splice(i, 1) and continue stay in the loop.
+createMonsterManager.manager  # update calls updateProjectiles, updateMonsters and separateMonsters in place of the moved blocks
+createMonsterManager  # its body holds the manager literal whose update now calls the 3 moved phases
