@@ -4104,7 +4104,8 @@ function drawFxGroup(frame, group, baseWx, baseWz, baseWy, camera, shakeX, shake
 }
 
 function shouldDrawMonsterBar(d, player) {
-  if (!d || d.showHpBar === false || !(d.hp > 0) || !(d.maxHp > 0)) return false;
+  if (!d || !(d.hp > 0) || !(d.maxHp > 0)) return false;
+  if (d.showHpBar === false && !d.aggroed) return false; // spawn default hides the bar only until engaged or hit
   if (d.hp < d.maxHp) return true;
   if ((d.staggeredTimer || 0) > 0 || ((d.maxPosture || 0) > 0 && (d.posture || 0) > 0)) return true;
   if (d.isBoss) return true;
