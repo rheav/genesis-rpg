@@ -2334,9 +2334,12 @@ export function createMonsterManager() {
             const eliteBonus = m.isElite ? 1.85 : 1;
             // Summoned minions are endless, so they pay a sliver and never drop hearts or mana
             const summonedMult = m.isSummoned ? 0.15 : 1;
+            // XP grows with the zone level (levelScale) on top of the monster's power, so higher bands pay more per clear
+            const zoneXp = m.spawnSpec?.levelScale || 1;
             const xpVal = Math.round(
-              (m.kind === 'skeleton' || m.kind === 'summoner' ? 15 : m.kind === 'cultist' ? 14 : 10) *
+              (m.kind === 'skeleton' || m.kind === 'summoner' ? 18 : m.kind === 'cultist' ? 17 : 12) *
                 scale *
+                zoneXp *
                 eliteBonus *
                 summonedMult
             );
