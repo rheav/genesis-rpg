@@ -31,7 +31,7 @@ const SPOTS = {
   dungeon: [420, 470], // Cripta do Pátio portal
 };
 
-const abEnv = { ...process.env, AGENT_BROWSER_SESSION: SESSION };
+const abEnv = { ...process.env, AGENT_BROWSER_SESSION: SESSION, AGENT_BROWSER_ARGS: '--mute-audio' }; // never play game audio on the owner's speakers
 delete abEnv.AGENT_BROWSER_AUTO_CONNECT; // never attach to the shared Chrome on :9222
 
 function ab(...args) {
