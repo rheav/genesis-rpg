@@ -1,8 +1,10 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 73 (sceneManager dynamicEvents.js + mapData.js):
-createSceneManager  # 5 inner functions moved to dynamicEvents.js/mapData.js; the facade binds them with (...a) => fn(W, ...a); the event-only imports moved with them
-createSceneManager.update  # its dynamic-event block moved to updateDynamicEvent(W, dt, player, ctx) in dynamicEvents.js; update calls it in the same place
-createSceneManager.getMinimapData  # moved to mapData.js with W as 1st param; getRegionAt(...) became getRegionAt(W, ...)
-createSceneManager.getWorldMapData  # moved to mapData.js with W as 1st param; getMinimapData(player, monsters) became getMinimapData(W, player, monsters)
+# Step 74 (sceneManager worldPersistence.js):
+createSceneManager  # 3 inner functions moved to worldPersistence.js; the facade binds them with (...a) => fn(W, ...a); the syncSceneChests/getOrCreateDungeon bindings and the persistence-only imports went with them
+createSceneManager.exportWorldState  # moved to worldPersistence.js with W as 1st param; syncSceneChests(...) became syncSceneChests(W, ...)
+createSceneManager.restoreWorldState  # moved to worldPersistence.js with W as 1st param; setUnlockedTorment, unlockCampfire, syncSceneChests and getOrCreateDungeon calls now pass W
+createSceneManager.reset  # moved to worldPersistence.js as resetWorld (the plan's name) with W as 1st param; body unchanged; the facade keeps the "reset" key
+createSceneManager.syncSceneChests  # binding dropped: its only callers moved to worldPersistence.js, which imports chestActions.syncSceneChests
+createSceneManager.getOrCreateDungeon  # binding dropped: its only caller moved to worldPersistence.js, which imports travel.getOrCreateDungeon
