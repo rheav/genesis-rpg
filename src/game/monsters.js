@@ -2931,19 +2931,33 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
     const hdx = m.homeWx - m.wx;
     const hdz = m.homeWz - m.wz;
     const distHome = Math.hypot(hdx, hdz / zScale);
-    if (distHome <= 20) {
-      m.returningHome = false;
-      m.aggroed = false;
-      m.hp = m.maxHp;
-      m.posture = 0;
-      m.lastHitAge = 99;
+    // a wall can still block the slide: after 2 s without getting closer it blinks home instead of
+    // healing there forever (returnTimer counts the time since the last real progress)
+    if (distHome < (m.returnBest ?? Infinity) - 1) {
+      m.returnBest = distHome;
+      m.returnTimer = 0;
+    } else {
+      m.returnTimer = (m.returnTimer || 0) + dt;
+    }
+    if (distHome > 20 && m.returnTimer > 2) {
+      m.wx = m.homeWx;
+      m.wz = m.homeWz;
+      manager.worldFx.push({ wx: m.wx, wz: m.wz + 1, wy: 0, fx: createFx(poofMod, { x: 0, y: 0, palette: PAL.shadow, seed: mSeed() }) });
+    } else if (distHome > 20) {
+      steerMonsterYaw(m, hdx, hdz, dt, zScale, 12);
+      const homeSpeed = m.speed * 1.35 * speedScale;
+      m.moving = stepChaseWithSlide(m, m.homeWx, m.homeWz, homeSpeed, homeSpeed * zMoveRatio, dt, ctx);
+      // no regen while the player is still hitting it
+      if ((m.lastHitAge ?? 99) > 2) m.hp = Math.min(m.maxHp, m.hp + m.maxHp * 0.14 * dt);
       return;
     }
-    steerMonsterYaw(m, hdx, hdz, dt, zScale, 12);
-    m.wx += (hdx / distHome) * m.speed * 1.35 * speedScale * dt;
-    m.wz += ((hdz / zScale) / distHome) * m.speed * 1.35 * speedScale * zScale * dt;
-    m.hp = Math.min(m.maxHp, m.hp + m.maxHp * 0.14 * dt);
-    m.moving = true;
+    m.returningHome = false;
+    m.returnTimer = 0;
+    m.returnBest = undefined;
+    m.aggroed = false;
+    m.hp = m.maxHp;
+    m.posture = 0;
+    m.lastHitAge = 99;
     return;
   }
 
