@@ -847,12 +847,13 @@ export function createSceneManager() {
         }
       }
 
-      if (!activeEvent) {
+      // No player means a paused frame (menu, map, transition, title): event timers wait
+      if (player && !activeEvent) {
         eventCooldown -= dt;
         if (eventCooldown <= 0) {
           spawnDynamicEvent(ctx);
         }
-      } else if (!activeEvent.completed) {
+      } else if (player && !activeEvent.completed) {
         activeEvent.timeLeft = Math.max(0, activeEvent.timeLeft - dt);
 
         if (
