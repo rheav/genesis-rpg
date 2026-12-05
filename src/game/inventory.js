@@ -1201,6 +1201,7 @@ export const QUEST_CHAIN = [
     desc: 'Suba para Ashen Outpost (Nv. 5–8) e colete 3 Crystal Cores de Elites/Rifts.',
     eventType: 'core_pickup',
     target: 3,
+    minLevel: 4,
     rewardGold: 180,
     rewardXp: 150,
     rewardTemplateId: 'crystal_prism_ring',
@@ -1216,6 +1217,7 @@ export const QUEST_CHAIN = [
     desc: 'Entre na Cripta do Pátio em Ashen Outpost e derrote o Obsidian Warden.',
     eventType: 'kill_warden',
     target: 1,
+    minLevel: 6,
     rewardGold: 280,
     rewardXp: 220,
     rewardTemplateId: 'obsidian_crown',
@@ -1242,7 +1244,7 @@ export const QUEST_CHAIN = [
   },
 ];
 
-function resolveQuestGuideFields(def, status, clearedDungeons = null) {
+function resolveQuestGuideFields(def, status, clearedDungeons = null, level = null) {
   if (!def) {
     return {
       guideWx: VANE_COORDS.wx,
@@ -1257,6 +1259,16 @@ function resolveQuestGuideFields(def, status, clearedDungeons = null) {
       guideWz: VANE_COORDS.wz,
       zoneHint: 'Bastion Haven · Cidade Segura',
       actionHint: 'Retorne ao Comandante Vane [E] para resgatar!',
+    };
+  }
+  // Under-level heroes are sent to train in the previous quest's zone first
+  const prevDef = QUEST_CHAIN[QUEST_CHAIN.indexOf(def) - 1];
+  if (def.minLevel && Number.isFinite(level) && level < def.minLevel && prevDef) {
+    return {
+      guideWx: prevDef.guideWx,
+      guideWz: prevDef.guideWz,
+      zoneHint: prevDef.zoneHint,
+      actionHint: `Treine em ${prevDef.zoneHint.split(' · ')[0]} até o Nv. ${def.minLevel} (você: Nv. ${level})`,
     };
   }
   if (def.id === 'conqueror' && Array.isArray(clearedDungeons)) {
@@ -1347,14 +1359,14 @@ export function normalizeQuestState(raw) {
   };
 }
 
-export function getQuestSnapshot(quests, clearedDungeons = null) {
+export function getQuestSnapshot(quests, clearedDungeons = null, level = null) {
   const source = quests?.quests && typeof quests.quests === 'object' ? quests.quests : quests;
   const qState = source?.active !== undefined ? source : createQuestState();
   const def = qState.active
     ? QUEST_CHAIN.find((d) => d.id === qState.active.id) || QUEST_CHAIN[qState.index]
     : null;
   const guide = qState.active
-    ? resolveQuestGuideFields(def, qState.active.status, clearedDungeons)
+    ? resolveQuestGuideFields(def, qState.active.status, clearedDungeons, level)
     : {
         guideWx: 1592,
         guideWz: 448,

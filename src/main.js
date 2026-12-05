@@ -675,7 +675,7 @@ async function boot() {
     } else if (role === 'alchemist') {
       base.offers = getAlchemistOffers(player);
     } else {
-      const qSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons);
+      const qSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons, player.level);
       const activeQ = qSnap?.active || player.quests?.active || null;
       const done = Boolean(
         activeQ &&
@@ -1595,7 +1595,7 @@ async function boot() {
   }
 
   function buildQuestGuideState() {
-    const questSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons);
+    const questSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons, player.level);
     const activeQuest = questSnap?.active || null;
     const hasCoords = Number.isFinite(questSnap?.guideWx) && Number.isFinite(questSnap?.guideWz);
     const questGuide = hasCoords
