@@ -1,5 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 47 (dungeons: per-character layout builders, tileEntities.js).
-populateDungeonTiles  # each entity object literal (wall decor, button, chests, spike, stairs, pillar, lever, destructibles, vanguard, boss, floor skull) moves into a tileEntities.js builder that returns it; the loop keeps every push, ++, minimap write, spawnPoint and exitPortal mutation in the same order and passes the counter value (read before ++) as n
+# Step 48 (dungeons: runtime, update and puzzle actions).
+createDungeonScene.update  # moves into createDungeonUpdate (runtime.js); the only token change is scene.spikesDisabled -> getScene().spikesDisabled, read on every call
+createDungeonScene.scene  # the five action methods (openGate, solvePuzzle, checkPuzzleButtons, activateExitPortal, getActiveSpikeAt) move to createDungeonActions; the literal keeps the same keys in the same order as "key: actions.key", getters portal and bgBuffer untouched
+createDungeonScene  # the factory body loses clock, the update function and the five action methods (now created by createDungeonUpdate/createDungeonActions from st with getScene = () => scene); st.spawnPoint is set before the actions are built
