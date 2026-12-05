@@ -263,8 +263,6 @@ export function createInput(canvas, camera, initialMouseBinds = null, options = 
       actionQueue.push('toggleSprint');
     } else if (canon === 'KeyX') {
       actionQueue.push('toggleStance');
-    } else if (canon === 'KeyR') {
-      actionQueue.push('respawn');
     } else if (canon === 'KeyF') {
       actionQueue.push('fullscreen');
     } else if (canon === 'Tab' || canon === 'Escape') {

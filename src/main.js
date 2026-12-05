@@ -477,22 +477,27 @@ async function boot() {
     },
   };
 
+  // Menu > Reiniciar Acampamentos: puts the living overworld camps back home. Never in a dungeon or in combat
+  // (it would heal a boss or a half-dead elite), and killed camps keep their respawn timers (no instant refill).
   function respawnCurrentZone() {
     if (mode !== 'playing' || transitionState) return;
     audio.unlock();
-    const scene = sceneManager.activeScene;
-    if (sceneManager.isOverworld) {
-      scene._campCooldowns?.clear?.();
-      monsterManager.syncWithScene(scene, combatCtx, player);
-      audio.play('wave', { wx: player.wx });
-      hud.showBanner('WORLD CAMPS RESPAWNED', 1500);
-    } else if (!scene.bossDefeated) {
-      monsterManager.syncWithScene(scene, combatCtx, player);
-      audio.play('wave', { wx: player.wx });
-      hud.showBanner('DUNGEON ENEMIES RESET', 1500);
-    } else {
-      hud.showBanner('DUNGEON CLEARED — USE PORTAL', 1400);
+    if (!sceneManager.isOverworld) {
+      hud.showBanner('CAMP RESET WORKS ONLY IN THE OVERWORLD', 1400);
+      return;
     }
+    if (player.hp <= 0 || isPlayerInCombat(player, monsterManager.monsters)) {
+      hud.showBanner("CAN'T RESET CAMPS IN COMBAT", 1300);
+      return;
+    }
+    // syncWithScene rebuilds the camps only; unpicked drops and live event mobs are carried over
+    const pickups = monsterManager.pickups.slice();
+    const eventMobs = monsterManager.monsters.filter((m) => m.eventId && m.hp > 0);
+    monsterManager.syncWithScene(sceneManager.activeScene, combatCtx, player);
+    monsterManager.pickups.push(...pickups);
+    monsterManager.monsters.push(...eventMobs);
+    audio.play('wave', { wx: player.wx });
+    hud.showBanner('LIVING CAMPS RESET', 1500);
   }
 
   function toggleMenu(forceState) {
