@@ -40,6 +40,7 @@ import {
 } from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
 import { reportError, runPhase } from './app/frame-guard.js';
+import { isPlayerInCombat } from './app/combat-state.js';
 import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
 import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
 import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
@@ -505,6 +506,11 @@ async function boot() {
   }
 
   function openHeroSelect() {
+    // Switching rebuilds the hero, so it must not work as a free revive or a mid-fight escape
+    if (hasEnteredArena && (player.hp <= 0 || reviveTimer > 0 || isPlayerInCombat(player, monsterManager.monsters))) {
+      hud.showBanner(player.hp <= 0 || reviveTimer > 0 ? "CAN'T SWITCH HERO WHILE FALLEN" : "CAN'T SWITCH HERO IN COMBAT", 1300);
+      return;
+    }
     mode = 'select';
     pendingCombatActions.length = 0;
     input.consumeActions();
@@ -856,8 +862,14 @@ async function boot() {
         }
       }
       player.recomputeStats();
-      player.hp = player.maxHp;
-      player.resource = player.maxResource;
+      // Same HP/resource share and the same cooldowns as before the switch: switching is not a free heal
+      player.hp = Math.max(1, Math.round(player.maxHp * (prevPlayer.hp / Math.max(1, prevPlayer.maxHp))));
+      player.resource = Math.round(player.maxResource * (prevPlayer.resource / Math.max(1, prevPlayer.maxResource)));
+      for (const s of player.skills) {
+        const prevSkill = prevPlayer.skills?.find((p) => p.key === s.key);
+        if (prevSkill) s.cooldown = Math.min(s.maxCooldown, prevSkill.cooldown);
+      }
+      player.blinkCooldown = prevPlayer.blinkCooldown || 0;
       persistRunStats({ force: true });
     }
 

@@ -5486,8 +5486,8 @@ export function createHUD(callbacks = {}) {
 
   listen(dom.btnSwitchHero, 'click', () => {
     dom.btnSwitchHero.blur();
-    closeMenu(false);
-    showSelect();
+    // Back to play first, so a refused switch (combat, fallen) leaves the game running, not a hidden menu
+    closeMenu(true);
     callbacks.onOpenSelect?.();
   });
 
