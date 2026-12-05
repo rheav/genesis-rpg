@@ -511,6 +511,11 @@ async function boot() {
       hud.showBanner(player.hp <= 0 || reviveTimer > 0 ? "CAN'T SWITCH HERO WHILE FALLEN" : "CAN'T SWITCH HERO IN COMBAT", 1300);
       return;
     }
+    // The swap rebuilds the hero, and an open card pick (level-up, L5/L10 mastery) would be thrown away
+    if (hasEnteredArena && (activeDraft || pendingDrafts.length > 0)) {
+      hud.showBanner('PICK YOUR BLESSING BEFORE SWITCHING HERO', 1500);
+      return;
+    }
     mode = 'select';
     pendingCombatActions.length = 0;
     input.consumeActions();
