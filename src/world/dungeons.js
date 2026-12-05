@@ -9,6 +9,7 @@ import { isAssetsLoaded } from '../engine/assets.js';
 import { DUNGEON_COLS, DUNGEON_ROWS, DUNGEON_TILE_SIZE, DUNGEON_WIDTH, DUNGEON_HEIGHT, SOLID_NONE, SOLID_WALL, SOLID_PIT, SOLID_DOOR } from './dungeons/constants.js';
 import { DUNGEON_DEFS } from './dungeons/defs.js';
 import { bakeDungeonBuffer, u32 } from './dungeons/background.js';
+import { resolveCirclePush, resolveRectPush } from './shared/gridCollision.js';
 export { DUNGEON_COLS, DUNGEON_ROWS, DUNGEON_TILE_SIZE, DUNGEON_WIDTH, DUNGEON_HEIGHT, DUNGEON_DEFS };
 
 const SPIKE_CYCLE = 3.2; // 0..1.6 holes, 1.6..2.05 tips, 2.05..2.2 mid, 2.2..3.05 full (active), 3.05..3.2 mid
@@ -20,42 +21,6 @@ function computeSpikeFrame(t) {
   if (ph < 2.2) return { frameIdx: 2, active: false, warning: true };
   if (ph < 3.05) return { frameIdx: 3, active: true, warning: true };
   return { frameIdx: 2, active: false, warning: true };
-}
-
-function resolveCirclePush(x, z, cx, cz, minDist) {
-  const dx = x - cx;
-  const dz = z - cz;
-  const d2 = dx * dx + dz * dz;
-  if (d2 >= minDist * minDist) return null;
-  if (d2 < 1e-6) return { x: cx + minDist, z };
-  const d = Math.sqrt(d2);
-  const k = minDist / d;
-  return { x: cx + dx * k, z: cz + dz * k };
-}
-
-function resolveRectPush(x, z, radius, x0, z0, x1, z1) {
-  const nearestX = clamp(x, x0, x1);
-  const nearestZ = clamp(z, z0, z1);
-  const dx = x - nearestX;
-  const dz = z - nearestZ;
-  const d2 = dx * dx + dz * dz;
-  if (d2 >= radius * radius) return null;
-
-  if (d2 > 1e-6) {
-    const d = Math.sqrt(d2);
-    const k = radius / d;
-    return { x: nearestX + dx * k, z: nearestZ + dz * k };
-  }
-
-  const left = x - x0;
-  const right = x1 - x;
-  const top = z - z0;
-  const bot = z1 - z;
-  const m = Math.min(left, right, top, bot);
-  if (m === left) return { x: x0 - radius, z };
-  if (m === right) return { x: x1 + radius, z };
-  if (m === top) return { x, z: z0 - radius };
-  return { x, z: z1 + radius };
 }
 
 /**
