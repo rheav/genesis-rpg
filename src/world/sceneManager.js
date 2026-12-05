@@ -271,6 +271,7 @@ export function createSceneManager() {
         isDungeon: true,
         isBossRush: Boolean(activeScene.isBossRush),
         weather: activeScene.weather || 'clear',
+        materialId: activeScene.materialId || null,
         poisonPools: [],
       };
     }
