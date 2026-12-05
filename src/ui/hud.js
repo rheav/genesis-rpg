@@ -5468,11 +5468,8 @@ export function createHUD(callbacks = {}) {
   if (dom.btnMenu) {
     listen(dom.btnMenu, 'click', () => {
       dom.btnMenu.blur();
-      if (isMenuOpen()) {
-        closeMenu(true);
-      } else {
-        openMenu(true);
-      }
+      // main decides: a refused open (scene transition, title, select) must not leave the overlay up
+      callbacks.onOpenMenu?.(!isMenuOpen());
     });
   }
 
