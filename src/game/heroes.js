@@ -1092,7 +1092,8 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       if (!data || typeof data !== 'object') return false;
       player.level = Math.max(1, Math.floor(data.level || 1));
       player.xp = Math.max(0, Math.floor(data.xp || 0));
-      player.xpToNext = Math.max(1, Math.floor(data.xpToNext || xpRequiredForLevel(player.level)));
+      // Always the current curve: saves from before a curve change keep their stale (cheaper) xpToNext otherwise
+      player.xpToNext = xpRequiredForLevel(player.level);
       player.gold = Math.max(0, Math.floor(data.gold || 0));
       player.crystalCores = Math.max(0, Math.floor(data.crystalCores || 0));
       player.materials = normalizeMaterials(data.materials);
