@@ -13,6 +13,75 @@ export const ENCHANT_GOLD_COST = 80;
 export const ENCHANT_CORE_COST = 1;
 export const FUSE_GOLD_COST = 60;
 
+export const VALID_FARM_MATERIAL_IDS = ['slime_gel', 'bone_shard', 'frost_essence', 'ember_dust'];
+
+export const FARM_MATERIALS = Object.freeze({
+  slime_gel: {
+    id: 'slime_gel',
+    name: 'Gel de Slime',
+    shortName: 'Gel',
+    color: '#63e675',
+    biomeHint: 'Emerald Crossing (Nv. 1–4)',
+  },
+  bone_shard: {
+    id: 'bone_shard',
+    name: 'Fragmento Ósseo',
+    shortName: 'Osso',
+    color: '#dfd8c8',
+    biomeHint: 'Ashen Outpost (Nv. 5–8)',
+  },
+  frost_essence: {
+    id: 'frost_essence',
+    name: 'Essência Gélida',
+    shortName: 'Gelo',
+    color: '#6be6ff',
+    biomeHint: 'Frostwatch Ridge (Nv. 9–12)',
+  },
+  ember_dust: {
+    id: 'ember_dust',
+    name: 'Pó de Brasa',
+    shortName: 'Brasa',
+    color: '#ff9648',
+    biomeHint: 'Dunas / Pântano (Nv. 12–18)',
+  },
+});
+
+export function createDefaultMaterials() {
+  return {
+    slime_gel: 0,
+    bone_shard: 0,
+    frost_essence: 0,
+    ember_dust: 0,
+  };
+}
+
+export function normalizeMaterials(raw = {}) {
+  const out = createDefaultMaterials();
+  if (!raw || typeof raw !== 'object') return out;
+  for (const id of VALID_FARM_MATERIAL_IDS) {
+    const n = Number(raw[id]);
+    out[id] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+  return out;
+}
+
+export function addFarmMaterial(player, materialId, count = 1, ctx = null) {
+  if (!player) return 0;
+  const id = String(materialId || '').trim().toLowerCase();
+  const mat = FARM_MATERIALS[id];
+  if (!mat) return 0;
+  const add = Math.max(1, Math.floor(Number(count) || 1));
+  if (!player.materials || typeof player.materials !== 'object') {
+    player.materials = createDefaultMaterials();
+  }
+  player.materials[id] = Math.max(0, Math.floor(player.materials[id] || 0)) + add;
+  if (ctx) {
+    ctx?.playSfx?.('coin', { wx: player.wx });
+    ctx?.showBanner?.(`+${add} ${mat.name}`, 1400);
+  }
+  return player.materials[id];
+}
+
 export const RARITY_META = {
   common: { label: 'Common', color: '#dce4f0', sellGold: 18, weight: 52 },
   rare: { label: 'Rare', color: '#4ca6ff', sellGold: 38, weight: 30 },
@@ -821,6 +890,49 @@ export function getBlacksmithCost(offerId, currentRank = 0) {
   return offer.baseCost + r * offer.stepCost;
 }
 
+export function getBlacksmithMaterialCost(offerId, currentRank = 0) {
+  const r = Math.max(0, Math.floor(currentRank || 0));
+  if (r < 2) return null;
+  let materialId = 'slime_gel';
+  if (offerId === 'temper') {
+    materialId = r >= 5 ? 'ember_dust' : 'bone_shard';
+  } else if (offerId === 'fortify') {
+    materialId = r >= 5 ? 'frost_essence' : 'slime_gel';
+  } else if (offerId === 'celerity') {
+    materialId = r >= 5 ? 'bone_shard' : 'slime_gel';
+  }
+  const count = r >= 5 ? 3 : 2;
+  const meta = FARM_MATERIALS[materialId];
+  return {
+    materialId,
+    count,
+    name: meta?.name || materialId,
+    shortName: meta?.shortName || materialId,
+  };
+}
+
+export function getBlacksmithOffers(player = null) {
+  return Object.values(BLACKSMITH_OFFERS).map((offer) => {
+    const rank = Math.max(0, Math.floor(player?.blacksmithRanks?.[offer.id] || 0));
+    const cost = getBlacksmithCost(offer.id, rank);
+    const materialCost = getBlacksmithMaterialCost(offer.id, rank);
+    const ownedMaterial = materialCost ? Math.max(0, Math.floor(player?.materials?.[materialCost.materialId] || 0)) : 0;
+    const maxed = rank >= (offer.maxRank || 10);
+    const canAffordGold = (player?.gold || 0) >= cost;
+    const canAffordMat = !materialCost || ownedMaterial >= materialCost.count;
+    return {
+      ...offer,
+      rank,
+      cost,
+      materialCost,
+      materialName: materialCost?.name || null,
+      ownedMaterial,
+      maxed,
+      canAfford: !maxed && canAffordGold && canAffordMat,
+    };
+  });
+}
+
 export function applyBlacksmithUpgrade(player, offerId, ctx = {}) {
   if (!player) return { ok: false, reason: 'no_player' };
   const offer = BLACKSMITH_OFFERS[offerId];
@@ -829,6 +941,9 @@ export function applyBlacksmithUpgrade(player, offerId, ctx = {}) {
   if (!player.blacksmithRanks || typeof player.blacksmithRanks !== 'object') {
     player.blacksmithRanks = { temper: 0, fortify: 0, celerity: 0 };
   }
+  if (!player.materials || typeof player.materials !== 'object') {
+    player.materials = createDefaultMaterials();
+  }
   const rank = Math.max(0, Math.floor(player.blacksmithRanks[offerId] || 0));
   if (rank >= offer.maxRank) {
     return { ok: false, reason: 'max_rank', rank };
@@ -836,6 +951,22 @@ export function applyBlacksmithUpgrade(player, offerId, ctx = {}) {
   const cost = getBlacksmithCost(offerId, rank);
   if ((player.gold || 0) < cost) {
     return { ok: false, reason: 'insufficient_gold', cost, gold: player.gold || 0 };
+  }
+  const matCost = getBlacksmithMaterialCost(offerId, rank);
+  if (matCost) {
+    const owned = Math.max(0, Math.floor(player.materials[matCost.materialId] || 0));
+    if (owned < matCost.count) {
+      ctx?.showBanner?.(`Falta: ${matCost.count}x ${matCost.name}`, 1600);
+      return {
+        ok: false,
+        reason: 'insufficient_materials',
+        materialId: matCost.materialId,
+        materialName: matCost.name,
+        required: matCost.count,
+        owned,
+      };
+    }
+    player.materials[matCost.materialId] = owned - matCost.count;
   }
 
   player.gold -= cost;
@@ -848,84 +979,174 @@ export function applyBlacksmithUpgrade(player, offerId, ctx = {}) {
 
   if (Array.isArray(player.fxList)) {
     player.fxList.push({
-      fx: createFx(blessingMod, { x: 0, y: 0, palette: PAL.holy, seed: nextSeed() }),
+      fx: createFx(blessingMod, { x: 0, y: 0, palette: PAL.holy, light: 0.36, seed: nextSeed() }),
       ox: 0,
       oz: 0,
       oy: 0,
     });
   }
   ctx?.playSfx?.('equip', { wx: player.wx });
-  ctx?.showBanner?.(`${offer.name} Upgraded (Rank ${rank + 1})!`, 1500);
+  ctx?.showBanner?.(`${offer.name} (Rank ${rank + 1})!`, 1500);
   return {
     ok: true,
     offerId,
     rank: rank + 1,
     cost,
+    materialCost: matCost,
     nextCost: getBlacksmithCost(offerId, rank + 1),
+    nextMaterialCost: getBlacksmithMaterialCost(offerId, rank + 1),
     gold: player.gold,
+    materials: { ...player.materials },
   };
 }
+
+export const upgradeBlacksmithRank = applyBlacksmithUpgrade;
 
 export const ALCHEMIST_OFFERS = {
   hp_potion: {
     id: 'hp_potion',
     key: 'hp_potion',
     name: 'Crimson Vial (HP)',
-    desc: '+1 Quick HP Potion (+65 HP on [Q])',
-    cost: 35,
+    desc: '+1 Poção de HP (+65 HP no [Q])',
+    cost: 40,
   },
   mp_potion: {
     id: 'mp_potion',
     key: 'mp_potion',
     name: 'Astral Elixir (MP/Focus)',
-    desc: '+1 Quick Elixir (+65 Resource on [C])',
-    cost: 35,
+    desc: '+1 Elixir (+65 Recurso no [C])',
+    cost: 40,
+  },
+  brew_hp_pack: {
+    id: 'brew_hp_pack',
+    key: 'brew_hp_pack',
+    name: 'Destilar Poções (+2 HP)',
+    desc: '1x Gel de Slime + 15g -> +2 Poções de HP',
+    cost: 15,
+    materialCost: {
+      materialId: 'slime_gel',
+      count: 1,
+      name: 'Gel de Slime',
+      shortName: 'Gel',
+    },
+  },
+  brew_mp_pack: {
+    id: 'brew_mp_pack',
+    key: 'brew_mp_pack',
+    name: 'Destilar Elixires (+2 MP)',
+    desc: '1x Essência Gélida + 15g -> +2 Elixires',
+    cost: 15,
+    materialCost: {
+      materialId: 'frost_essence',
+      count: 1,
+      name: 'Essência Gélida',
+      shortName: 'Gelo',
+    },
   },
   mystery_gear: {
     id: 'mystery_gear',
     key: 'mystery_gear',
     name: 'Mystery Relic Box',
     desc: 'Rolls a guaranteed Rare, Epic, or Legendary item',
-    cost: 110,
+    cost: 120,
   },
 };
+
+export function getAlchemistOffers(player = null) {
+  return Object.values(ALCHEMIST_OFFERS).map((offer) => {
+    const mc = offer.materialCost || null;
+    const ownedMaterial = mc ? Math.max(0, Math.floor(player?.materials?.[mc.materialId] || 0)) : 0;
+    const owned =
+      offer.id === 'hp_potion' || offer.id === 'brew_hp_pack'
+        ? player?.hpPotions || 0
+        : offer.id === 'mp_potion' || offer.id === 'brew_mp_pack'
+          ? player?.mpPotions || 0
+          : undefined;
+    return {
+      ...offer,
+      owned,
+      materialName: mc?.name || null,
+      ownedMaterial,
+      canAfford:
+        (player?.gold || 0) >= offer.cost &&
+        (!mc || ownedMaterial >= mc.count),
+    };
+  });
+}
 
 export function buyAlchemistOffer(player, offerId, ctx = {}) {
   if (!player) return { ok: false, reason: 'no_player' };
   const offer = ALCHEMIST_OFFERS[offerId];
   if (!offer) return { ok: false, reason: 'invalid_offer' };
+  if (!player.materials || typeof player.materials !== 'object') {
+    player.materials = createDefaultMaterials();
+  }
   if ((player.gold || 0) < offer.cost) {
     return { ok: false, reason: 'insufficient_gold', cost: offer.cost, gold: player.gold || 0 };
+  }
+  const mc = offer.materialCost || null;
+  if (mc) {
+    const ownedMat = Math.max(0, Math.floor(player.materials[mc.materialId] || 0));
+    if (ownedMat < mc.count) {
+      ctx?.showBanner?.(`Falta: ${mc.count}x ${mc.name}`, 1600);
+      return {
+        ok: false,
+        reason: 'insufficient_materials',
+        materialId: mc.materialId,
+        materialName: mc.name,
+        required: mc.count,
+        owned: ownedMat,
+      };
+    }
+    player.materials[mc.materialId] = ownedMat - mc.count;
   }
 
   player.gold -= offer.cost;
 
-  if (offerId === 'hp_potion') {
-    player.hpPotions = (player.hpPotions || 0) + 1;
+  if (offerId === 'hp_potion' || offerId === 'brew_hp_pack') {
+    const count = offerId === 'brew_hp_pack' ? 2 : 1;
+    player.hpPotions = (player.hpPotions || 0) + count;
     if (Array.isArray(player.fxList)) {
       player.fxList.push({
-        fx: createFx(healMod, { x: 0, y: 0, palette: PAL.holy, seed: nextSeed() }),
+        fx: createFx(healMod, { x: 0, y: 0, palette: PAL.holy, light: 0.36, seed: nextSeed() }),
         ox: 0,
         oz: 0,
         oy: 0,
       });
     }
     ctx?.playSfx?.('buy', { wx: player.wx });
-    return { ok: true, offerId, cost: offer.cost, hpPotions: player.hpPotions, gold: player.gold };
+    return {
+      ok: true,
+      offerId,
+      cost: offer.cost,
+      materialCost: mc,
+      hpPotions: player.hpPotions,
+      gold: player.gold,
+      materials: { ...player.materials },
+    };
   }
 
-  if (offerId === 'mp_potion') {
-    player.mpPotions = (player.mpPotions || 0) + 1;
+  if (offerId === 'mp_potion' || offerId === 'brew_mp_pack') {
+    const count = offerId === 'brew_mp_pack' ? 2 : 1;
+    player.mpPotions = (player.mpPotions || 0) + count;
     if (Array.isArray(player.fxList)) {
       player.fxList.push({
-        fx: createFx(manaBurstMod, { x: 0, y: 0, palette: PAL.arcane, seed: nextSeed() }),
+        fx: createFx(manaBurstMod, { x: 0, y: 0, palette: PAL.arcane, light: 0.36, seed: nextSeed() }),
         ox: 0,
         oz: 0,
         oy: 0,
       });
     }
     ctx?.playSfx?.('buy', { wx: player.wx });
-    return { ok: true, offerId, cost: offer.cost, mpPotions: player.mpPotions, gold: player.gold };
+    return {
+      ok: true,
+      offerId,
+      cost: offer.cost,
+      materialCost: mc,
+      mpPotions: player.mpPotions,
+      gold: player.gold,
+      materials: { ...player.materials },
+    };
   }
 
   // mystery_gear
@@ -945,57 +1166,127 @@ export function buyAlchemistOffer(player, offerId, ctx = {}) {
 
 // ================= QUEST CHAIN (Comandante Vane) =================
 
+const VANE_COORDS = { wx: 576, wz: 1456 };
+
 export const QUEST_CHAIN = [
   {
     id: 'outskirts',
-    title: 'Patrol the Outskirts',
-    desc: 'Slay 6 monsters roaming the Overworld camps beyond Bastion Haven.',
+    title: 'Patrulha de Emerald Crossing',
+    desc: 'Siga para Leste até Emerald Crossing (Nv. 1–4) e derrote 6 inimigos.',
     eventType: 'kill_overworld',
     target: 6,
     rewardGold: 100,
-    rewardXp: 120,
+    rewardXp: 90,
     rewardTemplateId: 'wardens_edge',
-    rewardHint: '100g + 120 XP + Rare Weapon',
+    rewardHint: '100g + 90 XP + Rare Weapon',
+    guideWx: 1775,
+    guideWz: 1450,
+    zoneHint: 'Emerald Crossing · Nv. 1–4',
+    actionHint: 'Siga para Leste → Emerald Crossing e derrote 6 inimigos',
   },
   {
     id: 'crystal_cores',
-    title: 'Crystal Core Hunt',
-    desc: 'Collect 3 Crystal Cores dropped by Elites or Overworld Rift events.',
+    title: 'Caça aos Núcleos & Forja',
+    desc: 'Suba para Ashen Outpost (Nv. 5–8) e colete 3 Crystal Cores de Elites/Rifts.',
     eventType: 'core_pickup',
     target: 3,
     rewardGold: 180,
-    rewardXp: 200,
+    rewardXp: 150,
     rewardTemplateId: 'crystal_prism_ring',
-    rewardHint: '180g + 200 XP + Epic Ring',
+    rewardHint: '180g + 150 XP + Epic Ring',
+    guideWx: 765,
+    guideWz: 550,
+    zoneHint: 'Ashen Outpost · Nv. 5–8',
+    actionHint: 'Suba ao Norte → Ashen Outpost e derrote Elites (3 Cores)',
   },
   {
     id: 'warden',
-    title: 'The Fallen Warden',
-    desc: 'Enter the Crypt Courtyard and defeat the Obsidian Warden.',
+    title: 'O Guardião da Cripta',
+    desc: 'Entre na Cripta do Pátio em Ashen Outpost e derrote o Obsidian Warden.',
     eventType: 'kill_warden',
     target: 1,
     rewardGold: 280,
-    rewardXp: 300,
+    rewardXp: 220,
     rewardTemplateId: 'obsidian_crown',
-    rewardHint: '280g + 300 XP + Epic Helm',
+    rewardHint: '280g + 220 XP + Epic Helm',
+    guideWx: 420,
+    guideWz: 440,
+    zoneHint: 'Ashen Outpost → Cripta',
+    actionHint: 'Entre no Portal da Cripta (Norte) e vença o Obsidian Warden',
   },
   {
     id: 'conqueror',
-    title: 'Realm Conqueror',
-    desc: 'Clear all 3 Overworld Dungeons (Crypt, Catacombs, Storm Sanctum).',
+    title: 'Conquistador do Reino',
+    desc: 'Limpe as 3 Masmorras (Cripta, Catacumbas Congeladas, Santuário da Tempestade).',
     eventType: 'clear_dungeons',
     target: 3,
     rewardGold: 500,
-    rewardXp: 500,
+    rewardXp: 360,
     rewardTemplateId: 'astral_heartstone',
-    rewardHint: '500g + 500 XP + Legendary Rune',
+    rewardHint: '500g + 360 XP + Legendary Rune',
+    guideWx: 2580,
+    guideWz: 400,
+    zoneHint: 'Frostwatch / Storm Citadel',
+    actionHint: 'Limpe Catacumbas (Leste-Norte) e Santuário da Tempestade',
   },
 ];
 
-function makeActiveQuestFromDef(def, status = 'active', progress = 0) {
+function resolveQuestGuideFields(def, status, clearedDungeons = null) {
+  if (!def) {
+    return {
+      guideWx: VANE_COORDS.wx,
+      guideWz: VANE_COORDS.wz,
+      zoneHint: 'Bastion Haven',
+      actionHint: 'Explore o mundo',
+    };
+  }
+  if (status === 'ready') {
+    return {
+      guideWx: VANE_COORDS.wx,
+      guideWz: VANE_COORDS.wz,
+      zoneHint: 'Bastion Haven · Cidade Segura',
+      actionHint: 'Retorne ao Comandante Vane [E] para resgatar!',
+    };
+  }
+  if (def.id === 'conqueror' && Array.isArray(clearedDungeons)) {
+    if (!clearedDungeons.includes('crypt_courtyard')) {
+      return {
+        guideWx: 420,
+        guideWz: 440,
+        zoneHint: 'Ashen Outpost → Cripta',
+        actionHint: 'Entre no Portal da Cripta (Noroeste)',
+      };
+    }
+    if (!clearedDungeons.includes('frozen_catacombs')) {
+      return {
+        guideWx: 2580,
+        guideWz: 400,
+        zoneHint: 'Frostwatch Ridge · Nv. 9–12',
+        actionHint: 'Siga para Catacumbas Congeladas (Nordeste)',
+      };
+    }
+    if (!clearedDungeons.includes('storm_sanctum')) {
+      return {
+        guideWx: 1536,
+        guideWz: 385,
+        zoneHint: 'Storm Citadel · Nv. 12–15',
+        actionHint: 'Entre no Santuário da Tempestade (Norte-Centro)',
+      };
+    }
+  }
+  return {
+    guideWx: def.guideWx ?? VANE_COORDS.wx,
+    guideWz: def.guideWz ?? VANE_COORDS.wz,
+    zoneHint: def.zoneHint || 'Bastion Haven',
+    actionHint: def.actionHint || def.desc,
+  };
+}
+
+function makeActiveQuestFromDef(def, status = 'active', progress = 0, clearedDungeons = null) {
   if (!def) return null;
   const clampedProg = Math.min(def.target, Math.max(0, Math.floor(progress || 0)));
   const resolvedStatus = clampedProg >= def.target ? 'ready' : status;
+  const guide = resolveQuestGuideFields(def, resolvedStatus, clearedDungeons);
   return {
     id: def.id,
     title: def.title,
@@ -1008,6 +1299,7 @@ function makeActiveQuestFromDef(def, status = 'active', progress = 0) {
     rewardXp: def.rewardXp,
     rewardTemplateId: def.rewardTemplateId,
     rewardHint: def.rewardHint,
+    ...guide,
   };
 }
 
@@ -1044,14 +1336,30 @@ export function normalizeQuestState(raw) {
   };
 }
 
-export function getQuestSnapshot(quests) {
-  const qState = quests?.active !== undefined ? quests : createQuestState();
+export function getQuestSnapshot(quests, clearedDungeons = null) {
+  const source = quests?.quests && typeof quests.quests === 'object' ? quests.quests : quests;
+  const qState = source?.active !== undefined ? source : createQuestState();
+  const def = qState.active
+    ? QUEST_CHAIN.find((d) => d.id === qState.active.id) || QUEST_CHAIN[qState.index]
+    : null;
+  const guide = qState.active
+    ? resolveQuestGuideFields(def, qState.active.status, clearedDungeons)
+    : {
+        guideWx: 1592,
+        guideWz: 448,
+        zoneHint: 'Storm Citadel',
+        actionHint: 'Explore novos biomas ou desafie o Boss Rush!',
+      };
+  const enrichedActive = qState.active
+    ? { ...qState.active, ...guide }
+    : null;
   return {
     index: qState.index,
     totalQuests: QUEST_CHAIN.length,
     completedIds: [...(qState.completedIds || [])],
     allCompleted: Boolean(qState.allCompleted),
-    active: qState.active ? { ...qState.active } : null,
+    active: enrichedActive,
+    ...guide,
   };
 }
 
@@ -1130,11 +1438,15 @@ export function advanceQuests(arg1, arg2, arg3, arg4) {
 
   if (nextProgress !== q.progress) {
     q.progress = nextProgress;
+    const def = QUEST_CHAIN[player.quests.index] || QUEST_CHAIN.find((d) => d.id === q.id);
     if (q.progress >= q.target) {
       q.status = 'ready';
       q.completed = true;
+      Object.assign(q, resolveQuestGuideFields(def, 'ready', payload.clearedDungeons || ctx?.clearedDungeons));
       ctx?.playSfx?.('quest', { wx: player.wx });
-      ctx?.showBanner?.(`Quest Complete: ${q.title}! Return to Comandante Vane`, 2200);
+      ctx?.showBanner?.(`Missão Concluída: ${q.title}! Volte ao Comandante Vane`, 2200);
+    } else if (def?.id === 'conqueror') {
+      Object.assign(q, resolveQuestGuideFields(def, q.status, payload.clearedDungeons || ctx?.clearedDungeons));
     }
   }
   return { ...q };

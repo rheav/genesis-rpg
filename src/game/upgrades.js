@@ -276,8 +276,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'HOMING VORTEX',
         desc: 'Evolves Skill 3: Conjures a homing Fire Tornado that pursues enemies and burns everything nearby.',
-        cooldown: 4.2,
-        cost: 24,
+        cooldown: 5.8,
+        cost: 29,
       },
       {
         id: 'meteor-call',
@@ -290,8 +290,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'METEOR STRIKE',
         desc: 'Evolves Skill 3: Drops a blazing sky meteor onto your cursor aim for massive scorching blast damage.',
-        cooldown: 4.7,
-        cost: 28,
+        cooldown: 6.5,
+        cost: 34,
       },
     ],
     10: [
@@ -306,8 +306,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'CRYO VORTEX',
         desc: 'Evolves Skill 4: Summons a swirling Blizzard Vortex that pulls enemies inward and freezes them solid.',
-        cooldown: 7.4,
-        cost: 32,
+        cooldown: 10.2,
+        cost: 40,
       },
       {
         id: 'shatter-lance',
@@ -320,8 +320,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: '8-WAY LANCES',
         desc: 'Evolves Skill 4: Launches 8 piercing Ice Lances in a 360-degree ring that chill and shred targets.',
-        cooldown: 6.8,
-        cost: 30,
+        cooldown: 9.4,
+        cost: 38,
       },
     ],
   },
@@ -338,8 +338,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'SMITE +28 HP',
         desc: 'Evolves Skill 5: Calls down a radiant judgment hammer that heals you +28 HP and stuns surrounding foes.',
-        cooldown: 8.4,
-        cost: 34,
+        cooldown: 11.6,
+        cost: 42,
       },
       {
         id: 'seismic-tremor',
@@ -352,8 +352,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'TRIPLE SPIKES',
         desc: 'Evolves Skill 5: Shatters the earth with 3 cascading stone spikes tearing forward along your aim.',
-        cooldown: 8.1,
-        cost: 35,
+        cooldown: 11.2,
+        cost: 42,
       },
     ],
     10: [
@@ -368,8 +368,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'CHAIN DASH',
         desc: 'Evolves Skill 4: Charges through enemies leaving crackling Chain Lightning arcs that stun foes.',
-        cooldown: 5.7,
-        cost: 24,
+        cooldown: 7.8,
+        cost: 30,
       },
       {
         id: 'blood-cleave',
@@ -382,8 +382,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'LEECH CLEAVE',
         desc: 'Evolves Skill 4: Ends your dash in a devastating crimson cleave that inflicts Bleeding and steals 15% HP.',
-        cooldown: 6.1,
-        cost: 26,
+        cooldown: 8.4,
+        cost: 32,
       },
     ],
   },
@@ -400,8 +400,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'POISON CLOUD',
         desc: 'Evolves Skill 5: Rains toxic arrows and spawns a lingering Poison Cloud at aim, applying stacking Poison.',
-        cooldown: 7.8,
-        cost: 36,
+        cooldown: 10.8,
+        cost: 44,
       },
       {
         id: 'piercing-nova',
@@ -414,8 +414,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'CRIT NOVA',
         desc: 'Evolves Skill 5: Fires a blazing 10-arrow radial piercing spread with guaranteed critical strikes.',
-        cooldown: 7.4,
-        cost: 36,
+        cooldown: 10.2,
+        cost: 44,
       },
     ],
     10: [
@@ -430,8 +430,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'CD RESET + REAP',
         desc: 'Evolves Skill 3: Sweeps a spectral crescent scythe and immediately resets Shadow Roll & Arrow Volley CDs.',
-        cooldown: 4.3,
-        cost: 22,
+        cooldown: 6.0,
+        cost: 28,
       },
       {
         id: 'frost-fangs',
@@ -444,8 +444,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'FREEZE + BLEED',
         desc: 'Evolves Skill 3: Strikes rapidly with glacial fang blades that chill-freeze and inflict Bleeding DoT.',
-        cooldown: 3.8,
-        cost: 22,
+        cooldown: 5.4,
+        cost: 28,
       },
     ],
   },
@@ -462,8 +462,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: '5-HAMMER VORTEX',
         desc: 'Evolves Skill 3: Conjures 5 larger, wider-spiraling Celestial Hammers trailing radiant golden arcs.',
-        cooldown: 4.9,
-        cost: 26,
+        cooldown: 6.8,
+        cost: 32,
       },
       {
         id: 'radiant-hammers',
@@ -476,8 +476,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'SUNBURST HEAL',
         desc: 'Evolves Skill 3: Blessed Hammers burst into golden Sunburst healing waves that restore Paladin HP on impact.',
-        cooldown: 4.6,
-        cost: 24,
+        cooldown: 6.4,
+        cost: 30,
       },
     ],
     10: [
@@ -492,8 +492,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: '3X HOLY PILLARS',
         desc: 'Evolves Skill 5: Calls down 3 cascading Holy Pillars of celestial judgment rays that obliterate Undead.',
-        cooldown: 8.8,
-        cost: 40,
+        cooldown: 12.2,
+        cost: 48,
       },
       {
         id: 'archangel-descent',
@@ -506,8 +506,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'WINGED SANCTUARY',
         desc: 'Evolves Skill 5: Soar and slam down with radiant wings, spawning Consecration and a Resurrection shockwave.',
-        cooldown: 9.2,
-        cost: 42,
+        cooldown: 12.6,
+        cost: 50,
       },
     ],
   },
@@ -524,8 +524,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Epic',
         badge: 'CURSE DETONATION',
         desc: 'Evolves Skill 3: Hex Sigil detonates after 1.4s in a dark explosion that stacks extra Blight.',
-        cooldown: 4.8,
-        cost: 22,
+        cooldown: 6.6,
+        cost: 28,
       },
       {
         id: 'orbiting-death-skulls',
@@ -537,9 +537,9 @@ export const MASTERY_BRANCHES = {
         category: 'Mastery',
         rarity: 'Epic',
         badge: '3 ORBITING SKULLS',
-        desc: 'Evolves Skill 3: Summon spectral skulls orbiting you for 6.5s, striking nearby foes with Blight & Curse.',
-        cooldown: 5.8,
-        cost: 26,
+        desc: 'Evolves Skill 3: Summon spectral skulls orbiting you for 5s, striking nearby foes with Blight & Curse.',
+        cooldown: 7.8,
+        cost: 32,
       },
     ],
     10: [
@@ -554,8 +554,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'GRAVITY SINGULARITY',
         desc: 'Evolves Skill 5: Collapse a Void Black Hole at aim pulling enemies inward before harvesting their souls.',
-        cooldown: 8.6,
-        cost: 38,
+        cooldown: 11.8,
+        cost: 46,
       },
       {
         id: 'lich-reaper-form',
@@ -568,8 +568,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'LICH FORM + PIERCE',
         desc: 'Evolves Skill 5: Reap in an eclipse burst and enter Lich Form for 6s (+25% damage, piercing Skull Bolts).',
-        cooldown: 9.0,
-        cost: 40,
+        cooldown: 12.4,
+        cost: 48,
       },
     ],
   },
@@ -586,8 +586,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Epic',
         badge: '3-ARROW CONSTELLATION',
         desc: 'Evolves Skill 3: Conjure 3 fanned Holy Arrows (-14°, 0°, +14°) piercing entire packs simultaneously.',
-        cooldown: 4.6,
-        cost: 26,
+        cooldown: 6.4,
+        cost: 32,
       },
       {
         id: 'prism-halo-beam',
@@ -600,8 +600,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Epic',
         badge: 'TWIN CRIT BEAM',
         desc: 'Evolves Skill 3: Fires a rapid twin Solar Piercer along aim whose second beam is a guaranteed Critical strike.',
-        cooldown: 4.4,
-        cost: 24,
+        cooldown: 6.2,
+        cost: 30,
       },
     ],
     10: [
@@ -616,8 +616,8 @@ export const MASTERY_BRANCHES = {
         rarity: 'Legendary',
         badge: 'MIRACLE +50% CD',
         desc: 'Evolves Skill 5: Radiant wave restoring +45 HP, halving Skill 3/4 cooldowns, and shattering Undead.',
-        cooldown: 9.0,
-        cost: 42,
+        cooldown: 12.4,
+        cost: 50,
       },
       {
         id: 'cathedral-halo-storm',
@@ -628,10 +628,10 @@ export const MASTERY_BRANCHES = {
         name: 'Cathedral Halo Storm',
         category: 'Mastery',
         rarity: 'Legendary',
-        badge: '3X PILLAR + HALO',
-        desc: 'Evolves Skill 5: Summons 3 cascading Holy Pillars forward while crowning the Cleric in an orbital Halo storm.',
-        cooldown: 9.4,
-        cost: 44,
+        badge: '3X PILLAR STORM',
+        desc: 'Evolves Skill 5: Summons 3 cascading celestial Smite beams forward shattering Undead.',
+        cooldown: 12.8,
+        cost: 52,
       },
     ],
   },
@@ -700,7 +700,7 @@ export function applyMasteryChoice(player, masteryOrId, ctx = {}) {
 
 export function xpRequiredForLevel(level = 1) {
   const lvl = Math.max(1, Math.floor(level));
-  return 80 + (lvl - 1) * 45;
+  return 100 + (lvl - 1) * 65 + Math.floor((lvl - 1) * (lvl - 1) * 4);
 }
 
 export function createDefaultMods() {
@@ -989,7 +989,7 @@ export function applyUpgradeToPlayer(player, upgradeOrId, ctx = {}) {
 }
 
 /**
- * Grant XP to the player, triggering level-ups along the `80 + (level-1)*45` curve,
+ * Grant XP to the player, triggering level-ups along the `100 + (level-1)*65 + 4*(level-1)^2` curve,
  * spawning `ui/level-up` and playing the `levelUp` sound effect.
  */
 export function grantPlayerXp(player, amount, ctx = {}) {
@@ -1036,6 +1036,7 @@ export function grantPlayerXp(player, amount, ctx = {}) {
         y: 0,
         actor,
         palette: pal,
+        light: 0.38,
         text: levelsGained > 1 ? `LEVEL ${player.level}!` : 'LEVEL UP!',
         seed: nextSeed(),
       });
@@ -1043,7 +1044,7 @@ export function grantPlayerXp(player, amount, ctx = {}) {
     }
 
     ctx?.playSfx?.('levelUp', { wx: player.wx });
-    ctx?.addShake?.(2.6, 0.16);
+    ctx?.addShake?.(1.3, 0.14);
     for (let lvl = prevLevel + 1; lvl <= player.level; lvl++) {
       if ((lvl === 5 || lvl === 10) && !player.masteries?.[lvl]) {
         const choices = rollMasteryChoices(player.id, lvl);

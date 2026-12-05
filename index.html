@@ -88,30 +88,47 @@
 
               <aside id="quest-tracker" class="hud-panel quest-tracker is-hidden" aria-label="Active quest" aria-hidden="true">
                 <div class="quest-tracker-header">
-                  <span class="quest-tag">QUEST</span>
+                  <span id="quest-tag" class="quest-tag">OBJETIVO</span>
                   <span id="quest-progress" class="quest-progress">0/6</span>
                 </div>
                 <div id="quest-title" class="quest-title">Clear the Outskirts</div>
+                <div id="quest-guide-row" class="quest-guide-row is-hidden">
+                  <span id="quest-dir-arrow" class="quest-dir-arrow" aria-hidden="true">→</span>
+                  <span id="quest-guide-hint" class="quest-guide-hint">Siga para Leste → Emerald Crossing</span>
+                </div>
                 <div id="quest-reward" class="quest-reward">Reward: 100g · 120 XP</div>
               </aside>
             </section>
 
-            <section id="hud-top-center" class="hud-top-center" aria-label="Wave and target status">
+            <section id="hud-top-center" class="hud-top-center" aria-label="Zone and target status">
               <div class="hud-panel hud-wave-bar">
-                <span id="biome-wrap" class="stat-pill biome-pill is-hidden">
-                  <strong id="biome-value">Pátio Gótico</strong>
+                <span id="zone-banner-pill" class="zone-banner-pill">
+                  <strong id="zone-banner-name" class="zone-banner-name">Bastion Haven</strong>
                   <span class="stat-sep" aria-hidden="true">·</span>
+                  <span id="zone-level-badge" class="zone-level-badge is-safe">Cidade Segura</span>
                 </span>
-                <span class="stat-pill"><span class="stat-k">WAVE</span> <strong id="wave-value">1</strong></span>
-                <span class="stat-sep" aria-hidden="true">·</span>
-                <span class="stat-pill"><span class="stat-k">KILLS</span> <strong id="kills-value">0</strong></span>
-                <span id="alive-wrap" class="stat-pill is-hidden">
+                <span id="dungeon-hud-metrics" class="dungeon-hud-metrics is-hidden">
+                  <span id="biome-wrap" class="stat-pill biome-pill is-hidden">
+                    <strong id="biome-value">Dungeon</strong>
+                    <span class="stat-sep" aria-hidden="true">·</span>
+                  </span>
+                  <span id="dungeon-room-wrap" class="stat-pill">
+                    <span id="dungeon-room-label" class="stat-k">Sala</span>
+                    <strong id="wave-value">1</strong>
+                  </span>
                   <span class="stat-sep" aria-hidden="true">·</span>
-                  <span class="stat-k">FOES</span> <strong id="alive-value">0</strong>
-                </span>
-                <span id="time-wrap" class="stat-pill is-hidden">
-                  <span class="stat-sep" aria-hidden="true">·</span>
-                  <strong id="run-time-value">00:00</strong>
+                  <span id="alive-wrap" class="stat-pill">
+                    <span id="alive-label" class="stat-k">Restantes</span>
+                    <strong id="alive-value">0</strong>
+                  </span>
+                  <span id="kills-wrap" class="stat-pill is-hidden">
+                    <span class="stat-sep" aria-hidden="true">·</span>
+                    <span class="stat-k">KILLS</span> <strong id="kills-value">0</strong>
+                  </span>
+                  <span id="time-wrap" class="stat-pill is-hidden">
+                    <span class="stat-sep" aria-hidden="true">·</span>
+                    <strong id="run-time-value">00:00</strong>
+                  </span>
                 </span>
                 <span id="combo-badge" class="combo-badge is-hidden">x0 COMBO</span>
               </div>
@@ -176,9 +193,6 @@
             <section id="hud-top-right" class="hud-top-right" aria-label="Controls and arena actions">
               <div class="controls-top-row">
                 <span id="gamepad-pill" class="gamepad-pill is-hidden" title="Xbox Controller Connected">XBOX PAD</span>
-                <div class="hud-panel controls-legend">
-                  WASD/Arrows Move · Mouse Aim · 1-5 Skills
-                </div>
               </div>
               <div class="hud-actions controls-actions">
                 <button id="btn-inventory" type="button" class="hud-btn" aria-haspopup="dialog" title="Equipment & Backpack (I)">
@@ -187,20 +201,8 @@
                 <button id="btn-map" type="button" class="hud-btn" aria-haspopup="dialog" title="World Map & Fast Travel (M)">
                   MAP [M]
                 </button>
-                <button id="btn-mouse" type="button" class="hud-btn" aria-haspopup="dialog" title="Configure Mouse & Xbox Controller Controls">
-                  MOUSE &amp; XBOX
-                </button>
-                <button id="btn-fullscreen" type="button" class="hud-btn" aria-pressed="false" title="Toggle Fullscreen (F)">
-                  FULLSCREEN [F]
-                </button>
-                <button id="btn-mute" type="button" class="hud-btn" aria-pressed="false" title="Toggle Audio">
-                  SFX ON
-                </button>
-                <button id="btn-respawn" type="button" class="hud-btn" title="Respawn Wave (R)">
-                  Respawn Wave
-                </button>
-                <button id="btn-switch-hero" type="button" class="hud-btn hud-btn-accent" title="Switch Hero (Tab)">
-                  Switch Hero
+                <button id="btn-menu" type="button" class="hud-btn hud-btn-accent" aria-haspopup="dialog" title="Menu & Options (Esc)">
+                  MENU [ESC]
                 </button>
               </div>
 
@@ -1236,6 +1238,8 @@
               <div id="inv-stats-bar" class="inv-stats-bar"></div>
             </header>
 
+            <div id="inv-materials-bar" class="inv-materials-bar" aria-label="Collected farm materials"></div>
+
             <div class="inv-body">
               <section class="inv-equipped-col" aria-label="Equipped gear">
                 <h2 class="map-section-title">EQUIPPED SLOTS (4)</h2>
@@ -1276,9 +1280,12 @@
                   <p id="npc-subtitle" class="npc-subtitle">Master Forger</p>
                 </div>
               </div>
-              <div class="npc-currency">
-                <span class="gold-pill"><span class="coin-dot" aria-hidden="true"></span><span id="npc-gold-value">0</span></span>
-                <span class="cores-pill">◆ <span id="npc-cores-value">0</span></span>
+              <div class="npc-currency-wrap">
+                <div class="npc-currency">
+                  <span class="gold-pill"><span class="coin-dot" aria-hidden="true"></span><span id="npc-gold-value">0</span></span>
+                  <span class="cores-pill">◆ <span id="npc-cores-value">0</span></span>
+                </div>
+                <div id="npc-materials-row" class="npc-materials-row"></div>
               </div>
             </header>
 
@@ -1332,6 +1339,58 @@
             <footer class="map-footer">
               <span class="mouse-hint">Items in the Account Stash are shared across Knight, Warlock &amp; Ranger · [Escape] to close</span>
               <button id="btn-stash-close" type="button" class="enter-arena-btn mouse-done-btn">Done</button>
+            </footer>
+          </div>
+        </section>
+        <section
+          id="menu-overlay"
+          class="menu-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="menu-title"
+          aria-hidden="true"
+        >
+          <div id="menu-modal" class="menu-modal">
+            <header class="select-header menu-header">
+              <p class="select-eyebrow">BASTION HAVEN // SYSTEM MENU</p>
+              <h1 id="menu-title" class="select-title">Menu do Jogo</h1>
+            </header>
+
+            <div class="menu-actions-grid" role="group" aria-label="Game menu actions">
+              <button id="btn-mouse" type="button" class="hud-btn menu-action-btn" aria-haspopup="dialog" title="Configure Mouse & Xbox Controller Controls">
+                Controles · Mouse &amp; Xbox
+              </button>
+              <button id="btn-switch-hero" type="button" class="hud-btn menu-action-btn hud-btn-accent" title="Switch Hero / Visual (Tab)">
+                Trocar Herói / Visual [Tab]
+              </button>
+              <button id="btn-mute" type="button" class="hud-btn menu-action-btn" aria-pressed="false" title="Toggle Audio">
+                Áudio SFX: ON
+              </button>
+              <button id="btn-fullscreen" type="button" class="hud-btn menu-action-btn" aria-pressed="false" title="Toggle Fullscreen (F)">
+                Tela Cheia [F]
+              </button>
+              <button id="btn-respawn" type="button" class="hud-btn menu-action-btn menu-action-wide" title="Respawn Camps / Wave (R)">
+                Respawn Acampamentos [R]
+              </button>
+            </div>
+
+            <div class="menu-controls-legend" aria-label="Controls guide">
+              <div class="menu-legend-title">ATALHOS DE TECLADO &amp; COMBATE</div>
+              <div class="menu-legend-grid">
+                <span><strong>WASD / Setas</strong> Mover</span>
+                <span><strong>Mouse</strong> Mirar 360°</span>
+                <span><strong>1–5</strong> Golpe &amp; Habilidades</span>
+                <span><strong>E</strong> Interagir (NPC / Portal)</span>
+                <span><strong>X</strong> Postura / Arma</span>
+                <span><strong>Q / C</strong> Poção HP &amp; Elixir</span>
+                <span><strong>V</strong> Sprint fora de combate</span>
+                <span><strong>I / M</strong> Inventário &amp; Mapa</span>
+              </div>
+            </div>
+
+            <footer class="mouse-footer menu-footer">
+              <span class="mouse-hint">Pressione [ESC] ou Voltar ao Jogo para retomar</span>
+              <button id="btn-menu-close" type="button" class="enter-arena-btn menu-close-btn">Voltar ao Jogo</button>
             </footer>
           </div>
         </section>

@@ -551,19 +551,29 @@ function resolveFloatingTextColor(str, isCrit, palette) {
 export function spawnFloatingText(ctx, wx, wz, wy, text, isCrit = false, palette = null) {
   const { floatingTexts } = getCombatWorld(ctx);
   if (!Array.isArray(floatingTexts)) return null;
-  while (floatingTexts.length >= 24) {
-    floatingTexts.shift();
-  }
   const str = String(text ?? '');
   const isMinor = str.startsWith('+');
-  const duration = isCrit ? 0.72 : 0.56;
+  // Suppress simultaneous minor/identical floating popups nearby to avoid text clutter
+  if (isMinor && !isCrit) {
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const prev = floatingTexts[i];
+      if (!prev || prev.age > 0.34) continue;
+      if (prev.isMinor && Math.abs((prev.wx || 0) - (wx || 0)) <= 36 && Math.abs((prev.wz || 0) - (wz || 0)) <= 28) {
+        return prev;
+      }
+    }
+  }
+  while (floatingTexts.length >= 10) {
+    floatingTexts.shift();
+  }
+  const duration = isCrit ? 0.64 : 0.48;
   const color = resolveFloatingTextColor(str, isCrit, palette);
   const entry = {
-    wx: (wx || 0) + (Math.random() - 0.5) * 10,
+    wx: (wx || 0) + (Math.random() - 0.5) * 8,
     wz: (wz || 0) + (isCrit ? 2 : 1),
     wy: (wy || 0) + (isCrit ? 28 : 22),
-    vx: (Math.random() - 0.5) * 18,
-    vy: isCrit ? 28 : 21,
+    vx: (Math.random() - 0.5) * 14,
+    vy: isCrit ? 26 : 19,
     age: 0,
     duration,
     text: str,
@@ -955,9 +965,9 @@ export function createPlayerCompanion(heroId = 'knight', wx = 580, wz = 220) {
     wz: wz - 12,
     wy,
     face: 1,
-    cooldown: 2.0,
+    cooldown: 4.0,
     assistInterval:
-      kind === 'squire' ? 8.0 : kind === 'seraph' || kind === 'raven' || kind === 'dove' ? 7.5 : 7.0,
+      kind === 'squire' ? 15.0 : kind === 'seraph' || kind === 'raven' || kind === 'dove' ? 14.5 : 14.0,
     fx,
     fxList: [{ fx, ox: 0, oz: 0, oy: 0 }],
   };
@@ -1008,174 +1018,84 @@ export function updatePlayerCompanion(player, dt, ctx = null) {
 
   comp.cooldown =
     comp.assistInterval ||
-    (comp.kind === 'squire' ? 8.0 : comp.kind === 'seraph' || comp.kind === 'raven' || comp.kind === 'dove' ? 7.5 : 7.0);
+    (comp.kind === 'squire' ? 15.0 : comp.kind === 'seraph' || comp.kind === 'raven' || comp.kind === 'dove' ? 14.5 : 14.0);
   comp.face = target.wx >= comp.wx ? 1 : -1;
 
   if (comp.kind === 'raven') {
-    spawnWorldFx(ctx, hitSparkMod, target.wx, target.wz + 2, 16, { height: 16, palette: PAL.arcane });
     applyDamageToMonster(
       target,
-      4,
+      2,
       {
         player,
         fromWx: comp.wx,
         fromWz: comp.wz,
-        knockback: 18,
+        knockback: 10,
         critChance: 0,
         skipUpgradeScale: true,
         noProc: true,
         isSpell: true,
+        silent: true,
         palette: VOID_PAL,
       },
       ctx
     );
     if (target.hp > 0 && target.statusesMap) {
-      let extended = false;
       for (const k of ['blighted', 'poisoned', 'cursed']) {
         if (target.statusesMap[k]) {
-          target.statusesMap[k].timer += 1.5;
-          extended = true;
+          target.statusesMap[k].timer += 1.0;
         }
-      }
-      if (extended) {
-        spawnFloatingText(ctx, target.wx, target.wz, 28, 'HEX +1.5S', false, '#6ae696');
       }
     }
     emitSfx(ctx, 'darkCast', comp.wx, 0);
   } else if (comp.kind === 'dove') {
-    spawnWorldFx(ctx, hitSparkMod, target.wx, target.wz + 2, 14, {
-      height: 12,
-      light: 0.36,
-      palette: PAL.gold,
-    });
-    applyDamageToMonster(
-      target,
-      5,
-      {
-        player,
-        fromWx: comp.wx,
-        fromWz: comp.wz,
-        knockback: 22,
-        critChance: 0,
-        status: 'searing',
-        statusDuration: 5.0,
-        skipUpgradeScale: true,
-        noProc: true,
-        isSpell: true,
-        palette: PAL.gold,
-      },
-      ctx
-    );
-    if (player.hp < player.maxHp) {
-      const prevHp = player.hp;
-      player.hp = Math.min(player.maxHp, player.hp + 6);
-      const healed = Math.max(0, Math.round(player.hp - prevHp));
-      if (healed > 0) {
-        spawnFloatingText(ctx, player.wx, player.wz, 24, `+${healed} HP`, false, '#ffe468');
-      }
-    }
-    emitSfx(ctx, 'holyChime', comp.wx, 0);
-  } else if (comp.kind === 'seraph') {
-    spawnWorldFx(ctx, hitSparkMod, target.wx, target.wz + 2, 14, {
-      height: 14,
-      light: 0.36,
-      palette: PAL.gold,
-    });
-    applyDamageToMonster(
-      target,
-      6,
-      {
-        player,
-        fromWx: comp.wx,
-        fromWz: comp.wz,
-        knockback: 35,
-        postureDmg: 8,
-        critChance: 0,
-        skipUpgradeScale: true,
-        noProc: true,
-        palette: PAL.gold,
-        element: 'heavy',
-      },
-      ctx
-    );
-    const prevFaith = player.resource;
-    player.resource = Math.min(player.maxResource, player.resource + 3);
-    const gainedFaith = Math.round(player.resource - prevFaith);
-    if (gainedFaith > 0) {
-      spawnFloatingText(ctx, player.wx, player.wz, 24, `+${gainedFaith} FTH`, false, '#ffe468');
-    }
-    emitSfx(ctx, 'hit', target.wx, 0);
-  } else if (comp.kind === 'squire') {
-    spawnWorldFx(ctx, hitSparkMod, target.wx, target.wz + 1, 14, { height: 14, palette: PAL.gold });
-    applyDamageToMonster(
-      target,
-      5,
-      {
-        player,
-        fromWx: comp.wx,
-        fromWz: comp.wz,
-        knockback: 35,
-        postureDmg: 8,
-        critChance: 0,
-        skipUpgradeScale: true,
-        noProc: true,
-        palette: PAL.gold,
-        element: 'heavy',
-      },
-      ctx
-    );
     if (player.hp < player.maxHp) {
       player.hp = Math.min(player.maxHp, player.hp + 4);
-      spawnFloatingText(ctx, player.wx, player.wz, 24, '+4 HP', false, '#74e87e');
+      emitSfx(ctx, 'holyChime', comp.wx, 0);
     }
-    emitSfx(ctx, 'hit', comp.wx, 0);
+  } else if (comp.kind === 'seraph') {
+    player.resource = Math.min(player.maxResource, player.resource + 4);
+    emitSfx(ctx, 'hit', target.wx, 0);
+  } else if (comp.kind === 'squire') {
+    if (player.hp < player.maxHp) {
+      player.hp = Math.min(player.maxHp, player.hp + 4);
+      emitSfx(ctx, 'hit', comp.wx, 0);
+    }
   } else if (comp.kind === 'wisp') {
-    const dx = target.wx - comp.wx;
-    const dz = target.wz - comp.wz;
-    const d = Math.hypot(dx, dz) || 1;
-    spawnMageProjectile(
-      player,
-      { dirX: dx / d, dirZ: dz / d, face: dx >= 0 ? 1 : -1 },
+    player.resource = Math.min(player.maxResource, player.resource + 4);
+    applyDamageToMonster(
+      target,
+      2,
       {
-        kind: 'companion-orb',
-        mod: arcaneOrbMod,
-        speed: 225,
-        damage: 5,
+        player,
+        fromWx: comp.wx,
+        fromWz: comp.wz,
+        knockback: 10,
         critChance: 0,
-        knockback: 25,
-        radius: 8,
-        maxDist: 220,
-        element: 'ice',
-        status: 'frozen',
-        statusDuration: 1.3,
         skipUpgradeScale: true,
         noProc: true,
         isSpell: true,
+        silent: true,
         palette: PAL.ice,
-        hitSfx: 'arcaneBolt',
       },
       ctx
     );
     emitSfx(ctx, 'magic', comp.wx, 0);
   } else {
-    // Ranger Hawk tactical dive + brief bleed
-    spawnWorldFx(ctx, hitSparkMod, target.wx, target.wz + 2, 16, { height: 14, palette: PAL.blood });
+    player.resource = Math.min(player.maxResource, player.resource + 3);
     applyDamageToMonster(
       target,
-      4,
+      2,
       {
         player,
         fromWx: comp.wx,
         fromWz: comp.wz,
-        knockback: 25,
+        knockback: 12,
         critChance: 0,
-        status: 'bleeding',
-        statusDuration: 2.0,
         element: 'physical',
         skipUpgradeScale: true,
         noProc: true,
+        silent: true,
         palette: PAL.blood,
-        postureDmg: 5,
       },
       ctx
     );
@@ -1536,7 +1456,9 @@ export function applyDamageToMonster(m, rawDmg, opts = {}, ctx = {}) {
     }
   }
 
-  spawnFloatingText(ctx, m.wx, m.wz, 0, isCrit ? `${damage}!` : `-${damage}`, isCrit, effPalette);
+  if (!silent && !isDot) {
+    spawnFloatingText(ctx, m.wx, m.wz, 0, isCrit ? `${damage}!` : `-${damage}`, isCrit, effPalette);
+  }
 
   // Posture build & Stagger break
   if (m.maxPosture > 0 && m.hp > 0 && !isDot && (m.staggeredTimer || 0) <= 0) {
@@ -2221,8 +2143,8 @@ function startRangerQuickShot(player, input, ctx) {
     id: 'quick-shot',
     elapsed: 0,
     actT: 0,
-    duration: 0.44,
-    cancelAt: 0.33,
+    duration: 0.54,
+    cancelAt: 0.41,
     aim,
     fired: false,
   };
@@ -2591,8 +2513,8 @@ function startKnightSlash(player, input, ctx) {
     id: 'sword-slash',
     elapsed: 0,
     actT: -0.18,
-    duration: 0.46,
-    cancelAt: 0.34,
+    duration: 0.56,
+    cancelAt: 0.42,
     dirX: aim.dirX,
     dirZ: aim.dirZ,
     angle,
@@ -2675,8 +2597,8 @@ function startMageBolt(player, input, ctx) {
     kind: 'atk',
     id: 'arcane-bolt',
     elapsed: 0,
-    duration: 0.42,
-    cancelAt: 0.31,
+    duration: 0.52,
+    cancelAt: 0.39,
     fired: false,
     aim,
   };
@@ -3014,8 +2936,8 @@ function startPaladinStrike(player, input, ctx) {
       id: 'paladin-sunblade',
       elapsed: 0,
       actT: -0.08,
-      duration: 0.42,
-      cancelAt: 0.3,
+      duration: 0.52,
+      cancelAt: 0.38,
       dirX: aim.dirX,
       dirZ: aim.dirZ,
       angle,
@@ -3030,8 +2952,8 @@ function startPaladinStrike(player, input, ctx) {
       id: 'paladin-hammer-cleave',
       elapsed: 0,
       actT: -0.24,
-      duration: 0.68,
-      cancelAt: 0.5,
+      duration: 0.82,
+      cancelAt: 0.62,
       dirX: aim.dirX,
       dirZ: aim.dirZ,
       angle,
@@ -3196,8 +3118,8 @@ function startNecroSkullBolt(player, input, ctx) {
     kind: 'atk',
     id: 'skull-bolt',
     elapsed: 0,
-    duration: 0.46,
-    cancelAt: 0.34,
+    duration: 0.56,
+    cancelAt: 0.42,
     aim,
     angle,
     fired: false,
@@ -3304,8 +3226,8 @@ function startClericRadiantBolt(player, input, ctx) {
     kind: 'atk',
     id: 'radiant-bolt',
     elapsed: 0,
-    duration: 0.44,
-    cancelAt: 0.32,
+    duration: 0.54,
+    cancelAt: 0.4,
     aim,
     angle,
     fired: false,

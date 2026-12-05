@@ -30,6 +30,10 @@ export const OVERWORLD_REGIONS = [
     id: 'bastion_haven',
     name: 'Bastion Haven',
     subtitle: 'Allied Stronghold',
+    levelRange: 'Cidade Segura',
+    recommendedLevel: 1,
+    safeZone: true,
+    materialId: null,
     x0: 0,
     z0: 1120,
     x1: 1472,
@@ -41,6 +45,10 @@ export const OVERWORLD_REGIONS = [
     id: 'emerald_crossing',
     name: 'Emerald Crossing',
     subtitle: 'Forest & Riverlands',
+    levelRange: 'Nv. 1–4',
+    recommendedLevel: 2,
+    safeZone: false,
+    materialId: 'slime_gel',
     x0: 1472,
     z0: 1120,
     x1: 2944,
@@ -52,6 +60,10 @@ export const OVERWORLD_REGIONS = [
     id: 'ashen_outpost',
     name: 'Ashen Outpost',
     subtitle: 'Scorched Plateau',
+    levelRange: 'Nv. 5–8',
+    recommendedLevel: 6,
+    safeZone: false,
+    materialId: 'bone_shard',
     x0: 0,
     z0: 0,
     x1: 1184,
@@ -63,6 +75,10 @@ export const OVERWORLD_REGIONS = [
     id: 'storm_citadel',
     name: 'Storm Citadel',
     subtitle: 'Thunder Bastion',
+    levelRange: 'Nv. 13–16',
+    recommendedLevel: 14,
+    safeZone: false,
+    materialId: 'ember_dust',
     x0: 1184,
     z0: 0,
     x1: 1920,
@@ -74,6 +90,10 @@ export const OVERWORLD_REGIONS = [
     id: 'frostwatch_ridge',
     name: 'Frostwatch Ridge',
     subtitle: 'Frozen Ruins',
+    levelRange: 'Nv. 9–12',
+    recommendedLevel: 10,
+    safeZone: false,
+    materialId: 'frost_essence',
     x0: 1920,
     z0: 0,
     x1: 2944,
@@ -85,6 +105,10 @@ export const OVERWORLD_REGIONS = [
     id: 'scorched_dunes',
     name: 'Scorched Dunes',
     subtitle: 'Deserto Escaldante',
+    levelRange: 'Nv. 12–15',
+    recommendedLevel: 13,
+    safeZone: false,
+    materialId: 'ember_dust',
     x0: 2944,
     z0: 0,
     x1: 3840,
@@ -96,6 +120,10 @@ export const OVERWORLD_REGIONS = [
     id: 'toxic_mire',
     name: 'Toxic Mire',
     subtitle: 'Pântano Tóxico',
+    levelRange: 'Nv. 15–18',
+    recommendedLevel: 16,
+    safeZone: false,
+    materialId: 'ember_dust',
     x0: 2944,
     z0: 1344,
     x1: 3840,
@@ -104,6 +132,10 @@ export const OVERWORLD_REGIONS = [
     weather: 'poison_fog',
   },
 ];
+
+export const DEFAULT_CAMP_AGGRO_RADIUS = 150;
+export const DEFAULT_CAMP_LEASH_RADIUS = 310;
+export const DEFAULT_CAMP_RESPAWN_SEC = 40;
 
 function u32Color(hexStr) {
   return hex(hexStr) >>> 0;
@@ -1450,80 +1482,55 @@ function buildOverworldContent() {
       wz: 1560,
       aggroRadius: 0,
       leashRadius: 0,
+      campRespawnSec: 0,
       levelScale: 1.0,
     },
-    // Emerald Crossing Camps (Slimes, Archers, Ghosts, Skulls, Skeletons)
-    { id: 'ec_1a', campId: 'ec_west_glade', kind: 'slime', name: 'Emerald Slime', wx: 1740, wz: 1420, aggroRadius: 270, leashRadius: 460, levelScale: 1.0 },
-    { id: 'ec_1b', campId: 'ec_west_glade', kind: 'archer', name: 'Briar Archer', wx: 1805, wz: 1480, aggroRadius: 270, leashRadius: 460, levelScale: 1.0 },
-    { id: 'ec_1c', campId: 'ec_west_glade', kind: 'skeleton', name: 'Skeletal Vanguard', wx: 1780, wz: 1350, aggroRadius: 270, leashRadius: 460, levelScale: 1.0 },
+    // Emerald Crossing Camps (Nv. 1-4, 3 well-spaced groups = 6 mobs)
+    { id: 'ec_1a', campId: 'ec_west_glade', kind: 'slime', name: 'Emerald Slime', wx: 1740, wz: 1420, aggroRadius: 150, leashRadius: 310, campRespawnSec: 36, levelScale: 1.0 },
+    { id: 'ec_1b', campId: 'ec_west_glade', kind: 'archer', name: 'Briar Archer', wx: 1815, wz: 1485, aggroRadius: 150, leashRadius: 310, campRespawnSec: 36, levelScale: 1.0 },
 
-    { id: 'ec_2a', campId: 'ec_forest_cross', kind: 'skeleton', name: 'Skeletal Vanguard', wx: 2210, wz: 1310, aggroRadius: 270, leashRadius: 460, levelScale: 1.1 },
-    { id: 'ec_2b', campId: 'ec_forest_cross', kind: 'archer', name: 'Forest Marksman', wx: 2280, wz: 1370, aggroRadius: 270, leashRadius: 460, levelScale: 1.1 },
-    { id: 'ec_2c', campId: 'ec_forest_cross', kind: 'slime', name: 'Acid Ooze', wx: 2240, wz: 1250, aggroRadius: 270, leashRadius: 460, levelScale: 1.1 },
+    { id: 'ec_2a', campId: 'ec_forest_cross', kind: 'skeleton', name: 'Skeletal Vanguard', wx: 2210, wz: 1310, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.1 },
+    { id: 'ec_2c', campId: 'ec_forest_cross', kind: 'slime', name: 'Acid Ooze', wx: 2265, wz: 1255, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.1 },
 
-    { id: 'ec_3a', campId: 'ec_north_trail', kind: 'ghost', name: 'Mist Phantom', wx: 2390, wz: 1170, aggroRadius: 270, leashRadius: 460, levelScale: 1.2 },
-    { id: 'ec_3b', campId: 'ec_north_trail', kind: 'archer', name: 'Glade Stalker', wx: 2470, wz: 1190, aggroRadius: 270, leashRadius: 460, levelScale: 1.2 },
+    { id: 'ec_4a', campId: 'ec_island_ruins', kind: 'ghost', name: 'Mist Phantom', wx: 2285, wz: 1920, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.25 },
+    { id: 'ec_4c', campId: 'ec_island_ruins', kind: 'cultist', name: 'Grove Warlock', wx: 2385, wz: 1900, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.25, elite: true },
 
-    { id: 'ec_4a', campId: 'ec_island_ruins', kind: 'slime', name: 'Venom Slime', wx: 2270, wz: 1910, aggroRadius: 270, leashRadius: 460, levelScale: 1.25 },
-    { id: 'ec_4b', campId: 'ec_island_ruins', kind: 'archer', name: 'Island Deadeye', wx: 2345, wz: 1970, aggroRadius: 270, leashRadius: 460, levelScale: 1.25 },
-    { id: 'ec_4c', campId: 'ec_island_ruins', kind: 'cultist', name: 'Grove Warlock', wx: 2390, wz: 1890, aggroRadius: 270, leashRadius: 460, levelScale: 1.25, elite: true },
+    // Ashen Outpost Camps (Nv. 5-8, 2 well-spaced groups = 5 mobs)
+    { id: 'ao_1a', campId: 'ao_south_camp', kind: 'skeleton', name: 'Ashen Skeleton', wx: 445, wz: 705, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.25 },
+    { id: 'ao_1b', campId: 'ao_south_camp', kind: 'archer', name: 'Cinder Bowman', wx: 525, wz: 740, aggroRadius: 150, leashRadius: 310, campRespawnSec: 38, levelScale: 1.25 },
 
-    // Ashen Outpost Camps (Elites, Summoners, Archers, Slimes, Ghosts)
-    { id: 'ao_1a', campId: 'ao_south_camp', kind: 'skeleton', name: 'Ashen Skeleton', wx: 440, wz: 700, aggroRadius: 270, leashRadius: 460, levelScale: 1.25 },
-    { id: 'ao_1b', campId: 'ao_south_camp', kind: 'archer', name: 'Cinder Bowman', wx: 510, wz: 740, aggroRadius: 270, leashRadius: 460, levelScale: 1.25 },
-    { id: 'ao_1c', campId: 'ao_south_camp', kind: 'slime', name: 'Cinder Slime', wx: 460, wz: 640, aggroRadius: 270, leashRadius: 460, levelScale: 1.25 },
+    { id: 'ao_2a', campId: 'ao_mine_camp', kind: 'summoner', name: 'Ashen Summoner', wx: 765, wz: 550, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.4, elite: true },
+    { id: 'ao_2b', campId: 'ao_mine_camp', kind: 'archer', name: 'Mine Sniper', wx: 850, wz: 590, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.35 },
+    { id: 'ao_2c', campId: 'ao_mine_camp', kind: 'skull', name: 'Cinder Skull', wx: 820, wz: 495, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.35 },
 
-    { id: 'ao_2a', campId: 'ao_mine_camp', kind: 'summoner', name: 'Ashen Summoner', wx: 770, wz: 550, aggroRadius: 270, leashRadius: 460, levelScale: 1.4, elite: true },
-    { id: 'ao_2b', campId: 'ao_mine_camp', kind: 'archer', name: 'Mine Sniper', wx: 850, wz: 590, aggroRadius: 270, leashRadius: 460, levelScale: 1.35 },
-    { id: 'ao_2c', campId: 'ao_mine_camp', kind: 'skull', name: 'Cinder Skull', wx: 810, wz: 490, aggroRadius: 270, leashRadius: 460, levelScale: 1.35 },
+    // Frostwatch Ridge Camps (Nv. 9-12, 2 well-spaced groups = 5 mobs)
+    { id: 'fr_1a', campId: 'fr_ridge_entry', kind: 'ghost', name: 'Frost Wraith', wx: 2330, wz: 660, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.45 },
+    { id: 'fr_1b', campId: 'fr_ridge_entry', kind: 'archer', name: 'Rime Marksman', wx: 2410, wz: 690, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.45 },
 
-    { id: 'ao_3a', campId: 'ao_crypt_guard', kind: 'skeleton', name: 'Crypt Sentinel', wx: 490, wz: 520, aggroRadius: 270, leashRadius: 460, levelScale: 1.45, elite: true },
-    { id: 'ao_3b', campId: 'ao_crypt_guard', kind: 'ghost', name: 'Crypt Wraith', wx: 360, wz: 520, aggroRadius: 270, leashRadius: 460, levelScale: 1.4 },
+    { id: 'fr_2a', campId: 'fr_ruin_village', kind: 'summoner', name: 'Glacial Summoner', wx: 2660, wz: 580, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.6, elite: true },
+    { id: 'fr_2b', campId: 'fr_ruin_village', kind: 'slime', name: 'Rime Ooze', wx: 2725, wz: 635, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.55 },
+    { id: 'fr_2c', campId: 'fr_ruin_village', kind: 'skeleton', name: 'Rime Guard', wx: 2610, wz: 645, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.55 },
 
-    // Frostwatch Ridge Camps
-    { id: 'fr_1a', campId: 'fr_ridge_entry', kind: 'ghost', name: 'Frost Wraith', wx: 2330, wz: 660, aggroRadius: 270, leashRadius: 460, levelScale: 1.45 },
-    { id: 'fr_1b', campId: 'fr_ridge_entry', kind: 'archer', name: 'Rime Marksman', wx: 2410, wz: 690, aggroRadius: 270, leashRadius: 460, levelScale: 1.45 },
-    { id: 'fr_1c', campId: 'fr_ridge_entry', kind: 'cultist', name: 'Glacial Cultist', wx: 2370, wz: 600, aggroRadius: 270, leashRadius: 460, levelScale: 1.45 },
+    // Storm Citadel Camps (Nv. 13-16, 2 well-spaced groups = 4 mobs)
+    { id: 'sc_1a', campId: 'sc_causeway', kind: 'skeleton', name: 'Storm Guard', wx: 1515, wz: 600, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.8, elite: true },
+    { id: 'sc_1b', campId: 'sc_causeway', kind: 'archer', name: 'Storm Sniper', wx: 1565, wz: 615, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.75 },
 
-    { id: 'fr_2a', campId: 'fr_ruin_village', kind: 'summoner', name: 'Glacial Summoner', wx: 2660, wz: 580, aggroRadius: 270, leashRadius: 460, levelScale: 1.6, elite: true },
-    { id: 'fr_2b', campId: 'fr_ruin_village', kind: 'slime', name: 'Rime Ooze', wx: 2720, wz: 630, aggroRadius: 270, leashRadius: 460, levelScale: 1.55 },
-    { id: 'fr_2c', campId: 'fr_ruin_village', kind: 'skeleton', name: 'Rime Guard', wx: 2620, wz: 640, aggroRadius: 270, leashRadius: 460, levelScale: 1.55 },
+    { id: 'sc_2a', campId: 'sc_west_guard', kind: 'ghost', name: 'Storm Phantom', wx: 1350, wz: 485, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.9, elite: true },
+    { id: 'sc_2b', campId: 'sc_west_guard', kind: 'summoner', name: 'Arcane Herald', wx: 1380, wz: 525, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.9, elite: true },
 
-    { id: 'fr_3a', campId: 'fr_catacomb_guard', kind: 'ghost', name: 'Glacial Phantom', wx: 2450, wz: 460, aggroRadius: 270, leashRadius: 460, levelScale: 1.65, elite: true },
-    { id: 'fr_3b', campId: 'fr_catacomb_guard', kind: 'archer', name: 'Frost Ranger', wx: 2650, wz: 470, aggroRadius: 270, leashRadius: 460, levelScale: 1.6 },
+    // Scorched Dunes Camps (Nv. 12-15, 2 well-spaced groups = 4 mobs)
+    { id: 'sd_1a', campId: 'sd_west_dunes', kind: 'archer', name: 'Dune Marksman', wx: 3200, wz: 925, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.6 },
+    { id: 'sd_1b', campId: 'sd_west_dunes', kind: 'skeleton', name: 'Sunbleached Raider', wx: 3265, wz: 965, aggroRadius: 150, leashRadius: 310, campRespawnSec: 40, levelScale: 1.6 },
 
-    // Storm Citadel Camps
-    { id: 'sc_1a', campId: 'sc_causeway', kind: 'skeleton', name: 'Storm Guard', wx: 1495, wz: 565, aggroRadius: 270, leashRadius: 460, levelScale: 1.8, elite: true },
-    { id: 'sc_1b', campId: 'sc_causeway', kind: 'archer', name: 'Storm Sniper', wx: 1580, wz: 565, aggroRadius: 270, leashRadius: 460, levelScale: 1.75 },
-    { id: 'sc_1c', campId: 'sc_causeway', kind: 'summoner', name: 'Tempest Summoner', wx: 1536, wz: 500, aggroRadius: 270, leashRadius: 460, levelScale: 1.8 },
+    { id: 'sd_3a', campId: 'sd_mesa_summit', kind: 'ghost', name: 'Mirage Wraith', wx: 3320, wz: 380, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.85, elite: true },
+    { id: 'sd_3b', campId: 'sd_mesa_summit', kind: 'summoner', name: 'Solar Warlock', wx: 3480, wz: 380, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.8, elite: true },
 
-    { id: 'sc_2a', campId: 'sc_west_guard', kind: 'ghost', name: 'Storm Phantom', wx: 1380, wz: 485, aggroRadius: 270, leashRadius: 460, levelScale: 1.9, elite: true },
-    { id: 'sc_2b', campId: 'sc_west_guard', kind: 'skull', name: 'Tempest Skull', wx: 1340, wz: 530, aggroRadius: 270, leashRadius: 460, levelScale: 1.85 },
+    // Toxic Mire Camps (Nv. 15-18, 2 well-spaced groups = 4 mobs)
+    { id: 'tm_1a', campId: 'tm_west_bog', kind: 'slime', name: 'Blight Ooze', wx: 3120, wz: 1765, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.7 },
+    { id: 'tm_1c', campId: 'tm_west_bog', kind: 'slime', name: 'Plague Glob', wx: 3130, wz: 1840, aggroRadius: 150, leashRadius: 310, campRespawnSec: 42, levelScale: 1.75, elite: true },
 
-    { id: 'sc_3a', campId: 'sc_east_guard', kind: 'summoner', name: 'Arcane Herald', wx: 1690, wz: 485, aggroRadius: 270, leashRadius: 460, levelScale: 1.9, elite: true },
-    { id: 'sc_3b', campId: 'sc_east_guard', kind: 'skeleton', name: 'Citadel Champion', wx: 1730, wz: 530, aggroRadius: 270, leashRadius: 460, levelScale: 1.85 },
-
-    // Scorched Dunes Camps
-    { id: 'sd_1a', campId: 'sd_west_dunes', kind: 'archer', name: 'Dune Marksman', wx: 3200, wz: 920, aggroRadius: 270, leashRadius: 460, levelScale: 1.6 },
-    { id: 'sd_1b', campId: 'sd_west_dunes', kind: 'skeleton', name: 'Sunbleached Raider', wx: 3260, wz: 960, aggroRadius: 270, leashRadius: 460, levelScale: 1.6 },
-    { id: 'sd_1c', campId: 'sd_west_dunes', kind: 'slime', name: 'Scorch Ooze', wx: 3230, wz: 880, aggroRadius: 270, leashRadius: 460, levelScale: 1.6 },
-
-    { id: 'sd_2a', campId: 'sd_east_oasis', kind: 'summoner', name: 'Solar Warlock', wx: 3520, wz: 860, aggroRadius: 270, leashRadius: 460, levelScale: 1.75, elite: true },
-    { id: 'sd_2b', campId: 'sd_east_oasis', kind: 'archer', name: 'Oasis Deadeye', wx: 3570, wz: 955, aggroRadius: 270, leashRadius: 460, levelScale: 1.7 },
-
-    { id: 'sd_3a', campId: 'sd_mesa_summit', kind: 'ghost', name: 'Mirage Wraith', wx: 3320, wz: 380, aggroRadius: 270, leashRadius: 460, levelScale: 1.85, elite: true },
-    { id: 'sd_3b', campId: 'sd_mesa_summit', kind: 'skeleton', name: 'Sandstone Warden', wx: 3480, wz: 380, aggroRadius: 270, leashRadius: 460, levelScale: 1.8, elite: true },
-
-    // Toxic Mire Camps
-    { id: 'tm_1a', campId: 'tm_west_bog', kind: 'slime', name: 'Blight Ooze', wx: 3120, wz: 1760, aggroRadius: 270, leashRadius: 460, levelScale: 1.7 },
-    { id: 'tm_1b', campId: 'tm_west_bog', kind: 'archer', name: 'Mire Stalker', wx: 3190, wz: 1810, aggroRadius: 270, leashRadius: 460, levelScale: 1.7 },
-    { id: 'tm_1c', campId: 'tm_west_bog', kind: 'slime', name: 'Plague Glob', wx: 3110, wz: 1840, aggroRadius: 270, leashRadius: 460, levelScale: 1.75, elite: true },
-
-    { id: 'tm_2a', campId: 'tm_east_bog', kind: 'summoner', name: 'Bog Necromancer', wx: 3500, wz: 1580, aggroRadius: 270, leashRadius: 460, levelScale: 1.85, elite: true },
-    { id: 'tm_2b', campId: 'tm_east_bog', kind: 'slime', name: 'Venom Slime', wx: 3560, wz: 1640, aggroRadius: 270, leashRadius: 460, levelScale: 1.8 },
-
-    { id: 'tm_3a', campId: 'tm_south_bog', kind: 'ghost', name: 'Mire Specter', wx: 3310, wz: 2170, aggroRadius: 270, leashRadius: 460, levelScale: 1.9, elite: true },
-    { id: 'tm_3b', campId: 'tm_south_bog', kind: 'summoner', name: 'Rot Conjurer', wx: 3410, wz: 2200, aggroRadius: 270, leashRadius: 460, levelScale: 1.9, elite: true },
+    { id: 'tm_3a', campId: 'tm_south_bog', kind: 'ghost', name: 'Mire Specter', wx: 3310, wz: 2170, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.9, elite: true },
+    { id: 'tm_3b', campId: 'tm_south_bog', kind: 'summoner', name: 'Rot Conjurer', wx: 3410, wz: 2200, aggroRadius: 150, leashRadius: 310, campRespawnSec: 44, levelScale: 1.9, elite: true },
   ];
 
   // --- DESTRUCTIBLES (Barrels & Crates) ---
@@ -2162,6 +2169,9 @@ export function createOverworld() {
     pillars: [],
     colliders: content.colliders,
     campSpawns: content.campSpawns,
+    campAggroRadius: DEFAULT_CAMP_AGGRO_RADIUS,
+    campLeashRadius: DEFAULT_CAMP_LEASH_RADIUS,
+    campRespawnSec: DEFAULT_CAMP_RESPAWN_SEC,
     chests: content.chests,
     campfires: content.campfires,
     npcs: content.npcs,

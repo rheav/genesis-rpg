@@ -369,6 +369,22 @@ function clonePlain(val, fallback = null) {
   }
 }
 
+const VALID_MATERIAL_IDS = ['slime_gel', 'bone_shard', 'frost_essence', 'ember_dust'];
+
+function sanitizeMaterials(raw) {
+  const out = {
+    slime_gel: 0,
+    bone_shard: 0,
+    frost_essence: 0,
+    ember_dust: 0,
+  };
+  if (!raw || typeof raw !== 'object') return out;
+  for (const id of VALID_MATERIAL_IDS) {
+    out[id] = sanitizeNonNegInt(raw[id], 0);
+  }
+  return out;
+}
+
 function sanitizeCampaignRun(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const rawHero = String(raw.heroId || '').trim().toLowerCase();
@@ -435,6 +451,7 @@ function sanitizeCampaignRun(raw) {
     : null;
   const visualStyle =
     raw.visualStyle != null ? sanitizeVisualStyle(raw.visualStyle, DEFAULT_VISUAL_STYLE) : null;
+  const materials = sanitizeMaterials(raw.materials);
 
   const worldState = {
     activeId: activeScene,
@@ -471,6 +488,7 @@ function sanitizeCampaignRun(raw) {
       fortify: sanitizeNonNegInt(rawRanks.fortify, 0),
       celerity: sanitizeNonNegInt(rawRanks.celerity, 0),
     },
+    materials,
     equipment,
     backpack,
     upgrades,

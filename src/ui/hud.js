@@ -656,6 +656,122 @@ const XBOX_ACTION_ROWS = [
 
 const XBOX_ACTION_KEY_SET = new Set(XBOX_ACTION_ROWS.map((r) => r.key));
 
+const FALLBACK_FARM_MATERIALS = {
+  slime_gel: { id: 'slime_gel', name: 'Slime Gel', shortName: 'Gel', color: '#6be88c' },
+  bone_shard: { id: 'bone_shard', name: 'Bone Shard', shortName: 'Osso', color: '#dfd6c5' },
+  frost_essence: { id: 'frost_essence', name: 'Frost Essence', shortName: 'Gelo', color: '#7be3ff' },
+  ember_dust: { id: 'ember_dust', name: 'Ember Dust', shortName: 'Brasa', color: '#ff9654' },
+};
+
+const COMPASS_ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
+
+function computeQuestCompassArrow(px, pz, gx, gz) {
+  if (!Number.isFinite(px) || !Number.isFinite(pz) || !Number.isFinite(gx) || !Number.isFinite(gz)) {
+    return null;
+  }
+  const dx = gx - px;
+  const dz = gz - pz;
+  const dist = Math.hypot(dx, dz);
+  if (dist <= 55) {
+    return { arrow: '✦', dist };
+  }
+  const deg = ((Math.atan2(dz, dx) * 180) / Math.PI + 360) % 360;
+  const idx = Math.round(deg / 45) % 8;
+  return { arrow: COMPASS_ARROWS[idx] || '→', dist };
+}
+
+function resolveFarmMaterialsList(inventoryMod) {
+  const src = inventoryMod?.FARM_MATERIALS;
+  if (Array.isArray(src) && src.length > 0) {
+    return src.map((m) => ({
+      id: String(m.id),
+      name: String(m.name || m.id),
+      shortName: String(m.shortName || m.name || m.id),
+      color: String(m.color || '#a9d8ff'),
+      biomeHint: m.biomeHint ? String(m.biomeHint) : '',
+    }));
+  }
+  if (src && typeof src === 'object') {
+    const entries = Object.entries(src).map(([k, m]) => ({
+      id: String(m?.id || k),
+      name: String(m?.name || k),
+      shortName: String(m?.shortName || m?.name || k),
+      color: String(m?.color || '#a9d8ff'),
+      biomeHint: m?.biomeHint ? String(m.biomeHint) : '',
+    }));
+    if (entries.length > 0) return entries;
+  }
+  return Object.values(FALLBACK_FARM_MATERIALS);
+}
+
+function extractOfferMaterialCosts(offer) {
+  const list = [];
+  if (!offer || typeof offer !== 'object') return list;
+  const push = (id, amount) => {
+    const qty = Math.max(0, Math.round(Number(amount) || 0));
+    if (id && qty > 0) {
+      list.push({ materialId: String(id), amount: qty });
+    }
+  };
+  const mc = offer.materialCost ?? offer.materialsCost ?? offer.materials;
+  if (Array.isArray(mc)) {
+    for (const entry of mc) {
+      if (entry && typeof entry === 'object') {
+        push(entry.materialId ?? entry.id, entry.amount ?? entry.qty ?? entry.count);
+      }
+    }
+  } else if (mc && typeof mc === 'object') {
+    if (mc.materialId || mc.id) {
+      push(mc.materialId ?? mc.id, mc.amount ?? mc.qty ?? mc.count);
+    } else {
+      for (const [k, v] of Object.entries(mc)) {
+        push(k, v);
+      }
+    }
+  }
+  if (offer.materialId && (offer.materialAmount ?? offer.materialQty ?? offer.materialCount)) {
+    push(offer.materialId, offer.materialAmount ?? offer.materialQty ?? offer.materialCount);
+  }
+  return list;
+}
+
+function checkOfferMaterialsAffordable(costs, heldMap) {
+  if (!Array.isArray(costs) || costs.length === 0) return true;
+  const held = heldMap && typeof heldMap === 'object' ? heldMap : {};
+  for (const c of costs) {
+    if (Math.max(0, Math.round(Number(held[c.materialId]) || 0)) < c.amount) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function renderMaterialsPillsHtml(materialsHeld, materialsList, labelPrefix = '') {
+  const held = materialsHeld && typeof materialsHeld === 'object' ? materialsHeld : {};
+  const pills = materialsList
+    .map((mat) => {
+      const count = Math.max(0, Math.round(Number(held[mat.id]) || 0));
+      const tip = mat.biomeHint ? `${mat.name} — ${mat.biomeHint}` : mat.name;
+      return `<span class="material-pill" title="${escapeHtml(tip)}"><span class="material-dot" style="background:${escapeHtml(mat.color)}"></span><span>${escapeHtml(mat.shortName || mat.name)}</span><strong>x${count}</strong></span>`;
+    })
+    .join('');
+  return `${labelPrefix ? `<span class="inv-materials-label">${escapeHtml(labelPrefix)}</span>` : ''}${pills}`;
+}
+
+function formatOfferMaterialCostHtml(costs, heldMap, materialsList) {
+  if (!Array.isArray(costs) || costs.length === 0) return '';
+  const held = heldMap && typeof heldMap === 'object' ? heldMap : {};
+  const byId = new Map(materialsList.map((m) => [m.id, m]));
+  return costs
+    .map((c) => {
+      const meta = byId.get(c.materialId) || FALLBACK_FARM_MATERIALS[c.materialId] || { name: c.materialId, shortName: c.materialId };
+      const owned = Math.max(0, Math.round(Number(held[c.materialId]) || 0));
+      const cls = owned >= c.amount ? 'npc-mat-req is-ready' : 'npc-mat-req is-missing';
+      return `<span class="${cls}">+ ${c.amount} ${escapeHtml(meta.shortName || meta.name)} (${owned})</span>`;
+    })
+    .join(' ');
+}
+
 function normalizeMouseBinds(raw) {
   const next = { ...DEFAULT_MOUSE_BINDS };
   if (raw && typeof raw === 'object') {
@@ -1612,6 +1728,8 @@ function collectFuseBackpack(state, fallbackInv) {
 function renderBlacksmithPanelHtml(state, uiState) {
   const gold = Math.max(0, Math.round(Number(state?.gold) || 0));
   const cores = Math.max(0, Math.round(Number(state?.crystalCores ?? state?.cores) || 0));
+  const heldMaterials = uiState?.materials || state?.materials || {};
+  const materialsList = uiState?.farmMaterials || Object.values(FALLBACK_FARM_MATERIALS);
   const tab = uiState?.tab || 'forge';
 
   const tabsHtml = `
@@ -1779,16 +1897,19 @@ function renderBlacksmithPanelHtml(state, uiState) {
         Math.round(Number(offer.cost ?? offer.goldCost ?? ((offer.baseCost || 50) + rank * (offer.stepCost || 45))))
       );
       const coreCost = Math.max(0, Math.round(Number(offer.coreCost ?? offer.coresCost) || 0));
-      const canAfford = !isMaxed && gold >= cost && cores >= coreCost;
-      const metaText = isMaxed
+      const matCosts = extractOfferMaterialCosts(offer);
+      const hasMats = checkOfferMaterialsAffordable(matCosts, heldMaterials);
+      const canAfford = !isMaxed && gold >= cost && cores >= coreCost && hasMats;
+      const matSuffixHtml = formatOfferMaterialCostHtml(matCosts, heldMaterials, materialsList);
+      const metaHtml = isMaxed
         ? `Rank ${rank}/${maxRank} · MAX FORGED`
-        : `Rank ${rank}/${maxRank} · Cost: ${cost}g${coreCost > 0 ? ` + ${coreCost} Cores` : ''}`;
+        : `Rank ${rank}/${maxRank} · Cost: ${cost}g${coreCost > 0 ? ` + ${coreCost} Cores` : ''}${matSuffixHtml ? ` ${matSuffixHtml}` : ''}`;
       return `
         <div class="npc-row">
           <div class="npc-row-info">
             <div class="npc-row-title">${escapeHtml(offer.name || offer.title || 'Forge Upgrade')}</div>
             <div class="npc-row-desc">${escapeHtml(offer.desc || offer.description || offer.bonusText || '')}</div>
-            <div class="npc-row-meta">${escapeHtml(metaText)}</div>
+            <div class="npc-row-meta">${metaHtml}</div>
           </div>
           <button
             type="button"
@@ -1842,6 +1963,8 @@ function renderStashGridHtml(items, mode, destFull, capacity) {
 function renderNpcContentHtml(role, state, uiState = null) {
   const gold = Math.max(0, Math.round(Number(state?.gold) || 0));
   const cores = Math.max(0, Math.round(Number(state?.crystalCores ?? state?.cores) || 0));
+  const heldMaterials = uiState?.materials || state?.materials || {};
+  const materialsList = uiState?.farmMaterials || Object.values(FALLBACK_FARM_MATERIALS);
 
   if (role === 'blacksmith') {
     return renderBlacksmithPanelHtml(state, uiState);
@@ -1860,15 +1983,18 @@ function renderNpcContentHtml(role, state, uiState = null) {
         const id = offer.id || DEFAULT_ALCHEMIST_OFFERS[idx]?.id || `item-${idx}`;
         const cost = Math.max(0, Math.round(Number(offer.cost ?? offer.price ?? offer.goldCost) || 35));
         const coreCost = Math.max(0, Math.round(Number(offer.coreCost ?? offer.coresCost) || 0));
+        const matCosts = extractOfferMaterialCosts(offer);
+        const hasMats = checkOfferMaterialsAffordable(matCosts, heldMaterials);
         const owned = offer.owned ?? offer.stock;
-        const canAfford = gold >= cost && cores >= coreCost;
-        const metaText = `Cost: ${cost}g${coreCost > 0 ? ` + ${coreCost} Cores` : ''}${owned != null ? ` · Owned: x${owned}` : ''}`;
+        const canAfford = gold >= cost && cores >= coreCost && hasMats;
+        const matSuffixHtml = formatOfferMaterialCostHtml(matCosts, heldMaterials, materialsList);
+        const metaHtml = `Cost: ${cost}g${coreCost > 0 ? ` + ${coreCost} Cores` : ''}${matSuffixHtml ? ` ${matSuffixHtml}` : ''}${owned != null ? ` · Owned: x${owned}` : ''}`;
         return `
           <div class="npc-row">
             <div class="npc-row-info">
               <div class="npc-row-title">${escapeHtml(offer.name || offer.title || 'Alchemical Goods')}</div>
               <div class="npc-row-desc">${escapeHtml(offer.desc || offer.description || '')}</div>
-              <div class="npc-row-meta">${escapeHtml(metaText)}</div>
+              <div class="npc-row-meta">${metaHtml}</div>
             </div>
             <button
               type="button"
@@ -1957,14 +2083,25 @@ export function createHUD(callbacks = {}) {
     upgradesPill: document.getElementById('upgrades-pill'),
     upgradesCount: document.getElementById('upgrades-count'),
     questTracker: document.getElementById('quest-tracker'),
+    questTag: document.getElementById('quest-tag'),
     questProgress: document.getElementById('quest-progress'),
     questTitle: document.getElementById('quest-title'),
+    questGuideRow: document.getElementById('quest-guide-row'),
+    questDirArrow: document.getElementById('quest-dir-arrow'),
+    questGuideHint: document.getElementById('quest-guide-hint'),
     questReward: document.getElementById('quest-reward'),
+    zoneBannerPill: document.getElementById('zone-banner-pill'),
+    zoneBannerName: document.getElementById('zone-banner-name'),
+    zoneLevelBadge: document.getElementById('zone-level-badge'),
+    dungeonHudMetrics: document.getElementById('dungeon-hud-metrics'),
     biomeWrap: document.getElementById('biome-wrap'),
     biomeValue: document.getElementById('biome-value'),
+    dungeonRoomLabel: document.getElementById('dungeon-room-label'),
     waveValue: document.getElementById('wave-value'),
+    killsWrap: document.getElementById('kills-wrap'),
     killsValue: document.getElementById('kills-value'),
     aliveWrap: document.getElementById('alive-wrap'),
+    aliveLabel: document.getElementById('alive-label'),
     aliveValue: document.getElementById('alive-value'),
     timeWrap: document.getElementById('time-wrap'),
     runTimeValue: document.getElementById('run-time-value'),
@@ -1995,6 +2132,10 @@ export function createHUD(callbacks = {}) {
     targetStatuses: document.getElementById('target-statuses'),
     btnMap: document.getElementById('btn-map'),
     btnInventory: document.getElementById('btn-inventory'),
+    btnMenu: document.getElementById('btn-menu'),
+    menuOverlay: document.getElementById('menu-overlay'),
+    menuModal: document.getElementById('menu-modal'),
+    btnMenuClose: document.getElementById('btn-menu-close'),
     btnMouse: document.getElementById('btn-mouse'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     btnMute: document.getElementById('btn-mute'),
@@ -2074,6 +2215,7 @@ export function createHUD(callbacks = {}) {
     btnMapClose: document.getElementById('btn-map-close'),
     inventoryOverlay: document.getElementById('inventory-overlay'),
     invStatsBar: document.getElementById('inv-stats-bar'),
+    invMaterialsBar: document.getElementById('inv-materials-bar'),
     invEquippedSlots: document.getElementById('inv-equipped-slots'),
     invBagCount: document.getElementById('inv-bag-count'),
     invBackpackGrid: document.getElementById('inv-backpack-grid'),
@@ -2085,6 +2227,7 @@ export function createHUD(callbacks = {}) {
     npcSubtitle: document.getElementById('npc-subtitle'),
     npcGoldValue: document.getElementById('npc-gold-value'),
     npcCoresValue: document.getElementById('npc-cores-value'),
+    npcMaterialsRow: document.getElementById('npc-materials-row'),
     npcContent: document.getElementById('npc-content'),
     btnNpcClose: document.getElementById('btn-npc-close'),
     stashOverlay: document.getElementById('stash-overlay'),
@@ -2120,7 +2263,12 @@ export function createHUD(callbacks = {}) {
   let externalOrganicMod = null;
   let externalHeroesMod = null;
   let externalStorageMod = null;
+  let externalInventoryMod = null;
+  let externalRendererMod = null;
   let externalModulesLoading = null;
+  let latestMaterials = { slime_gel: 0, bone_shard: 0, frost_essence: 0, ember_dust: 0 };
+  let latestMinimapGuide = null;
+  let lastMinimapData = null;
   let selectPreviewTimer = null;
   let selectPreviewClock = 0;
   let lastSavedRun = null;
@@ -2272,11 +2420,19 @@ export function createHUD(callbacks = {}) {
   }
 
   function ensureExternalUiModules() {
-    if (externalOrganicMod && externalHeroesMod && externalStorageMod) {
+    if (
+      externalOrganicMod &&
+      externalHeroesMod &&
+      externalStorageMod &&
+      externalInventoryMod &&
+      externalRendererMod
+    ) {
       return Promise.resolve({
         organicSprites: externalOrganicMod,
         heroes: externalHeroesMod,
         storage: externalStorageMod,
+        inventory: externalInventoryMod,
+        renderer: externalRendererMod,
       });
     }
     if (externalModulesLoading) return externalModulesLoading;
@@ -2290,14 +2446,24 @@ export function createHUD(callbacks = {}) {
       externalStorageMod
         ? Promise.resolve(externalStorageMod)
         : import('../game/storage.js').catch(() => null),
+      externalInventoryMod
+        ? Promise.resolve(externalInventoryMod)
+        : import('../game/inventory.js').catch(() => null),
+      externalRendererMod
+        ? Promise.resolve(externalRendererMod)
+        : import('../engine/renderer.js').catch(() => null),
     ])
-      .then(([organicMod, heroesMod, storageMod]) => {
+      .then(([organicMod, heroesMod, storageMod, inventoryMod, rendererMod]) => {
         const organicNewlyReady = !externalOrganicMod && Boolean(organicMod);
         const heroesNewlyReady = !externalHeroesMod && Boolean(heroesMod);
         const storageNewlyReady = !externalStorageMod && Boolean(storageMod);
+        const inventoryNewlyReady = !externalInventoryMod && Boolean(inventoryMod);
+        const rendererNewlyReady = !externalRendererMod && Boolean(rendererMod);
         if (organicMod) externalOrganicMod = organicMod;
         if (heroesMod) externalHeroesMod = heroesMod;
         if (storageMod) externalStorageMod = storageMod;
+        if (inventoryMod) externalInventoryMod = inventoryMod;
+        if (rendererMod) externalRendererMod = rendererMod;
         externalModulesLoading = null;
 
         if ((organicNewlyReady || heroesNewlyReady) && dom.selectOverlay?.classList.contains('is-open')) {
@@ -2309,6 +2475,17 @@ export function createHUD(callbacks = {}) {
         if (storageNewlyReady && dom.mouseOverlay?.classList.contains('is-open') && activeControlsTab === 'xbox') {
           currentGamepadBinds = normalizeGamepadBindsLocal(currentGamepadBinds);
           renderXboxBindRows();
+        }
+        if (inventoryNewlyReady) {
+          if (dom.inventoryOverlay?.classList.contains('is-open')) {
+            renderInventoryContents(lastInvState || {}, true);
+          }
+          if (dom.npcOverlay?.classList.contains('is-open')) {
+            renderNpcModalContents(lastNpcState || {});
+          }
+        }
+        if (rendererNewlyReady && lastMinimapData && dom.minimapCanvas) {
+          drawMinimap(lastMinimapData, { minimapGuide: latestMinimapGuide });
         }
         if (organicNewlyReady || heroesNewlyReady) {
           const nextInGameStyle = resolveVisualStyleForHero(cache.heroId, activeVisualStyle);
@@ -2322,6 +2499,8 @@ export function createHUD(callbacks = {}) {
           organicSprites: externalOrganicMod,
           heroes: externalHeroesMod,
           storage: externalStorageMod,
+          inventory: externalInventoryMod,
+          renderer: externalRendererMod,
         };
       })
       .catch(() => {
@@ -2330,6 +2509,8 @@ export function createHUD(callbacks = {}) {
           organicSprites: externalOrganicMod,
           heroes: externalHeroesMod,
           storage: externalStorageMod,
+          inventory: externalInventoryMod,
+          renderer: externalRendererMod,
         };
       });
     return externalModulesLoading;
@@ -2892,9 +3073,44 @@ export function createHUD(callbacks = {}) {
     }
   }
 
+  function openMenu(notify = true) {
+    hideTitle();
+    hideSelect();
+    closeMouseConfig();
+    closeWorldMap(false);
+    closeInventory(false);
+    closeNpcModal(false);
+    closeStashModal(false);
+    const wasOpen = Boolean(dom.menuOverlay?.classList.contains('is-open'));
+    if (dom.menuOverlay) {
+      dom.menuOverlay.classList.add('is-open');
+      dom.menuOverlay.setAttribute('aria-hidden', 'false');
+    }
+    if (notify && !wasOpen) {
+      callbacks.onOpenMenu?.(true);
+    }
+  }
+
+  function closeMenu(notify = true) {
+    const wasOpen = Boolean(dom.menuOverlay?.classList.contains('is-open'));
+    if (dom.menuOverlay) {
+      dom.menuOverlay.classList.remove('is-open');
+      dom.menuOverlay.setAttribute('aria-hidden', 'true');
+    }
+    if (notify && wasOpen) {
+      callbacks.onOpenMenu?.(false);
+      callbacks.onCloseMenu?.();
+    }
+  }
+
+  function isMenuOpen() {
+    return Boolean(dom.menuOverlay?.classList.contains('is-open'));
+  }
+
   function openMouseConfig(initialTab) {
     hideTitle();
     hideSelect();
+    closeMenu(false);
     closeWorldMap(false);
     closeInventory(false);
     closeNpcModal(false);
@@ -3140,11 +3356,11 @@ export function createHUD(callbacks = {}) {
       }
     }
 
-    if (Array.isArray(data.monsters)) {
+    if (Array.isArray(data.monsters) && isWorldMap) {
       for (const m of data.monsters) {
         if (m.dead || (m.hp !== undefined && m.hp <= 0)) continue;
         const p = toPx(m.wx, m.wz);
-        const r = m.isBoss ? (isWorldMap ? 5 : 3) : (isWorldMap ? 3 : 2);
+        const r = m.isBoss ? 5 : 3;
         ctx.fillStyle = '#05060a';
         ctx.fillRect(p.x - r - 1, p.y - r - 1, r * 2 + 2, r * 2 + 2);
         ctx.fillStyle = m.isBoss ? '#ff3d63' : '#eb5252';
@@ -3174,7 +3390,19 @@ export function createHUD(callbacks = {}) {
     return dom.worldMapCanvas;
   }
 
-  function drawMinimap(minimapData) {
+  function drawMinimap(minimapData, opts = null) {
+    lastMinimapData = minimapData || null;
+    if (!dom.minimapCanvas || !minimapData) return;
+    const guide =
+      opts?.minimapGuide ??
+      minimapData?.minimapGuide ??
+      minimapData?.questGuide ??
+      latestMinimapGuide;
+    if (typeof externalRendererMod?.drawMinimap === 'function') {
+      externalRendererMod.drawMinimap(dom.minimapCanvas, minimapData, { minimapGuide: guide });
+      return;
+    }
+    ensureExternalUiModules();
     renderMapCanvas(dom.minimapCanvas, minimapData, false);
   }
 
@@ -3218,6 +3446,7 @@ export function createHUD(callbacks = {}) {
   function openWorldMap(mapState) {
     hideTitle();
     hideSelect();
+    closeMenu(false);
     closeMouseConfig();
     closeInventory(false);
     closeNpcModal(false);
@@ -3283,9 +3512,14 @@ export function createHUD(callbacks = {}) {
   function renderInventoryContents(invState, force = true) {
     const state = invState && typeof invState === 'object' ? invState : {};
     lastInvState = state;
+    const heldMats = state.materials || latestMaterials;
+    if (state.materials && typeof state.materials === 'object') {
+      latestMaterials = { ...latestMaterials, ...state.materials };
+    }
     const sig = computeCollectionSig({
       gold: state.gold,
       stats: state.stats,
+      materials: heldMats,
       equipped: state.equipped,
       backpack: state.backpack ?? state.bag ?? state.items,
     });
@@ -3305,6 +3539,10 @@ export function createHUD(callbacks = {}) {
     if (dom.invStatsBar) {
       dom.invStatsBar.innerHTML = renderInvStatsBarHtml(state);
     }
+    if (dom.invMaterialsBar) {
+      const matList = resolveFarmMaterialsList(externalInventoryMod);
+      dom.invMaterialsBar.innerHTML = renderMaterialsPillsHtml(heldMats, matList, 'MATERIAIS');
+    }
     if (dom.invEquippedSlots) {
       dom.invEquippedSlots.innerHTML = renderEquippedSlotsHtml(equipped);
     }
@@ -3319,6 +3557,7 @@ export function createHUD(callbacks = {}) {
   function openInventory(invState) {
     hideTitle();
     hideSelect();
+    closeMenu(false);
     closeMouseConfig();
     closeWorldMap(false);
     closeNpcModal(false);
@@ -3368,6 +3607,11 @@ export function createHUD(callbacks = {}) {
     if (dom.npcSubtitle) {
       dom.npcSubtitle.textContent = npcObj?.subtitle || npcObj?.title || defaultMeta.sub;
     }
+    const heldMats = state.materials || latestMaterials;
+    if (state.materials && typeof state.materials === 'object') {
+      latestMaterials = { ...latestMaterials, ...state.materials };
+    }
+    const farmMaterials = resolveFarmMaterialsList(externalInventoryMod);
     if (dom.npcGoldValue) {
       dom.npcGoldValue.textContent = String(Math.max(0, Math.round(Number(state.gold) || 0)));
     }
@@ -3375,6 +3619,13 @@ export function createHUD(callbacks = {}) {
       dom.npcCoresValue.textContent = String(
         Math.max(0, Math.round(Number(state.crystalCores ?? state.cores) || 0))
       );
+    }
+    if (dom.npcMaterialsRow) {
+      const showMats = role === 'blacksmith' || role === 'alchemist';
+      dom.npcMaterialsRow.classList.toggle('is-hidden', !showMats);
+      dom.npcMaterialsRow.innerHTML = showMats
+        ? renderMaterialsPillsHtml(heldMats, farmMaterials, '')
+        : '';
     }
 
     if (role === 'blacksmith') {
@@ -3425,6 +3676,8 @@ export function createHUD(callbacks = {}) {
         selectedElement: bsSelectedElement,
         fuseBag: activeFuseBag,
         selectedFuseIndices: bsSelectedFuseIndices,
+        materials: heldMats,
+        farmMaterials,
       });
     }
   }
@@ -3432,6 +3685,7 @@ export function createHUD(callbacks = {}) {
   function openNpcModal(npcState) {
     hideTitle();
     hideSelect();
+    closeMenu(false);
     closeMouseConfig();
     closeWorldMap(false);
     closeInventory(false);
@@ -3523,6 +3777,7 @@ export function createHUD(callbacks = {}) {
   function openStashModal(stashState) {
     hideTitle();
     hideSelect();
+    closeMenu(false);
     closeMouseConfig();
     closeWorldMap(false);
     closeInventory(false);
@@ -3551,7 +3806,7 @@ export function createHUD(callbacks = {}) {
     if (active === cache.fullscreen) return;
     cache.fullscreen = active;
     if (dom.btnFullscreen) {
-      dom.btnFullscreen.textContent = active ? 'EXIT FS [F]' : 'FULLSCREEN [F]';
+      dom.btnFullscreen.textContent = active ? 'Sair Tela Cheia [F]' : 'Tela Cheia [F]';
       dom.btnFullscreen.classList.toggle('is-fullscreen', active);
       dom.btnFullscreen.setAttribute('aria-pressed', active ? 'true' : 'false');
     }
@@ -3574,6 +3829,7 @@ export function createHUD(callbacks = {}) {
   function showTitle(records, heroesMeta, savedRun) {
     hideSelect();
     hideUpgrades();
+    closeMenu(false);
     closeMouseConfig();
     closeWorldMap(false);
     closeInventory(false);
@@ -3687,6 +3943,7 @@ export function createHUD(callbacks = {}) {
 
   function showSelect(heroesMeta, opts = {}) {
     hideTitle();
+    closeMenu(false);
     closeMouseConfig();
     closeWorldMap(false);
     closeInventory(false);
@@ -4005,26 +4262,84 @@ export function createHUD(callbacks = {}) {
       }
     }
 
+    if (snapshot.materials && typeof snapshot.materials === 'object') {
+      latestMaterials = { ...latestMaterials, ...snapshot.materials };
+    } else if (snapshot.inventory?.materials && typeof snapshot.inventory.materials === 'object') {
+      latestMaterials = { ...latestMaterials, ...snapshot.inventory.materials };
+    }
+
+    const qGuide = snapshot.questGuide ?? snapshot.minimapGuide ?? null;
+    const rawQuest = snapshot.quest ?? snapshot.quests?.active ?? null;
+    const px = Number(
+      snapshot.playerPos?.wx ??
+      snapshot.wx ??
+      snapshot.playerWx ??
+      snapshot.minimapData?.player?.wx
+    );
+    const pz = Number(
+      snapshot.playerPos?.wz ??
+      snapshot.wz ??
+      snapshot.playerWz ??
+      snapshot.minimapData?.player?.wz
+    );
+    const guideWx = Number(rawQuest?.guideWx ?? qGuide?.wx ?? qGuide?.guideWx);
+    const guideWz = Number(rawQuest?.guideWz ?? qGuide?.wz ?? qGuide?.guideWz);
+    if (Number.isFinite(guideWx) && Number.isFinite(guideWz)) {
+      latestMinimapGuide = {
+        wx: guideWx,
+        wz: guideWz,
+        label: String(qGuide?.label || rawQuest?.zoneHint || rawQuest?.title || 'Objetivo'),
+      };
+    } else if (qGuide === null && !rawQuest) {
+      latestMinimapGuide = null;
+    }
+
     if (dom.questTracker) {
-      const q = snapshot.quest ?? snapshot.quests?.active ?? null;
+      const q = rawQuest;
       if (q && typeof q === 'object') {
         const prog = Math.max(0, Math.round(Number(q.progress ?? q.current) || 0));
         const target = Math.max(1, Math.round(Number(q.target ?? q.required ?? q.goal) || 1));
-        const completed = Boolean(q.completed || q.readyToTurnIn || prog >= target);
+        const completed = Boolean(q.completed || q.readyToTurnIn || q.status === 'ready' || prog >= target);
         dom.questTracker.classList.remove('is-hidden');
         dom.questTracker.setAttribute('aria-hidden', 'false');
         dom.questTracker.classList.toggle('is-complete', completed);
+        if (dom.questTag) {
+          const tagTxt = completed ? 'ENTREGAR' : 'OBJETIVO';
+          if (dom.questTag.textContent !== tagTxt) dom.questTag.textContent = tagTxt;
+        }
         if (dom.questProgress) {
-          const pText = completed ? `DONE (${Math.min(prog, target)}/${target})` : `${Math.min(prog, target)}/${target}`;
+          const pText = completed ? `PRONTO (${Math.min(prog, target)}/${target})` : `${Math.min(prog, target)}/${target}`;
           if (dom.questProgress.textContent !== pText) dom.questProgress.textContent = pText;
         }
         if (dom.questTitle) {
           const qTitle = String(q.title || q.name || q.desc || 'Active Quest');
           if (dom.questTitle.textContent !== qTitle) dom.questTitle.textContent = qTitle;
         }
+        const hintText = String(
+          q.actionHint ||
+            qGuide?.actionHint ||
+            q.zoneHint ||
+            qGuide?.zoneHint ||
+            (completed ? 'Volte a Bastion Haven (Comandante Vane)' : '')
+        ).trim();
+        const compass = computeQuestCompassArrow(px, pz, guideWx, guideWz);
+        if (dom.questGuideRow) {
+          const showGuide = Boolean(hintText || compass);
+          dom.questGuideRow.classList.toggle('is-hidden', !showGuide);
+          if (showGuide) {
+            if (dom.questDirArrow) {
+              const arrowStr = compass ? compass.arrow : '→';
+              if (dom.questDirArrow.textContent !== arrowStr) dom.questDirArrow.textContent = arrowStr;
+            }
+            if (dom.questGuideHint) {
+              const finalHint = hintText || 'Siga o marcador dourado no mapa';
+              if (dom.questGuideHint.textContent !== finalHint) dom.questGuideHint.textContent = finalHint;
+            }
+          }
+        }
         if (dom.questReward) {
           const rStr = completed
-            ? 'Turn in: Cmdr. Vane'
+            ? 'Recompensa: Comandante Vane'
             : formatQuestReward(q) || '';
           if (dom.questReward.textContent !== rStr) dom.questReward.textContent = rStr;
         }
@@ -4055,16 +4370,82 @@ export function createHUD(callbacks = {}) {
       dom.defenseBadge.setAttribute('aria-hidden', isDefending ? 'false' : 'true');
     }
 
-    if (dom.biomeWrap && dom.biomeValue) {
-      const bName = snapshot.biomeName ? String(snapshot.biomeName).trim() : '';
-      dom.biomeWrap.classList.toggle('is-hidden', !bName);
-      if (bName && dom.biomeValue.textContent !== bName) {
-        dom.biomeValue.textContent = bName;
+    const zi = snapshot.zoneInfo && typeof snapshot.zoneInfo === 'object' ? snapshot.zoneInfo : null;
+    const isBossRush = Boolean(snapshot.bossRushActive);
+    const inOverworld =
+      zi && zi.isOverworld !== undefined
+        ? Boolean(zi.isOverworld) && !isBossRush
+        : !isBossRush && (!snapshot.biomeId || snapshot.biomeId === 'courtyard');
+
+    const zoneTitle = String(zi?.zoneName || snapshot.zoneName || snapshot.biomeName || 'Bastion Haven').trim();
+    if (dom.zoneBannerPill) {
+      dom.zoneBannerPill.classList.toggle('is-hidden', !inOverworld);
+    }
+    if (dom.dungeonHudMetrics) {
+      dom.dungeonHudMetrics.classList.toggle('is-hidden', inOverworld);
+    }
+
+    if (inOverworld) {
+      if (dom.zoneBannerName && dom.zoneBannerName.textContent !== zoneTitle) {
+        dom.zoneBannerName.textContent = zoneTitle;
       }
+      if (dom.zoneLevelBadge) {
+        const isSafe = Boolean(
+          zi?.safeZone ?? (!zi?.levelRange && zoneTitle.toLowerCase().includes('bastion'))
+        );
+        const levelText = isSafe ? 'Cidade Segura' : String(zi?.levelRange || 'Nv. 1–4');
+        if (dom.zoneLevelBadge.textContent !== levelText) {
+          dom.zoneLevelBadge.textContent = levelText;
+        }
+        dom.zoneLevelBadge.classList.toggle('is-safe', isSafe);
+        dom.zoneLevelBadge.classList.toggle('is-danger', !isSafe);
+      }
+    } else {
+      if (dom.biomeWrap && dom.biomeValue) {
+        const prefixLabel = isBossRush ? 'Boss Rush' : (zi?.zoneName || snapshot.zoneName || 'Dungeon');
+        dom.biomeWrap.classList.remove('is-hidden');
+        if (dom.biomeValue.textContent !== prefixLabel) {
+          dom.biomeValue.textContent = prefixLabel;
+        }
+      }
+      if (dom.dungeonRoomLabel) {
+        const rLabel = isBossRush ? 'Onda' : 'Sala';
+        if (dom.dungeonRoomLabel.textContent !== rLabel) {
+          dom.dungeonRoomLabel.textContent = rLabel;
+        }
+      }
+      const roomNum = zi?.waveLabel ?? snapshot.bossRushWave ?? snapshot.wave ?? 1;
+      if (dom.waveValue) {
+        const roomStr = String(roomNum);
+        if (dom.waveValue.textContent !== roomStr) dom.waveValue.textContent = roomStr;
+      }
+      const remaining = zi?.enemyCount ?? snapshot.aliveEnemies ?? 0;
+      if (dom.aliveWrap && dom.aliveValue) {
+        dom.aliveWrap.classList.remove('is-hidden');
+        if (dom.aliveLabel && dom.aliveLabel.textContent !== 'Restantes') {
+          dom.aliveLabel.textContent = 'Restantes';
+        }
+        const remStr = String(Math.max(0, Math.round(Number(remaining) || 0)));
+        if (dom.aliveValue.textContent !== remStr) dom.aliveValue.textContent = remStr;
+      }
+      if (dom.killsWrap) {
+        dom.killsWrap.classList.add('is-hidden');
+      }
+      if (dom.timeWrap && dom.runTimeValue) {
+        const showTime = isBossRush && typeof snapshot.bossRushTimeSec === 'number';
+        dom.timeWrap.classList.toggle('is-hidden', !showTime);
+        if (showTime) {
+          const formatted = formatDuration(snapshot.bossRushTimeSec, false);
+          if (dom.runTimeValue.textContent !== formatted) dom.runTimeValue.textContent = formatted;
+        }
+      }
+    }
+    if (dom.killsValue && snapshot.kills != null) {
+      dom.killsValue.textContent = String(snapshot.kills);
     }
 
     if (dom.zoneName) {
-      const zName = String(snapshot.zoneName || snapshot.biomeName || 'Overworld').trim();
+      const zName = String(zi?.zoneName || snapshot.zoneName || snapshot.biomeName || 'Overworld').trim();
       if (dom.zoneName.textContent !== zName) {
         dom.zoneName.textContent = zName;
       }
@@ -4080,7 +4461,7 @@ export function createHUD(callbacks = {}) {
     }
 
     if (dom.minimapWrap && snapshot.minimapData) {
-      drawMinimap(snapshot.minimapData);
+      drawMinimap(snapshot.minimapData, { minimapGuide: latestMinimapGuide });
     }
 
     if (dom.interactPrompt) {
@@ -4097,31 +4478,6 @@ export function createHUD(callbacks = {}) {
       } else {
         dom.interactPrompt.classList.add('is-hidden');
         dom.interactPrompt.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    if (dom.waveValue && snapshot.wave != null) {
-      dom.waveValue.textContent = String(snapshot.wave);
-    }
-    if (dom.killsValue && snapshot.kills != null) {
-      dom.killsValue.textContent = String(snapshot.kills);
-    }
-    if (dom.aliveWrap && dom.aliveValue) {
-      const hasAlive = typeof snapshot.aliveEnemies === 'number' && Number.isFinite(snapshot.aliveEnemies);
-      dom.aliveWrap.classList.toggle('is-hidden', !hasAlive);
-      if (hasAlive) {
-        dom.aliveValue.textContent = String(Math.max(0, Math.round(snapshot.aliveEnemies)));
-      }
-    }
-    if (dom.timeWrap && dom.runTimeValue) {
-      const rawSec = snapshot.runTimeSec ?? snapshot.timeSec ?? snapshot.elapsedSec;
-      const hasTime = typeof rawSec === 'number' && Number.isFinite(rawSec);
-      dom.timeWrap.classList.toggle('is-hidden', !hasTime);
-      if (hasTime) {
-        const formatted = formatDuration(rawSec, false);
-        if (dom.runTimeValue.textContent !== formatted) {
-          dom.runTimeValue.textContent = formatted;
-        }
       }
     }
 
@@ -4313,7 +4669,7 @@ export function createHUD(callbacks = {}) {
       const muted = Boolean(snapshot.muted);
       if (muted !== cache.muted) {
         cache.muted = muted;
-        dom.btnMute.textContent = muted ? 'MUTED' : 'SFX ON';
+        dom.btnMute.textContent = muted ? 'Áudio SFX: MUDO' : 'Áudio SFX: ON';
         dom.btnMute.classList.toggle('is-muted', muted);
         dom.btnMute.setAttribute('aria-pressed', muted ? 'true' : 'false');
       }
@@ -4622,6 +4978,15 @@ export function createHUD(callbacks = {}) {
             } else {
               closeMouseConfig();
             }
+          }
+          return;
+        }
+
+        if (dom.menuOverlay?.classList.contains('is-open')) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopImmediatePropagation?.();
+            closeMenu(true);
           }
           return;
         }
@@ -5071,6 +5436,38 @@ export function createHUD(callbacks = {}) {
     });
   }
 
+  if (dom.btnMenu) {
+    listen(dom.btnMenu, 'click', () => {
+      dom.btnMenu.blur();
+      if (isMenuOpen()) {
+        closeMenu(true);
+      } else {
+        openMenu(true);
+      }
+    });
+  }
+
+  if (dom.btnMenuClose) {
+    listen(dom.btnMenuClose, 'click', () => {
+      dom.btnMenuClose.blur();
+      closeMenu(true);
+    });
+  }
+
+  if (dom.menuOverlay) {
+    const swallowMenuPointer = (e) => {
+      e.stopPropagation();
+    };
+    listen(dom.menuOverlay, 'pointerdown', swallowMenuPointer);
+    listen(dom.menuOverlay, 'mousedown', swallowMenuPointer);
+    listen(dom.menuOverlay, 'click', (e) => {
+      e.stopPropagation();
+      if (e.target === dom.menuOverlay) {
+        closeMenu(true);
+      }
+    });
+  }
+
   listen(dom.btnFullscreen, 'click', () => {
     dom.btnFullscreen.blur();
     callbacks.onToggleFullscreen?.();
@@ -5083,11 +5480,13 @@ export function createHUD(callbacks = {}) {
 
   listen(dom.btnRespawn, 'click', () => {
     dom.btnRespawn.blur();
+    closeMenu(true);
     callbacks.onRespawnWave?.();
   });
 
   listen(dom.btnSwitchHero, 'click', () => {
     dom.btnSwitchHero.blur();
+    closeMenu(false);
     showSelect();
     callbacks.onOpenSelect?.();
   });
@@ -5117,6 +5516,9 @@ export function createHUD(callbacks = {}) {
     setMouseBinds,
     openMouseConfig,
     closeMouseConfig,
+    openMenu,
+    closeMenu,
+    isMenuOpen,
     setGamepadBinds,
     setGamepadStatus,
     isGamepadCapturing,

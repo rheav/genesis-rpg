@@ -45,11 +45,14 @@ import {
   GEAR_SLOTS,
   MAX_BACKPACK_SIZE,
   RARITY_META,
+  addFarmMaterial,
   cloneGearItem,
   computeGearStats,
+  createDefaultMaterials,
   createQuestState,
   getQuestSnapshot,
   giveItemToPlayer,
+  normalizeMaterials,
   normalizeQuestState,
 } from './inventory.js';
 import { loadHeroVisualStyles, saveHeroVisualStyle } from './storage.js';
@@ -111,24 +114,24 @@ export const HEROES = {
         key: '3',
         name: 'Blade Combo',
         desc: '3-hit advancing sword flurry ending in a heavy cleave',
-        cooldown: 4.7,
-        cost: 20,
+        cooldown: 6.5,
+        cost: 24,
       },
       {
         id: 'dash-strike',
         key: '4',
         name: 'Dash Strike',
         desc: 'High-speed lunge leaving afterimages and piercing foes',
-        cooldown: 6.0,
-        cost: 25,
+        cooldown: 8.2,
+        cost: 30,
       },
       {
         id: 'ground-pound',
         key: '5',
         name: 'Ground Pound',
         desc: 'Leap high and slam the earth, knocking back all nearby foes',
-        cooldown: 8.8,
-        cost: 35,
+        cooldown: 12.0,
+        cost: 42,
       },
     ],
   },
@@ -172,24 +175,24 @@ export const HEROES = {
         key: '3',
         name: 'Fireball',
         desc: 'Hurl an explosive fire sphere that scorches and burns',
-        cooldown: 3.8,
-        cost: 22,
+        cooldown: 5.4,
+        cost: 28,
       },
       {
         id: 'frost-nova',
         key: '4',
         name: 'Frost Nova',
         desc: 'Erupt rings of ice crystals that chill and freeze enemies',
-        cooldown: 7.4,
-        cost: 30,
+        cooldown: 10.2,
+        cost: 38,
       },
       {
         id: 'lightning-call',
         key: '5',
         name: 'Lightning Call',
         desc: 'Call down a 3-stroke storm bolt that stuns the target',
-        cooldown: 8.8,
-        cost: 40,
+        cooldown: 12.2,
+        cost: 48,
       },
     ],
   },
@@ -233,24 +236,24 @@ export const HEROES = {
         key: '3',
         name: 'Dagger Flurry',
         desc: 'Rapid twin-dagger combo that inflicts Bleeding DoT',
-        cooldown: 3.5,
-        cost: 20,
+        cooldown: 4.8,
+        cost: 25,
       },
       {
         id: 'arrow-volley',
         key: '4',
         name: 'Arrow Volley',
         desc: '3-arrow piercing fan spread paired with a close claw swipe',
-        cooldown: 5.4,
-        cost: 26,
+        cooldown: 7.5,
+        cost: 32,
       },
       {
         id: 'starfall-barrage',
         key: '5',
         name: 'Starfall Barrage',
         desc: 'Call down an astral star-rain + sky arrow barrage at aim',
-        cooldown: 8.1,
-        cost: 38,
+        cooldown: 11.2,
+        cost: 45,
       },
     ],
   },
@@ -295,24 +298,24 @@ export const HEROES = {
         key: '3',
         name: 'Blessed Hammers',
         desc: 'Launch 3 spiraling celestial hammers orbiting outward (+35% vs Undead)',
-        cooldown: 4.6,
-        cost: 24,
+        cooldown: 6.4,
+        cost: 30,
       },
       {
         id: 'consecration',
         key: '4',
         name: 'Consecration',
-        desc: 'Consecrate a cathedral sigil pulsing Holy damage & healing +6 HP/s inside',
-        cooldown: 7.4,
-        cost: 30,
+        desc: 'Consecrate a cathedral sigil pulsing Holy damage & healing inside',
+        cooldown: 10.2,
+        cost: 38,
       },
       {
         id: 'heavens-wrath',
         key: '5',
         name: "Heaven's Wrath",
         desc: 'Call down celestial judgment at aim for 1.6x Undead Smite & stagger',
-        cooldown: 8.8,
-        cost: 40,
+        cooldown: 12.2,
+        cost: 48,
       },
     ],
   },
@@ -357,24 +360,24 @@ export const HEROES = {
         key: '3',
         name: 'Hex Sigil',
         desc: 'Cursed rune AoE amplifying DoTs +35%, slowing foes 30%, spreading Contagion on kill',
-        cooldown: 4.8,
-        cost: 22,
+        cooldown: 6.6,
+        cost: 28,
       },
       {
         id: 'plague-miasma',
         key: '4',
         name: 'Plague Miasma',
-        desc: 'Open necrotic ground pool + grasping hands dealing Poison & Blight DoTs + slow',
-        cooldown: 6.4,
-        cost: 30,
+        desc: 'Open necrotic ground pool dealing Poison & Blight DoTs + slow',
+        cooldown: 8.8,
+        cost: 38,
       },
       {
         id: 'soul-harvest',
         key: '5',
         name: 'Soul Harvest',
         desc: '360° scythe reap consuming DoT/Curse stacks for burst dmg + HP/SOUL drain',
-        cooldown: 8.6,
-        cost: 38,
+        cooldown: 11.8,
+        cost: 46,
       },
     ],
   },
@@ -419,24 +422,24 @@ export const HEROES = {
         key: '3',
         name: 'Solar Piercer',
         desc: 'Conjure Hard-Light Bow piercing ALL lined-up foes (240px, +35% Undead)',
-        cooldown: 4.4,
-        cost: 24,
+        cooldown: 6.2,
+        cost: 30,
       },
       {
         id: 'sanctuary-well',
         key: '4',
         name: 'Sanctuary Well',
-        desc: '5s consecrated sanctuary healing +8 HP/s while burning enemies in AoE',
-        cooldown: 7.2,
-        cost: 32,
+        desc: 'Consecrated sanctuary healing inside while burning enemies in AoE',
+        cooldown: 10.0,
+        cost: 40,
       },
       {
         id: 'judgement-of-dawn',
         key: '5',
         name: 'Judgement of Dawn',
         desc: 'Call down a celestial beam from above (1.6x Undead) staggering foes and restoring +18 HP',
-        cooldown: 9.0,
-        cost: 42,
+        cooldown: 12.4,
+        cost: 50,
       },
     ],
   },
@@ -702,6 +705,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
     xpToNext: xpRequiredForLevel(1),
     gold: 0,
     crystalCores: 0,
+    materials: createDefaultMaterials(),
     kills: 0,
     maxCombo: 0,
     hpPotions: 2,
@@ -953,6 +957,10 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       return giveItemToPlayer(player, item, ctx);
     },
 
+    addMaterial(materialId, count = 1, ctx = null) {
+      return addFarmMaterial(player, materialId, count, ctx);
+    },
+
     equipItem(itemIdOrIdx, ctx = {}) {
       if (!Array.isArray(player.backpack)) player.backpack = [];
       let idx = -1;
@@ -1045,6 +1053,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
         maxResource: player.maxResource,
         gold: Math.round(player.gold || 0),
         crystalCores: Math.max(0, Math.round(player.crystalCores || 0)),
+        materials: normalizeMaterials(player.materials),
         kills: Math.max(0, Math.round(player.kills || 0)),
         maxCombo: Math.max(0, Math.round(player.maxCombo || 0)),
         potions: {
@@ -1084,6 +1093,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       player.xpToNext = Math.max(1, Math.floor(data.xpToNext || xpRequiredForLevel(player.level)));
       player.gold = Math.max(0, Math.floor(data.gold || 0));
       player.crystalCores = Math.max(0, Math.floor(data.crystalCores || 0));
+      player.materials = normalizeMaterials(data.materials);
       player.kills = Math.max(0, Math.floor(data.kills || 0));
       player.maxCombo = Math.max(0, Math.floor(data.maxCombo || 0));
 
@@ -1213,23 +1223,23 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       const zScale = ctx?.camera?.zScale ?? Z_SCALE;
       const zMoveFactor = zScale >= 0.9 ? 1.0 : 0.72;
 
-      // Passive resource regeneration (scaled by Iron Will / upgrades)
+      // Passive resource regeneration (deliberate RPG pace encouraging basic-attack weaving)
       const baseRegen =
         id === 'knight'
           ? player.defending
-            ? 5
-            : 13
+            ? 3.5
+            : 8.5
           : id === 'paladin' || id === 'cleric'
           ? player.defending
-            ? 5
-            : 11
+            ? 3.5
+            : 7.5
           : id === 'ranger'
           ? player.defending
-            ? 6
-            : 12
+            ? 4.0
+            : 8.5
           : player.defending
-          ? 4
-          : 10;
+          ? 3.0
+          : 7.0;
       const regenRate = baseRegen * (player.mods?.resourceRegenMult || 1);
       player.resource = Math.min(player.maxResource, player.resource + regenRate * dt);
 
@@ -1568,6 +1578,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
         gold: player.gold,
         crystalCores: player.crystalCores,
         cores: player.crystalCores,
+        materials: normalizeMaterials(player.materials),
         hpPotions: player.hpPotions,
         mpPotions: player.mpPotions,
         potions: {
@@ -1613,6 +1624,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
           capacity: MAX_BACKPACK_SIZE,
           gold: player.gold,
           crystalCores: player.crystalCores,
+          materials: normalizeMaterials(player.materials),
           stats: {
             dmgMult: player.dmgMult,
             maxHp: player.maxHp,

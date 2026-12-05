@@ -24,9 +24,9 @@ import {
   saveHeroVisualStyle,
 } from './game/storage.js';
 import {
-  BLACKSMITH_OFFERS,
-  ALCHEMIST_OFFERS,
-  getBlacksmithCost,
+  getBlacksmithOffers,
+  getAlchemistOffers,
+  getQuestSnapshot,
   applyBlacksmithUpgrade,
   buyAlchemistOffer,
   acceptQuest,
@@ -91,7 +91,8 @@ async function boot() {
     visualStyle: heroVisualStyles.knight || getHeroVisualStyle('knight'),
   });
 
-  let mode = 'title'; // 'title' | 'select' | 'playing' | 'mouse' | 'map' | 'inventory' | 'npc' | 'stash'
+  let mode = 'title'; // 'title' | 'select' | 'playing' | 'menu' | 'mouse' | 'map' | 'inventory' | 'npc' | 'stash'
+  let modeBeforeMenu = 'playing';
   let modeBeforeMouse = 'playing';
   let modeBeforeMap = 'playing';
   let modeBeforeInventory = 'playing';
@@ -344,7 +345,12 @@ async function boot() {
       input.rumble(strong, weak, durationMs);
     },
     playSfx(name, opts) {
-      const resolved = name === 'step' && sceneManager.isOverworld ? 'stepGrass' : name;
+      const resolved =
+        name === 'step' && sceneManager.isOverworld
+          ? 'stepGrass'
+          : name === 'crystal'
+            ? 'xp'
+            : name;
       audio.play(resolved, opts);
     },
     showBanner(text, durationMs = 1500) {
@@ -459,6 +465,44 @@ async function boot() {
     }
   }
 
+  function toggleMenu(forceState) {
+    if (
+      !hasEnteredArena ||
+      mode === 'mouse' ||
+      mode === 'map' ||
+      mode === 'inventory' ||
+      mode === 'npc' ||
+      mode === 'stash' ||
+      mode === 'title' ||
+      mode === 'select' ||
+      transitionState
+    ) {
+      return;
+    }
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : mode !== 'menu';
+    if (shouldOpen) {
+      if (mode !== 'menu') modeBeforeMenu = mode;
+      mode = 'menu';
+      pendingCombatActions.length = 0;
+      input.consumeActions();
+      audio.unlock();
+      audio.play('select', { volume: 0.72 });
+      hud.openMenu?.(false);
+      syncAudioState();
+    } else {
+      hud.closeMenu?.(false);
+      pendingCombatActions.length = 0;
+      input.consumeActions();
+      mode =
+        hasEnteredArena && modeBeforeMenu === 'playing'
+          ? 'playing'
+          : hasEnteredArena
+            ? modeBeforeMenu
+            : 'title';
+      syncAudioState();
+    }
+  }
+
   function openHeroSelect() {
     mode = 'select';
     pendingCombatActions.length = 0;
@@ -493,6 +537,7 @@ async function boot() {
 
   function toggleWorldMap(forceState) {
     if (
+      mode === 'menu' ||
       mode === 'mouse' ||
       mode === 'inventory' ||
       mode === 'npc' ||
@@ -556,6 +601,7 @@ async function boot() {
       role,
       gold: Math.round(player.gold || 0),
       crystalCores: Math.round(player.crystalCores || 0),
+      materials: { ...(player.materials || {}) },
     };
 
     if (role === 'blacksmith') {
@@ -563,34 +609,19 @@ async function boot() {
       base.equipped = player.equipment || {};
       base.backpack = Array.isArray(player.backpack) ? player.backpack.slice() : [];
       base.inventory = buildInventoryModalState();
-      base.offers = Object.values(BLACKSMITH_OFFERS).map((offer) => {
-        const rank = Math.max(0, Math.floor(player.blacksmithRanks?.[offer.id] || 0));
-        return {
-          ...offer,
-          rank,
-          cost: getBlacksmithCost(offer.id, rank),
-          maxed: rank >= (offer.maxRank || 10),
-        };
-      });
+      base.offers = getBlacksmithOffers(player);
     } else if (role === 'alchemist') {
-      base.offers = Object.values(ALCHEMIST_OFFERS).map((offer) => ({
-        ...offer,
-        owned:
-          offer.id === 'hp_potion'
-            ? player.hpPotions || 0
-            : offer.id === 'mp_potion'
-              ? player.mpPotions || 0
-              : undefined,
-      }));
+      base.offers = getAlchemistOffers(player);
     } else {
-      const activeQ = player.quests?.active || null;
+      const qSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons);
+      const activeQ = qSnap?.active || player.quests?.active || null;
       const done = Boolean(
         activeQ &&
           (activeQ.status === 'ready' ||
             activeQ.completed ||
             (activeQ.progress || 0) >= (activeQ.target || 1))
       );
-      base.allComplete = Boolean(player.quests?.allCompleted);
+      base.allComplete = Boolean(qSnap?.allCompleted ?? player.quests?.allCompleted);
       base.quest = activeQ
         ? {
             ...activeQ,
@@ -606,6 +637,7 @@ async function boot() {
   function toggleInventory(forceState) {
     if (
       !hasEnteredArena ||
+      mode === 'menu' ||
       mode === 'mouse' ||
       mode === 'map' ||
       mode === 'npc' ||
@@ -783,6 +815,7 @@ async function boot() {
     activeDraft = null;
     pendingDrafts.length = 0;
     hud.hideUpgrades();
+    hud.closeMenu?.(false);
     hud.closeInventory(false);
     hud.closeNpcModal(false);
     hud.closeStashModal(false);
@@ -885,6 +918,7 @@ async function boot() {
     activeDraft = null;
     pendingDrafts.length = 0;
     hud.hideUpgrades();
+    hud.closeMenu?.(false);
     hud.closeInventory(false);
     hud.closeNpcModal(false);
     hud.closeStashModal(false);
@@ -1023,6 +1057,8 @@ async function boot() {
       if (!res?.ok && res?.reason === 'insufficient_gold') {
         audio.play('hurt');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
+      } else if (!res?.ok && res?.reason === 'insufficient_materials') {
+        audio.play('hurt');
       } else if (res?.ok) {
         persistRunStats({ force: true });
         updateHud();
@@ -1111,6 +1147,7 @@ async function boot() {
         }
       } else {
         mode = 'playing';
+        hud.closeMenu?.(false);
         hud.closeWorldMap(false);
         hud.closeInventory(false);
         hud.closeNpcModal(false);
@@ -1131,6 +1168,8 @@ async function boot() {
       if (!res?.ok && res?.reason === 'insufficient_gold') {
         audio.play('hurt');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
+      } else if (!res?.ok && res?.reason === 'insufficient_materials') {
+        audio.play('hurt');
       } else if (res?.ok) {
         persistRunStats({ force: true });
         updateHud();
@@ -1192,6 +1231,9 @@ async function boot() {
       gamepad.setBinds(gamepadBinds);
       hud.setGamepadBinds(gamepadBinds);
     },
+    onOpenMenu(isOpen) {
+      toggleMenu(Boolean(isOpen));
+    },
     onOpenMouseConfig(isOpen) {
       audio.unlock();
       audio.play('select');
@@ -1204,8 +1246,9 @@ async function boot() {
         hud.setGamepadStatus(gamepad.getStatus());
         syncAudioState();
       } else {
+        hud.closeMenu?.(false);
         mode =
-          hasEnteredArena && modeBeforeMouse === 'playing'
+          hasEnteredArena && (modeBeforeMouse === 'playing' || modeBeforeMouse === 'menu')
             ? 'playing'
             : hasEnteredArena
               ? modeBeforeMouse
@@ -1214,6 +1257,25 @@ async function boot() {
       }
     },
   });
+
+  const onEscapeCapture = (e) => {
+    if (e.key !== 'Escape' || e.repeat || transitionState) return;
+    if (mode === 'select') {
+      e.preventDefault();
+      e.stopImmediatePropagation?.();
+      audio.unlock();
+      audio.play('select');
+      closeHeroSelect();
+    } else if (mode === 'playing') {
+      e.preventDefault();
+      e.stopImmediatePropagation?.();
+      toggleMenu(true);
+    } else if (mode === 'title') {
+      e.preventDefault();
+      e.stopImmediatePropagation?.();
+    }
+  };
+  window.addEventListener('keydown', onEscapeCapture, { capture: true });
 
   // Responsive viewport resize & fullscreen listeners
   let resizeObserver = null;
@@ -1371,6 +1433,7 @@ async function boot() {
       }
       if (act === 'toggleSelect') {
         if (
+          mode === 'menu' ||
           mode === 'mouse' ||
           mode === 'map' ||
           mode === 'inventory' ||
@@ -1430,13 +1493,85 @@ async function boot() {
     }
   }
 
+  function buildQuestGuideState() {
+    const questSnap = getQuestSnapshot(player.quests, sceneManager.clearedDungeons);
+    const activeQuest = questSnap?.active || null;
+    const hasCoords = Number.isFinite(questSnap?.guideWx) && Number.isFinite(questSnap?.guideWz);
+    const questGuide = hasCoords
+      ? {
+          wx: questSnap.guideWx,
+          wz: questSnap.guideWz,
+          guideWx: questSnap.guideWx,
+          guideWz: questSnap.guideWz,
+          zoneHint: questSnap.zoneHint || '',
+          actionHint: questSnap.actionHint || '',
+          label: questSnap.zoneHint || activeQuest?.title || 'Objetivo',
+        }
+      : null;
+
+    const activeScene = sceneManager.activeScene;
+    let minimapGuide = null;
+    if (sceneManager.isOverworld && !sceneManager.isBossRush) {
+      minimapGuide = questGuide;
+    } else if (activeScene?.exitPortal?.active && Number.isFinite(activeScene.exitPortal.wx)) {
+      minimapGuide = {
+        wx: activeScene.exitPortal.wx,
+        wz: activeScene.exitPortal.wz,
+        label: 'Portal de Saída',
+      };
+    }
+
+    return { questSnap, activeQuest, questGuide, minimapGuide };
+  }
+
+  function buildZoneInfo(aliveEnemies = 0) {
+    const activeScene = sceneManager.activeScene;
+    const isBossRush = Boolean(activeScene?.isBossRush || sceneManager.isBossRush);
+    if (sceneManager.isOverworld && !isBossRush) {
+      const region = sceneManager.getRegionAt?.(player.wx, player.wz);
+      return {
+        isOverworld: true,
+        regionId: region?.id || 'bastion_haven',
+        zoneName: region?.name || sceneManager.getZoneName(player.wx, player.wz) || 'Bastion Haven',
+        levelRange: region?.levelRange || 'Cidade Segura',
+        recommendedLevel: region?.recommendedLevel ?? 1,
+        safeZone: Boolean(region?.safeZone),
+        materialId: region?.materialId || null,
+      };
+    }
+    const pendingVanguard = Array.isArray(monsterManager.timedEvents)
+      ? monsterManager.timedEvents.filter((ev) => ev?.isVanguardWave).length
+      : 0;
+    const waveLabel = isBossRush
+      ? monsterManager.bossRushWave || 1
+      : activeScene?.gateUnlocked
+        ? 2
+        : 1;
+    return {
+      isOverworld: false,
+      zoneName: activeScene?.name || 'Dungeon',
+      levelRange: activeScene?.levelRange || 'Dungeon',
+      recommendedLevel: activeScene?.recommendedLevel ?? 1,
+      safeZone: false,
+      materialId: activeScene?.materialId || null,
+      waveLabel,
+      enemyCount: aliveEnemies + pendingVanguard,
+    };
+  }
+
   function updateHud() {
     const minimapData = sceneManager.getMinimapData(player, monsterManager.monsters);
     const nearby =
       mode === 'playing' && !transitionState
         ? sceneManager.getNearbyInteractable(player.wx, player.wz)
         : null;
-    const target = monsterManager.getTargetEnemy(player);
+    const rawTarget = monsterManager.getTargetEnemy(player);
+    const target =
+      rawTarget &&
+      rawTarget.kind === 'dummy' &&
+      !(monsterManager.lastTargetId === rawTarget.id && monsterManager.lastTargetTimer > 0)
+        ? null
+        : rawTarget;
     const boss = monsterManager.getBossSnapshot?.() || null;
 
     let aliveEnemies = 0;
@@ -1449,6 +1584,8 @@ async function boot() {
 
     const activeScene = sceneManager.activeScene;
     const isBossRush = Boolean(activeScene?.isBossRush);
+    const zoneInfo = buildZoneInfo(aliveEnemies);
+    const { questSnap, activeQuest, questGuide, minimapGuide } = buildQuestGuideState();
     const hudBiomeId = sceneManager.isOverworld
       ? 'courtyard'
       : activeScene?.id === 'frozen_catacombs'
@@ -1459,12 +1596,19 @@ async function boot() {
 
     hud.updateState({
       ...player.getHudSnapshot(),
+      quests: questSnap,
+      quest: activeQuest,
+      questGuide,
+      minimapGuide,
+      playerPos: { wx: player.wx, wz: player.wz },
+      materials: { ...(player.materials || {}) },
+      zoneInfo,
       wave: isBossRush ? monsterManager.bossRushWave || 1 : monsterManager.wave,
       kills: monsterManager.kills,
       aliveEnemies,
       biomeId: hudBiomeId,
-      biomeName: minimapData.zoneName,
-      zoneName: minimapData.zoneName,
+      biomeName: zoneInfo.zoneName || minimapData.zoneName,
+      zoneName: zoneInfo.zoneName || minimapData.zoneName,
       dungeonsCleared: minimapData.dungeonsCleared,
       totalDungeons: minimapData.totalDungeons,
       minimapData,
@@ -1514,6 +1658,7 @@ async function boot() {
       mode === 'playing' && !transitionState && player.hp > 0
         ? sceneManager.getNearbyInteractable(player.wx, player.wz)
         : null;
+    const { minimapGuide } = buildQuestGuideState();
 
     renderer.render(
       {
@@ -1537,6 +1682,7 @@ async function boot() {
         traps: activeScene?.traps || activeScene?.spikes || [],
         portal: monsterManager.portal || activeScene?.portal || null,
         nearbyInteractable: nearby,
+        minimapGuide,
         projectiles: monsterManager.projectiles,
         worldFx: monsterManager.worldFx,
         floatingTexts: monsterManager.floatingTexts,
@@ -1726,6 +1872,7 @@ async function boot() {
       window.removeEventListener('gamepaddisconnected', onGamepadChange);
       window.removeEventListener('pointerdown', unlockOnce);
       window.removeEventListener('keydown', unlockOnce);
+      window.removeEventListener('keydown', onEscapeCapture, { capture: true });
       audio.destroy();
       input.destroy();
       hud.destroy();

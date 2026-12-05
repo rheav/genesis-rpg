@@ -64,7 +64,9 @@ import {
 } from './skills.js';
 import { grantPlayerXp } from './upgrades.js';
 import {
+  FARM_MATERIALS,
   RARITY_META,
+  addFarmMaterial,
   advanceQuests,
   giveItemToPlayer,
   rollLootItem,
@@ -294,8 +296,8 @@ function makeDummy(wx, wz, id = null) {
     vz: 0,
     face: 1,
     radius: 12,
-    hp: 240,
-    maxHp: 240,
+    hp: 360,
+    maxHp: 360,
     posture: 0,
     maxPosture: 0,
     staggeredTimer: 0,
@@ -330,7 +332,7 @@ function makeSkull(wx, wz, wave, opts = {}) {
     seed: mSeed(),
   });
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((118 + (wave - 1) * 22) * scale);
+  const maxHp = Math.round((275 + (wave - 1) * 48) * scale);
   return {
     id: opts.id || `skull-${nextMonsterId++}`,
     kind: 'skull',
@@ -377,7 +379,7 @@ function makeSkull(wx, wz, wave, opts = {}) {
 
 function makeSkeleton(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((210 + (wave - 1) * 36) * scale);
+  const maxHp = Math.round((485 + (wave - 1) * 80) * scale);
   return {
     id: opts.id || `skeleton-${nextMonsterId++}`,
     kind: 'skeleton',
@@ -430,7 +432,7 @@ function makeSkeleton(wx, wz, wave, opts = {}) {
 
 function makeCultist(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((165 + (wave - 1) * 28) * scale);
+  const maxHp = Math.round((380 + (wave - 1) * 62) * scale);
   return {
     id: opts.id || `cultist-${nextMonsterId++}`,
     kind: 'cultist',
@@ -483,7 +485,7 @@ function makeCultist(wx, wz, wave, opts = {}) {
 
 function makeArcher(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((142 + (wave - 1) * 24) * scale);
+  const maxHp = Math.round((330 + (wave - 1) * 52) * scale);
   return {
     id: opts.id || `archer-${nextMonsterId++}`,
     kind: 'archer',
@@ -536,7 +538,7 @@ function makeArcher(wx, wz, wave, opts = {}) {
 
 function makeSummoner(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((195 + (wave - 1) * 32) * scale);
+  const maxHp = Math.round((450 + (wave - 1) * 72) * scale);
   return {
     id: opts.id || `summoner-${nextMonsterId++}`,
     kind: 'summoner',
@@ -590,7 +592,7 @@ function makeSummoner(wx, wz, wave, opts = {}) {
 
 function makeSlime(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((145 + (wave - 1) * 26) * scale);
+  const maxHp = Math.round((335 + (wave - 1) * 56) * scale);
   const fx = createFx(slimeMod, { x: 0, y: 0, hop: 24, seed: mSeed() });
   return {
     id: opts.id || `slime-${nextMonsterId++}`,
@@ -641,7 +643,7 @@ function makeSlime(wx, wz, wave, opts = {}) {
 
 function makeGhost(wx, wz, wave, opts = {}) {
   const scale = opts.levelScale || 1;
-  const maxHp = Math.round((140 + (wave - 1) * 24) * scale);
+  const maxHp = Math.round((325 + (wave - 1) * 52) * scale);
   const fx = createFx(ghostMod, { x: 0, y: 0, hover: 14, seed: mSeed() });
   return {
     id: opts.id || `ghost-${nextMonsterId++}`,
@@ -821,7 +823,7 @@ function dealMonsterDamage(m, baseDmg, fromWx, fromWz, ctx, player) {
 }
 
 function makeMimic(chest, player = null) {
-  const maxHp = Math.round((chest.maxHp || 95) * 2.15);
+  const maxHp = Math.round((chest.maxHp || 95) * 4.6);
   const face = player && player.wx < chest.wx ? -1 : 1;
   const initYaw = face < 0 ? Math.PI : 0;
   return {
@@ -887,7 +889,7 @@ function makeBoss(bossArchetype, wx, wz, wave, levelScale = 1.0) {
       kind: 'warden',
       name: 'Obsidian Warden',
       title: 'Iron Sentinel of the Courtyard',
-      maxHp: Math.round((560 + scaleBonus * 100) * Math.max(1, levelScale * 0.85)),
+      maxHp: Math.round((1280 + scaleBonus * 220) * Math.max(1, levelScale * 0.85)),
       maxPosture: 190,
       speed: 48,
       weaponType: 'axe',
@@ -897,7 +899,7 @@ function makeBoss(bossArchetype, wx, wz, wave, levelScale = 1.0) {
       kind: 'lich',
       name: 'Glacial Arch-Lich',
       title: 'Sovereign of Frozen Vaults',
-      maxHp: Math.round((660 + scaleBonus * 115) * Math.max(1, levelScale * 0.88)),
+      maxHp: Math.round((1500 + scaleBonus * 250) * Math.max(1, levelScale * 0.88)),
       maxPosture: 210,
       speed: 44,
       weaponType: 'staff',
@@ -907,7 +909,7 @@ function makeBoss(bossArchetype, wx, wz, wave, levelScale = 1.0) {
       kind: 'overlord',
       name: 'Tempest Overlord',
       title: 'Avatar of the Storm Sanctum',
-      maxHp: Math.round((780 + scaleBonus * 135) * Math.max(1, levelScale * 0.9)),
+      maxHp: Math.round((1780 + scaleBonus * 290) * Math.max(1, levelScale * 0.9)),
       maxPosture: 240,
       speed: 54,
       weaponType: 'knight',
@@ -995,24 +997,87 @@ function chooseClearSpawn(baseWx, baseWz, radius, player, ctx) {
   return pos;
 }
 
+function getMaterialPalette(materialId) {
+  if (materialId === 'slime_gel') return PAL.poison;
+  if (materialId === 'frost_essence') return PAL.ice;
+  if (materialId === 'ember_dust') return PAL.fire;
+  return PAL.gold;
+}
+
+function resolveMonsterMaterialDrop(m, ctx, manager) {
+  const scene = ctx?.sceneManager?.activeScene || manager?.activeScene;
+  const region =
+    ctx?.sceneManager?.getRegionAt?.(m.wx, m.wz) ||
+    scene?.getRegionAt?.(m.wx, m.wz) ||
+    null;
+  if (region?.materialId && FARM_MATERIALS[region.materialId]) {
+    return region.materialId;
+  }
+  const sid = String(m.spawnId || '').toLowerCase();
+  const cid = String(m.campId || '').toLowerCase();
+  if (sid.startsWith('ec_') || cid.startsWith('ec_')) return 'slime_gel';
+  if (sid.startsWith('ao_') || cid.startsWith('ao_')) return 'bone_shard';
+  if (sid.startsWith('fr_') || cid.startsWith('fr_')) return 'frost_essence';
+  if (
+    sid.startsWith('sd_') ||
+    sid.startsWith('tm_') ||
+    sid.startsWith('sc_') ||
+    cid.startsWith('sd_') ||
+    cid.startsWith('tm_') ||
+    cid.startsWith('sc_')
+  ) {
+    return 'ember_dust';
+  }
+  const sceneId = String(scene?.id || manager?.biome || '').toLowerCase();
+  if (sceneId === 'crypt_courtyard' || sceneId === 'crypt') return 'bone_shard';
+  if (sceneId === 'frozen_catacombs') return 'frost_essence';
+  if (sceneId === 'storm_sanctum' || sceneId === 'sanctum') return 'ember_dust';
+  if (m.kind === 'slime') return 'slime_gel';
+  if (m.kind === 'ghost') return 'frost_essence';
+  if (m.kind === 'skeleton' || m.kind === 'cultist' || m.kind === 'skull' || m.kind === 'archer' || m.kind === 'summoner') {
+    return 'bone_shard';
+  }
+  return 'slime_gel';
+}
+
 function createPickupEntry(kind, wx, wz, value) {
   let fx;
   let extra = {};
   if (kind === 'heart') {
-    fx = createFx(heartPickupMod, { x: 0, y: 0, seed: mSeed() });
+    fx = createFx(heartPickupMod, { x: 0, y: 0, light: 0.36, seed: mSeed() });
   } else if (kind === 'mana') {
-    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.ice, seed: mSeed() });
+    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.ice, light: 0.36, seed: mSeed() });
   } else if (kind === 'coin') {
-    fx = createFx(coinSpinMod, { x: 0, y: 0, seed: mSeed() });
+    fx = createFx(coinSpinMod, { x: 0, y: 0, light: 0.36, seed: mSeed() });
   } else if (kind === 'core') {
-    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.arcane, seed: mSeed() });
+    fx = createFx(crystalShardMod, { x: 0, y: 0, palette: PAL.arcane, light: 0.38, seed: mSeed() });
+  } else if (kind === 'material') {
+    const rawId =
+      typeof value === 'object' && value
+        ? value.materialId
+        : typeof value === 'string'
+          ? value
+          : 'slime_gel';
+    const materialId = FARM_MATERIALS[rawId] ? rawId : 'slime_gel';
+    const amount =
+      typeof value === 'object' && value
+        ? Math.max(1, Math.floor(value.amount || 1))
+        : 1;
+    fx = createFx(gemSpinMod, {
+      x: 0,
+      y: 0,
+      palette: getMaterialPalette(materialId),
+      light: 0.36,
+      seed: mSeed(),
+    });
+    extra = { materialId, amount, value: amount };
   } else if (kind === 'gear') {
     const item = typeof value === 'object' && value ? value : rollLootItem();
     const isHigh = item.rarity === 'epic' || item.rarity === 'legendary';
-    fx = createFx(isHigh ? powerStarMod : gemSpinMod, { x: 0, y: 0, seed: mSeed() });
+    fx = createFx(isHigh ? powerStarMod : gemSpinMod, { x: 0, y: 0, light: 0.38, seed: mSeed() });
     extra = { item, rarity: item.rarity, value: item };
   } else {
-    fx = createFx(xpOrbMod, { x: 0, y: 0, seed: mSeed() });
+    fx = createFx(xpOrbMod, { x: 0, y: 0, light: 0.35, seed: mSeed() });
   }
 
   const ang = Math.random() * Math.PI * 2;
@@ -1086,6 +1151,10 @@ export function createMonsterManager() {
       return manager.spawnPickup('core', wx, wz, count, ctx);
     },
 
+    spawnMaterialDrop(wx, wz, materialId = 'slime_gel', amount = 1, ctx = null) {
+      return manager.spawnPickup('material', wx, wz, { materialId, amount }, ctx);
+    },
+
     spawnFromCampSpec(s, ctx = null, player = null, spawnPoof = false) {
       const torment = manager.getTorment(ctx);
       const pos = clampPosSafe(s.wx, s.wz, 12, ctx);
@@ -1109,8 +1178,8 @@ export function createMonsterManager() {
       m.campId = s.campId || null;
       m.homeWx = pos.wx;
       m.homeWz = pos.wz;
-      m.aggroRadius = s.aggroRadius ?? 270;
-      m.leashRadius = s.leashRadius ?? 460;
+      m.aggroRadius = s.aggroRadius ?? 155;
+      m.leashRadius = s.leashRadius ?? 310;
       m.aggroed = Boolean(s.aggroed);
       m.returningHome = false;
       m.isVanguard = Boolean(s.isVanguard);
@@ -1277,18 +1346,34 @@ export function createMonsterManager() {
         for (let i = 0; i < scene.vanguardSpawns.length; i++) {
           const s = scene.vanguardSpawns[i];
           if (scene._killedVanguardIds.has(s.id)) continue;
-          const m = manager.spawnFromCampSpec(
-            {
-              ...s,
-              aggroRadius: 320,
-              leashRadius: 0,
-              isVanguard: true,
-            },
-            ctx,
-            player,
-            false
-          );
-          m.isVanguard = true;
+          const vanguardSpec = {
+            ...s,
+            aggroRadius: s.aggroRadius ?? 180,
+            leashRadius: s.leashRadius ?? 0,
+            isVanguard: true,
+          };
+          if (s.spawnDelaySec > 0) {
+            manager.timedEvents.push({
+              timer: s.spawnDelaySec,
+              isVanguardWave: true,
+              fn(evCtx) {
+                const activeScene = evCtx?.sceneManager?.activeScene || manager.activeScene;
+                if (activeScene !== scene || scene.vanguardCleared || scene._killedVanguardIds?.has?.(s.id)) {
+                  return;
+                }
+                const delayed = manager.spawnFromCampSpec(
+                  vanguardSpec,
+                  evCtx || ctx,
+                  evCtx?.player || player,
+                  true
+                );
+                delayed.isVanguard = true;
+              },
+            });
+          } else {
+            const m = manager.spawnFromCampSpec(vanguardSpec, ctx, player, false);
+            m.isVanguard = true;
+          }
         }
       }
 
@@ -1418,7 +1503,7 @@ export function createMonsterManager() {
         } else if (bonusRoll < 0.72) {
           manager.spawnPickup('mana', d.wx + 10, d.wz + 4, 24, ctx);
         } else {
-          manager.spawnPickup('xp', d.wx + 10, d.wz + 4, 26, ctx);
+          manager.spawnPickup('xp', d.wx + 10, d.wz + 4, 15, ctx);
         }
       }
 
@@ -1814,6 +1899,15 @@ export function createMonsterManager() {
               advanceQuests(player, 'core_pickup', { amount: amt }, ctx);
               spawnFloatingText(ctx, player.wx, player.wz, 22, `+${amt} CORE`, true, PAL.arcane);
               emitSfx(ctx, 'crystal', player.wx, 0);
+            } else if (pk.kind === 'material') {
+              const matId = pk.materialId || 'slime_gel';
+              const amt = pk.amount || pk.value || 1;
+              addFarmMaterial(player, matId, amt, null);
+              const matMeta = FARM_MATERIALS[matId];
+              const label = matMeta ? `+${amt} ${matMeta.name}` : `+${amt} Material`;
+              spawnFloatingText(ctx, player.wx, player.wz, 22, label, true, matMeta?.color || PAL.gold);
+              emitSfx(ctx, 'crystal', player.wx, 0);
+              ctx?.showBanner?.(label, 1400);
             } else if (pk.kind === 'gear') {
               const item = pk.item || pk.value;
               if (item) {
@@ -2160,7 +2254,7 @@ export function createMonsterManager() {
             spawnWorldFx(ctx, chestOpenMod, m.wx, m.wz, 0, { palette: PAL.gold });
             spawnWorldFx(ctx, darkExplosionMod, m.wx, m.wz, 0, {});
             for (let k = 0; k < 3; k++) {
-              manager.spawnPickup('xp', m.wx + (k - 1) * 16, m.wz - 6, 48, ctx);
+              manager.spawnPickup('xp', m.wx + (k - 1) * 16, m.wz - 6, 26, ctx);
               manager.spawnPickup('coin', m.wx + (k - 1) * 18, m.wz + 8, 28, ctx);
             }
             manager.spawnPickup('heart', m.wx - 12, m.wz, 36, ctx);
@@ -2173,6 +2267,13 @@ export function createMonsterManager() {
               player?.id
             );
             manager.spawnCoreDrop(m.wx + 14, m.wz + 4, 1, ctx);
+            manager.spawnMaterialDrop(
+              m.wx,
+              m.wz + 12,
+              resolveMonsterMaterialDrop(m, ctx, manager),
+              m.bossType === 'overlord' ? 3 : 2,
+              ctx
+            );
             emitSfx(ctx, 'victory', m.wx, 0);
             ctx?.addHitstop?.(0.14);
             ctx?.addShake?.(4.8, 0.36);
@@ -2211,7 +2312,7 @@ export function createMonsterManager() {
             const loot = m.loot || { coins: 85, xp: 95, heart: true, mana: true };
             manager.spawnPickup('coin', m.wx - 10, m.wz, Math.round((loot.coins || 85) * 0.5), ctx);
             manager.spawnPickup('coin', m.wx + 10, m.wz, Math.round((loot.coins || 85) * 0.5), ctx);
-            manager.spawnPickup('xp', m.wx, m.wz - 6, loot.xp || 95, ctx);
+            manager.spawnPickup('xp', m.wx, m.wz - 6, Math.round((loot.xp || 95) * 0.55), ctx);
             if (loot.heart) manager.spawnPickup('heart', m.wx - 12, m.wz + 8, 28, ctx);
             if (loot.mana) manager.spawnPickup('mana', m.wx + 12, m.wz + 8, 28, ctx);
             manager.spawnGearDrop(m.wx, m.wz + 10, 'rare+', ctx, player?.id);
@@ -2230,7 +2331,7 @@ export function createMonsterManager() {
             const scale = m.damageMult || 1;
             const eliteBonus = m.isElite ? 1.85 : 1;
             const xpVal = Math.round(
-              (m.kind === 'skeleton' || m.kind === 'summoner' ? 28 : m.kind === 'cultist' ? 26 : 19) *
+              (m.kind === 'skeleton' || m.kind === 'summoner' ? 15 : m.kind === 'cultist' ? 14 : 10) *
                 scale *
                 eliteBonus
             );
@@ -2249,8 +2350,26 @@ export function createMonsterManager() {
             if (m.isElite) {
               manager.spawnGearDrop(m.wx - 8, m.wz + 4, 'rare+', ctx, player?.id);
               manager.spawnCoreDrop(m.wx + 8, m.wz + 4, 1, ctx);
-            } else if (!m.isSummoned && Math.random() < 0.18 + manager.getTorment(ctx) * 0.06) {
-              manager.spawnGearDrop(m.wx, m.wz + 5, null, ctx, player?.id);
+              manager.spawnMaterialDrop(
+                m.wx,
+                m.wz - 6,
+                resolveMonsterMaterialDrop(m, ctx, manager),
+                Math.random() < 0.5 ? 2 : 1,
+                ctx
+              );
+            } else if (!m.isSummoned) {
+              if (Math.random() < 0.72) {
+                manager.spawnMaterialDrop(
+                  m.wx - 5,
+                  m.wz + 6,
+                  resolveMonsterMaterialDrop(m, ctx, manager),
+                  1,
+                  ctx
+                );
+              }
+              if (Math.random() < 0.18 + manager.getTorment(ctx) * 0.06) {
+                manager.spawnGearDrop(m.wx, m.wz + 5, null, ctx, player?.id);
+              }
             }
 
             advanceQuests(
@@ -2267,7 +2386,8 @@ export function createMonsterManager() {
             );
 
             if (manager.mode === 'overworld' && !m.isSummoned && !m.eventId && m.spawnId && scene?._campCooldowns instanceof Map) {
-              scene._campCooldowns.set(m.spawnId, 25.0);
+              const respawnSec = m.spawnSpec?.campRespawnSec > 0 ? m.spawnSpec.campRespawnSec : 38.0;
+              scene._campCooldowns.set(m.spawnId, respawnSec);
             }
             if (manager.mode === 'dungeon' && m.isVanguard && scene) {
               scene._killedVanguardIds?.add?.(m.spawnId || m.id);
@@ -2419,10 +2539,11 @@ export function createMonsterManager() {
         }
       }
 
-      // Dungeon Vanguard clear -> unlock Boss Gate
+      // Dungeon Vanguard clear -> unlock Boss Gate (respecting pending delayed vanguard waves)
       if (manager.mode === 'dungeon' && scene && !scene.vanguardCleared) {
         const remainingVanguard = manager.monsters.some((m) => m.isVanguard && m.hp > 0);
-        if (!remainingVanguard) {
+        const pendingVanguardWave = manager.timedEvents.some((ev) => ev.isVanguardWave);
+        if (!remainingVanguard && !pendingVanguardWave) {
           scene.vanguardCleared = true;
           if (!scene.gateUnlocked) {
             scene.openGate?.(ctx);
@@ -2839,7 +2960,7 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
     if (!m.aggroed) {
       const triggeredByHit = m.lastHitAge < 3.0;
       const triggeredByProximity =
-        player && player.hp > 0 && distToPlayer <= (m.aggroRadius || 270);
+        player && player.hp > 0 && distToPlayer <= (m.aggroRadius || 155);
       if (triggeredByHit || triggeredByProximity) {
         m.aggroed = true;
         if (m.isBoss && !m._bossAnnounced) {
@@ -2852,7 +2973,7 @@ function updateMonsterAI(m, dt, speedScale, player, ctx, manager, zScale = Z_SCA
         if (m.campId) {
           for (const ally of manager.monsters) {
             if (!ally || ally.id === m.id || ally.aggroed || ally.returningHome) continue;
-            if (ally.campId === m.campId && Math.hypot(ally.wx - m.wx, ally.wz - m.wz) <= 180) {
+            if (ally.campId === m.campId && Math.hypot(ally.wx - m.wx, ally.wz - m.wz) <= 135) {
               ally.aggroed = true;
             }
           }
