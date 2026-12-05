@@ -49,7 +49,7 @@ export function createHUD(callbacks = {}) {
   let externalInventoryMod = null;
   let externalRendererMod = null;
   let externalModulesLoading = null;
-  let latestMaterials = { slime_gel: 0, bone_shard: 0, frost_essence: 0, ember_dust: 0 };
+  const shared = { lastInvState: null, latestMaterials: { slime_gel: 0, bone_shard: 0, frost_essence: 0, ember_dust: 0 } };
   let latestMinimapGuide = null;
   let lastMinimapData = null;
   let selectPreviewTimer = null;
@@ -57,7 +57,6 @@ export function createHUD(callbacks = {}) {
   let lastSavedRun = null;
   let activeUpgradeCards = [];
   let activeMapCampfires = [];
-  let lastInvState = null;
   let activeBagItems = [];
   let lastNpcState = null;
   let activeNpcRole = 'commander';
@@ -261,7 +260,7 @@ export function createHUD(callbacks = {}) {
         }
         if (inventoryNewlyReady) {
           if (dom.inventoryOverlay?.classList.contains('is-open')) {
-            renderInventoryContents(lastInvState || {}, true);
+            renderInventoryContents(shared.lastInvState || {}, true);
           }
           if (dom.npcOverlay?.classList.contains('is-open')) {
             renderNpcModalContents(lastNpcState || {});
@@ -1048,10 +1047,10 @@ export function createHUD(callbacks = {}) {
 
   function renderInventoryContents(invState, force = true) {
     const state = invState && typeof invState === 'object' ? invState : {};
-    lastInvState = state;
-    const heldMats = state.materials || latestMaterials;
+    shared.lastInvState = state;
+    const heldMats = state.materials || shared.latestMaterials;
     if (state.materials && typeof state.materials === 'object') {
-      latestMaterials = { ...latestMaterials, ...state.materials };
+      shared.latestMaterials = { ...shared.latestMaterials, ...state.materials };
     }
     const sig = computeCollectionSig({
       gold: state.gold,
@@ -1100,7 +1099,7 @@ export function createHUD(callbacks = {}) {
     closeNpcModal(false);
     closeStashModal(false);
 
-    renderInventoryContents(invState || lastInvState || {});
+    renderInventoryContents(invState || shared.lastInvState || {});
     if (dom.inventoryOverlay) {
       dom.inventoryOverlay.classList.add('is-open');
       dom.inventoryOverlay.setAttribute('aria-hidden', 'false');
@@ -1144,9 +1143,9 @@ export function createHUD(callbacks = {}) {
     if (dom.npcSubtitle) {
       dom.npcSubtitle.textContent = npcObj?.subtitle || npcObj?.title || defaultMeta.sub;
     }
-    const heldMats = state.materials || latestMaterials;
+    const heldMats = state.materials || shared.latestMaterials;
     if (state.materials && typeof state.materials === 'object') {
-      latestMaterials = { ...latestMaterials, ...state.materials };
+      shared.latestMaterials = { ...shared.latestMaterials, ...state.materials };
     }
     const farmMaterials = resolveFarmMaterialsList(externalInventoryMod);
     if (dom.npcGoldValue) {
@@ -1172,11 +1171,11 @@ export function createHUD(callbacks = {}) {
           ? state.upgrades
           : DEFAULT_BLACKSMITH_OFFERS;
       activeNpcQuest = null;
-      activeEnchantCandidates = collectEnchantCandidates(state, lastInvState);
+      activeEnchantCandidates = collectEnchantCandidates(state, shared.lastInvState);
       if (!activeEnchantCandidates.some((c) => c.key === bsSelectedTargetKey)) {
         bsSelectedTargetKey = activeEnchantCandidates[0]?.key || '';
       }
-      activeFuseBag = collectFuseBackpack(state, lastInvState);
+      activeFuseBag = collectFuseBackpack(state, shared.lastInvState);
       bsSelectedFuseIndices = bsSelectedFuseIndices.filter((idx) => {
         const it = activeFuseBag[idx];
         return it && NEXT_FUSE_RARITY[normalizeItemRarity(it.rarity)];
@@ -1273,8 +1272,8 @@ export function createHUD(callbacks = {}) {
       ? state.backpack
       : Array.isArray(state.bag)
         ? state.bag
-        : Array.isArray(lastInvState?.backpack)
-          ? lastInvState.backpack
+        : Array.isArray(shared.lastInvState?.backpack)
+          ? shared.lastInvState.backpack
           : [];
     const rawVault = Array.isArray(state.stash)
       ? state.stash
@@ -1795,9 +1794,9 @@ export function createHUD(callbacks = {}) {
     }
 
     if (snapshot.materials && typeof snapshot.materials === 'object') {
-      latestMaterials = { ...latestMaterials, ...snapshot.materials };
+      shared.latestMaterials = { ...shared.latestMaterials, ...snapshot.materials };
     } else if (snapshot.inventory?.materials && typeof snapshot.inventory.materials === 'object') {
-      latestMaterials = { ...latestMaterials, ...snapshot.inventory.materials };
+      shared.latestMaterials = { ...shared.latestMaterials, ...snapshot.inventory.materials };
     }
 
     const qGuide = snapshot.questGuide ?? snapshot.minimapGuide ?? null;
@@ -2238,7 +2237,7 @@ export function createHUD(callbacks = {}) {
 
     let invChanged = false;
     if (snapshot.inventory && typeof snapshot.inventory === 'object') {
-      lastInvState = snapshot.inventory;
+      shared.lastInvState = snapshot.inventory;
       if (dom.inventoryOverlay?.classList.contains('is-open')) {
         invChanged = renderInventoryContents(snapshot.inventory, false);
       }
@@ -2685,7 +2684,7 @@ export function createHUD(callbacks = {}) {
       } else if (typeof callbacks.onToggleInventory === 'function') {
         callbacks.onToggleInventory(true);
       } else {
-        openInventory(lastInvState || {});
+        openInventory(shared.lastInvState || {});
       }
     });
   }

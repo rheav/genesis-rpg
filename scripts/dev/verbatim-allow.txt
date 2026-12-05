@@ -1,5 +1,13 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 61 (HUD mapCanvas.js and computeCollectionSig, move-only):
-createHUD  # renderMapCanvas, terrainOffscreen and computeCollectionSig moved out; "let terrainOffscreen = null;" became "const renderMapCanvas = createMapCanvasRenderer();"
+# Step 62 (HUD C0, shared state in "shared"):
+createHUD  # "let latestMaterials" and "let lastInvState" became "const shared = { lastInvState, latestMaterials }"; every use reads/writes shared.x
+createHUD.latestMaterials  # now the shared.latestMaterials property
+createHUD.lastInvState  # now the shared.lastInvState property
+createHUD.ensureExternalUiModules  # lastInvState -> shared.lastInvState
+createHUD.renderInventoryContents  # lastInvState/latestMaterials -> shared.x
+createHUD.openInventory  # lastInvState -> shared.lastInvState
+createHUD.renderNpcModalContents  # latestMaterials/lastInvState -> shared.x
+createHUD.renderStashContents  # lastInvState -> shared.lastInvState
+createHUD.updateState  # latestMaterials/lastInvState -> shared.x
