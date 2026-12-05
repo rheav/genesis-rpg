@@ -5,6 +5,14 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "start": "node scripts/serve.mjs"
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/dev/check.mjs",
+    "smoke": "node scripts/dev/smoke.mjs",
+    "golden": "node scripts/dev/golden/run.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
   }
 }
