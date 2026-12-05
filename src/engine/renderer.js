@@ -2158,11 +2158,8 @@ function drawHandWeapon(frame, map, kind, pose, joints, sx, sy, aim3d, isBack, v
 }
 
 export function blitPosed(frame, pose, sx, sy, opts = {}) {
-  const heroKey = ORGANIC_HERO_IDS.has(opts.heroId)
-    ? opts.heroId
-    : ORGANIC_HERO_IDS.has(opts.attachment)
-      ? opts.attachment
-      : null;
+  // Only heroId picks the organic hero: monsters reuse hero names as gear kinds (archer 'ranger', overlord 'knight')
+  const heroKey = ORGANIC_HERO_IDS.has(opts.heroId) ? opts.heroId : null;
   if (heroKey) {
     renderOrganicHero(frame, sx, sy, { ...opts, pose, heroId: heroKey });
     return;
