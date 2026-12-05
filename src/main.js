@@ -1064,6 +1064,12 @@ async function boot() {
     onFastTravel(campfire) {
       audio.unlock();
       if (!campfire) return;
+      // Travel refills HP and resource at the campfire, so it must not be a mid-fight escape and heal
+      if (player.hp <= 0 || reviveTimer > 0 || isPlayerInCombat(player, monsterManager.monsters)) {
+        toggleWorldMap(false);
+        hud.showBanner("CAN'T FAST TRAVEL IN COMBAT", 1300);
+        return;
+      }
       mode = 'playing';
       pendingCombatActions.length = 0;
       input.consumeActions();
