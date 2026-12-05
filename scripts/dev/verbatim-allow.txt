@@ -1,17 +1,4 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 15: the 12 `nextXId++` sites become take*Id() calls (counters moved to src/game/monsters/ids.js).
-makeDummy  # step 15: nextMonsterId++ -> takeMonsterId()
-makeSkull  # step 15: nextMonsterId++ -> takeMonsterId()
-makeSkeleton  # step 15: nextMonsterId++ -> takeMonsterId()
-makeCultist  # step 15: nextMonsterId++ -> takeMonsterId()
-makeArcher  # step 15: nextMonsterId++ -> takeMonsterId()
-makeSummoner  # step 15: nextMonsterId++ -> takeMonsterId()
-makeSlime  # step 15: nextMonsterId++ -> takeMonsterId()
-makeGhost  # step 15: nextMonsterId++ -> takeMonsterId()
-makeMimic  # step 15: nextMonsterId++ -> takeMonsterId()
-makeBoss  # step 15: nextMonsterId++ -> takeMonsterId()
-createPickupEntry  # step 15: nextPickupId++ -> takePickupId()
-createMonsterManager  # step 15: spawnWave: nextDestructibleId++ -> takeDestructibleId()
-createMonsterManager.manager  # step 15: spawnWave: nextDestructibleId++ -> takeDestructibleId()
+# Step 16: none (move-only; "export" added on the moved names).
