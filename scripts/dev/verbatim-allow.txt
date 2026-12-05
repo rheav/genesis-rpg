@@ -1,11 +1,8 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 72 (sceneManager travel.js + interactions.js):
-createSceneManager  # 10 inner functions moved to travel.js/interactions.js; the facade binds them with (...a) => fn(W, ...a)
-createSceneManager.update  # its campfire-proximity block moved to updateCampfireProximity(W, player, ctx) in interactions.js; update calls it in the same place
-createSceneManager.applyPendingDungeonState  # moved to travel.js with W as 1st param; syncSceneChests(scene) became syncSceneChests(W, scene)
-createSceneManager.getOrCreateDungeon  # moved to travel.js with W as 1st param; applyPendingDungeonState(dungeonId, scene) became applyPendingDungeonState(W, dungeonId, scene)
-createSceneManager.enterDungeon  # moved to travel.js with W as 1st param; its calls to enterBossRush and getOrCreateDungeon now pass W
-createSceneManager.exitDungeon  # moved to travel.js with W as 1st param; findEntranceForDungeon(prevDungeonId) became findEntranceForDungeon(W, prevDungeonId)
-createSceneManager.interact  # moved to interactions.js with W as 1st param; getNearbyInteractable(x, z) became findNearbyInteractable(W.activeScene, x, z) (what the facade wrapper did) and its calls to enterDungeon, exitDungeon, enterBossRush, openTreasureChest and unlockCampfire now pass W
+# Step 73 (sceneManager dynamicEvents.js + mapData.js):
+createSceneManager  # 5 inner functions moved to dynamicEvents.js/mapData.js; the facade binds them with (...a) => fn(W, ...a); the event-only imports moved with them
+createSceneManager.update  # its dynamic-event block moved to updateDynamicEvent(W, dt, player, ctx) in dynamicEvents.js; update calls it in the same place
+createSceneManager.getMinimapData  # moved to mapData.js with W as 1st param; getRegionAt(...) became getRegionAt(W, ...)
+createSceneManager.getWorldMapData  # moved to mapData.js with W as 1st param; getMinimapData(player, monsters) became getMinimapData(W, player, monsters)
