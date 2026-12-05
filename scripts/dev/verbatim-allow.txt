@@ -1,4 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 58 (monsters: createMonsterManager.js and the facade): createMonsterManager moves whole and unchanged; no exceptions.
+# Step 59 (monsters: per-family AI branches in behaviours.js):
+updateMonsterAI  # its 8 per-family branch bodies move verbatim (dedented) into ai/behaviours.js aiX(); the dispatcher calls aiX(...); return;
