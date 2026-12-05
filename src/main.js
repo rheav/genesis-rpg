@@ -796,7 +796,7 @@ async function boot() {
   }
 
   function toggleSprint() {
-    if (mode !== 'playing' || transitionState || player.hp <= 0) return;
+    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
     audio.unlock();
     player.toggleSprint(null, combatCtx);
     audio.play('select', { volume: 0.7 });
@@ -804,7 +804,7 @@ async function boot() {
   }
 
   function toggleWeaponStance() {
-    if (mode !== 'playing' || transitionState || player.hp <= 0) return;
+    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
     audio.unlock();
     const nextStance = player.toggleWeaponStance?.(combatCtx);
     if (nextStance) {
@@ -815,7 +815,7 @@ async function boot() {
   }
 
   function triggerQuickPotion(kind) {
-    if (mode !== 'playing' || transitionState || player.hp <= 0) return;
+    if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
     audio.unlock();
     const res = player.usePotion(kind, combatCtx);
     if (!res?.ok) {
@@ -1082,7 +1082,7 @@ async function boot() {
     },
     onInteract() {
       audio.unlock();
-      if (mode !== 'playing' || transitionState || player.hp <= 0) return;
+      if (mode !== 'playing' || transitionState || activeDraft || player.hp <= 0) return;
       sceneManager.interact(player, combatCtx);
     },
     onToggleMap(forceState) {
@@ -1550,7 +1550,8 @@ async function boot() {
         }
         return;
       }
-      if (mode !== 'playing' || transitionState) continue;
+      // An open level-up/mastery pick pauses the game: only the system actions above go through
+      if (mode !== 'playing' || transitionState || activeDraft) continue;
       if (act === 'interact') {
         if (player.hp > 0) {
           sceneManager.interact(player, combatCtx);
@@ -1872,8 +1873,9 @@ async function boot() {
       monsterManager.update(dt, null, combatCtx);
       camera.follow(player.wx, player.wz, dt);
       camera.update(dt);
-    } else if (mode !== 'playing') {
-      // Combat paused during Inventory, NPC Shop/Quest, Stash, World Map, Mouse Config, or mid-run Hero Select
+    } else if (mode !== 'playing' || activeDraft) {
+      // Combat paused during Inventory, NPC Shop/Quest, Stash, World Map, Mouse Config, mid-run Hero Select,
+      // or an open level-up/mastery card pick
       sceneManager.update(dt, null, combatCtx);
       monsterManager.portal?.fx?.update?.(dt);
       // worldFx stay frozen: skill zones deal damage and heal inside their fx.update
