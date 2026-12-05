@@ -1,4 +1,11 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 85 (closing: docs and sizes): no code moved, no exceptions.
+# Cleanup (unused destructured app names in boot() and the unused recomputePlayerMods import):
+boot  # names nothing in boot() reads any more
+boot.{ syncViewportSize , toggleFullscreen , observeStage , onResize , onFullscreenChange , onGamepadChange , unlockOnce , dispose , }  # names nothing in boot() reads any more
+boot.{ saveCurrentCampaign , persistRunStats , updateHud , renderCurrentFrame }  # names nothing in boot() reads any more
+boot.{ resolveDesiredMusicTheme , syncAudioState , toggleMenu , openHeroSelect , closeHeroSelect , toggleWorldMap , toggleInventory , openNpcDialog , closeNpcDialog , openStashDialog , closeStashDialog , setMouseConfigOpen , onEscapeCapture , }  # names nothing in boot() reads any more
+boot.{ reopenDrafts , openUpgradeDraft , pickUpgrade , startSceneTransition , respawnCurrentZone , beginFastTravel , stepTransition , }  # names nothing in boot() reads any more
+boot.{ toggleSprint , toggleWeaponStance , triggerQuickPotion , flushCombatActions , readFrameInput }  # names nothing in boot() reads any more
+boot.{ enterWithHero , continueSavedRun , selectVisualStyle , startBossRushFromMenu }  # names nothing in boot() reads any more

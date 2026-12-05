@@ -7,7 +7,6 @@ import { createMonsterManager } from './game/monsters.js';
 import { createInput } from './game/input.js';
 import { createGamepadController } from './game/gamepad.js';
 import { createAudio } from './game/audio.js';
-import { recomputePlayerMods } from './game/upgrades.js';
 import {
   loadRecords,
   loadMouseBinds,
@@ -118,29 +117,19 @@ async function boot() {
     S, stageEl, sceneManager, camera, renderer, audio, gamepad, input, monsterManager, hud: null, combatCtx: null,
   };
   Object.assign(app, createPlatform(app));
-  const {
-    syncViewportSize, toggleFullscreen, observeStage, onResize, onFullscreenChange, onGamepadChange, unlockOnce, dispose,
-  } = app;
+  const { syncViewportSize, observeStage, onResize, onFullscreenChange, onGamepadChange, unlockOnce, dispose } = app;
 
   Object.assign(app, { isBossRushUnlocked, buildStashModalState }); // boot() functions the presenter calls
   Object.assign(app, createPersistence(app));
   Object.assign(app, createPresenter(app));
-  const { saveCurrentCampaign, persistRunStats, updateHud, renderCurrentFrame } = app;
+  const { persistRunStats } = app;
   Object.assign(app, { buildInventoryModalState, buildNpcModalState }); // boot() functions the mode machine calls
   Object.assign(app, createModes(app));
-  const {
-    resolveDesiredMusicTheme, syncAudioState, toggleMenu, openHeroSelect, closeHeroSelect, toggleWorldMap, toggleInventory,
-    openNpcDialog, closeNpcDialog, openStashDialog, closeStashDialog, setMouseConfigOpen, onEscapeCapture,
-  } = app;
+  const { toggleMenu, onEscapeCapture } = app;
   Object.assign(app, createDrafts(app));
   Object.assign(app, createSceneTransitions(app));
-  const {
-    reopenDrafts, openUpgradeDraft, pickUpgrade, startSceneTransition, respawnCurrentZone, beginFastTravel, stepTransition,
-  } = app;
   Object.assign(app, createInputActions(app));
-  const { toggleSprint, toggleWeaponStance, triggerQuickPotion, flushCombatActions, readFrameInput } = app;
   Object.assign(app, createHeroSession(app));
-  const { enterWithHero, continueSavedRun, selectVisualStyle, startBossRushFromMenu } = app;
 
   const combatCtx = createCombatCtx(app);
   app.combatCtx = combatCtx;
