@@ -1,4 +1,5 @@
 import { confirmDialog, isConfirmDialogOpen } from './confirm-dialog.js';
+import { focusDialog, releaseDialogFocus, cycleDialogFocus } from './dialog-focus.js';
 
 const ORGANIC_MODEL_IDS = ['hd_tactics', 'snes_compact', 'tiny_sturdy'];
 const VALID_VISUAL_STYLES = new Set(ORGANIC_MODEL_IDS);
@@ -3087,6 +3088,7 @@ export function createHUD(callbacks = {}) {
     if (dom.menuOverlay) {
       dom.menuOverlay.classList.add('is-open');
       dom.menuOverlay.setAttribute('aria-hidden', 'false');
+      focusDialog(dom.menuOverlay);
     }
     if (notify && !wasOpen) {
       callbacks.onOpenMenu?.(true);
@@ -3096,6 +3098,7 @@ export function createHUD(callbacks = {}) {
   function closeMenu(notify = true) {
     const wasOpen = Boolean(dom.menuOverlay?.classList.contains('is-open'));
     if (dom.menuOverlay) {
+      releaseDialogFocus(dom.menuOverlay);
       dom.menuOverlay.classList.remove('is-open');
       dom.menuOverlay.setAttribute('aria-hidden', 'true');
     }
@@ -5004,6 +5007,11 @@ export function createHUD(callbacks = {}) {
             e.preventDefault();
             e.stopImmediatePropagation?.();
             closeMenu(true);
+          } else if (e.key === 'Tab' && !isConfirmDialogOpen()) {
+            // Tab moves through the menu's buttons (the game's own Tab, hero select, never sees it)
+            e.preventDefault();
+            e.stopImmediatePropagation?.();
+            cycleDialogFocus(dom.menuOverlay, e.shiftKey);
           }
           return;
         }
