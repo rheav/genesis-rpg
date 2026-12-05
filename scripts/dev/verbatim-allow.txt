@@ -1,5 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 36 (startPlayerAction/updatePlayerAction to skills/actions.js, tryStartBlink to mobility.js, enterGuardStance
-# to defense.js, skills.js becomes the facade): move-only, no exceptions.
+# Step 37 (makeDummy/makeSkull/makeSlime/makeGhost to monsters/factories/critters.js, makeSkeleton/makeCultist/
+# makeArcher/makeSummoner to humanoids.js, makeMimic/makeBoss to bosses.js): move-only, no exceptions.
