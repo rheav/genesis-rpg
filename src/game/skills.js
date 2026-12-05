@@ -1853,6 +1853,14 @@ export function startPlayerAction(player, key, input, ctx) {
       player.id === 'necromancer' ||
       player.id === 'cleric'
     ) {
+      // A skill wind-up cannot be blinked out of before its cancel window (same rule as guard below)
+      if (
+        player.action &&
+        player.action.kind !== 'atk' &&
+        player.action.elapsed < (player.action.cancelAt ?? Infinity)
+      ) {
+        return false;
+      }
       const move = input?.getMoveVector?.() || { moveX: 0, moveZ: 0 };
       const moveMag = Math.hypot(move.moveX, move.moveZ);
       const mods = player.mods || {};
