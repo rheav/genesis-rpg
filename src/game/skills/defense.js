@@ -1,5 +1,8 @@
 import { PAL, createFx } from '../../../vendor/pixelfx/src/core/index.js';
 import * as blessingMod from '../../../vendor/pixelfx/src/fx/holy/blessing.js';
+import * as divineShieldMod from '../../../vendor/pixelfx/src/fx/holy/divine-shield.js';
+import * as forceFieldMod from '../../../vendor/pixelfx/src/fx/scifi/force-field.js';
+import * as poofMod from '../../../vendor/pixelfx/src/fx/spawn/poof.js';
 import * as plasmaShotMod from '../../../vendor/pixelfx/src/fx/projectiles/plasma-shot.js';
 import * as ricochetMod from '../../../vendor/pixelfx/src/fx/impacts/ricochet.js';
 import * as smallExplosionMod from '../../../vendor/pixelfx/src/fx/explosions/small-explosion.js';
@@ -491,4 +494,72 @@ export function resolveIncomingProjectileOnPlayer(pr, player, ctx) {
   }
   const hit = player.takeDamage(pr.damage || 15, pr.wx, pr.wz, ctx);
   return { consumed: hit, reflected: false };
+}
+
+export function enterGuardStance(player, ctx) {
+  // Enter Guard / Arcane Ward / Shadow Evasion / Soul Ward / Seraphic Ward stance
+  if (
+    player.action &&
+    player.action.kind !== 'atk' &&
+    player.action.elapsed < (player.action.cancelAt ?? Infinity)
+  ) {
+    return false;
+  }
+  player.action = null;
+  player.defending = true;
+  // Parry/reflect re-arms at most every 0.6 s: guard spam must not give a permanent parry
+  const canArm = (player.guardRearmCd || 0) <= 0;
+  if (canArm) player.guardRearmCd = 0.6;
+  if (player.id === 'knight' || player.id === 'paladin') {
+    if (canArm) player.parryWindow = player.id === 'paladin' ? 0.3 : 0.28;
+    if (!player.fxList.some((e) => e.tag === 'guard-aura')) {
+      const fx = createFx(divineShieldMod, {
+        x: 0,
+        y: 0,
+        radius: player.id === 'paladin' ? 24 : 22,
+        light: 0.38,
+        seed: seed(),
+      });
+      player.fxList.push({ fx, tag: 'guard-aura' });
+    }
+    if (canArm) tryParryProjectiles(player, ctx, player.id === 'paladin' ? 74 : 68);
+  } else if (player.id === 'cleric') {
+    if (canArm) player.parryWindow = 0.28;
+    if (!player.fxList.some((e) => e.tag === 'ward-aura')) {
+      const fx = createFx(divineShieldMod, {
+        x: 0,
+        y: 0,
+        radius: 24,
+        light: 0.38,
+        seed: seed(),
+      });
+      player.fxList.push({ fx, tag: 'ward-aura' });
+    }
+    if (canArm) tryParryProjectiles(player, ctx, 72);
+  } else if (player.id === 'ranger') {
+    if (!player.fxList.some((e) => e.tag === 'evade-aura')) {
+      const smoke = createFx(poofMod, { x: 0, y: 0, size: 0.58, light: 0.35, seed: seed() });
+      player.fxList.push({ fx: smoke, tag: 'evade-aura' });
+    }
+  } else {
+    const wardPal =
+      player.id === 'necromancer'
+        ? ['#0c0814', '#1f1038', '#3c1e6e', '#6c34bd', '#9d5cec', '#6ae696', '#d8ffeb', '#ffffff']
+        : PAL.arcane;
+    if (!player.fxList.some((e) => e.tag === 'ward-aura')) {
+      const fx = createFx(forceFieldMod, {
+        x: 0,
+        y: 0,
+        palette: wardPal,
+        radius: 28,
+        light: 0.36,
+        seed: seed(),
+      });
+      player.fxList.push({ fx, tag: 'ward-aura' });
+    }
+    if (canArm && (player.mods?.mirrorAegis || 0) > 0) {
+      tryParryProjectiles(player, ctx, 62);
+    }
+  }
+  return true;
 }

@@ -773,7 +773,7 @@ cleric: {
     {
       path: 'src/game/skills.js',
       purpose: 'Adicionar paletas PALETTE_MAPS.{necromancer,cleric}, handlers 1–5 (incluindo linha perfurante 240px do Holy Arrow + Plague Miasma DoT pool) e status cursed/blighted.',
-      snippet: `// Linha perfurante Solar Piercer em src/game/skills.js:
+      snippet: `// Linha perfurante Solar Piercer em src/game/skills/classes/cleric.js:
 import * as holyArrowMod from '../../vendor/pixelfx/src/fx/holy/holy-arrow.js';
 import * as plagueMiasmaMod from '../../vendor/pixelfx/src/fx/shadow/plague-miasma.js';
 

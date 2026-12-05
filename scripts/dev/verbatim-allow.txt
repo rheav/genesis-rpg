@@ -1,5 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 35 (tryStartBlink and enterGuardStance extracted inside src/game/skills.js, the one planned restructuring).
-startPlayerAction  # the '2'/'def' branch becomes 'if (tryStartBlink(player, input, ctx)) return true; return enterGuardStance(player, ctx);'; the blink if-statement moved token-identical into tryStartBlink (plus a final 'return false;') and the guard statements token-identical into enterGuardStance (checked by AST token compare)
+# Step 36 (startPlayerAction/updatePlayerAction to skills/actions.js, tryStartBlink to mobility.js, enterGuardStance
+# to defense.js, skills.js becomes the facade): move-only, no exceptions.
