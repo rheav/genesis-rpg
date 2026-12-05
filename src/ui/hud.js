@@ -1,12 +1,10 @@
 import { isConfirmDialogOpen } from './confirm-dialog.js';
 import { cycleDialogFocus } from './dialog-focus.js';
-import { setText, setAttr } from './dom-set.js';
+import { setText } from './dom-set.js';
 import { queryHudDom } from './hud/domRefs.js';
-import { clamp, formatHpInt, formatDuration, shortResourceTag, normalizeClearedCount, TORMENT_NAMES } from './hud/format.js';
+import { shortResourceTag } from './hud/format.js';
 import { DEFAULT_HEROES } from './hud/heroCatalog.js';
 import { VALID_VISUAL_STYLES, normalizeVisualStyleId, SLOT_KEYS, normalizeHeroMeta, normalizeHeroesCollection, buildFiveSlots, resolveModelListAndDescriptions } from './hud/heroMeta.js';
-import { computeQuestCompassArrow, renderStatusTagsHtml, parseInteractPrompt, resolveDayPhaseFromSnapshot } from './hud/hudMarkup.js';
-import { formatQuestReward } from './hud/npcMarkup.js';
 import { createMapCanvasRenderer } from './hud/mapCanvas.js';
 import { HERO_PORTRAITS } from './hud/portraits.js';
 import { createControlsPanel } from './hud/screens/controlsPanel.js';
@@ -18,6 +16,9 @@ import { createTitleScreen } from './hud/screens/titleScreen.js';
 import { createUpgradePanel } from './hud/screens/upgradePanel.js';
 import { createWorldMapPanel } from './hud/screens/worldMapPanel.js';
 import { renderHeroCardMarkup, renderModelCardsMarkup, drawOrganicPreviewOnCanvas } from './hud/selectMarkup.js';
+import { resolveActionSlotsFor, updateInteractPrompt, updateActionBar, updatePotions, updateSprint } from './hud/update/bottomBar.js';
+import { updateVitals, updateQuestTracker, updateDefenseBadge, renderStanceButton } from './hud/update/heroPanel.js';
+import { updateZonePanels, updateCombo, updateBossAndTarget, updateEnvPills } from './hud/update/topCenter.js';
 
 export function createHUD(callbacks = {}) {
   const cleanups = [];
@@ -399,68 +400,7 @@ export function createHUD(callbacks = {}) {
   }
 
   function syncStanceButton(heroId, rawStance) {
-    if (!dom.btnStance) return;
-    const hId = String(heroId || cache.heroId || 'knight').toLowerCase();
-    const stanceVal = rawStance != null ? String(rawStance).toLowerCase() : '';
-    const isStanceHero =
-      hId === 'paladin' || hId === 'necromancer' || hId === 'cleric' || Boolean(stanceVal);
-
-    dom.btnStance.classList.toggle('is-hidden', !isStanceHero);
-    setAttr(dom.btnStance, 'aria-hidden', isStanceHero ? 'false' : 'true');
-    if (!isStanceHero) return;
-
-    let labelText = stanceVal ? stanceVal.toUpperCase().replace(/_/g, '+') : 'STANCE';
-    let isAlt = false;
-    let tooltip = 'Swap Weapon Stance (X)';
-    let canonicalStance = stanceVal || 'default';
-
-    if (hId === 'paladin') {
-      isAlt = stanceVal === 'sword_shield' || stanceVal === 'sword-shield' || stanceVal === 'shield';
-      canonicalStance = isAlt ? 'sword_shield' : 'hammer';
-      labelText = isAlt ? 'SWORD+SHIELD' : '2H HAMMER';
-      tooltip = isAlt
-        ? 'Sword+Shield Stance (+15% Atk Spd, +12% Move, +15% Mitigation) · [X] 2H Hammer'
-        : '2H Celestial Hammer Stance (+18% Melee Dmg, +30% Posture) · [X] Sword+Shield';
-    } else if (hId === 'necromancer') {
-      isAlt = stanceVal === 'staff';
-      canonicalStance = isAlt ? 'staff' : 'scythe';
-      labelText = isAlt ? 'STAFF+ORB' : '2H SCYTHE';
-      tooltip = isAlt
-        ? 'Ossuary Staff + Phylactery (+15% Bolt Speed, +2s Curse) · [X] 2H Scythe'
-        : '2H Bone Scythe (+15% Soul Harvest Reach & Detonation) · [X] Staff+Orb';
-    } else if (hId === 'cleric') {
-      isAlt = stanceVal === 'censer';
-      canonicalStance = isAlt ? 'censer' : 'holy_bow';
-      labelText = isAlt ? 'SUN CENSER' : 'HOLY BOW';
-      tooltip = isAlt
-        ? 'Solar Sun-Censer + Chalice (+20% Sanctuary Heal) · [X] Holy Bow'
-        : 'Hard-Light Holy Bow (+15% Solar Piercer Dmg & Fast Arrows) · [X] Sun Censer';
-    }
-
-    dom.btnStance.classList.remove(
-      'stance-paladin',
-      'stance-necromancer',
-      'stance-cleric',
-      'is-primary-stance',
-      'is-alt-stance',
-      'is-hammer',
-      'is-sword-shield'
-    );
-    if (hId === 'paladin' || hId === 'necromancer' || hId === 'cleric') {
-      dom.btnStance.classList.add(`stance-${hId}`);
-    }
-    dom.btnStance.classList.add(isAlt ? 'is-alt-stance' : 'is-primary-stance');
-    if (hId === 'paladin') {
-      dom.btnStance.classList.add(isAlt ? 'is-sword-shield' : 'is-hammer');
-    }
-    dom.btnStance.dataset.stance = canonicalStance;
-    dom.btnStance.setAttribute('aria-pressed', isAlt ? 'true' : 'false');
-    if (dom.btnStance.title !== tooltip) {
-      dom.btnStance.title = tooltip;
-    }
-    if (dom.stanceLabel && dom.stanceLabel.textContent !== labelText) {
-      dom.stanceLabel.textContent = labelText;
-    }
+    return renderStanceButton(dom, cache, heroId, rawStance);
   }
 
   function applyHeroTheme(meta) {
@@ -765,67 +705,7 @@ export function createHUD(callbacks = {}) {
   }
 
   function resolveActionSlots(skills, isDefending) {
-    const resolved = activeSlotsMeta.map((slot) => ({
-      ...slot,
-      cooldown: 0,
-      maxCooldown: 0,
-      ready: true,
-      active: false,
-    }));
-
-    if (Array.isArray(skills) && skills.length > 0) {
-      if (skills.length === 5) {
-        for (let i = 0; i < 5; i++) {
-          const s = skills[i];
-          if (!s) continue;
-          resolved[i] = {
-            ...resolved[i],
-            ...s,
-            key: s.key != null ? String(s.key) : resolved[i].key,
-            name: s.name || resolved[i].name,
-            desc: s.desc ?? resolved[i].desc,
-            cost: s.cost != null ? Number(s.cost) : resolved[i].cost,
-            cooldown: Number(s.cooldown) || 0,
-            maxCooldown: Number(s.maxCooldown) || 0,
-            ready: s.ready !== undefined ? Boolean(s.ready) : !(Number(s.cooldown) > 0),
-            active: Boolean(s.active),
-          };
-        }
-      } else {
-        let fallbackIdx = 2;
-        for (const s of skills) {
-          if (!s) continue;
-          const k = s.key != null ? String(s.key).toUpperCase() : '';
-          let targetIdx = resolved.findIndex((r) => r.key.toUpperCase() === k);
-          if (targetIdx === -1 && s.id) {
-            targetIdx = resolved.findIndex((r) => r.id === s.id);
-          }
-          if (targetIdx === -1 && fallbackIdx < 5) {
-            targetIdx = fallbackIdx++;
-          }
-          if (targetIdx >= 0 && targetIdx < 5) {
-            resolved[targetIdx] = {
-              ...resolved[targetIdx],
-              ...s,
-              key: s.key != null ? String(s.key) : resolved[targetIdx].key,
-              name: s.name || resolved[targetIdx].name,
-              desc: s.desc ?? resolved[targetIdx].desc,
-              cost: s.cost != null ? Number(s.cost) : resolved[targetIdx].cost,
-              cooldown: Number(s.cooldown) || 0,
-              maxCooldown: Number(s.maxCooldown) || 0,
-              ready: s.ready !== undefined ? Boolean(s.ready) : !(Number(s.cooldown) > 0),
-              active: Boolean(s.active),
-            };
-          }
-        }
-      }
-    }
-
-    if (isDefending && !resolved[1].active) {
-      resolved[1].active = true;
-    }
-
-    return resolved;
+    return resolveActionSlotsFor(activeSlotsMeta, skills, isDefending);
   }
 
   function updateState(snapshot) {
@@ -877,73 +757,8 @@ export function createHUD(callbacks = {}) {
       setText(dom.heroName, snapshot.heroName);
     }
 
-    if (dom.heroLevel) {
-      const lvl = Math.max(1, Math.round(Number(snapshot.level) || 1));
-      const lvlText = `LVL ${lvl}`;
-      if (dom.heroLevel.textContent !== lvlText) dom.heroLevel.textContent = lvlText;
-    }
-
-    const maxHp = Math.max(1, Number(snapshot.maxHp) || activeHeroMeta.maxHp || 1);
-    const hp = clamp(Number(snapshot.hp) || 0, 0, maxHp);
-    const hpPct = (hp / maxHp) * 100;
-    if (dom.hpFill) dom.hpFill.style.width = `${hpPct.toFixed(1)}%`;
-    setText(dom.hpText, `${formatHpInt(hp)} / ${Math.round(maxHp)}`);
-    if (dom.hpRow) dom.hpRow.classList.toggle('is-low-hp', hp > 0 && hp / maxHp <= 0.25);
-    setAttr(dom.hpTrack, 'aria-valuemax', String(Math.round(maxHp)));
-    setAttr(dom.hpTrack, 'aria-valuenow', String(formatHpInt(hp)));
-
-    const resourceLabel = snapshot.resourceLabel
-      ? String(snapshot.resourceLabel).toUpperCase()
-      : cache.resourceLabel;
-    if (resourceLabel !== cache.resourceLabel) {
-      cache.resourceLabel = resourceLabel;
-      setText(dom.resourceLabel, resourceLabel);
-    }
-
-    const maxRes = Math.max(1, Number(snapshot.maxResource) || activeHeroMeta.maxResource || 1);
-    const res = clamp(Number(snapshot.resource) || 0, 0, maxRes);
-    const resPct = (res / maxRes) * 100;
-    if (dom.resourceFill) dom.resourceFill.style.width = `${resPct.toFixed(1)}%`;
-    setText(dom.resourceText, `${Math.round(res)} / ${Math.round(maxRes)}`);
-    setAttr(dom.resourceTrack, 'aria-valuemax', String(Math.round(maxRes)));
-    setAttr(dom.resourceTrack, 'aria-valuenow', String(Math.round(res)));
-
-    const xpToNext = Math.max(1, Number(snapshot.xpToNext ?? snapshot.maxXp) || 80);
-    const xp = clamp(Number(snapshot.xp) || 0, 0, xpToNext);
-    const xpPct = (xp / xpToNext) * 100;
-    if (dom.xpFill) dom.xpFill.style.width = `${xpPct.toFixed(1)}%`;
-    setText(dom.xpText, `${Math.floor(xp)} / ${Math.round(xpToNext)}`);
-    setAttr(dom.xpTrack, 'aria-valuemax', String(Math.round(xpToNext)));
-    setAttr(dom.xpTrack, 'aria-valuenow', String(Math.floor(xp)));
-
-    if (dom.goldValue) {
-      const goldText = String(Math.max(0, Math.round(Number(snapshot.gold) || 0)));
-      if (dom.goldValue.textContent !== goldText) dom.goldValue.textContent = goldText;
-    }
-
     const rawCores = snapshot.crystalCores ?? snapshot.cores;
-    if (dom.coresPill && dom.coresValue && rawCores !== undefined) {
-      const coresNum = Math.max(0, Math.round(Number(rawCores) || 0));
-      dom.coresPill.classList.toggle('is-hidden', false);
-      const coresText = String(coresNum);
-      if (dom.coresValue.textContent !== coresText) dom.coresValue.textContent = coresText;
-    }
-
-    if (dom.upgradesPill && dom.upgradesCount) {
-      const upgList = Array.isArray(snapshot.upgrades) ? snapshot.upgrades : null;
-      const upgCount = upgList ? upgList.length : Math.max(0, Math.round(Number(snapshot.upgradeCount) || 0));
-      dom.upgradesPill.classList.toggle('is-hidden', upgCount <= 0);
-      if (upgCount > 0) {
-        const upgKey = upgList
-          ? upgList.map((u) => (typeof u === 'string' ? u : u?.name || u?.title || u?.id || '')).join(', ')
-          : `${upgCount} active`;
-        if (upgKey !== cache.upgradesKey) {
-          cache.upgradesKey = upgKey;
-          setText(dom.upgradesCount, String(upgCount));
-          dom.upgradesPill.title = `Active Upgrades: ${upgKey}`;
-        }
-      }
-    }
+    const resourceLabel = updateVitals(dom, cache, snapshot, activeHeroMeta, rawCores);
 
     if (snapshot.materials && typeof snapshot.materials === 'object') {
       shared.latestMaterials = { ...shared.latestMaterials, ...snapshot.materials };
@@ -951,409 +766,25 @@ export function createHUD(callbacks = {}) {
       shared.latestMaterials = { ...shared.latestMaterials, ...snapshot.inventory.materials };
     }
 
-    const qGuide = snapshot.questGuide ?? snapshot.minimapGuide ?? null;
-    const rawQuest = snapshot.quest ?? snapshot.quests?.active ?? null;
-    const px = Number(
-      snapshot.playerPos?.wx ??
-      snapshot.wx ??
-      snapshot.playerWx ??
-      snapshot.minimapData?.player?.wx
-    );
-    const pz = Number(
-      snapshot.playerPos?.wz ??
-      snapshot.wz ??
-      snapshot.playerWz ??
-      snapshot.minimapData?.player?.wz
-    );
-    // In a dungeon the quest's coordinates and directions are overworld ones: main's scene-aware
-    // minimapGuide (the exit portal, or nothing) drives the marker and the compass there
-    const inDungeon = Boolean(snapshot.minimapData?.inDungeon);
-    const sceneGuide = inDungeon ? snapshot.minimapGuide ?? null : null;
-    const guideWx = Number(inDungeon ? sceneGuide?.wx : rawQuest?.guideWx ?? qGuide?.wx ?? qGuide?.guideWx);
-    const guideWz = Number(inDungeon ? sceneGuide?.wz : rawQuest?.guideWz ?? qGuide?.wz ?? qGuide?.guideWz);
-    if (Number.isFinite(guideWx) && Number.isFinite(guideWz)) {
-      latestMinimapGuide = {
-        wx: guideWx,
-        wz: guideWz,
-        label: String(sceneGuide?.label || qGuide?.label || rawQuest?.zoneHint || rawQuest?.title || 'Objetivo'),
-      };
-    } else if (inDungeon || (qGuide === null && !rawQuest)) {
-      latestMinimapGuide = null;
-    }
+    latestMinimapGuide = updateQuestTracker(dom, snapshot, latestMinimapGuide);
 
-    if (dom.questTracker) {
-      const q = rawQuest;
-      if (q && typeof q === 'object') {
-        const prog = Math.max(0, Math.round(Number(q.progress ?? q.current) || 0));
-        const target = Math.max(1, Math.round(Number(q.target ?? q.required ?? q.goal) || 1));
-        const completed = Boolean(q.completed || q.readyToTurnIn || q.status === 'ready' || prog >= target);
-        dom.questTracker.classList.toggle('is-hidden', false);
-        setAttr(dom.questTracker, 'aria-hidden', 'false');
-        dom.questTracker.classList.toggle('is-complete', completed);
-        if (dom.questTag) {
-          const tagTxt = completed ? 'ENTREGAR' : 'OBJETIVO';
-          if (dom.questTag.textContent !== tagTxt) dom.questTag.textContent = tagTxt;
-        }
-        if (dom.questProgress) {
-          const pText = completed ? `PRONTO (${Math.min(prog, target)}/${target})` : `${Math.min(prog, target)}/${target}`;
-          if (dom.questProgress.textContent !== pText) dom.questProgress.textContent = pText;
-        }
-        if (dom.questTitle) {
-          const qTitle = String(q.title || q.name || q.desc || 'Active Quest');
-          if (dom.questTitle.textContent !== qTitle) dom.questTitle.textContent = qTitle;
-        }
-        // in a dungeon only the scene guide (the exit portal) has a meaningful direction
-        const hintText = inDungeon ? String(sceneGuide?.label || '') : String(
-          q.actionHint ||
-            qGuide?.actionHint ||
-            q.zoneHint ||
-            qGuide?.zoneHint ||
-            (completed ? 'Volte a Bastion Haven (Comandante Vane)' : '')
-        ).trim();
-        const compass = computeQuestCompassArrow(px, pz, guideWx, guideWz);
-        if (dom.questGuideRow) {
-          const showGuide = Boolean(hintText || compass);
-          dom.questGuideRow.classList.toggle('is-hidden', !showGuide);
-          if (showGuide) {
-            if (dom.questDirArrow) {
-              const arrowStr = compass ? compass.arrow : '→';
-              if (dom.questDirArrow.textContent !== arrowStr) dom.questDirArrow.textContent = arrowStr;
-            }
-            if (dom.questGuideHint) {
-              const finalHint = hintText || 'Siga o marcador dourado no mapa';
-              if (dom.questGuideHint.textContent !== finalHint) dom.questGuideHint.textContent = finalHint;
-            }
-          }
-        }
-        if (dom.questReward) {
-          const rStr = completed
-            ? 'Recompensa: Comandante Vane'
-            : formatQuestReward(q) || '';
-          if (dom.questReward.textContent !== rStr) dom.questReward.textContent = rStr;
-        }
-      } else {
-        dom.questTracker.classList.toggle('is-hidden', true);
-        setAttr(dom.questTracker, 'aria-hidden', 'true');
-        dom.questTracker.classList.toggle('is-complete', false);
-      }
-    }
+    const isDefending = updateDefenseBadge(dom, snapshot, activeHeroMeta, resourceLabel);
 
-    const isDefending = Boolean(snapshot.isDefending);
-    if (dom.defenseBadge) {
-      setText(
-        dom.defenseBadge,
-        activeHeroMeta.defenseLabel ||
-        (resourceLabel === 'MANA'
-          ? 'ARCANE WARD'
-          : resourceLabel === 'FOCUS'
-            ? 'SHADOW EVASION'
-            : resourceLabel === 'FAITH'
-              ? 'SACRED AEGIS'
-              : resourceLabel === 'SOUL'
-                ? 'SOUL WARD'
-                : resourceLabel === 'GRACE'
-                  ? 'SERAPHIC WARD'
-                  : 'SHIELD GUARD')
-      );
-      dom.defenseBadge.classList.toggle('is-active', isDefending);
-      dom.defenseBadge.classList.toggle('is-idle', !isDefending);
-      setAttr(dom.defenseBadge, 'aria-hidden', isDefending ? 'false' : 'true');
-    }
-
-    const zi = snapshot.zoneInfo && typeof snapshot.zoneInfo === 'object' ? snapshot.zoneInfo : null;
-    const isBossRush = Boolean(snapshot.bossRushActive);
-    const inOverworld =
-      zi && zi.isOverworld !== undefined
-        ? Boolean(zi.isOverworld) && !isBossRush
-        : !isBossRush && (!snapshot.biomeId || snapshot.biomeId === 'courtyard');
-
-    const zoneTitle = String(zi?.zoneName || snapshot.zoneName || snapshot.biomeName || 'Bastion Haven').trim();
-    if (dom.zoneBannerPill) {
-      dom.zoneBannerPill.classList.toggle('is-hidden', !inOverworld);
-    }
-    if (dom.dungeonHudMetrics) {
-      dom.dungeonHudMetrics.classList.toggle('is-hidden', inOverworld);
-    }
-
-    if (inOverworld) {
-      if (dom.zoneBannerName && dom.zoneBannerName.textContent !== zoneTitle) {
-        setText(dom.zoneBannerName, zoneTitle);
-      }
-      if (dom.zoneLevelBadge) {
-        const isSafe = Boolean(
-          zi?.safeZone ?? (!zi?.levelRange && zoneTitle.toLowerCase().includes('bastion'))
-        );
-        const levelText = isSafe ? 'Cidade Segura' : String(zi?.levelRange || 'Nv. 1–4');
-        if (dom.zoneLevelBadge.textContent !== levelText) {
-          setText(dom.zoneLevelBadge, levelText);
-        }
-        dom.zoneLevelBadge.classList.toggle('is-safe', isSafe);
-        dom.zoneLevelBadge.classList.toggle('is-danger', !isSafe);
-      }
-    } else {
-      if (dom.biomeWrap && dom.biomeValue) {
-        const prefixLabel = isBossRush ? 'Boss Rush' : (zi?.zoneName || snapshot.zoneName || 'Dungeon');
-        dom.biomeWrap.classList.toggle('is-hidden', false);
-        if (dom.biomeValue.textContent !== prefixLabel) {
-          setText(dom.biomeValue, prefixLabel);
-        }
-      }
-      if (dom.dungeonRoomLabel) {
-        const rLabel = isBossRush ? 'Onda' : 'Sala';
-        if (dom.dungeonRoomLabel.textContent !== rLabel) {
-          setText(dom.dungeonRoomLabel, rLabel);
-        }
-      }
-      const roomNum = zi?.waveLabel ?? snapshot.bossRushWave ?? snapshot.wave ?? 1;
-      if (dom.waveValue) {
-        const roomStr = String(roomNum);
-        if (dom.waveValue.textContent !== roomStr) dom.waveValue.textContent = roomStr;
-      }
-      const remaining = zi?.enemyCount ?? snapshot.aliveEnemies ?? 0;
-      if (dom.aliveWrap && dom.aliveValue) {
-        dom.aliveWrap.classList.toggle('is-hidden', false);
-        if (dom.aliveLabel && dom.aliveLabel.textContent !== 'Restantes') {
-          setText(dom.aliveLabel, 'Restantes');
-        }
-        const remStr = String(Math.max(0, Math.round(Number(remaining) || 0)));
-        if (dom.aliveValue.textContent !== remStr) dom.aliveValue.textContent = remStr;
-      }
-      if (dom.killsWrap) {
-        dom.killsWrap.classList.toggle('is-hidden', true);
-      }
-      if (dom.timeWrap && dom.runTimeValue) {
-        const showTime = isBossRush && typeof snapshot.bossRushTimeSec === 'number';
-        dom.timeWrap.classList.toggle('is-hidden', !showTime);
-        if (showTime) {
-          const formatted = formatDuration(snapshot.bossRushTimeSec, false);
-          if (dom.runTimeValue.textContent !== formatted) dom.runTimeValue.textContent = formatted;
-        }
-      }
-    }
-    if (dom.killsValue && snapshot.kills != null) {
-      setText(dom.killsValue, String(snapshot.kills));
-    }
-
-    if (dom.zoneName) {
-      const zName = String(zi?.zoneName || snapshot.zoneName || snapshot.biomeName || 'Overworld').trim();
-      if (dom.zoneName.textContent !== zName) {
-        setText(dom.zoneName, zName);
-      }
-    }
-
-    if (dom.dungeonsProgress) {
-      const cleared = normalizeClearedCount(snapshot.dungeonsCleared);
-      const total = Math.max(1, Number(snapshot.totalDungeons) || 3);
-      const dgText = `DUNGEONS ${cleared}/${total}`;
-      if (dom.dungeonsProgress.textContent !== dgText) {
-        setText(dom.dungeonsProgress, dgText);
-      }
-    }
+    updateZonePanels(dom, snapshot);
 
     if (dom.minimapWrap && snapshot.minimapData) {
       drawMinimap(snapshot.minimapData, { minimapGuide: latestMinimapGuide });
     }
 
-    if (dom.interactPrompt) {
-      const parsedPrompt = parseInteractPrompt(snapshot.interactPrompt);
-      if (parsedPrompt) {
-        dom.interactPrompt.classList.toggle('is-hidden', false);
-        setAttr(dom.interactPrompt, 'aria-hidden', 'false');
-        if (dom.interactKey && dom.interactKey.textContent !== parsedPrompt.key) {
-          setText(dom.interactKey, parsedPrompt.key);
-        }
-        if (dom.interactText && dom.interactText.textContent !== parsedPrompt.label) {
-          setText(dom.interactText, parsedPrompt.label);
-        }
-      } else {
-        dom.interactPrompt.classList.toggle('is-hidden', true);
-        setAttr(dom.interactPrompt, 'aria-hidden', 'true');
-      }
-    }
+    updateInteractPrompt(dom, snapshot);
 
-    const combo = Math.max(0, Math.round(Number(snapshot.combo) || 0));
-    if (dom.comboBadge) {
-      if (combo > 0) {
-        dom.comboBadge.classList.toggle('is-hidden', false);
-        setText(dom.comboBadge, `x${combo} COMBO`);
-        dom.comboBadge.classList.toggle('is-hot', combo >= 5 && combo < 10);
-        dom.comboBadge.classList.toggle('is-blazing', combo >= 10);
-        if (combo > cache.combo) {
-          dom.comboBadge.classList.remove('is-pop');
-          void dom.comboBadge.offsetWidth;
-          dom.comboBadge.classList.add('is-pop');
-          clearTimeout(comboPopTimer);
-          comboPopTimer = setTimeout(() => {
-            dom.comboBadge?.classList.remove('is-pop');
-          }, 180);
-        }
-      } else {
-        // toggle() leaves the class attribute alone when nothing changes; add()/remove() always rewrite it
-        for (const c of ['is-hidden', 'is-hot', 'is-blazing', 'is-pop']) dom.comboBadge.classList.toggle(c, c === 'is-hidden');
-      }
-    }
-    cache.combo = combo;
+    comboPopTimer = updateCombo(dom, cache, snapshot, comboPopTimer);
 
-    const boss = snapshot.boss;
-    const hasBoss = Boolean(boss && Number(boss.maxHp) > 0);
-    if (dom.bossHud) {
-      if (hasBoss) {
-        dom.bossHud.classList.toggle('is-hidden', false);
-        setAttr(dom.bossHud, 'aria-hidden', 'false');
-        const bMax = Math.max(1, Number(boss.maxHp) || 1);
-        const bHp = clamp(Number(boss.hp) || 0, 0, bMax);
-        const bPct = (bHp / bMax) * 100;
-
-        setText(dom.bossName, boss.name || 'Guardian');
-        if (dom.bossTitle) {
-          const bTitle = boss.title ? String(boss.title).trim() : '';
-          dom.bossTitle.classList.toggle('is-hidden', !bTitle);
-          if (bTitle) dom.bossTitle.textContent = bTitle;
-        }
-        setText(dom.bossHpText, `${formatHpInt(bHp)} / ${Math.round(bMax)}`);
-        if (dom.bossHpFill) dom.bossHpFill.style.width = `${bPct.toFixed(1)}%`;
-
-        const rawStatuses = Array.isArray(boss.statuses)
-          ? boss.statuses.map((s) => String(s).trim()).filter(Boolean)
-          : [];
-        const hasEnragedTag = rawStatuses.some((s) => s.toUpperCase() === 'ENRAGED');
-        const hasStaggeredTag = rawStatuses.some((s) => s.toUpperCase() === 'STAGGERED');
-        const isEnraged = Boolean(boss.enraged) || hasEnragedTag;
-        const isStaggered = Boolean(boss.staggered) || hasStaggeredTag;
-        dom.bossHud.classList.toggle('is-enraged', isEnraged);
-        dom.bossHud.classList.toggle('is-staggered', isStaggered);
-        if (dom.bossEnragedBadge) dom.bossEnragedBadge.classList.toggle('is-hidden', !isEnraged);
-        if (dom.bossStaggeredBadge) dom.bossStaggeredBadge.classList.toggle('is-hidden', !isStaggered);
-
-        if (dom.bossPostureWrap && dom.bossPostureFill) {
-          const pMax = Number(boss.maxPosture) || 0;
-          dom.bossPostureWrap.classList.toggle('is-hidden', pMax <= 0);
-          if (pMax > 0) {
-            const pCur = clamp(Number(boss.posture) || 0, 0, pMax);
-            const pPct = (pCur / pMax) * 100;
-            dom.bossPostureFill.style.width = `${pPct.toFixed(1)}%`;
-            if (dom.bossPostureText) {
-              setText(dom.bossPostureText, isStaggered ? 'STAGGERED' : `POSTURE ${Math.round(pCur)}/${Math.round(pMax)}`);
-            }
-          }
-        }
-
-        if (dom.bossStatuses) {
-          const bStatuses = rawStatuses.filter((s) => {
-            const upper = s.toUpperCase();
-            return !(isEnraged && upper === 'ENRAGED') && !(isStaggered && upper === 'STAGGERED');
-          });
-          const serialized = bStatuses.join('|');
-          if (serialized !== cache.bossStatusesKey) {
-            cache.bossStatusesKey = serialized;
-            dom.bossStatuses.innerHTML = renderStatusTagsHtml(bStatuses);
-          }
-        }
-      } else {
-        dom.bossHud.classList.toggle('is-hidden', true);
-        setAttr(dom.bossHud, 'aria-hidden', 'true');
-      }
-    }
-
-    const target = snapshot.targetEnemy;
-    const isSameBossTarget =
-      hasBoss &&
-      target &&
-      (Boolean(target.isBoss) ||
-        (target.id && boss.id && target.id === boss.id) ||
-        String(target.name || '').trim().toLowerCase() === String(boss.name || '').trim().toLowerCase());
-
-    if (dom.targetPanel) {
-      if (target && Number(target.maxHp) > 0 && !isSameBossTarget) {
-        dom.targetPanel.classList.toggle('is-hidden', false);
-        setAttr(dom.targetPanel, 'aria-hidden', 'false');
-
-        const tMax = Math.max(1, Number(target.maxHp) || 1);
-        const tHp = clamp(Number(target.hp) || 0, 0, tMax);
-        const tPct = (tHp / tMax) * 100;
-
-        setText(dom.targetName, target.name || 'Monster');
-        setText(dom.targetHpText, `${formatHpInt(tHp)} / ${Math.round(tMax)}`);
-        if (dom.targetHpFill) dom.targetHpFill.style.width = `${tPct.toFixed(1)}%`;
-
-        if (dom.targetKind) {
-          const kind = target.kind ? String(target.kind).trim() : '';
-          dom.targetKind.classList.toggle('is-hidden', !kind);
-          if (kind) {
-            setText(dom.targetKind, kind.toUpperCase());
-            dom.targetKind.classList.toggle('kind-boss', /boss/i.test(kind));
-          }
-        }
-
-        if (dom.targetPostureWrap && dom.targetPostureFill) {
-          const tpMax = Number(target.maxPosture) || 0;
-          dom.targetPostureWrap.classList.toggle('is-hidden', tpMax <= 0);
-          if (tpMax > 0) {
-            const tpCur = clamp(Number(target.posture) || 0, 0, tpMax);
-            dom.targetPostureFill.style.width = `${((tpCur / tpMax) * 100).toFixed(1)}%`;
-          }
-        }
-
-        if (dom.targetStatuses) {
-          const statuses = Array.isArray(target.statuses)
-            ? target.statuses.map((s) => String(s).trim()).filter(Boolean)
-            : [];
-          const serialized = statuses.join('|');
-          if (serialized !== cache.targetStatusesKey) {
-            cache.targetStatusesKey = serialized;
-            dom.targetStatuses.innerHTML = renderStatusTagsHtml(statuses);
-          }
-        }
-      } else {
-        dom.targetPanel.classList.toggle('is-hidden', true);
-        setAttr(dom.targetPanel, 'aria-hidden', 'true');
-      }
-    }
+    updateBossAndTarget(dom, cache, snapshot);
 
     const shortRes = shortResourceTag(resourceLabel);
     const resolvedSlots = resolveActionSlots(snapshot.skills, isDefending);
-    for (let i = 0; i < actionSlots.length; i++) {
-      const slotDom = actionSlots[i];
-      const slot = resolvedSlots[i];
-      if (!slot) continue;
-
-      const cd = Math.max(0, Number(slot.cooldown) || 0);
-      const maxCd = Math.max(0, Number(slot.maxCooldown) || 0);
-      const onCooldown = cd > 0.01;
-      const isActive = Boolean(slot.active);
-      const isReady = Boolean(slot.ready) && !onCooldown;
-      const isInsufficient = !onCooldown && !isReady;
-      const cdPct = onCooldown ? (maxCd > 0 ? clamp((cd / maxCd) * 100, 0, 100) : 100) : 0;
-
-      setAttr(slotDom.el, 'data-action-key', String(slot.key));
-      setAttr(slotDom.el, 'title', String(slot.desc || slot.name));
-      slotDom.el.classList.toggle('is-cooldown', onCooldown);
-      slotDom.el.classList.toggle('is-active', isActive);
-      slotDom.el.classList.toggle('is-ready', isReady);
-      slotDom.el.classList.toggle('is-insufficient', isInsufficient);
-
-      if (slotDom.keyEl && slotDom.keyEl.textContent !== slot.key) {
-        slotDom.keyEl.textContent = slot.key;
-      }
-      if (slotDom.nameEl && slotDom.nameEl.textContent !== slot.name) {
-        slotDom.nameEl.textContent = slot.name;
-      }
-      if (slotDom.costEl) {
-        const costLabel = slot.cost > 0 ? `${slot.cost} ${shortRes}` : '';
-        if (slotDom.costEl.textContent !== costLabel) {
-          slotDom.costEl.textContent = costLabel;
-        }
-      }
-      if (slotDom.cdFill) {
-        slotDom.cdFill.style.setProperty('--cd-pct', `${cdPct.toFixed(1)}%`);
-      }
-      if (slotDom.cdTextEl) {
-        const cdLabel = onCooldown ? (cd >= 10 ? `${Math.ceil(cd)}s` : `${cd.toFixed(1)}s`) : '';
-        if (slotDom.cdTextEl.textContent !== cdLabel) {
-          slotDom.cdTextEl.textContent = cdLabel;
-        }
-      }
-    }
+    updateActionBar(actionSlots, resolvedSlots, shortRes);
 
     syncMuteButton(dom, cache, snapshot);
 
@@ -1361,23 +792,7 @@ export function createHUD(callbacks = {}) {
       setFullscreenState(snapshot.fullscreen);
     }
 
-    const potObj = snapshot.potions && typeof snapshot.potions === 'object' ? snapshot.potions : null;
-    const rawHpPots = potObj?.hp ?? potObj?.hpPotions ?? snapshot.hpPotions ?? snapshot.hpPotionCount;
-    const rawMpPots = potObj?.mp ?? potObj?.elixir ?? potObj?.mpPotions ?? snapshot.mpPotions ?? snapshot.elixirCount;
-    if (rawHpPots !== undefined && dom.btnPotionHp && dom.potionHpCount) {
-      const hpPot = Math.max(0, Math.round(Number(rawHpPots) || 0));
-      const label = `x${hpPot}`;
-      if (dom.potionHpCount.textContent !== label) dom.potionHpCount.textContent = label;
-      dom.btnPotionHp.classList.toggle('is-empty', hpPot <= 0);
-      setAttr(dom.btnPotionHp, 'aria-disabled', hpPot <= 0 ? 'true' : 'false');
-    }
-    if (rawMpPots !== undefined && dom.btnPotionMp && dom.potionMpCount) {
-      const mpPot = Math.max(0, Math.round(Number(rawMpPots) || 0));
-      const label = `x${mpPot}`;
-      if (dom.potionMpCount.textContent !== label) dom.potionMpCount.textContent = label;
-      dom.btnPotionMp.classList.toggle('is-empty', mpPot <= 0);
-      setAttr(dom.btnPotionMp, 'aria-disabled', mpPot <= 0 ? 'true' : 'false');
-    }
+    updatePotions(dom, snapshot);
 
     let invChanged = false;
     if (snapshot.inventory && typeof snapshot.inventory === 'object') {
@@ -1391,71 +806,11 @@ export function createHUD(callbacks = {}) {
     }
     npcPanel.refreshNpcFromSnapshot(snapshot, rawCores, invChanged);
 
-    const dayPhase = resolveDayPhaseFromSnapshot(snapshot);
-    const tormentVal =
-      snapshot.tormentLevel != null ? clamp(Math.round(Number(snapshot.tormentLevel) || 0), 0, 3) : null;
-    const bossRushSec = snapshot.bossRushTimeSec ?? snapshot.bossRushElapsedSec;
-    const bossRushActive = Boolean(snapshot.bossRushActive || bossRushSec != null);
-
-    if (snapshot.tormentLevel != null || snapshot.unlockedTorment != null || snapshot.bossRushUnlocked != null) {
-      syncTormentAndBossRushUi({
-        tormentLevel: snapshot.tormentLevel,
-        unlockedTorment: snapshot.unlockedTorment,
-        bossRushUnlocked: snapshot.bossRushUnlocked,
-        dungeonsCleared: snapshot.dungeonsCleared,
-      });
-    }
-
-    if (dom.dayPhasePill) {
-      const showDay = Boolean(dayPhase);
-      dom.dayPhasePill.classList.toggle('is-hidden', !showDay);
-      if (showDay) {
-        const slug = dayPhase.toLowerCase();
-        for (const ph of ['dawn', 'day', 'dusk', 'night']) dom.dayPhasePill.classList.toggle(`phase-${ph}`, slug === ph);
-        if (dom.dayPhasePill.textContent !== dayPhase) {
-          setText(dom.dayPhasePill, dayPhase);
-        }
-      }
-    }
-
-    const showTormentPill = tormentVal != null && tormentVal > 0;
-    if (dom.tormentPill) {
-      dom.tormentPill.classList.toggle('is-hidden', !showTormentPill);
-      if (showTormentPill) {
-        const tLabel = TORMENT_NAMES[tormentVal] || `TORMENT ${tormentVal}`;
-        if (dom.tormentPill.textContent !== tLabel) dom.tormentPill.textContent = tLabel;
-      }
-    }
-
-    if (dom.bossRushPill) {
-      dom.bossRushPill.classList.toggle('is-hidden', !bossRushActive);
-      if (bossRushActive) {
-        const wavePart = snapshot.bossRushWave ? `${snapshot.bossRushWave}/${snapshot.bossRushTotal || 3} · ` : '';
-        const brText = `BOSS RUSH ${wavePart}${formatDuration(bossRushSec ?? 0, false)}`;
-        if (dom.bossRushPill.textContent !== brText) dom.bossRushPill.textContent = brText;
-      }
-    }
-
-    if (dom.hudEnvPills) {
-      const anyEnv = Boolean(dayPhase) || showTormentPill || bossRushActive;
-      dom.hudEnvPills.classList.toggle('is-hidden', !anyEnv);
-    }
+    updateEnvPills(dom, snapshot, syncTormentAndBossRushUi);
 
     controlsPanel.syncGamepadFromSnapshot(snapshot);
 
-    if (dom.btnSprint && snapshot.sprinting !== undefined) {
-      const sprinting = Boolean(snapshot.sprinting);
-      dom.btnSprint.classList.toggle('is-active', sprinting);
-      setAttr(dom.btnSprint, 'aria-pressed', sprinting ? 'true' : 'false');
-      const nextTitle = sprinting
-        ? 'Sprint Active (+25% SPD · V / Shift)'
-        : 'Toggle Out-of-Combat Sprint (+25% SPD · V / Shift)';
-      if (dom.btnSprint.title !== nextTitle) dom.btnSprint.title = nextTitle;
-      if (dom.sprintStateText) {
-        const stLabel = sprinting ? 'ON' : 'OFF';
-        if (dom.sprintStateText.textContent !== stLabel) dom.sprintStateText.textContent = stLabel;
-      }
-    }
+    updateSprint(dom, snapshot);
 
     syncStanceButton(
       snapshot.heroId ? String(snapshot.heroId).toLowerCase() : cache.heroId,
