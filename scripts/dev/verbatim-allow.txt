@@ -1,5 +1,5 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 42 (buildOverworldContent to overworld/content/index.js, createPropSpec to overworld/content/propSpec.js):
-# move-only, no exceptions.
+# Step 43 (overworld content tables as factories: chests.js, npcs.js, encounters.js).
+buildOverworldContent  # the chests, npc (YAW_STEP..npcs), campSpawns and destructibles statements are replaced by 'const x = makeX();' calls in the same place; the moved declarations are token-identical in the new files; STAND import moves to npcs.js
