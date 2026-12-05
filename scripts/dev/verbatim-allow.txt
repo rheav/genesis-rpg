@@ -1,4 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 51 (CSS 6c: styles.css becomes a pure @import facade): CSS only, no JS declaration changes.
+# Step 52 (createPlayer phase A): 11 player methods become functions in src/game/heroes/player*.js; their bodies
+# and params are token-identical (checked by script), and the literal keeps a 1-line forwarding wrapper per method.
+createPlayer.player  # the literal's 11 moved methods are now wrappers (key order unchanged)
+createPlayer  # its body holds the player literal above; every other statement is unchanged

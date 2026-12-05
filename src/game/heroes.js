@@ -2,13 +2,10 @@ import {
   createFx,
   poseAt,
   STAND,
-  PAL,
   clamp,
 } from '../../vendor/pixelfx/src/core/index.js';
 import * as hitFlashMod from '../../vendor/pixelfx/src/fx/impacts/hit-flash.js';
 import * as healMod from '../../vendor/pixelfx/src/fx/holy/heal.js';
-import * as manaBurstMod from '../../vendor/pixelfx/src/fx/arcane/mana-burst.js';
-import * as collectBurstMod from '../../vendor/pixelfx/src/fx/pickups/collect-burst.js';
 
 import {
   PALETTE_MAPS,
@@ -34,31 +31,27 @@ import {
   recomputePlayerMods,
   applyUpgradeToPlayer,
   applyMasteryChoice,
-  getActiveMasteryForSkill,
   rollMasteryChoices,
   rollUpgradeChoices,
   grantPlayerXp,
   xpRequiredForLevel,
 } from './upgrades.js';
 import {
-  GEAR_SLOTS,
-  MAX_BACKPACK_SIZE,
-  RARITY_META,
   addFarmMaterial,
-  cloneGearItem,
   computeGearStats,
   createDefaultMaterials,
   createQuestState,
-  getQuestSnapshot,
   giveItemToPlayer,
-  normalizeMaterials,
-  normalizeQuestState,
 } from './inventory.js';
-import { loadHeroVisualStyles, saveHeroVisualStyle } from './storage.js';
+import { loadHeroVisualStyles } from './storage.js';
 import { Z_SCALE } from '../engine/camera.js';
 import { HERO_VISUAL_MODELS, VALID_VISUAL_MODEL_IDS } from '../data/visualModels.js';
 import { HEROES } from '../data/heroClasses.js';
 import { computeIdlePose, computeWalkPose } from './heroes/poses.js';
+import { syncPlayerSkillStats, togglePlayerSprint, setPlayerVisualStyle, togglePlayerWeaponStance } from './heroes/playerStance.js';
+import { usePlayerPotion, equipPlayerItem, unequipPlayerSlot, salvagePlayerItem } from './heroes/playerLoadout.js';
+import { exportPlayerRunData, restorePlayerRunData } from './heroes/playerSave.js';
+import { getPlayerHudSnapshot } from './heroes/playerHud.js';
 export { HEROES };
 export { HERO_VISUAL_MODELS };
 
@@ -249,82 +242,19 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
     },
 
     syncSkillStats() {
-      const mobCdMult = player.mods?.mobilityCdMult ?? 1;
-      const costMult = player.mods?.mobilityCostMult ?? 1;
-      const gearCdMult = player.cooldownMult ?? 1;
-      for (const s of player.skills) {
-        const mastery = getActiveMasteryForSkill(player, s.key);
-        if (mastery) {
-          s.id = mastery.id;
-          s.name = mastery.name;
-          s.desc = mastery.desc;
-          s.baseCooldown = mastery.cooldown;
-          s.baseCost = mastery.cost;
-          s.masteryId = mastery.id;
-        } else {
-          s.id = s.origId ?? s.id;
-          s.name = s.origName ?? s.name;
-          s.desc = s.origDesc ?? s.desc;
-          s.baseCooldown = s.origCooldown ?? s.baseCooldown;
-          s.baseCost = s.origCost ?? s.baseCost;
-          s.masteryId = null;
-        }
-        const mobFactor = s.key === '4' || s.key === '5' ? mobCdMult : 1;
-        const costFactor = s.key === '4' || s.key === '5' ? costMult : 1;
-        s.maxCooldown = Number((s.baseCooldown * mobFactor * gearCdMult).toFixed(2));
-        if (s.cooldown > s.maxCooldown) s.cooldown = s.maxCooldown;
-        s.cost = Math.max(1, Math.round(s.baseCost * costFactor));
-      }
+      return syncPlayerSkillStats(player);
     },
 
-    toggleSprint(force = null, ctx = null) {
-      if (player.hp <= 0) return false;
-      const target = typeof force === 'boolean' ? force : !player.sprinting;
-      return setPlayerSprint(player, target, ctx);
+    toggleSprint(force, ctx) {
+      return togglePlayerSprint(player, force, ctx);
     },
 
-    setVisualStyle(styleId, persist = true) {
-      const s = String(styleId || '').trim().toLowerCase();
-      if (!VALID_VISUAL_MODEL_IDS.has(s)) return player.visualStyle;
-      player.visualStyle = s;
-      if (persist) {
-        saveHeroVisualStyle(player.id, s);
-      }
-      return player.visualStyle;
+    setVisualStyle(styleId, persist) {
+      return setPlayerVisualStyle(player, styleId, persist);
     },
 
-    toggleWeaponStance(ctx = null) {
-      if (player.hp <= 0) return null;
-      if (player.id !== 'paladin' && player.id !== 'necromancer' && player.id !== 'cleric') {
-        return null;
-      }
-      let label = '';
-      let fxPal = PAL.gold;
-      if (player.id === 'paladin') {
-        player.weaponStance = player.weaponStance === 'hammer' ? 'sword_shield' : 'hammer';
-        label = player.weaponStance === 'hammer' ? '2H HAMMER' : 'SWORD + SHIELD';
-        fxPal = PAL.gold;
-      } else if (player.id === 'necromancer') {
-        player.weaponStance = player.weaponStance === 'scythe' ? 'staff' : 'scythe';
-        label = player.weaponStance === 'scythe' ? '2H SCYTHE' : 'STAFF + ORB';
-        fxPal = ['#090612', '#2d1a4a', '#5b3986', '#8d48e6', '#b678ff', '#6ae696', '#ffffff'];
-      } else {
-        player.weaponStance = player.weaponStance === 'holy_bow' ? 'censer' : 'holy_bow';
-        label = player.weaponStance === 'holy_bow' ? 'HOLY BOW' : 'SUN CENSER';
-        fxPal = PAL.gold;
-      }
-      player.recomputeStats();
-      if (Array.isArray(player.fxList)) {
-        player.fxList.push({
-          fx: createFx(collectBurstMod, { x: 0, y: 0, palette: fxPal, light: 0.36 }),
-          ox: 0,
-          oz: 0,
-          oy: 0,
-        });
-      }
-      spawnFloatingText(ctx, player.wx, player.wz, 24, label, false, fxPal);
-      ctx?.playSfx?.('stanceSwap', { wx: player.wx, stance: player.weaponStance });
-      return player.weaponStance;
+    toggleWeaponStance(ctx) {
+      return togglePlayerWeaponStance(player, ctx);
     },
 
     applyMastery(masteryOrId, ctx = {}) {
@@ -337,53 +267,8 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       return rollMasteryChoices(player.id, tier);
     },
 
-    usePotion(kind = 'hp', ctx = {}) {
-      if (player.hp <= 0) return { ok: false, reason: 'dead' };
-      const k = String(kind || 'hp').toLowerCase();
-      const isHp = k === 'hp' || k === 'health' || k === 'hp_potion';
-      if (isHp) {
-        if ((player.hpPotions || 0) <= 0) {
-          return { ok: false, reason: 'empty', kind: 'hp' };
-        }
-        player.hpPotions -= 1;
-        const prev = player.hp;
-        player.hp = Math.min(player.maxHp, player.hp + 65);
-        const healed = Math.max(0, Math.round(player.hp - prev));
-        const healActor = buildActorFromPose(player.pose, player.paletteMap);
-        player.fxList.push({
-          fx: createFx(healMod, { x: 0, y: 0, actor: healActor, light: 0.36 }),
-          ox: 0,
-          oz: 0,
-          oy: 0,
-        });
-        spawnFloatingText(ctx, player.wx, player.wz, 10, `+${healed || 65} HP`, false);
-        ctx?.playSfx?.('potion', { wx: player.wx });
-        return { ok: true, kind: 'hp', healed, remaining: player.hpPotions };
-      }
-
-      if ((player.mpPotions || 0) <= 0) {
-        return { ok: false, reason: 'empty', kind: 'mp' };
-      }
-      player.mpPotions -= 1;
-      const prevRes = player.resource;
-      player.resource = Math.min(player.maxResource, player.resource + 65);
-      const gained = Math.max(0, Math.round(player.resource - prevRes));
-      player.fxList.push({
-        fx: createFx(manaBurstMod, { x: 0, y: 0, light: 0.36 }),
-        ox: 0,
-        oz: 0,
-        oy: 0,
-      });
-      spawnFloatingText(
-        ctx,
-        player.wx,
-        player.wz,
-        10,
-        `+${gained || 65} ${meta.resourceLabel}`,
-        false
-      );
-      ctx?.playSfx?.('potion', { wx: player.wx });
-      return { ok: true, kind: 'mp', gained, remaining: player.mpPotions };
+    usePotion(kind, ctx) {
+      return usePlayerPotion(player, meta, kind, ctx);
     },
 
     addGearItem(item, ctx = {}) {
@@ -394,208 +279,24 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
       return addFarmMaterial(player, materialId, count, ctx);
     },
 
-    equipItem(itemIdOrIdx, ctx = {}) {
-      if (!Array.isArray(player.backpack)) player.backpack = [];
-      let idx = -1;
-      let item = null;
-      if (typeof itemIdOrIdx === 'number') {
-        idx = itemIdOrIdx;
-        item = player.backpack[idx] || null;
-      } else if (typeof itemIdOrIdx === 'string') {
-        idx = player.backpack.findIndex((it) => it && it.id === itemIdOrIdx);
-        item = idx >= 0 ? player.backpack[idx] : null;
-      } else if (itemIdOrIdx && typeof itemIdOrIdx === 'object') {
-        idx = player.backpack.findIndex((it) => it && it.id === itemIdOrIdx.id);
-        item = idx >= 0 ? player.backpack[idx] : cloneGearItem(itemIdOrIdx);
-      }
-      if (!item) return { ok: false, reason: 'not_found' };
-      if (item.hero && item.hero !== 'all' && item.hero !== player.id) {
-        ctx?.showBanner?.(`Restricted to ${item.hero.toUpperCase()}`, 1400);
-        return { ok: false, reason: 'wrong_hero', requiredHero: item.hero };
-      }
-
-      const slot = GEAR_SLOTS.includes(item.slot) ? item.slot : 'ring';
-      if (idx >= 0) player.backpack.splice(idx, 1);
-
-      const prev = player.equipment[slot] || null;
-      if (prev) {
-        if (idx >= 0 && idx <= player.backpack.length) {
-          player.backpack.splice(idx, 0, prev);
-        } else if (player.backpack.length < MAX_BACKPACK_SIZE) {
-          player.backpack.push(prev);
-        }
-      }
-      player.equipment[slot] = item;
-      player.recomputeStats();
-
-      player.fxList.push({
-        fx: createFx(collectBurstMod, { x: 0, y: 0, light: 0.36 }),
-        ox: 0,
-        oz: 0,
-        oy: 0,
-      });
-      ctx?.playSfx?.('equip', { wx: player.wx });
-      return { ok: true, slot, item, replaced: prev };
+    equipItem(itemIdOrIdx, ctx) {
+      return equipPlayerItem(player, itemIdOrIdx, ctx);
     },
 
-    unequipSlot(slot, ctx = {}) {
-      if (!GEAR_SLOTS.includes(slot) || !player.equipment?.[slot]) {
-        return { ok: false, reason: 'empty_slot' };
-      }
-      if (player.backpack.length >= MAX_BACKPACK_SIZE) {
-        return { ok: false, reason: 'backpack_full' };
-      }
-      const item = player.equipment[slot];
-      player.equipment[slot] = null;
-      player.backpack.push(item);
-      player.recomputeStats();
-      ctx?.playSfx?.('ui', { wx: player.wx });
-      return { ok: true, slot, item };
+    unequipSlot(slot, ctx) {
+      return unequipPlayerSlot(player, slot, ctx);
     },
 
-    salvageItem(itemIdOrIdx, ctx = {}) {
-      if (!Array.isArray(player.backpack)) return { ok: false, reason: 'empty' };
-      let idx = -1;
-      if (typeof itemIdOrIdx === 'number') {
-        idx = itemIdOrIdx;
-      } else if (typeof itemIdOrIdx === 'string') {
-        idx = player.backpack.findIndex((it) => it && it.id === itemIdOrIdx);
-      } else if (itemIdOrIdx && typeof itemIdOrIdx === 'object') {
-        idx = player.backpack.findIndex((it) => it && it.id === itemIdOrIdx.id);
-      }
-      if (idx < 0 || idx >= player.backpack.length) {
-        return { ok: false, reason: 'not_found' };
-      }
-      const [removed] = player.backpack.splice(idx, 1);
-      const goldGain =
-        removed?.sellGold ?? RARITY_META[removed?.rarity]?.sellGold ?? 18;
-      player.gold = (player.gold || 0) + goldGain;
-      ctx?.playSfx?.('coin', { wx: player.wx });
-      return { ok: true, item: removed, gold: goldGain, totalGold: player.gold };
+    salvageItem(itemIdOrIdx, ctx) {
+      return salvagePlayerItem(player, itemIdOrIdx, ctx);
     },
 
     exportRunData() {
-      return {
-        heroId: player.id,
-        level: player.level,
-        xp: Math.round(player.xp),
-        xpToNext: player.xpToNext,
-        hp: Math.max(1, Math.round(player.hp)),
-        maxHp: player.maxHp,
-        resource: Math.round(player.resource),
-        maxResource: player.maxResource,
-        gold: Math.round(player.gold || 0),
-        crystalCores: Math.max(0, Math.round(player.crystalCores || 0)),
-        materials: normalizeMaterials(player.materials),
-        kills: Math.max(0, Math.round(player.kills || 0)),
-        maxCombo: Math.max(0, Math.round(player.maxCombo || 0)),
-        potions: {
-          hp: Math.max(0, Math.round(player.hpPotions || 0)),
-          mp: Math.max(0, Math.round(player.mpPotions || 0)),
-        },
-        blacksmithRanks: {
-          temper: player.blacksmithRanks?.temper || 0,
-          fortify: player.blacksmithRanks?.fortify || 0,
-          celerity: player.blacksmithRanks?.celerity || 0,
-        },
-        equipment: {
-          weapon: cloneGearItem(player.equipment?.weapon),
-          helm: cloneGearItem(player.equipment?.helm),
-          ring: cloneGearItem(player.equipment?.ring),
-          rune: cloneGearItem(player.equipment?.rune),
-        },
-        backpack: Array.isArray(player.backpack)
-          ? player.backpack.slice(0, MAX_BACKPACK_SIZE).map(cloneGearItem).filter(Boolean)
-          : [],
-        upgrades: Array.isArray(player.upgrades)
-          ? player.upgrades.map((u) => (typeof u === 'string' ? u : { ...u }))
-          : [],
-        masteries: player.masteries && typeof player.masteries === 'object' ? { ...player.masteries } : {},
-        weaponStance: player.weaponStance || null,
-        visualStyle: player.visualStyle || 'hd_tactics',
-        quests: getQuestSnapshot(player.quests),
-        wx: Math.round(player.wx),
-        wz: Math.round(player.wz),
-      };
+      return exportPlayerRunData(player);
     },
 
     restoreRunData(data) {
-      if (!data || typeof data !== 'object') return false;
-      player.level = Math.max(1, Math.floor(data.level || 1));
-      player.xp = Math.max(0, Math.floor(data.xp || 0));
-      // Always the current curve: saves from before a curve change keep their stale (cheaper) xpToNext otherwise
-      player.xpToNext = xpRequiredForLevel(player.level);
-      player.gold = Math.max(0, Math.floor(data.gold || 0));
-      player.crystalCores = Math.max(0, Math.floor(data.crystalCores || 0));
-      player.materials = normalizeMaterials(data.materials);
-      player.kills = Math.max(0, Math.floor(data.kills || 0));
-      player.maxCombo = Math.max(0, Math.floor(data.maxCombo || 0));
-
-      const rawPot = data.potions && typeof data.potions === 'object' ? data.potions : {};
-      player.hpPotions = Math.max(0, Math.floor(rawPot.hp ?? data.hpPotions ?? 2));
-      player.mpPotions = Math.max(0, Math.floor(rawPot.mp ?? data.mpPotions ?? 2));
-
-      const rawRanks =
-        data.blacksmithRanks && typeof data.blacksmithRanks === 'object'
-          ? data.blacksmithRanks
-          : {};
-      player.blacksmithRanks = {
-        temper: Math.max(0, Math.floor(rawRanks.temper || 0)),
-        fortify: Math.max(0, Math.floor(rawRanks.fortify || 0)),
-        celerity: Math.max(0, Math.floor(rawRanks.celerity || 0)),
-      };
-
-      const rawEquip = data.equipment && typeof data.equipment === 'object' ? data.equipment : {};
-      player.equipment = {
-        weapon: cloneGearItem(rawEquip.weapon),
-        helm: cloneGearItem(rawEquip.helm),
-        ring: cloneGearItem(rawEquip.ring),
-        rune: cloneGearItem(rawEquip.rune),
-      };
-
-      player.backpack = Array.isArray(data.backpack)
-        ? data.backpack.slice(0, MAX_BACKPACK_SIZE).map(cloneGearItem).filter(Boolean)
-        : [];
-      player.upgrades = Array.isArray(data.upgrades)
-        ? data.upgrades.map((u) => (typeof u === 'string' ? u : { ...u }))
-        : [];
-      player.masteries =
-        data.masteries && typeof data.masteries === 'object' ? { ...data.masteries } : {};
-      if (player.id === 'paladin') {
-        player.weaponStance = data.weaponStance === 'sword_shield' ? 'sword_shield' : 'hammer';
-      } else if (player.id === 'necromancer') {
-        player.weaponStance = data.weaponStance === 'staff' ? 'staff' : 'scythe';
-      } else if (player.id === 'cleric') {
-        player.weaponStance = data.weaponStance === 'censer' ? 'censer' : 'holy_bow';
-      }
-      if (typeof data.visualStyle === 'string') {
-        const savedStyle = data.visualStyle.trim().toLowerCase();
-        if (VALID_VISUAL_MODEL_IDS.has(savedStyle)) {
-          player.visualStyle = savedStyle;
-        }
-      }
-      player.quests = normalizeQuestState(data.quests);
-
-      player.recomputeStats();
-
-      if (Number.isFinite(data.hp)) {
-        player.hp = Math.min(player.maxHp, Math.max(1, Math.round(data.hp)));
-      }
-      if (Number.isFinite(data.resource)) {
-        player.resource = Math.min(player.maxResource, Math.max(0, Math.round(data.resource)));
-      }
-      if (Number.isFinite(data.wx) && Number.isFinite(data.wz)) {
-        player.wx = data.wx;
-        player.wz = data.wz;
-      } else if (data.playerPos && Number.isFinite(data.playerPos.wx) && Number.isFinite(data.playerPos.wz)) {
-        player.wx = data.playerPos.wx;
-        player.wz = data.playerPos.wz;
-      }
-      if (player.companion) {
-        player.companion.wx = player.wx - 20;
-        player.companion.wz = player.wz - 12;
-      }
-      return true;
+      return restorePlayerRunData(player, data);
     },
 
     applyUpgrade(upgradeOrId, ctx) {
@@ -987,141 +688,7 @@ export function createPlayer(heroId = 'knight', wxOrOpts = 580, wzArg = 220, opt
     },
 
     getHudSnapshot() {
-      const shortActionCost = 0;
-      const cdMult = (player.mods?.mobilityCdMult ?? 1) * (player.cooldownMult ?? 1);
-      const costMult = player.mods?.mobilityCostMult ?? 1;
-      const baseBlinkCost = id === 'necromancer' || id === 'cleric' ? 12 : 10;
-      const baseBlinkCd = id === 'necromancer' || id === 'cleric' ? 0.9 : 0.85;
-      const blinkCost = Math.max(4, Math.round(baseBlinkCost * costMult));
-      const blinkCd = Number((baseBlinkCd * cdMult).toFixed(2));
-      const isMobilityDef = id === 'mage' || id === 'ranger' || id === 'necromancer' || id === 'cleric';
-      return {
-        heroId: id,
-        heroName: meta.name,
-        subtitle: meta.subtitle,
-        visualStyle: player.visualStyle || 'hd_tactics',
-        animMode: player.animMode || 'idle',
-        defenseLabel: meta.defenseLabel,
-        hp: player.hp,
-        maxHp: player.maxHp,
-        resource: Math.round(player.resource),
-        maxResource: player.maxResource,
-        resourceLabel: meta.resourceLabel,
-        level: player.level,
-        xp: Math.round(player.xp),
-        xpToNext: player.xpToNext,
-        gold: player.gold,
-        crystalCores: player.crystalCores,
-        cores: player.crystalCores,
-        materials: normalizeMaterials(player.materials),
-        hpPotions: player.hpPotions,
-        mpPotions: player.mpPotions,
-        potions: {
-          hp: player.hpPotions,
-          mp: player.mpPotions,
-        },
-        blacksmithRanks: { ...player.blacksmithRanks },
-        equipment: {
-          weapon: player.equipment.weapon,
-          helm: player.equipment.helm,
-          ring: player.equipment.ring,
-          rune: player.equipment.rune,
-        },
-        backpack: player.backpack.slice(),
-        gearVisuals: { ...player.gearVisuals },
-        quests: getQuestSnapshot(player.quests),
-        quest: player.quests?.active ? { ...player.quests.active } : null,
-        stats: {
-          dmgMult: player.dmgMult,
-          maxHp: player.maxHp,
-          armor: Math.round((player.armorMitigation || 0) * 100),
-          armorMitigation: player.armorMitigation,
-          critChance: player.critBonus,
-          critBonus: player.critBonus,
-          cooldownMult: player.cooldownMult,
-          lifesteal: player.lifesteal,
-          speed: player.speed,
-        },
-        inventory: {
-          equipped: {
-            weapon: player.equipment.weapon,
-            helm: player.equipment.helm,
-            ring: player.equipment.ring,
-            rune: player.equipment.rune,
-          },
-          equipment: {
-            weapon: player.equipment.weapon,
-            helm: player.equipment.helm,
-            ring: player.equipment.ring,
-            rune: player.equipment.rune,
-          },
-          backpack: player.backpack.slice(),
-          capacity: MAX_BACKPACK_SIZE,
-          gold: player.gold,
-          crystalCores: player.crystalCores,
-          materials: normalizeMaterials(player.materials),
-          stats: {
-            dmgMult: player.dmgMult,
-            maxHp: player.maxHp,
-            armor: Math.round((player.armorMitigation || 0) * 100),
-            critChance: player.critBonus,
-            speed: player.speed,
-          },
-        },
-        upgrades: player.upgrades.map((u) => ({ ...u })),
-        masteries: player.masteries ? { ...player.masteries } : {},
-        weaponStance: player.weaponStance || null,
-        sprinting: Boolean(player.sprinting),
-        companion: player.companion
-          ? {
-              kind: player.companion.kind,
-              name: player.companion.name,
-              wx: player.companion.wx,
-              wz: player.companion.wz,
-            }
-          : null,
-        mods: { ...player.mods },
-        yaw: player.yaw,
-        aimAngle: player.aimAngle,
-        isDefending: player.defending,
-        combo: player.combo,
-        skills: [
-          {
-            id: meta.attack.id,
-            key: '1',
-            name: meta.attack.name,
-            desc: meta.attack.desc,
-            cooldown: 0,
-            maxCooldown: 0,
-            cost: shortActionCost,
-            ready: true,
-            active: player.action?.kind === 'atk',
-          },
-          {
-            id: meta.defense.id,
-            key: '2',
-            name: meta.defense.name,
-            desc: meta.defense.desc,
-            cooldown: isMobilityDef ? player.blinkCooldown : 0,
-            maxCooldown: isMobilityDef ? blinkCd : 0,
-            cost: isMobilityDef ? blinkCost : 0,
-            ready: true,
-            active: player.defending,
-          },
-          ...player.skills.map((s) => ({
-            id: s.id,
-            key: s.key,
-            name: s.name,
-            desc: s.desc,
-            masteryId: s.masteryId || null,
-            cooldown: Number(s.cooldown.toFixed(2)),
-            maxCooldown: s.maxCooldown,
-            cost: s.cost,
-            ready: s.cooldown <= 0.01 && player.resource >= s.cost,
-            active: player.action?.id === s.id,
-          })),
-        ],
-      };
+      return getPlayerHudSnapshot(player, id, meta);
     },
   };
 
