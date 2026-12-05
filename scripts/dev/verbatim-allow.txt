@@ -1,6 +1,11 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 80 (main.js combatCtx.js): the combatCtx literal moved from boot() to src/app/combatCtx.js createCombatCtx(app).
-boot  # the literal replaced by `const combatCtx = createCombatCtx(app);` (app.combatCtx = combatCtx stays right after)
-boot.combatCtx  # moved to createCombatCtx; its 3 `hud.showBanner` became `app.hud.showBanner` (hud is created after the factory), the rest token-identical
+# Step 81 (main.js input actions): six boot() functions moved to src/app/inputActions.js createInputActions(app).
+boot  # the six functions left; `Object.assign(app, createInputActions(app))` and its destructure added after createSceneTransitions
+boot.toggleSprint  # moved; `combatCtx` became `app.combatCtx` (combatCtx is created after the factory), the rest token-identical
+boot.toggleWeaponStance  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
+boot.triggerQuickPotion  # moved; `combatCtx` -> `app.combatCtx` and `hud.showBanner` -> `app.hud.showBanner` (hud is created after the factory)
+boot.processSystemAndQueueActions  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
+boot.flushCombatActions  # moved; `combatCtx` became `app.combatCtx`, the rest token-identical
+boot.readFrameInput  # moved (the plan's pollFrameInput); its 3 `hud.` became `app.hud.`, the rest token-identical
