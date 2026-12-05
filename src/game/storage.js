@@ -509,7 +509,23 @@ function sanitizeCampaignRun(raw) {
     lastCampfire: worldState.lastCampfire,
     worldState,
     runTimeSec: Number.isFinite(Number(raw.runTimeSec)) && Number(raw.runTimeSec) >= 0 ? Number(raw.runTimeSec) : 0,
+    pendingDrafts: sanitizePendingDrafts(raw.pendingDrafts),
   };
+}
+
+// Unpicked level-up / mastery / dungeon card picks, so a reload or CONTINUE re-opens them
+function sanitizePendingDrafts(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((d) => d && typeof d === 'object' && typeof d.reason === 'string')
+    .slice(0, 8)
+    .map((d) => ({
+      reason: d.reason.slice(0, 24),
+      level: Math.max(1, sanitizeNonNegInt(d.level, 1)),
+      isMastery: Boolean(d.isMastery),
+      dungeonId: typeof d.dungeonId === 'string' ? d.dungeonId.slice(0, 40) : null,
+      cards: Array.isArray(d.cards) ? clonePlain(d.cards.filter((c) => c && typeof c.id === 'string').slice(0, 4), null) : null,
+    }));
 }
 
 function sanitizeStashList(items) {

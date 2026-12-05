@@ -7,7 +7,7 @@ import { createMonsterManager } from './game/monsters.js';
 import { createInput } from './game/input.js';
 import { createGamepadController } from './game/gamepad.js';
 import { createAudio } from './game/audio.js';
-import { recomputePlayerMods } from './game/upgrades.js';
+import { recomputePlayerMods, MASTERY_BY_ID } from './game/upgrades.js';
 import {
   loadRecords,
   saveRunProgress,
@@ -174,7 +174,27 @@ async function boot() {
       tormentLevel: worldState.tormentLevel ?? sceneManager.tormentLevel,
       worldState,
       runTimeSec: Math.floor(runTimeSec),
+      pendingDrafts: [activeDraft, ...pendingDrafts].filter(Boolean).map((d) => ({
+        reason: d.reason,
+        level: d.level,
+        isMastery: Boolean(d.isMastery || d.reason === 'mastery'),
+        dungeonId: d.dungeonId || null,
+        cards: Array.isArray(d.cards) ? d.cards : null,
+      })),
     };
+  }
+
+  // Re-opens saved card picks, plus a mastery pick for each tier (5, 10) the hero reached without owning one
+  // of its own class: the level-up offer fires only once, when the level is crossed.
+  function reopenDrafts(saved = []) {
+    const drafts = Array.isArray(saved) ? [...saved] : [];
+    for (const tier of [5, 10]) {
+      const owned = MASTERY_BY_ID[player.masteries?.[tier]]?.hero === player.id;
+      if (player.level >= tier && !owned && !drafts.some((d) => d.isMastery && d.level === tier)) {
+        drafts.push({ reason: 'mastery', isMastery: true, level: tier });
+      }
+    }
+    for (const d of drafts) openUpgradeDraft(d);
   }
 
   function saveCurrentCampaign() {
@@ -291,7 +311,7 @@ async function boot() {
       return;
     }
     const isMastery = Boolean(draftInfo?.isMastery || draftInfo?.reason === 'mastery');
-    const cards = isMastery && Array.isArray(draftInfo.cards)
+    const cards = Array.isArray(draftInfo?.cards) && draftInfo.cards.length > 0
       ? draftInfo.cards
       : isMastery
         ? player.rollMasteries(draftInfo.level || player.level)
@@ -899,6 +919,7 @@ async function boot() {
     camera.snap(player.wx, player.wz);
     syncAudioState();
     updateHud();
+    if (!isFirstEntry) reopenDrafts();
 
     if (isFirstEntry) {
       audio.play('wave', { wx: player.wx });
@@ -969,6 +990,8 @@ async function boot() {
     camera.snap(player.wx, player.wz);
     syncAudioState();
     updateHud();
+
+    reopenDrafts(save.pendingDrafts);
 
     const zone = sceneManager.getZoneName(player.wx, player.wz);
     hud.showBanner(`RESUMED AT ${zone.toUpperCase()} — LVL ${player.level}`, 1900);
