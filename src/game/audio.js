@@ -12,11 +12,14 @@ import {
   bossIntro,
   bowTwang,
   cardDeal,
+  chargeUp,
   chestOpen,
+  click,
   coin,
   crateBreak,
   crit,
   dash,
+  deny,
   doorOpen,
   enchant,
   equip,
@@ -31,6 +34,7 @@ import {
   hitHeavy,
   hurt,
   ice,
+  jumpHigh,
   kaChing,
   landHeavy,
   levelUp,
@@ -39,6 +43,7 @@ import {
   magicMissile,
   notify,
   pageTurn,
+  pickupItem,
   portal,
   potionDrink,
   powerup,
@@ -47,6 +52,7 @@ import {
   roundStart,
   select,
   slimeBlob,
+  spellCast,
   stab,
   stepGrass,
   stepStone,
@@ -135,6 +141,14 @@ const CUE_MAP = {
   solarBowDraw: { sound: bowTwang, volume: 0.84, rate: 1.16, cooldown: 0.08, voices: 3 },
   solarPiercer: { sound: thunderCrack, volume: 0.84, rate: 1.32, cooldown: 0.1, voices: 2 },
   sanctuaryChoir: { sound: heal, volume: 0.88, rate: 1.04, cooldown: 0.2, voices: 2 },
+
+  // cues the game already emitted with no entry (they were silent), and a UI error sound
+  charge: { sound: chargeUp, volume: 0.8, rate: 1, cooldown: 0.2, voices: 2 },
+  jump: { sound: jumpHigh, volume: 0.8, rate: 1, cooldown: 0.15, voices: 2 },
+  magic: { sound: spellCast, volume: 0.78, rate: 1, cooldown: 0.08, voices: 3 },
+  pickup: { sound: pickupItem, volume: 0.75, rate: 1, cooldown: 0.05, voices: 3 },
+  ui: { sound: click, volume: 0.7, rate: 1, cooldown: 0.04, voices: 2 },
+  error: { sound: deny, volume: 0.75, rate: 1, cooldown: 0.12, voices: 2 },
 };
 
 const PRELOAD_SOUNDS = Array.from(
@@ -153,6 +167,8 @@ function clampVal(v, min, max) {
  */
 export function createAudio(options = {}) {
   let mutedState = false;
+  const cueLastAt = new Map(); // cooldowns per cue: cues that share a sound (parry/stagger) no longer block each other
+  const warnedCues = new Set();
   let ambienceDesired = false;
   let windVoice = null;
   let panResolver = typeof options.getPanCenter === 'function' ? options.getPanCenter : null;
@@ -287,14 +303,23 @@ export function createAudio(options = {}) {
   function play(name, opts = {}) {
     if (mutedState) return undefined;
     const cfg = CUE_MAP[name];
-    if (!cfg) return undefined;
+    if (!cfg) {
+      if (!warnedCues.has(name)) {
+        warnedCues.add(name);
+        console.warn(`[audio] unknown cue "${name}" (no CUE_MAP entry)`);
+      }
+      return undefined;
+    }
+    const now = performance.now() / 1000;
+    if (now - (cueLastAt.get(name) ?? -Infinity) < cfg.cooldown) return undefined;
+    cueLastAt.set(name, now);
 
     try {
       const voice = plinkPlay(cfg.sound, {
         volume: opts && Number.isFinite(opts.volume) ? cfg.volume * opts.volume : cfg.volume,
         rate: computeRate(cfg, opts),
         pan: computePan(opts),
-        cooldown: cfg.cooldown,
+        cooldown: 0,
         voices: cfg.voices,
       });
       if (ambienceDesired && !windVoice) {

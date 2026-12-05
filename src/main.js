@@ -824,7 +824,7 @@ async function boot() {
     const res = player.usePotion(kind, combatCtx);
     if (!res?.ok) {
       if (res?.reason === 'empty') {
-        audio.play('hurt');
+        audio.play('error');
         hud.showBanner(
           kind === 'mp' ? 'NO ELIXIRS LEFT!' : 'NO HP POTIONS LEFT!',
           1100
@@ -1123,7 +1123,7 @@ async function boot() {
       audio.unlock();
       const res = player.equipItem(Number.isInteger(bagIndex) ? bagIndex : item, combatCtx);
       if (!res?.ok && res?.reason === 'wrong_hero') {
-        audio.play('hurt');
+        audio.play('error');
       } else if (res?.ok) {
         persistRunStats({ force: true });
         updateHud();
@@ -1147,10 +1147,10 @@ async function boot() {
       audio.unlock();
       const res = applyBlacksmithUpgrade(player, offerId, combatCtx);
       if (!res?.ok && res?.reason === 'insufficient_gold') {
-        audio.play('hurt');
+        audio.play('error');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
       } else if (!res?.ok && res?.reason === 'insufficient_materials') {
-        audio.play('hurt');
+        audio.play('error');
       } else if (res?.ok) {
         persistRunStats({ force: true });
         updateHud();
@@ -1161,7 +1161,7 @@ async function boot() {
       audio.unlock();
       const res = enchantItem(player, targetRef, element, combatCtx);
       if (!res?.ok) {
-        audio.play('hurt');
+        audio.play('error');
         if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 80 GOLD TO ENCHANT', 1200);
         else if (res?.reason === 'insufficient_cores') hud.showBanner('NEED 1 CRYSTAL CORE TO ENCHANT', 1400);
       } else {
@@ -1175,7 +1175,7 @@ async function boot() {
       audio.unlock();
       const res = fuseBackpackItems(player, indices, combatCtx);
       if (!res?.ok) {
-        audio.play('hurt');
+        audio.play('error');
         if (res?.reason === 'insufficient_gold') hud.showBanner('NEED 60 GOLD TO FUSE', 1200);
         else if (res?.reason === 'rarity_mismatch') hud.showBanner('SELECT 3 ITEMS OF SAME RARITY', 1300);
         else if (res?.reason === 'max_rarity') hud.showBanner('CANNOT FUSE LEGENDARY ITEMS', 1300);
@@ -1194,7 +1194,7 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       } else if (res?.reason === 'stash_full') {
-        audio.play('hurt');
+        audio.play('error');
       }
       return buildStashModalState();
     },
@@ -1206,7 +1206,7 @@ async function boot() {
         persistRunStats({ force: true });
         updateHud();
       } else if (res?.reason === 'backpack_full') {
-        audio.play('hurt');
+        audio.play('error');
       }
       return buildStashModalState();
     },
@@ -1258,10 +1258,10 @@ async function boot() {
       audio.unlock();
       const res = buyAlchemistOffer(player, offerId, combatCtx);
       if (!res?.ok && res?.reason === 'insufficient_gold') {
-        audio.play('hurt');
+        audio.play('error');
         hud.showBanner('NOT ENOUGH GOLD', 1100);
       } else if (!res?.ok && res?.reason === 'insufficient_materials') {
-        audio.play('hurt');
+        audio.play('error');
       } else if (res?.ok) {
         persistRunStats({ force: true });
         updateHud();
