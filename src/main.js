@@ -1932,8 +1932,11 @@ async function boot() {
             }
             camera.snap(player.wx, player.wz);
             audio.play('campfire', { wx: player.wx });
+            // Mild death penalty: 10% of carried gold, so dying is never the cheapest heal
+            const goldLost = Math.floor((player.gold || 0) * 0.1);
+            player.gold = (player.gold || 0) - goldLost;
             hud.showBanner(
-              `REVIVED AT ${(cf?.name || 'BASTION HAVEN').toUpperCase()}`,
+              `REVIVED AT ${(cf?.name || 'BASTION HAVEN').toUpperCase()}${goldLost > 0 ? ` · -${goldLost}G` : ''}`,
               1500
             );
           }
