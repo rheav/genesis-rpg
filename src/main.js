@@ -1365,6 +1365,16 @@ async function boot() {
   };
   window.addEventListener('keydown', onEscapeCapture, { capture: true });
 
+  // Alt+Tab or a hidden tab pauses into the menu (toggleMenu also turns music and ambience off)
+  const onFocusLost = () => {
+    if (mode === 'playing' && !transitionState) toggleMenu(true);
+  };
+  const onVisibilityChange = () => {
+    if (document.hidden) onFocusLost();
+  };
+  window.addEventListener('blur', onFocusLost);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   // Responsive viewport resize & fullscreen listeners
   let resizeObserver = null;
   if (typeof ResizeObserver !== 'undefined') {
@@ -1964,6 +1974,8 @@ async function boot() {
       window.removeEventListener('pointerdown', unlockOnce);
       window.removeEventListener('keydown', unlockOnce);
       window.removeEventListener('keydown', onEscapeCapture, { capture: true });
+      window.removeEventListener('blur', onFocusLost);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       audio.destroy();
       input.destroy();
       hud.destroy();
