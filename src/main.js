@@ -8,7 +8,7 @@ import { createMonsterManager } from './game/monsters.js';
 import { createInput } from './game/input.js';
 import { createGamepadController } from './game/gamepad.js';
 import { createAudio } from './game/audio.js';
-import { recomputePlayerMods, ownsMasteryTier } from './game/upgrades.js';
+import { recomputePlayerMods } from './game/upgrades.js';
 import {
   loadRecords,
   saveRunProgress,
@@ -37,7 +37,6 @@ import {
 } from './game/inventory.js';
 import { createSceneManager } from './world/sceneManager.js';
 import { reportError, runPhase } from './app/frame-guard.js';
-import { isPlayerInCombat } from './app/combat-state.js';
 import {
   buildInventoryModalState as buildInventoryModalStateOf,
   buildNpcModalState as buildNpcModalStateOf,
@@ -46,13 +45,12 @@ import {
 import { separatePlayerFromWorld as separatePlayerFromWorldOf } from './app/gameLoop.js';
 import { createPresenter } from './app/presenter.js';
 import { resolveHeroStance } from './app/heroSession.js';
-import { buildDraftHeaderOpts as buildDraftHeaderOptsOf } from './app/drafts.js';
+import { createDrafts } from './app/drafts.js';
 import { resolveBootTorment, createPersistence } from './app/persistence.js';
 import { createPlatform } from './app/platform.js';
 import { createModes } from './app/modes.js';
-import { createFx, PAL } from '../vendor/pixelfx/src/core/index.js';
-import * as diamondWipeMod from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js';
-import * as burnAwayMod from '../vendor/pixelfx/src/fx/transitions/burn-away.js';
+import { createSceneTransitions } from './app/sceneTransitions.js';
+import { PAL } from '../vendor/pixelfx/src/core/index.js';
 
 const IDLE_INPUT = {
   getMoveVector: () => ({ moveX: 0, moveZ: 0 }),
@@ -159,74 +157,11 @@ async function boot() {
     resolveDesiredMusicTheme, syncAudioState, toggleMenu, openHeroSelect, closeHeroSelect, toggleWorldMap, toggleInventory,
     openNpcDialog, closeNpcDialog, openStashDialog, closeStashDialog, setMouseConfigOpen, onEscapeCapture,
   } = app;
-
-  // Re-opens saved card picks, plus a mastery pick for each tier (5, 10) the hero reached without owning one
-  // of its own class: the level-up offer fires only once, when the level is crossed.
-  function reopenDrafts(saved = []) {
-    const drafts = Array.isArray(saved) ? [...saved] : [];
-    for (const tier of [5, 10]) {
-      if (S.player.level >= tier && !ownsMasteryTier(S.player, tier) && !drafts.some((d) => d.isMastery && d.level === tier)) {
-        drafts.push({ reason: 'mastery', isMastery: true, level: tier });
-      }
-    }
-    for (const d of drafts) openUpgradeDraft(d);
-  }
-
-  function startSceneTransition({ kind, targetId = null, campfire = null, useBurn = false, palette = PAL.arcane }) {
-    if (S.transitionState) return;
-    S.pendingCombatActions.length = 0;
-    input.consumeActions();
-
-    const mod = useBurn ? burnAwayMod : diamondWipeMod;
-    S.transitionState = {
-      kind,
-      targetId,
-      campfire,
-      fx: createFx(mod, {
-        x: 0,
-        y: 0,
-        palette,
-        seed: Math.floor(Math.random() * 9999) + 1,
-      }),
-      swapAt: useBurn ? 1.4 : 0.96,
-      swapped: false,
-    };
-  }
-
-  function buildDraftHeaderOpts(draftInfo) {
-    return buildDraftHeaderOptsOf(draftInfo, S.player);
-  }
-
-  function openUpgradeDraft(draftInfo) {
-    if (S.activeDraft) {
-      S.pendingDrafts.push(draftInfo);
-      hud.showUpgrades(S.activeDraft.cards, {
-        ...S.activeDraft.headerOpts,
-        queuedCount: S.pendingDrafts.length,
-      });
-      return;
-    }
-    const isMastery = Boolean(draftInfo?.isMastery || draftInfo?.reason === 'mastery');
-    const cards = Array.isArray(draftInfo?.cards) && draftInfo.cards.length > 0
-      ? draftInfo.cards
-      : isMastery
-        ? S.player.rollMasteries(draftInfo.level || S.player.level)
-        : S.player.rollUpgrades(3);
-    const headerOpts = buildDraftHeaderOpts(draftInfo);
-    S.activeDraft = {
-      reason: draftInfo?.reason || (isMastery ? 'mastery' : 'levelup'),
-      isMastery,
-      level: draftInfo?.level ?? S.player.level,
-      dungeonId: draftInfo?.dungeonId || null,
-      cards,
-      headerOpts,
-    };
-    audio.play(isMastery ? 'quest' : 'cardDeal');
-    hud.showUpgrades(cards, {
-      ...headerOpts,
-      queuedCount: S.pendingDrafts.length,
-    });
-  }
+  Object.assign(app, createDrafts(app));
+  Object.assign(app, createSceneTransitions(app));
+  const {
+    reopenDrafts, openUpgradeDraft, pickUpgrade, startSceneTransition, respawnCurrentZone, beginFastTravel, stepTransition,
+  } = app;
 
   const combatCtx = {
     sceneManager,
@@ -375,35 +310,12 @@ async function boot() {
   };
   app.combatCtx = combatCtx;
 
-  // Menu > Reiniciar Acampamentos: puts the living overworld camps back home. Never in a dungeon or in combat
-  // (it would heal a boss or a half-dead elite), and killed camps keep their respawn timers (no instant refill).
   function isBossRushUnlocked() {
     return (
       sceneManager.unlockedTorment >= 3 ||
       sceneManager.clearedDungeons.size >= 3 ||
       (S.records.unlockedTorment || 0) >= 3
     );
-  }
-
-  function respawnCurrentZone() {
-    if (S.mode !== 'playing' || S.transitionState) return;
-    audio.unlock();
-    if (!sceneManager.isOverworld) {
-      hud.showBanner('CAMP RESET WORKS ONLY IN THE OVERWORLD', 1400);
-      return;
-    }
-    if (S.player.hp <= 0 || isPlayerInCombat(S.player, monsterManager.monsters)) {
-      hud.showBanner("CAN'T RESET CAMPS IN COMBAT", 1300);
-      return;
-    }
-    // syncWithScene rebuilds the camps only; unpicked drops and live event mobs are carried over
-    const pickups = monsterManager.pickups.slice();
-    const eventMobs = monsterManager.monsters.filter((m) => m.eventId && m.hp > 0);
-    monsterManager.syncWithScene(sceneManager.activeScene, combatCtx, S.player);
-    monsterManager.pickups.push(...pickups);
-    monsterManager.monsters.push(...eventMobs);
-    audio.play('wave', { wx: S.player.wx });
-    hud.showBanner('LIVING CAMPS RESET', 1500);
   }
 
   function buildInventoryModalState() {
@@ -660,35 +572,7 @@ async function boot() {
       enterWithHero(heroId, visualStyle ?? hud.getSelectedVisualStyle?.());
     },
     onPickUpgrade(card) {
-      audio.unlock();
-      const draft = S.activeDraft;
-      S.activeDraft = null;
-      const isMastery = Boolean(draft?.isMastery || draft?.reason === 'mastery');
-      if (card) {
-        if (isMastery) {
-          S.player.applyMastery(card, combatCtx);
-          input.rumble(0.55, 0.4, 150);
-        } else {
-          S.player.applyUpgrade(card, combatCtx);
-        }
-      }
-      persistRunStats({ force: true });
-
-      if (draft?.reason === 'dungeon') {
-        hud.showBanner('EXIT PORTAL OPEN — PRESS [E] TO RETURN', 2200);
-      } else if (isMastery && card) {
-        hud.showBanner(`${card.name.toUpperCase()} MASTERED!`, 1800);
-      } else if (card) {
-        hud.showBanner(`${card.name.toUpperCase()} ACQUIRED`, 1300);
-      }
-
-      if (S.pendingDrafts.length > 0) {
-        const nextDraft = S.pendingDrafts.shift();
-        openUpgradeDraft(nextDraft);
-        return;
-      }
-
-      hud.hideUpgrades();
+      pickUpgrade(card);
     },
     onInteract() {
       audio.unlock();
@@ -699,25 +583,7 @@ async function boot() {
       toggleWorldMap(forceState);
     },
     onFastTravel(campfire) {
-      audio.unlock();
-      if (!campfire) return;
-      // Travel refills HP and resource at the campfire, so it must not be a mid-fight escape and heal
-      if (S.player.hp <= 0 || S.reviveTimer > 0 || isPlayerInCombat(S.player, monsterManager.monsters)) {
-        toggleWorldMap(false);
-        hud.showBanner("CAN'T FAST TRAVEL IN COMBAT", 1300);
-        return;
-      }
-      S.mode = 'playing';
-      S.pendingCombatActions.length = 0;
-      input.consumeActions();
-      audio.play('blink', { wx: S.player.wx });
-      startSceneTransition({
-        kind: 'fastTravel',
-        campfire,
-        useBurn: false,
-        palette: PAL.fire,
-      });
-      syncAudioState();
+      beginFastTravel(campfire);
     },
     onUsePotion(kind) {
       triggerQuickPotion(kind);
@@ -947,6 +813,7 @@ async function boot() {
     if (S.transitionState) S.focusLostPending = true;
     else toggleMenu(true);
   };
+  Object.assign(app, { onFocusLost }); // stepTransition replays a focus loss held during a transition
   const onFocusGained = () => {
     S.focusLostPending = false;
   };
@@ -1144,35 +1011,7 @@ async function boot() {
 
     // Active diamond-wipe / burn-away transition (Dungeon entry/exit, Boss Rush, Campfire fast travel)
     if (S.transitionState) {
-      S.transitionState.fx.update(dt);
-      sceneManager.update(dt, null, combatCtx);
-      camera.update(dt);
-
-      if (!S.transitionState.swapped && S.transitionState.fx.t >= S.transitionState.swapAt) {
-        S.transitionState.swapped = true;
-        if (S.transitionState.kind === 'enterDungeon') {
-          sceneManager.enterDungeon(S.transitionState.targetId, S.player, combatCtx);
-          audio.play('doorOpen', { wx: S.player.wx });
-        } else if (S.transitionState.kind === 'enterBossRush') {
-          sceneManager.enterBossRush(S.player, combatCtx);
-          audio.play('bossIntro', { wx: S.player.wx });
-        } else if (S.transitionState.kind === 'exitDungeon') {
-          sceneManager.exitDungeon(S.player, combatCtx);
-        } else if (S.transitionState.kind === 'fastTravel') {
-          sceneManager.fastTravel(S.transitionState.campfire, S.player, combatCtx);
-        }
-        camera.snap(S.player.wx, S.player.wz);
-      }
-
-      if (S.transitionState.fx.done?.()) {
-        S.transitionState = null;
-        syncAudioState();
-        persistRunStats({ force: true });
-        if (S.focusLostPending) {
-          S.focusLostPending = false;
-          onFocusLost();
-        }
-      }
+      stepTransition(dt);
     } else if (S.mode === 'title' || (S.mode === 'select' && !S.hasEnteredArena)) {
       // Live animated Bastion Haven behind Title / initial Champion Select
       sceneManager.update(dt, null, combatCtx);
