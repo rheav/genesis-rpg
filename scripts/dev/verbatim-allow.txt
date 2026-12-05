@@ -1,4 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 16: none (move-only; "export" added on the moved names).
+# Step 17 (plan A1, extraction with a scene parameter):
+createSceneManager  # its inner update and getNearbyInteractable now delegate to sceneManager/ (below)
+createSceneManager.update  # NPC facing block moved to sceneShared.updateNpcFacing(activeScene, player, dt)
+createSceneManager.getNearbyInteractable  # body moved to interactions.findNearbyInteractable(scene, wx, wz); now a wrapper passing activeScene

@@ -1,114 +1,20 @@
-import { createFx, PAL } from '../../vendor/pixelfx/src/core/index.js';
+import { PAL } from '../../vendor/pixelfx/src/core/index.js';
 import * as chestOpenMod from '../../vendor/pixelfx/src/fx/pickups/chest-open.js';
 import * as darkExplosionMod from '../../vendor/pixelfx/src/fx/shadow/dark-explosion.js';
 import * as healAoeMod from '../../vendor/pixelfx/src/fx/holy/heal-aoe.js';
 import * as portalMod from '../../vendor/pixelfx/src/fx/arcane/portal.js';
 import { createOverworld } from './overworld.js';
 import { DUNGEON_DEFS, createDungeonScene } from './dungeons.js';
-
-const MAIN_DUNGEON_IDS = Object.keys(DUNGEON_DEFS).filter((id) => !DUNGEON_DEFS[id]?.isBossRush);
-const TOTAL_DUNGEONS = MAIN_DUNGEON_IDS.length;
-const DYNAMIC_EVENT_INTERVAL = 36;
-const DYNAMIC_EVENT_DURATION = 75;
-const DYNAMIC_EVENT_SPOTS = [
-  {
-    id: 'evt_emerald_rift',
-    kind: 'unstable_rift',
-    title: 'Unstable Arcane Rift',
-    desc: 'Seal the arcane breach in Emerald Crossing!',
-    regionId: 'emerald_crossing',
-    wx: 1856,
-    wz: 1504,
-  },
-  {
-    id: 'evt_emerald_caravan',
-    kind: 'caravan_ambush',
-    title: 'Supply Caravan Ambush',
-    desc: 'Rescue the trapped convoy east of the river!',
-    regionId: 'emerald_crossing',
-    wx: 2304,
-    wz: 1472,
-  },
-  {
-    id: 'evt_ashen_rift',
-    kind: 'unstable_rift',
-    title: 'Ashen Shadow Rift',
-    desc: 'Close the shadow fissure tearing open Ashen Outpost!',
-    regionId: 'ashen_outpost',
-    wx: 608,
-    wz: 864,
-  },
-  {
-    id: 'evt_frost_caravan',
-    kind: 'caravan_ambush',
-    title: 'Frostwatch Caravan Ambush',
-    desc: 'Shatter the ambush along Frostwatch Ridge!',
-    regionId: 'frostwatch_ridge',
-    wx: 2336,
-    wz: 768,
-  },
-  {
-    id: 'evt_dunes_caravan',
-    kind: 'caravan_ambush',
-    title: 'Scorched Dunes Caravan Ambush',
-    desc: 'Defend the desert spice convoy near the oasis!',
-    regionId: 'scorched_dunes',
-    wx: 3360,
-    wz: 896,
-  },
-  {
-    id: 'evt_mire_rift',
-    kind: 'unstable_rift',
-    title: 'Toxic Mire Breach',
-    desc: 'Purge the festering rift swelling in Toxic Mire!',
-    regionId: 'toxic_mire',
-    wx: 3360,
-    wz: 1888,
-  },
-];
-let fxSeed = 900;
-const nextFxSeed = () => (fxSeed = (fxSeed + 17) % 99991);
-
-function pushWorldFx(ctx, mod, wx, wz, wy = 0, opts = {}, maxDuration = 0) {
-  const list = ctx?.monsterManager?.worldFx || ctx?.worldFx;
-  if (!Array.isArray(list)) return null;
-  const fx = createFx(mod, { x: 0, y: 0, seed: nextFxSeed(), ...opts });
-  if (maxDuration > 0 && fx) {
-    let elapsed = 0;
-    const origUpdate = typeof fx.update === 'function' ? fx.update.bind(fx) : null;
-    fx.update = (dt) => {
-      elapsed += dt;
-      origUpdate?.(dt);
-    };
-    fx.done = () => elapsed >= maxDuration;
-  }
-  list.push({ wx, wz, wy, fx });
-  return fx;
-}
-
-function dist2D(ax, az, bx, bz) {
-  return Math.hypot(ax - bx, az - bz);
-}
-
-const YAW_STEP = (Math.PI * 2) / 24;
-
-function snapYaw(rad) {
-  if (!Number.isFinite(rad)) return 0;
-  let a = rad % (Math.PI * 2);
-  if (a <= -Math.PI) a += Math.PI * 2;
-  else if (a > Math.PI) a -= Math.PI * 2;
-  let snapped = Math.round(a / YAW_STEP) * YAW_STEP;
-  if (snapped <= -Math.PI + 1e-6) snapped = Math.PI;
-  else if (snapped > Math.PI) snapped -= Math.PI * 2;
-  return snapped;
-}
-
-function shortestAngleDiff(target, cur) {
-  let d = (target - cur) % (Math.PI * 2);
-  if (d <= -Math.PI) d += Math.PI * 2;
-  else if (d > Math.PI) d -= Math.PI * 2;
-  return d;
-}
+import {
+  TOTAL_DUNGEONS,
+  DYNAMIC_EVENT_INTERVAL,
+  DYNAMIC_EVENT_DURATION,
+  DYNAMIC_EVENT_SPOTS,
+  pushWorldFx,
+  dist2D,
+  updateNpcFacing,
+} from './sceneManager/sceneShared.js';
+import { findNearbyInteractable } from './sceneManager/interactions.js';
 
 /**
  * Create the Open World + 3 Instanced Dungeons scene manager.
@@ -283,136 +189,7 @@ export function createSceneManager() {
   }
 
   function getNearbyInteractable(wx, wz) {
-    if (!activeScene) return null;
-
-    let best = null;
-    let bestScore = Infinity;
-    const consider = (kind, label, shortLabel, ix, iz, maxDist, priority, ref, extra = null) => {
-      const d = dist2D(wx, wz, ix, iz);
-      if (d > maxDist) return;
-      const score = priority * 100 + d;
-      if (score < bestScore) {
-        bestScore = score;
-        best = {
-          kind,
-          label,
-          shortLabel,
-          promptKey: 'E',
-          interactRadius: 24,
-          wx: ix,
-          wz: iz,
-          dist: d,
-          ref,
-          ...(extra || {}),
-        };
-      }
-    };
-
-    if (activeScene.exitPortal?.active) {
-      const ep = activeScene.exitPortal;
-      consider('exit', '[E] Return to Overworld', 'Return to Overworld', ep.wx, ep.wz, (ep.radius || 34) + 18, 0, ep);
-    }
-
-    if (Array.isArray(activeScene.dungeonEntrances)) {
-      for (const ent of activeScene.dungeonEntrances) {
-        consider(
-          'dungeon',
-          `[E] Enter ${ent.name}`,
-          `Enter ${ent.name}`,
-          ent.wx,
-          ent.wz,
-          (ent.radius || 34) + 20,
-          1,
-          ent
-        );
-      }
-    }
-
-    const shrines = Array.isArray(activeScene.bossShrines)
-      ? activeScene.bossShrines
-      : activeScene.bossShrine
-        ? [activeScene.bossShrine]
-        : [];
-    for (const sh of shrines) {
-      consider(
-        'boss_shrine',
-        '[E] Enter Boss Rush',
-        'Enter Boss Rush',
-        sh.wx,
-        sh.wz,
-        (sh.radius || 26) + 22,
-        1,
-        sh,
-        { shrineId: sh.id }
-      );
-    }
-
-    const stashes = Array.isArray(activeScene.stashes)
-      ? activeScene.stashes
-      : activeScene.stashChest
-        ? [activeScene.stashChest]
-        : [];
-    for (const st of stashes) {
-      consider(
-        'stash',
-        '[E] Open Account Stash',
-        'Open Account Stash',
-        st.wx,
-        st.wz,
-        (st.radius || 15) + 38,
-        3, // below NPCs: the stash sits next to the blacksmith and must not steal his prompt
-        st,
-        { stashId: st.id }
-      );
-    }
-
-    if (Array.isArray(activeScene.npcs)) {
-      for (const npc of activeScene.npcs) {
-        consider(
-          'npc',
-          `[E] Talk to ${npc.name}`,
-          `Talk to ${npc.name}`,
-          npc.wx,
-          npc.wz,
-          npc.interactRadius ?? (npc.radius || 32) + 22,
-          2,
-          npc,
-          { npcId: npc.id, role: npc.role }
-        );
-      }
-    }
-
-    if (Array.isArray(activeScene.levers)) {
-      for (const lv of activeScene.levers) {
-        if (lv.pulled) continue;
-        consider('lever', '[E] Pull Gate Lever', 'Pull Gate Lever', lv.wx, lv.wz, 54, 2, lv);
-      }
-    }
-
-    if (Array.isArray(activeScene.chests)) {
-      for (const ch of activeScene.chests) {
-        if (ch.opened) continue;
-        const text = ch.kind === 'mimic' ? 'Open Treasure Chest' : 'Open Treasure Chest';
-        consider('chest', `[E] ${text}`, text, ch.wx, ch.wz, 54, 3, ch);
-      }
-    }
-
-    if (Array.isArray(activeScene.campfires)) {
-      for (const cf of activeScene.campfires) {
-        consider(
-          'campfire',
-          `[E] Rest at ${cf.name}`,
-          `Rest at ${cf.name}`,
-          cf.wx,
-          cf.wz,
-          (cf.radius || 46) + 18,
-          4,
-          cf
-        );
-      }
-    }
-
-    return best;
+    return findNearbyInteractable(activeScene, wx, wz);
   }
 
   function triggerMimicChest(chest, player, ctx) {
@@ -796,33 +573,7 @@ export function createSceneManager() {
     activeScene.ensureBgBuffer?.();
     activeScene.update?.(dt);
 
-    if (Array.isArray(activeScene.npcs) && activeScene.npcs.length > 0) {
-      const zScale = activeScene.zScale ?? 1.0;
-      const maxTurnStep = Math.max(0.001, (dt || 0.016) * 10);
-      for (let i = 0; i < activeScene.npcs.length; i++) {
-        const npc = activeScene.npcs[i];
-        const restYaw = snapYaw(npc.defaultYaw ?? Math.PI * 0.35);
-        if (typeof npc._yawSmooth !== 'number' || !Number.isFinite(npc._yawSmooth)) {
-          npc._yawSmooth = snapYaw(npc.yaw ?? restYaw);
-        }
-        const nearPlayer = player && (player.hp === undefined || player.hp > 0) && dist2D(player.wx, player.wz, npc.wx, npc.wz) <= 125;
-        const targetYaw = nearPlayer
-          ? Math.atan2((player.wz - npc.wz) * zScale, player.wx - npc.wx)
-          : restYaw;
-        const diff = shortestAngleDiff(targetYaw, npc._yawSmooth);
-        if (Math.abs(diff) <= maxTurnStep) {
-          npc._yawSmooth = targetYaw;
-        } else {
-          npc._yawSmooth += Math.sign(diff) * maxTurnStep;
-        }
-        npc.yaw = snapYaw(npc._yawSmooth);
-        npc.face = Math.cos(npc.yaw) >= -0.05 ? 1 : -1;
-        if (npc.pose) {
-          npc.pose.yaw = npc.yaw;
-          npc.pose.face = 1;
-        }
-      }
-    }
+    updateNpcFacing(activeScene, player, dt);
 
     if (player && Number.isFinite(player.wx) && Number.isFinite(player.wz)) {
       lastKnownPlayerPos = { wx: player.wx, wz: player.wz };
