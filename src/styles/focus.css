@@ -1,0 +1,17 @@
+/* Keyboard focus outline for every focusable control; last so it wins the cascade */
+.hud-btn:focus-visible,
+.action-slot:focus-visible,
+.potion-slot:focus-visible,
+.hero-card:focus-visible,
+.enter-arena-btn:focus-visible,
+.upgrade-card:focus-visible,
+.mouse-select:focus-visible,
+.interact-prompt:focus-visible,
+.minimap-wrap:focus-visible,
+.npc-tab:focus-visible,
+.bs-item-chip:focus-visible,
+.bs-elem-btn:focus-visible,
+.torment-btn:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,66 @@
+/* Stash modal: vault and backpack columns, card grid and buttons */
+.stash-modal {
+  width: min(980px, 100%);
+  gap: 10px;
+  padding: clamp(12px, 1.8vh, 18px) clamp(14px, 2vw, 22px);
+}
+
+.stash-body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.stash-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  background: rgba(8, 10, 17, 0.78);
+  border: 1px solid #2b3248;
+}
+
+.stash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  max-height: 48vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.stash-vault-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stash-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 6px;
+  background: linear-gradient(180deg, #161a2a 0%, #0e111c 100%);
+  border: 1px solid #3c4460;
+  border-radius: 2px;
+}
+
+.stash-card-empty {
+  min-height: 62px;
+  display: grid;
+  place-items: center;
+  font-size: 8.5px;
+  color: var(--text-dim);
+  border: 1px dashed #293046;
+  background: rgba(10, 12, 20, 0.55);
+}
+
+.stash-btn {
+  margin-top: 2px;
+  padding: 2px 5px;
+  font-size: 8.5px;
+}
+
+.stash-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
