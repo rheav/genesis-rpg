@@ -553,12 +553,21 @@ export function spawnFloatingText(ctx, wx, wz, wy, text, isCrit = false, palette
   if (!Array.isArray(floatingTexts)) return null;
   const str = String(text ?? '');
   const isMinor = str.startsWith('+');
-  // Suppress simultaneous minor/identical floating popups nearby to avoid text clutter
+  // Merge simultaneous minor popups of the same kind nearby ('+10 XP' + '+10 XP' -> '+20 XP') to avoid clutter
   if (isMinor && !isCrit) {
+    const kind = str.replace(/\d+/g, '#');
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
       const prev = floatingTexts[i];
       if (!prev || prev.age > 0.34) continue;
-      if (prev.isMinor && Math.abs((prev.wx || 0) - (wx || 0)) <= 36 && Math.abs((prev.wz || 0) - (wz || 0)) <= 28) {
+      if (
+        prev.isMinor &&
+        String(prev.text).replace(/\d+/g, '#') === kind &&
+        Math.abs((prev.wx || 0) - (wx || 0)) <= 36 &&
+        Math.abs((prev.wz || 0) - (wz || 0)) <= 28
+      ) {
+        const sum = (parseInt(String(prev.text).slice(1), 10) || 0) + (parseInt(str.slice(1), 10) || 0);
+        if (sum > 0) prev.text = str.replace(/\d+/, String(sum));
+        prev.age = 0;
         return prev;
       }
     }
