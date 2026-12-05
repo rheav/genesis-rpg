@@ -1026,8 +1026,8 @@ export const ALCHEMIST_OFFERS = {
   brew_hp_pack: {
     id: 'brew_hp_pack',
     key: 'brew_hp_pack',
-    name: 'Destilar Poções (+2 HP)',
-    desc: '1x Gel de Slime + 15g -> +2 Poções de HP',
+    name: 'Destilar Poção (+1 HP)',
+    desc: '1x Gel de Slime + 15g -> +1 Poção de HP',
     cost: 15,
     materialCost: {
       materialId: 'slime_gel',
@@ -1039,8 +1039,8 @@ export const ALCHEMIST_OFFERS = {
   brew_mp_pack: {
     id: 'brew_mp_pack',
     key: 'brew_mp_pack',
-    name: 'Destilar Elixires (+2 MP)',
-    desc: '1x Essência Gélida + 15g -> +2 Elixires',
+    name: 'Destilar Elixir (+1 MP)',
+    desc: '1x Essência Gélida + 15g -> +1 Elixir',
     cost: 15,
     materialCost: {
       materialId: 'frost_essence',
@@ -1115,8 +1115,7 @@ export function buyAlchemistOffer(player, offerId, ctx = {}) {
   player.gold -= offer.cost;
 
   if (offerId === 'hp_potion' || offerId === 'brew_hp_pack') {
-    const count = offerId === 'brew_hp_pack' ? 2 : 1;
-    player.hpPotions = (player.hpPotions || 0) + count;
+    player.hpPotions = (player.hpPotions || 0) + 1;
     if (Array.isArray(player.fxList)) {
       player.fxList.push({
         fx: createFx(healMod, { x: 0, y: 0, palette: PAL.holy, light: 0.36, seed: nextSeed() }),
@@ -1138,8 +1137,7 @@ export function buyAlchemistOffer(player, offerId, ctx = {}) {
   }
 
   if (offerId === 'mp_potion' || offerId === 'brew_mp_pack') {
-    const count = offerId === 'brew_mp_pack' ? 2 : 1;
-    player.mpPotions = (player.mpPotions || 0) + count;
+    player.mpPotions = (player.mpPotions || 0) + 1;
     if (Array.isArray(player.fxList)) {
       player.fxList.push({
         fx: createFx(manaBurstMod, { x: 0, y: 0, palette: PAL.arcane, light: 0.36, seed: nextSeed() }),
