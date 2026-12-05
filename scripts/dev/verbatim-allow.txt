@@ -1,5 +1,7 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 59 (monsters: per-family AI branches in behaviours.js):
-updateMonsterAI  # its 8 per-family branch bodies move verbatim (dedented) into ai/behaviours.js aiX(); the dispatcher calls aiX(...); return;
+# Step 60 (renderer: render() in 4 passes):
+createRenderer  # render() and renderGroundArray leave the closure; the rest of its body is unchanged
+createRenderer.render  # its pass bodies move verbatim (dedented) into renderer/passes/*.js; render() builds fc and L and calls the passes
+createRenderer.renderGroundArray  # moves to passes/groundPass.js with fc as 1st param and `const { frame, inFrustum } = fc;` on top; rest of the body unchanged
