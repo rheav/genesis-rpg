@@ -1,9 +1,9 @@
 # Declared exceptions for scripts/dev/check/verbatim.mjs: declarations at HEAD whose body may change or vanish in
 # this step. One per line: "name  # reason" (an inner declaration of a top-level function may be "outer.name").
 # Each refactor step overwrites this file with its own exceptions; empty = none.
-# Step 54 (monsters manager: pickups and destructibles): spawnPickup/spawnGearDrop/spawnCoreDrop/spawnMaterialDrop
-# move verbatim into pickupMethods(manager) (monsters/pickups.js) and damageDestructible into
-# destructibleMethods(manager) (monsters/manager/destructibles.js); the update loops over pickups and destructible
-# flash timers move verbatim into updatePickups/updateDestructibles.
-createMonsterManager.manager  # the literal loses the 5 moved methods; update calls the 2 moved phases in the same place
-createMonsterManager  # its body gains `Object.assign(manager, pickupMethods(manager), destructibleMethods(manager))` before the return
+# Step 55 (monsters manager: scene spawns and world hazards): spawnFromCampSpec/spawnDynamicEventEncounters/
+# spawnMimicAmbush/syncWithScene move verbatim into sceneSpawnMethods(manager) (monsters/manager/sceneSpawns.js); the
+# update blocks for camp respawn timers, dungeon floor spikes and overworld poison pools move verbatim into
+# updateWorldHazards(manager, dt, player, ctx, scene, zScale).
+createMonsterManager.manager  # the literal loses the 4 moved methods; update calls updateWorldHazards in the same place
+createMonsterManager  # its Object.assign gains sceneSpawnMethods(manager) between pickupMethods and destructibleMethods
